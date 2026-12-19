@@ -1,6 +1,6 @@
 {
   "source": {
-    "mod_pins": "3386bd38abaf44f8bdaaa20b2e268be3b091670bff6524c5ae36cc0d4b57842c",
+    "mod_pins": "2280d4211d84f4c54e772ca74e2892858bb492a799f0e9112ca1b5d808a74c72",
     "other_loot_scripts": {
       "kubejs/server_scripts/compat/retained/check__10_overworld_block_drops.js": "34ea47bd461f5f5239187f4a4ac23694245130979738ac1dd49db6209ac7398a",
       "kubejs/server_scripts/compat/retained/check__12_unearthed_regolith_identity.js": "7b6f993ab92b919019dcd09b191add597ba5290f21155325e84673e48027eb6f",
@@ -32,9 +32,9 @@
       "kubejs/data/wares/loot_tables/package/village/savanna.json": "cc10867c9a036dcd310b7e70ea5419f85603a261b9fa10d662d33095fb941c84",
       "kubejs/data/wares/loot_tables/package/village/snowy.json": "3dd502c124d4098cebacdd80a3f637e983b797fa90347c75ceb5d09564637bcb",
       "kubejs/data/wares/loot_tables/package/village/taiga.json": "c7f60de8a85d347dcdb315b59a9f7d6a1892f443853cc362389ceee1b3be25f9",
-      "kubejs/data/farmersdelight/loot_modifiers/straw_from_grass.json": "ba98876fb36c414976ce7707ff95dbb6b7da78ec1ddad20284ce0a0927e683ab",
+      "kubejs/data/farmersdelight/loot_modifiers/straw_from_grass.json": "48443902016a01118521dbf5d3167bc6c4cc16d8719dae2c7e9469baa6029359",
       "kubejs/data/farmersdelight/loot_modifiers/straw_from_sandy_shrub.json": "9d014c8d743d94b928c39151a81bde44d32ae0f8392e076e4e60083da0b16dfb",
-      "kubejs/data/farmersdelight/loot_modifiers/straw_from_tall_grass.json": "66d7156f02d569ea5047717c66bd7ba5c09be754e6791fd024640bed57bc61f8",
+      "kubejs/data/farmersdelight/loot_modifiers/straw_from_tall_grass.json": "eadbab7852651763bc0104d2dc6860fb2eeaba17c825258c5fdf8b087f93e16b",
       "datapacks/epic_tinkers_construct_v9.zip": "d71d4e1797bb978831fbbddb3be24c330319f6b0d7147d29a09e5c7554a9782a",
       "datapacks/optional_tag_source_filter/data/occultism/loot_tables/blocks/lighted_air.json": "c5136aa448e075fee48767938e8a718a805a7ec8fc678aa8b46298b83fe8c9ff",
       "datapacks/worldgen_compat_fixes/data/minecraft/structures/village/common/animals/chickens_1.nbt": "cfd07a787435d95e84d6e4abee5533039dd42b81a866e472c4c42318e541aa92",
@@ -131,7 +131,7 @@
       "better-compat-fixes-0.1.9.jar": "bda82a4fe8e40090650c48f0b58dae1d41dc8a750d971c639603e684711a7af7",
       "better-industrial-heat-0.1.0.jar": "7a9b02a4c2484a1f4d5665ea3375afa3b0c347136e72c8cd53316d3b6c7a5000",
       "better-tinkers-loot-affixes-1.0.0.jar": "19a8800d437b8d773558575ba23c3e8760f61925e73cc13799bebf17b4d02e85",
-      "better-wild-fruit-trees-0.1.1.jar": "6c0cd71e3715e6f58bbc7eb992bbd86f52ab0cb87a10d3dce6bfe7667906489e",
+      "better-wild-fruit-trees-0.1.1.jar": "d83b1ac47833af0c9c04168c8eb96f1953916d1353b884cfffaa759a2e63d3f9",
       "blood-magic.pw.toml": "13726f0df318041af0a6928a2dd12f8dea7acd0afdf719b1cb66d8e342a8d1ec",
       "blueprint.pw.toml": "76e35e281a2e20ab7b2103f0d44275bc5c1b761bd684920087ce20cfe9e81a26",
       "born-in-chaos.pw.toml": "5088049e57c9e88acb0792e30c3def40a5a2a76132fa1f93091c173bc6279d57",
@@ -199,7 +199,7 @@
       "zeta.pw.toml": "1e0db5ccd57185b16be927e5897ef36510c362753e0a5a6bf042a868c3f7d512"
     },
     "layers": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-    "modifiers": "c480b3fdbe2096772956f8be0310abf34648aa85fbf8a1db429ab1f341340d48",
+    "modifiers": "01bd35160bc938ddd8e13be6dedf96582011d976d21f9e4d64ac5a0402cfa7dd",
     "selectors": "731704f2a18b08fd1abf3255388d3dbbe70e2a439459db141f30e4a7105031b7",
     "worldgen": "6207fb1438de64d8224259279e177cbb85576edc283551a5f806d7d672077df3",
     "placements": "d5f7cc7fc850e9fc412cb07a645c701c1ee93e05ecbacbbea373f9439fec71b7",

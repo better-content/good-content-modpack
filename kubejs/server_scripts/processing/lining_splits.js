@@ -32,8 +32,8 @@ ServerEvents.recipes(event => {
             mixed: 'diorite granite', magma: 'magma_block', prismarine: 'prismarine',
             red: 'red_sandstone', sand: 'sandstone smooth_sandstone'
         },
-        regions_unexplored: {
-            chalk: 'chalk', mud: 'argillite', coarse: 'mossy_stone'
+        midgard: {
+            sand: 'white_sandstone smooth_white_sandstone cut_white_sandstone'
         },
         subwild: {
             coarse: 'hot_andesite hot_basalt hot_blackstone hot_stone molten_andesite molten_basalt molten_blackstone molten_stone mossy_andesite mossy_basalt mossy_blackstone mossy_stone wet_andesite wet_stone',

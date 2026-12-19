@@ -10,7 +10,6 @@ ServerEvents.recipes(function (event) {
         'siltstone', 'slate', 'stone', 'white_granite'
     ]
     var stoneInputs = unearthedStones.map(function (stone) { return 'unearthed:' + stone })
-    stoneInputs.push('regions_unexplored:chalk', 'regions_unexplored:argillite', 'regions_unexplored:mossy_stone')
     var cobbleInputs = [
         'unearthed:cobbled_beige_limestone', 'unearthed:cobbled_grey_limestone',
         'unearthed:cobbled_limestone', 'unearthed:cobbled_phyllite',

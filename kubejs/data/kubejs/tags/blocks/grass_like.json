@@ -16,16 +16,6 @@
     "minecraft:grass_block",
     "minecraft:grass",
     "minecraft:tall_grass",
-    "regions_unexplored:frozen_grass",
-    "regions_unexplored:medium_grass",
-    "regions_unexplored:bladed_grass",
-    "regions_unexplored:sandy_grass",
-    "regions_unexplored:steppe_grass",
-    "regions_unexplored:ashen_grass",
-    "regions_unexplored:windswept_grass",
-    "regions_unexplored:bladed_tall_grass",
-    "regions_unexplored:sandy_tall_grass",
-    "regions_unexplored:steppe_tall_grass",
     "tconstruct:blood_earth_slime_grass",
     "tconstruct:blood_ender_slime_grass",
     "tconstruct:blood_ichor_slime_grass",
@@ -75,6 +65,8 @@
     "unearthed:siltstone_grassy_regolith",
     "unearthed:slate_grassy_regolith",
     "unearthed:stone_grassy_regolith",
-    "unearthed:white_granite_grassy_regolith"
+    "unearthed:white_granite_grassy_regolith",
+    "midgard:beach_grass",
+    "midgard:golden_grass"
   ]
 }

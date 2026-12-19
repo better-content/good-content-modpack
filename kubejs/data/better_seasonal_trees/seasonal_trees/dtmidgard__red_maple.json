@@ -1,0 +1,16 @@
+{
+  "speciesId": "dtmidgard:red_maple",
+  "habit": "TEMPERATE",
+  "requiredMods": [
+    "dynamictrees",
+    "dtmidgard"
+  ],
+  "leafOutStart": 0.8,
+  "leafOutDuration": 0.3333333333333333,
+  "shedStart": 6.8,
+  "shedEnd": 8.95,
+  "bloomStart": 0.95,
+  "bloomEnd": 1.85,
+  "autumnColor": "#BC432A",
+  "bloomVisual": "midgard_red_maple"
+}

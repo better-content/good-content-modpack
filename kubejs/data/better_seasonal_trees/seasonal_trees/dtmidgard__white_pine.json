@@ -1,0 +1,16 @@
+{
+  "speciesId": "dtmidgard:white_pine",
+  "habit": "EVERGREEN",
+  "requiredMods": [
+    "dynamictrees",
+    "dtmidgard"
+  ],
+  "leafOutStart": 0,
+  "leafOutDuration": 0,
+  "shedStart": 0,
+  "shedEnd": 0,
+  "bloomStart": 2.5,
+  "bloomEnd": 3.1,
+  "autumnColor": "#527544",
+  "bloomVisual": "midgard_white_pine"
+}

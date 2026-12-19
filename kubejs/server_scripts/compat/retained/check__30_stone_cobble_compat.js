@@ -10,9 +10,6 @@ var stoneLikeEntries = [
     '#unearthed:igneous',
     '#unearthed:metamorphic',
     '#unearthed:sedimentary',
-    'regions_unexplored:chalk',
-    'regions_unexplored:argillite',
-    'regions_unexplored:mossy_stone',
 ]
 
 var cobbleLikeEntries = [

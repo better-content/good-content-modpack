@@ -214,6 +214,104 @@ The native Starcatcher 5 trial retires the Overworld ocean substitutions for cho
 
 The former Ratlantis-depths design is retired. Historical distribution ZIPs and evidence preserve their own content and are not rewritten.
 
+## Midgard biome integration checklist
+
+Use this list when changing the **fresh-world** biome pack. Start with where biomes actually generate, then check what players can find and survive there. A biome need not offer every resource. A required resource does need a reachable habitat and a usable drop before its first mandatory use. Keep older worlds on their original builds; never regenerate a shared world to test a change.
+
+**Evidence so far.** Build 150 passed Smoke (`20261219T043050Z-723987`). Its saved Overworld used `midgard:midgard_noise_settings`. A read-only count of the biome cells in all 590 fully generated Overworld chunks in that save found ten vanilla biome IDs and **no Midgard biome**. Six Seasonal Flora species occurred there. This proves neither that Midgard is missing nor that its habitats work. A separate, smaller fixture found `midgard:maple_forest` near `(432, 111, 480)` on seed `220033`. Use that as a search lead, not a full-pack result.
+
+### Local rarity in Build 150
+
+**Reported during preparation:** Midgard biomes seem rare (player build and seed unconfirmed). Build 150 can produce long stretches with none. The [fresh-world rebalance](#midgard-land-coverage-after-build-150) targets roughly half of **land** across seeds. Actual travel and access to required habitats still need checking; escalate excessive travel or inaccessible progression as an enjoyment blocker.
+
+[Eight-seed sample maps](assets/build-150-midgard.png) · Separate disposable server diagnostic `midgard-range.SMbr5G/run-2iv8yt5q`, not Smoke. We sampled the biome source at estimated surface height on squares centered on **X/Z 0,0**, not necessarily spawn. Each row uses an evenly spaced grid per seed, including oceans. These are sampled IDs, not exact land areas, tree cover or eight generated worlds.
+
+| Extent on each axis | Grid spacing | Midgard samples | Excluding ocean and vanilla river IDs | Mean distinct Midgard IDs per seed |
+|---|---:|---:|---:|---:|
+| ±1,024 | 64 | 233 / 8,712 (2.7%) | 6.4% | 1.4 |
+| ±2,048 | 64 | 1,677 / 33,800 (5.0%) | 11.9% | 3.0 |
+| ±8,192 | 256 | 3,151 / 33,800 (9.3%) | 20.3% | 8.6 |
+
+- **Generated check:** A fresh instrumented Build 150 server used the Smoke seed `-7160160516302792529`. Within 1,000 blocks of spawn `(-160, 79, -176)`, 0/766 samples were Midgard and 697 were ocean. The stopped save confirmed White Shore `(1536, 62, 192)`, Sparse Aspen Forest `(1792, 66, 64)`, Autumnal Aspen Forest `(-1536, 132, -2816)` and Aspen Forest `(-1280, 62, -2944)` at the sampled surface cells, plus Steppe nearby. Sparse and autumnal aspen target chunks contained living aspen branches. The save was in early spring. Across all 40 overlapping grid points, 37 saved biome cells matched predictions at the estimated height; verify individual destinations in chunks.
+- **Seed variation:** Seven additional seeds (`220033`, `424242`, `1`, `123456789`, `-7654321`, `8675309`, `909090`) used reconstructed noise and TerraBlender sources. On the Smoke seed the reconstruction matched 10,459/10,497 live IDs. At ±2,048, `424242` had only one Midgard sample (White Shore) versus 383 on `220033`. Across all grids, 16 of 17 selected IDs appeared. `midgard:arid_peaks` was not sampled; its reachability remains open.
+- **Why the gaps:** At ±2,048, changing only the two climate channels in memory from the pack's `0.025` settings to Midgard 1.3's channels raised mean local variety from 3.0 to 6.25 IDs per seed. Separately, the base climate table without regional overrides yielded 8.2% Midgard versus 5.0% with TerraBlender. These effects aren't additive. Check the player's seed and compare travel and [climate borders](design.md#broader-climate-zones-for-fair-temperature-exploration) before tuning either. Don't remove mod habitats or change an existing world's generator.
+
+### Midgard land coverage after Build 150
+
+**Fresh-world candidate, not a packaged build.** The [normal preset](../datapacks/worldgen_compat_fixes/data/minecraft/worldgen/world_preset/normal.json) now targets **45–55% of land** in actual `midgard:` biomes after TerraBlender. Exclude oceans and vanilla rivers; don't count vanilla IDs with Midgard vegetation. The fork's `forest/land.py` splits 45 existing ranges across 16 vanilla biome types, retaining part of each. It uses the existing ridge noise (`weirdness`) for inland variants and `erosion` for mountain flanks. No noise function, terrain setting, climate scale, biome temperature or provider weight changed. The resulting 204 entries still select the same 67 IDs.
+
+[Local before/after maps](assets/midgard-land-local.png) · [Regional before/after maps](assets/midgard-land-regional.png) · Maps show the original eight seeds at finer spacing. The table uses equal spacing within each row and pools land samples, not per-seed percentages. Forest means a `midgard:` ID ending in `_forest`, not measured tree cover.
+
+| Origin-centered square · spacing | Seeds | Build 150 preset → candidate, % of land | Midgard forest, % of land | Mean distinct Midgard IDs per seed |
+|---|---:|---:|---:|---:|
+| ±2,048 · 128 | 64 | 19.0 → **47.6** | 7.9 → 24.6 | 2.5 → 5.7 |
+| ±8,192 · 512 | 64 | 19.4 → **47.8** | 8.4 → 26.0 | 7.0 → 11.3 |
+| ±32,768 · 2,048 | 56 | 18.3 → **47.2** | 7.8 → 27.1 | 12.9 → 16.0 |
+
+- **Method:** Disposable instrumented server `midgard-half.3hdNEo/run-b0ef9msj`, candidate preset SHA-256 `822b0e5dd9454b9ea93f0110150195fa68793df465b32f58704db6ec7e92600d`. Paired biome-source queries at estimated surface height, not 64 generated worlds. Seed `424242` used the live candidate source; its reconstruction matched 10,497/10,497 IDs. Other seeds and the Build 150 control used reconstructed noise, TerraBlender and Alex's Caves inputs. The original eight plus the first 24 of 56 Java `Random(20261219).nextLong()` seeds informed tuning. The last 32, not used in tuning, yielded **48.9%** at ±8,192 and **48.4%** at ±32,768. Only the 56 added seeds have the widest grid.
+- **Access:** At ±2,048 the number of grids with no Midgard forest fell from 29 to 7. Two frozen starts still had no Midgard sample at all. Don't replace frigid habitats with warmer Snowy Windswept Hills to enforce a per-seed quota. On the finer `424242` local grid, Midgard rose from one sample to 1,508 of 2,336 land samples. Early-spring saved chunks confirmed maple `(312, 66, 104)`, pine `(384, 88, 192)`, autumnal aspen `(320, 83, 448)` and aspen `(512, 141, 384)` with matching living branches, all within 535 horizontal blocks of spawn `(128, 64, 16)`. All 204 saved climate entries matched after Minecraft quantization.
+- **Boundaries:** Across 257,856 distinct seed/X/Z queries, no sampled third-party biome changed and no previously observed ID disappeared. Ocean and river rows are unchanged, but 175 land/water classifications switched at equal-distance ties, mostly desert to river. Among adjacent 128-block local land samples with known Cold Sweat baselines, midpoint gaps of at least 5 °C were 17.6% before and 17.7% after. That's a sampling check, not a test of body temperature or border exploits.
+- **Follow-up:** All 17 selected Midgard IDs appeared in queries, including Arid Peaks and Monsoon Forest. Verify actual chunks, drops and travel. At ±8,192, old-growth pine taiga fell from 1,007 to 245 samples, meadow from 1,521 to 402 and desert from 2,065 to 815. Prioritize white pine, fruit habitats, forage and desert resources. Two `PoiSection` registration errors recurred at underground Lootr barrels `(334, -27, 460/462)` on `424242`; cause and impact are unverified. Save and shutdown completed.
+
+### Five biomes outside normal generation
+
+Build 150 inherited these omissions from [Midgard Forge 1.3](https://www.curseforge.com/minecraft/mc-mods/midgardd/files/8771457). Its distributed normal preset matched upstream. The stopped Smoke save's `level.dat` also matches all 150 Overworld climate entries in order, including their parameters at saved float precision: **50 vanilla and 17 of 22 Midgard biomes**. Neither the rebalanced normal preset nor `midgard:hot_biomes` selects the other five.
+
+| Biome | Upstream placement history |
+|---|---|
+| `midgard:clearing` | One entry in Forge 0.1 through [1.2](https://www.curseforge.com/minecraft/mc-mods/midgardd/files/8254331). In 1.3 the exact same climate range selects `minecraft:birch_forest`. |
+| `midgard:westlands` | Five entries through 1.2. In 1.3 one became `minecraft:badlands` unchanged in range; the others were redrawn across badlands, steppe, savanna and xeric shrubland. |
+| `midgard:dunes` | New in 1.3. Has golden-sand surface rules but no climate entry. |
+| `midgard:eroded_steppe` | New in 1.3. Has warm-sand and grass surface rules and pine scrub, but only ordinary `midgard:steppe` is selected. |
+| `midgard:subtropical_pine_forest` | New in 1.3. The separate `midgard:single_test` preset fixes the entire Overworld to this biome. It isn't in the normal preset menu tag. |
+
+The [1.3 placement rewrite](https://github.com/SbeevYT/Midgard-Forge-1.20.1/commit/05e87ce3b9e4bcec449a1ba16e9936db4faffa65) preceded the [move to world presets](https://github.com/SbeevYT/Midgard-Forge-1.20.1/commit/c1971e6ebb3d8436d8e2b5195c96acf2744fd7e4); the move retained all 150 entries. No alternate normal placement was found in upstream code or Build 150's mod and pack references. Surface rules, structure tags, tree stands and Cold Sweat settings act on a biome **after** selection. The history doesn't establish why the author left these out or whether they're finished. Keep them out of normal generation and don't count them as resource locations.
+
+### First checks: where things generate
+
+- [ ] **Preset and biome reachability.** Confirm the 17 selected Midgard biomes in fresh full-pack chunks. Verify white pine in `minecraft:old_growth_pine_taiga` and golden and warm sand in `midgard:xeric_shrubland`. All eight Seasonal Flora habitat tags still name selected biomes, including five for meadow and three for warm. These are possible sites, not observed yields.
+- [ ] **Other biome providers.** Build 150 logged TerraBlender registration for Hexerei, Ars Nouveau, Ars Elemental and Quark. Locate Willow Swamp, Vexing Archwood Forest, the elemental forests and Glimmering Weald, then confirm generated chunks and their resources. Check Alex's Caves at depth. Registration and a successful `/locate` alone aren't proof of usable terrain. Check whether `ArchwoodRegionMixin` redirects `ars_nouveau:archwood_forest` to `better_world_management:vexing_forest` before using the old ID for temperature or successor preferences.
+- [ ] **Climate and terrain.** Compare multiple fresh seeds for biome area, border frequency and travel from spawn to required climates. Keep Tectonic's terrain router, both `0.025` climate scales, Midgard surfaces and vanilla large ore veins off. Check shorelines, riverbanks, peaks and cave openings. See [climate intent](design.md#broader-climate-zones-for-fair-temperature-exploration).
+- [ ] **Biome tags.** For each reachable biome compare effective `minecraft`, `forge` and mod-specific tags with actual ground, precipitation and vegetation. Start with `forest_edge` (Forge forest), `steppe` (Forge savanna), `monsoon_forest` (Minecraft jungle), `riverbank` (not automatically river), `white_shore` (beach) and `arid_peaks` (mountain). Check hot/cold, wet/dry and snowy tags independently. Prefer a consumer-specific tag over a broad tag that also changes ores, mobs and structures.
+
+### Food, temperature and first settlement
+
+- [ ] **Fruits Delight — habitat gap.** Its 18 `fruitsdelight:plants/*_biomes` tags resolve through vanilla IDs and optional Biomes O' Plenty/Terralith entries, with no Midgard IDs in Build 150. DT Fruits Delight reuses those tags for 13 tree selections including apple oak. Check the following candidates against their vanilla controls **before** adding tags. Don't assign every fruit to every forest.
+
+  | Habitat to compare | Vanilla control | Check first |
+  |---|---|---|
+  | Maple, aspen, forest edge | Forest, birch forest, plains | Apple, fig, pear and lemon; lemon uses a separate feature |
+  | Boreal and pine | Taiga, snowy taiga | Hawberry, persimmon and blueberry fields |
+  | Monsoon and wet river margins | Jungle, sparse jungle, swamp | Mango, lychee, peach and cranberry fields; distinguish wet ground from tropical canopy |
+  | White shore and dry lowlands | Beach, desert | Pineapple on suitable beach soil; hamimelon only where desert conditions fit |
+
+- [ ] **Wild fruit abundance and ownership.** Check DT selector order against `better-midgard/forest/stands.json`; no duplicate static fruit trees or displaced stands. Better Wild Fruit Trees applies additional 1-in-8 gates to random fruit selections and bush fields. Measure travel to a productive tree/field, harvest, return after regrowth and use the food in cooking/drinks. Keep protected stock non-plantable. Check sweet berries and sourceberries too; don't count retired salmonberries.
+- [ ] **Cold Sweat — configured, not balanced in play.** [Dry baselines](../config/coldsweat/world.toml) cover all 22 IDs. Check actual ambient and body response at dawn/noon/night, summer/winter peaks, shade, elevation, rain and immersion. Compare unprotected starts and equipped travel. Recheck Snowy Windswept Hills (19–21.5 °C) and Xeric Shrubland, Arid Peaks and Dunes (30–32.5 °C; Dunes not in normal). Keep units distinct: the standard bands use `mc`, these exceptions use `c`.
+- [ ] **Serene Seasons, Weather2 and water.** Native temperature is `2.0` in the four aspen variants and both regular and sparse pine forests despite temperate/cold Cold Sweat bands. Check snow, ice, storms, crop fertility and rain collection there. Decide whether monsoon forest should follow the tropical calendar; the shipped Serene Seasons tropical list names vanilla biomes. Check drinking-water access and refill behavior in dry starts. Don't change world climate noise to fix body temperature.
+- [ ] **Forage and farming.** The pack disables seven Farmer's Delight wild-crop modifiers in favor of [pack patches](../kubejs/data/kubejs/forge/biome_modifier/forage). Check six land crops on real soils and rice at water level: `#kubejs:forage_rice` uses river/swamp selectors, not `midgard:riverbank` by name. Verify Farmer's Respite tea and Ube's Delight garlic, ginger, lemongrass and ube; the latter four name vanilla jungles, not the jungle tag. Preserve finite Overworld forage versus renewable Bumblezone stock.
+- [ ] **Spawn and navigation.** Check ordinary generation-zero spawn and Better Spawns scouting separately from [successor preferences](../config/better_world_management-successor-biomes.txt). Test safe ground, water, food, wood and shelter without creative travel. Check that offered successor choices and Nature's Compass searches lead to real sites, not just registered IDs.
+
+### Other biome-dependent systems
+
+| Open check | What to verify in fresh chunks |
+|---|---|
+| **Dynamic Trees and seasonal canopies** | `dt_forest_worldgen_fix` and Midgard supply eight of the same vanilla biome files. Check which features and DT rules win, especially forest, birch, dark forest and swamp. Compare original silhouettes, density, aspen width, understory and seasonal palettes. Grow all eight species from saplings, fell and collect drops, then check winter shedding, evergreen retention and spring recovery after unload/restart. No resurrection of felled trees. |
+| **Seasonal Flora and native flowers** | Check all 46 definitions across eight habitats, including shaded forest floor and floating plants. Verify visible bloom windows, one cut per year, spent state through relocation/restart and next-year bloom. Check native flowers, dyes, bouquets and Bumblezone cultivars separately; no blanket flower replacement or new pollinator system. |
+| **Bees and rare woods** | Complicated Bees' ordinary forest, jungle, plains and desert nest lists name specific biomes. Find harvestable nests and required flowers, not just bees. Check Ars archwood/sourceberries, Hexerei willow, mahogany and witch hazel, Malum runewood and azure runewood, DT Plus saguaro and Quark ancient trees against their existing selectors. |
+| **Animals, fish and threats** | Test [Untamed Wilds and In Control](#untamed-wilds-wildlife-integration), Genetic Animals, horses, predators and hostile spawns by habitat. Compare riverbank, river, white shore and ocean for Starcatcher catches, Upgrade Aquatic and Thalassophobia. Check for empty habitats, duplicate populations and invalid species selections. |
+| **Structures and exploration** | Check plains villages on steppe and taiga villages in boreal forest; don't rely on Westlands. Inspect village walls, entrances, outposts, strongholds, ruins, modded encounters and their loot. Check progression sites such as AE2 meteors for reachable terrain and actual harvests. |
+| **Geology and cave generation** | Verify [ore supply](ore-resource-ledger.md), surface indicators, host variants and actual drops. Test Highland Skarn on `#minecraft:is_mountain`, native gems in eligible terrain, and no duplicate veins. Check Hyle, YUNG's Better Caves and SubWild for blocked entrances, broken strata and decoration conflicts. |
+| **Materials, fire and physics** | Check conifer topsoil for planting and DT rooting; both Midgard grasses for straw and knife wear; three wood families for stripping, planks, fuel and construction; white sandstone for grout and recovery. Verify RBP support, wildfire spread and ship mass on new materials, not just tag membership. |
+| **Multiplayer and performance** | Compare fresh generation and revisits under separate players, season changes and restart. Watch generation stalls, tick time, canopy sync and save cost. Run both [Tele Soaks](testing.md) on the merged candidate; Smoke doesn't cover them or visual review. |
+
+### Known corrections and follow-up
+
+- [ ] **Six client model warnings.** Aspen, maple and pine stair blockstates omit the wood subfolder on bottom south `outer_left` and bottom west `inner_left`. Correct the references and check both turns in-world and on resource reload.
+- [ ] **Retired dependencies.** Check that RU-only inputs, drinks, stock, tags, guides and EMI routes are absent or safely conditional. Keep optional compatibility distinct from a mandatory dependency. Don't restore RU to satisfy a stale assertion.
+- [ ] **Five local contracts still expect the old pack:** seasonal temperature extremes, grout palette, active source count, Bumblezone flower catalogue and knife/straw coverage. Review equivalent coverage for the new IDs and counts before changing tests. Keep these separate from Smoke status.
+
+**How to update:** mark a row verified only for the scope observed. Record `build/run · seed · biome ID and XYZ · season/time · expected → observed · next action or evidence`. For a missing resource include search radius, terrain sampled and a vanilla control. Distinguish an unselected biome, a failed placement, and a rare but valid result. Reopen affected rows when presets, tags, selectors or provider pins change.
+
 ## Untamed Wilds wildlife integration
 
 The pack pins the published Forge 1.20.1 `untamedwilds-4.0.4-b004.jar` (CurseForge project 1399279, file 7441092). Its SHA-1 is `b4007ecf2fed03b89205b6fdd3fba6980c9e39bd`.

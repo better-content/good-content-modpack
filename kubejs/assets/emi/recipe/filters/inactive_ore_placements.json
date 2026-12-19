@@ -33,7 +33,6 @@
     {"category": "emi_ores:oregen", "id": "emi_ores:/ore/minecraft/ore_iron_upper"},
     {"category": "emi_ores:oregen", "id": "emi_ores:/ore/minecraft/ore_redstone"},
     {"category": "emi_ores:oregen", "id": "emi_ores:/ore/minecraft/ore_redstone_lower"},
-    {"category": "emi_ores:oregen", "id": "emi_ores:/ore/regions_unexplored/ore_redstone_large"},
     {"category": "emi_ores:oregen", "id": "emi_ores:/ore/occultism/ore_iesnium"},
     {"category": "emi_ores:oregen", "id": "emi_ores:/ore/occultism/ore_silver"},
     {"category": "emi_ores:oregen", "id": "emi_ores:/ore/occultism/ore_silver_deepslate"},

@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
-    "regions_unexplored:maple_forest",
-    "regions_unexplored:deciduous_forest",
-    "regions_unexplored:pine_taiga"
+    "midgard:aspen_forest",
+    "midgard:autumnal_aspen_forest",
+    "midgard:autumnal_maple_forest",
+    "midgard:boreal_forest",
+    "midgard:forest_edge",
+    "midgard:maple_forest",
+    "midgard:pine_forest",
+    "midgard:sparse_aspen_forest",
+    "midgard:sparse_autumnal_aspen_forest",
+    "midgard:sparse_pine_forest",
+    "midgard:subtropical_pine_forest",
+    "midgard:monsoon_forest"
   ]
 }

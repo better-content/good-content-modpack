@@ -1,6 +1,6 @@
 # What would you sift from the 103 crushed linings?
 
-**Regions Unexplored experiment.** The current roster replaces nine Nature’s Spirit sources with argillite, chalk and mossy stone. The former kaolin, chert, travertine and pink sandstone comparisons below refer to the earlier pack. The new pack-owned calcite shard preserves the four-to-one conversion.
+**Midgard transition.** Argillite, chalk and mossy stone from RU leave the roster. White sandstone and its cut and smooth forms follow the existing sandstone policy (code S). The earlier chalk, kaolin, chert, travertine and pink sandstone comparisons are historical. The pack-owned calcite shard preserves the four-to-one conversion.
 
 **Approved bounded exception; implemented in [pack source](../kubejs/server_scripts/processing/lining_splits.js), not in Build 114.** This covers recipe-only resource outlets, not the broader processing retier. The decision is what to do with spoil *instead of* making grout. Keep the three-different-aggregates + one clay ball → three grout recipe. Pure moss and red moss are no longer milled or usable as grout; their Build 114 crushed item IDs remain registered for saved stacks. Moss-covered stone stays in. No rock, ore placement, registry entry or new machine is needed.
 
@@ -88,13 +88,13 @@ Prepend the heading namespace and a colon to each path. Section order matches `g
 | `white_terracotta` | T |
 | `yellow_terracotta` | T |
 
-### `regions_unexplored` — 3
+### `midgard` — 3
 
 | Source path | Code |
 |---|---|
-| `argillite` | M |
-| `chalk` | W |
-| `mossy_stone` | G |
+| `cut_white_sandstone` | S |
+| `smooth_white_sandstone` | S |
+| `white_sandstone` | S |
 
 ### `subwild` — 38
 

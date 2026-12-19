@@ -1,21 +1,39 @@
 {
   "type": "farmersdelight:add_item",
   "conditions": [
-    { "condition": "minecraft:match_tool", "predicate": { "tag": "farmersdelight:straw_harvesters" } },
-    { "condition": "minecraft:random_chance", "chance": 0.4 },
+    {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+        "tag": "farmersdelight:straw_harvesters"
+      }
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.4
+    },
     {
       "condition": "minecraft:any_of",
       "terms": [
-        { "condition": "minecraft:block_state_property", "block": "minecraft:grass" },
-        { "condition": "minecraft:block_state_property", "block": "regions_unexplored:frozen_grass" },
-        { "condition": "minecraft:block_state_property", "block": "regions_unexplored:medium_grass" },
-        { "condition": "minecraft:block_state_property", "block": "regions_unexplored:bladed_grass" },
-        { "condition": "minecraft:block_state_property", "block": "regions_unexplored:sandy_grass" },
-        { "condition": "minecraft:block_state_property", "block": "regions_unexplored:steppe_grass" },
-        { "condition": "minecraft:block_state_property", "block": "regions_unexplored:ashen_grass" },
-        { "condition": "minecraft:block_state_property", "block": "regions_unexplored:windswept_grass" },
-        { "condition": "minecraft:block_state_property", "block": "projectvibrantjourneys:beach_grass" },
-        { "condition": "minecraft:block_state_property", "block": "projectvibrantjourneys:short_grass" }
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "minecraft:grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "projectvibrantjourneys:beach_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "projectvibrantjourneys:short_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "midgard:beach_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "midgard:golden_grass"
+        }
       ]
     }
   ],

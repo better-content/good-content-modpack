@@ -5,19 +5,23 @@
     "minecraft:tall_grass",
     "minecraft:fern",
     "minecraft:large_fern",
-    {"id": "regions_unexplored:frozen_grass", "required": false},
-    {"id": "regions_unexplored:medium_grass", "required": false},
-    {"id": "regions_unexplored:bladed_grass", "required": false},
-    {"id": "regions_unexplored:sandy_grass", "required": false},
-    {"id": "regions_unexplored:steppe_grass", "required": false},
-    {"id": "regions_unexplored:ashen_grass", "required": false},
-    {"id": "regions_unexplored:windswept_grass", "required": false},
-    {"id": "regions_unexplored:bladed_tall_grass", "required": false},
-    {"id": "regions_unexplored:sandy_tall_grass", "required": false},
-    {"id": "regions_unexplored:steppe_tall_grass", "required": false},
-    {"id": "projectvibrantjourneys:beach_grass", "required": false},
-    {"id": "projectvibrantjourneys:short_grass", "required": false},
-    {"id": "projectvibrantjourneys:watergrass", "required": false},
-    {"id": "farmersdelight:sandy_shrub", "required": false}
+    {
+      "id": "projectvibrantjourneys:beach_grass",
+      "required": false
+    },
+    {
+      "id": "projectvibrantjourneys:short_grass",
+      "required": false
+    },
+    {
+      "id": "projectvibrantjourneys:watergrass",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sandy_shrub",
+      "required": false
+    },
+    "midgard:beach_grass",
+    "midgard:golden_grass"
   ]
 }

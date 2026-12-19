@@ -1,0 +1,16 @@
+{
+  "speciesId": "dtmidgard:aspen",
+  "habit": "TEMPERATE",
+  "requiredMods": [
+    "dynamictrees",
+    "dtmidgard"
+  ],
+  "leafOutStart": 0.5,
+  "leafOutDuration": 0.3333333333333333,
+  "shedStart": 7.05,
+  "shedEnd": 8.95,
+  "bloomStart": 0.52,
+  "bloomEnd": 1.35,
+  "autumnColor": "#E8B438",
+  "bloomVisual": "midgard_aspen"
+}

@@ -55,7 +55,6 @@
     "mods/dynamic-trees-ars-nouveau.pw.toml": "11b2f055a3222f0348c9d70c9b6b03b645bd65d2",
     "mods/dynamic-trees-fruits-delight.pw.toml": "a21872e77e1ce048d0e7553efff500f4b4030e39",
     "mods/dynamic-trees-quark.pw.toml": "0568879dc700c325d9377439b3ab2006069b9dfd",
-    "mods/dynamic-trees-regions-unexplored.pw.toml": "083b5bfd85924e9e7aaf65535d776dab3bebc128",
     "mods/dynamic-trees-the-aether.pw.toml": "c50369b68158a0cefd96df5199fcbef8a0e53665",
     "mods/dynamic-trees-the-twilight-forest.pw.toml": "6f4e4958b1ab66e76ff67152ba322ebc57702941",
     "mods/dynamic-villager-trades.pw.toml": "d081e02a1e66514b4c5eca539305761ca2485921",
@@ -151,6 +150,7 @@
     "mods/oc2r.pw.toml": "3cde0b43962718e0d7fbff9d1d78db8dd6f4f51e",
     "mods/occultism.pw.toml": "67245aea8c4c598c0f6edd1f39864b2cf9426d90",
     "mods/oculus.pw.toml": "984f774e71790deaec674c7587bd24e0711871b2",
+    "mods/oh-the-trees-youll-grow.pw.toml": "fdb62f927153a827f5605474e25759e485480e46",
     "mods/parcool.pw.toml": "55f8b8a9fd9e23cd0dccff56461a8ae88464caed",
     "mods/particular-reforged.pw.toml": "db04a6b14b7fb219701c50907986384bca363298",
     "mods/patchouli.pw.toml": "d4614507d6e4c7cb464bba5eca891978272062ef",
@@ -172,7 +172,6 @@
     "mods/rats.pw.toml": "dbd9b1208cb14287d32e2d53fe05459e597ead58",
     "mods/realistic-block-physics.pw.toml": "1c6a18411d5e4c53ebfd57e0b1bbaa56455ec44c",
     "mods/realistic-physics.pw.toml": "adbfd229421190f4cbe3a45d3aea5b42e8dde7c6",
-    "mods/regions-unexplored.pw.toml": "990b4b9492a8fd7cd150598e3e02a466efa913fb",
     "mods/rehooked.pw.toml": "e4fe79c242ee562364afc7e90d280d56c068ba21",
     "mods/relics-mod.pw.toml": "940358d190780a9a59a69dd7e75a5e7cf07e4209",
     "mods/resourceful-config.pw.toml": "597d40920dcc935f963842c817dcc4901862ab14",
@@ -254,7 +253,6 @@
     "mods/ice-and-fire-dragons.pw.toml",
     "mods/immersive-weathering-forge.pw.toml",
     "mods/quark.pw.toml",
-    "mods/regions-unexplored.pw.toml",
     "mods/unearthed.pw.toml",
     "mods/upgrade-aquatic.pw.toml"
   ],
@@ -1431,139 +1429,6 @@
       "profile": "clay_rock",
       "equivalence_group": "clay_rock",
       "source": "Quark-4.0-462.jar!assets/quark/blockstates/shale.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:alpha_grass_block",
-      "profile": "loam",
-      "equivalence_group": "loam",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/alpha_grass_block.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:argillite",
-      "profile": "clay_rock",
-      "equivalence_group": "clay_rock",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/argillite.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:argillite_grass_block",
-      "profile": "clay_rock",
-      "equivalence_group": "clay_rock",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/argillite_grass_block.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:ashen_dirt",
-      "profile": "mixed_soil",
-      "equivalence_group": "mixed_soil",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/ashen_dirt.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:chalk",
-      "profile": "carbonate",
-      "equivalence_group": "carbonate",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/chalk.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:chalk_grass_block",
-      "profile": "carbonate",
-      "equivalence_group": "carbonate",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/chalk_grass_block.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:deepslate_grass_block",
-      "profile": "mafic",
-      "equivalence_group": "mafic",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/deepslate_grass_block.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:mossy_stone",
-      "profile": "mafic",
-      "equivalence_group": "mafic",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/mossy_stone.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:peat_coarse_dirt",
-      "profile": "mixed_soil",
-      "equivalence_group": "mixed_soil",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/peat_coarse_dirt.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:peat_dirt",
-      "profile": "loam",
-      "equivalence_group": "loam",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/peat_dirt.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:peat_grass_block",
-      "profile": "loam",
-      "equivalence_group": "loam",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/peat_grass_block.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:peat_mud",
-      "profile": "muck",
-      "equivalence_group": "muck",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/peat_mud.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:peat_podzol",
-      "profile": "loam",
-      "equivalence_group": "loam",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/peat_podzol.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:silt_coarse_dirt",
-      "profile": "mixed_soil",
-      "equivalence_group": "mixed_soil",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/silt_coarse_dirt.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:silt_dirt",
-      "profile": "loam",
-      "equivalence_group": "loam",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/silt_dirt.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:silt_grass_block",
-      "profile": "loam",
-      "equivalence_group": "loam",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/silt_grass_block.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:silt_mud",
-      "profile": "muck",
-      "equivalence_group": "muck",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/silt_mud.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:silt_podzol",
-      "profile": "loam",
-      "equivalence_group": "loam",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/silt_podzol.json",
-      "counterpart_of": null
-    },
-    {
-      "input": "regions_unexplored:stone_grass_block",
-      "profile": "mafic",
-      "equivalence_group": "mafic",
-      "source": "RegionsUnexploredForge-0.5.6+1.20.1.jar!assets/regions_unexplored/blockstates/stone_grass_block.json",
       "counterpart_of": null
     },
     {

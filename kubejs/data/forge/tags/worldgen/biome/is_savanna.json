@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "regions_unexplored:baobab_savanna"
+    "midgard:steppe",
+    "midgard:eroded_steppe"
   ]
 }

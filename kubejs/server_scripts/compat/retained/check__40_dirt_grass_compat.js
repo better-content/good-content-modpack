@@ -16,15 +16,11 @@ var dirtLikeEntries = [
     'minecraft:mud',
     'minecraft:packed_mud',
     '#unearthed:regolith',
-    'regions_unexplored:ashen_dirt', 'regions_unexplored:peat_dirt', 'regions_unexplored:silt_dirt',
-    'regions_unexplored:peat_coarse_dirt', 'regions_unexplored:silt_coarse_dirt',
-    'regions_unexplored:peat_podzol', 'regions_unexplored:silt_podzol',
-    'regions_unexplored:peat_mud', 'regions_unexplored:silt_mud',
+    'midgard:conifer_topsoil',
 ]
 
 var grassLikeEntries = [
     'minecraft:grass_block',
-    'regions_unexplored:alpha_grass_block', 'regions_unexplored:peat_grass_block', 'regions_unexplored:silt_grass_block',
     'aether:aether_grass_block',
     'aether:enchanted_aether_grass_block',
     'dtaether:rooty_aether_grass_block',

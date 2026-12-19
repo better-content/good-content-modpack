@@ -51,7 +51,7 @@
 	# • highTemp: The temperature of the biome at noon
 	# • *units: The units of the temperature ("f", "c", or "mc"). Defaults to Minecraft units (mc))
 	# • *waterTemp: The temperature of water in the biome
-	# Five standard dry baselines plus two season-safe Regions Unexplored ranges.
+	# Five standard dry baselines plus two season-safe Midgard ranges.
 	# Cold Sweat still applies elevation, weather, immersion and local sources.
 	# Unlisted biomes keep native defaults. Deep ocean is shared with Abyssal City;
 	# these rules apply to a biome ID in every dimension, so it stays native.
@@ -63,41 +63,31 @@
 	    # Cold: normally habitable; 15.5 C midnight low crosses 10 C only near peak winter.
 	    ["minecraft:taiga,minecraft:old_growth_pine_taiga,minecraft:old_growth_spruce_taiga,minecraft:windswept_forest,minecraft:windswept_hills", 0.62, 0.71, "mc"],
 	    ["minecraft:windswept_gravelly_hills,minecraft:snowy_beach,minecraft:stony_shore,minecraft:cold_ocean,minecraft:deep_cold_ocean", 0.62, 0.71, "mc"],
-	    ["regions_unexplored:autumnal_maple_forest,regions_unexplored:boreal_taiga,regions_unexplored:cold_river,regions_unexplored:golden_boreal_taiga", 0.62, 0.71, "mc"],
-	    ["regions_unexplored:mountains,regions_unexplored:pine_slopes,regions_unexplored:pine_taiga,regions_unexplored:redwoods", 0.62, 0.71, "mc"],
-	    ["regions_unexplored:sparse_redwoods", 0.62, 0.71, "mc"],
+	    ["midgard:autumnal_maple_forest,midgard:boreal_forest,midgard:pine_forest,midgard:sparse_pine_forest", 0.62, 0.71, "mc"],
 
 	    # Temperate
 	    ["minecraft:plains,minecraft:sunflower_plains,minecraft:forest,minecraft:birch_forest,minecraft:old_growth_birch_forest", 0.94, 1.12, "mc"],
 	    ["minecraft:flower_forest,minecraft:dark_forest,minecraft:meadow,minecraft:cherry_grove,minecraft:swamp,minecraft:stony_peaks,minecraft:beach", 0.94, 1.12, "mc"],
 	    ["minecraft:river,minecraft:ocean,minecraft:lukewarm_ocean,minecraft:deep_lukewarm_ocean,minecraft:warm_ocean", 0.94, 1.12, "mc"],
-	    ["regions_unexplored:alpha_grove,regions_unexplored:barley_fields,regions_unexplored:blackwood_taiga,regions_unexplored:chalk_cliffs", 0.94, 1.12, "mc"],
-	    ["regions_unexplored:clover_plains,regions_unexplored:deciduous_forest,regions_unexplored:fen,regions_unexplored:flower_fields", 0.94, 1.12, "mc"],
-	    ["regions_unexplored:grassland,regions_unexplored:grassy_beach,regions_unexplored:gravel_beach,regions_unexplored:highland_fields", 0.94, 1.12, "mc"],
-	    ["regions_unexplored:hyacinth_deeps,regions_unexplored:magnolia_woodland,regions_unexplored:maple_forest,regions_unexplored:marsh", 0.94, 1.12, "mc"],
-	    ["regions_unexplored:mauve_hills,regions_unexplored:muddy_river,regions_unexplored:orchard,regions_unexplored:poppy_fields", 0.94, 1.12, "mc"],
-	    ["regions_unexplored:prairie,regions_unexplored:pumpkin_fields,regions_unexplored:rocky_meadow,regions_unexplored:rocky_reef", 0.94, 1.12, "mc"],
-	    ["regions_unexplored:shrubland,regions_unexplored:silver_birch_forest,regions_unexplored:temperate_grove,regions_unexplored:towering_cliffs", 0.94, 1.12, "mc"],
-	    ["regions_unexplored:willow_forest", 0.94, 1.12, "mc"],
+	    ["midgard:aspen_forest,midgard:autumnal_aspen_forest,midgard:forest_edge,midgard:maple_forest", 0.94, 1.12, "mc"],
+	    ["midgard:sparse_aspen_forest,midgard:sparse_autumnal_aspen_forest,midgard:riverbank,midgard:clearing", 0.94, 1.12, "mc"],
+	    ["midgard:white_shore", 0.94, 1.12, "mc"],
 	    ["ars_nouveau:archwood_forest", 0.94, 1.12, "mc"],
 	    ["hexerei:willow_swamp", 0.94, 1.12, "mc"],
 
 	    # Hot: normally habitable; 34.1 C noon high crosses the heat limit near peak summer.
 	    ["minecraft:desert,minecraft:savanna,minecraft:savanna_plateau,minecraft:windswept_savanna,minecraft:jungle,minecraft:bamboo_jungle", 1.264, 1.364, "mc"],
 	    ["minecraft:sparse_jungle,minecraft:mangrove_swamp", 1.264, 1.364, "mc"],
-	    ["regions_unexplored:bamboo_forest,regions_unexplored:baobab_savanna,regions_unexplored:bayou,regions_unexplored:eucalyptus_forest", 1.264, 1.364, "mc"],
-	    ["regions_unexplored:fungal_fen,regions_unexplored:old_growth_bayou,regions_unexplored:rainforest,regions_unexplored:sparse_rainforest", 1.264, 1.364, "mc"],
-	    ["regions_unexplored:steppe,regions_unexplored:tropical_river,regions_unexplored:tropics", 1.264, 1.364, "mc"],
+	    ["midgard:monsoon_forest,midgard:subtropical_pine_forest,midgard:steppe,midgard:westlands", 1.264, 1.364, "mc"],
+	    ["midgard:eroded_steppe", 1.264, 1.364, "mc"],
 
 	    # Scorching
 	    ["minecraft:badlands,minecraft:eroded_badlands,minecraft:wooded_badlands", 1.70, 1.78, "mc"],
 
-	    # Regions Unexplored: 11 C minimum with peak winter (-6 C) and full shade (-2 C).
-	    ["regions_unexplored:cold_boreal_taiga,regions_unexplored:cold_deciduous_forest,regions_unexplored:frozen_pine_taiga,regions_unexplored:frozen_tundra", 19.0, 21.5, "c"],
-	    ["regions_unexplored:icy_heights,regions_unexplored:spires", 19.0, 21.5, "c"],
+	    # Midgard: 11 C minimum with peak winter (-6 C) and full shade (-2 C).
+	    ["midgard:snowy_windswept_hills", 19.0, 21.5, "c"],
 	    # 36.5 C maximum in peak summer (+4 C).
-	    ["regions_unexplored:arid_mountains,regions_unexplored:ashen_woodland,regions_unexplored:dry_bushland,regions_unexplored:joshua_desert", 30.0, 32.5, "c"],
-	    ["regions_unexplored:outback,regions_unexplored:saguaro_desert", 30.0, 32.5, "c"]
+	    ["midgard:xeric_shrubland,midgard:arid_peaks,midgard:dunes", 30.0, 32.5, "c"],
 	]
 
 [Blocks]
