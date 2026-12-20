@@ -1350,7 +1350,7 @@ Open design choices include the desired scope beyond first-support water, visual
 
 #### Better Hydrology — Dynamic Waters fork plan
 
-**Deferred — not approved for implementation.** Give flat rivers a downstream current that affects boats, swimmers and dropped items without sacrificing existing terrain or river habitats. No Lineage blocker is established. Revisit after the freeze, or if playtest evidence makes river travel a blocker and a narrow exception is approved. This is an intermediate option, not finite-volume transport, erosion or proof of an ocean connection.
+**Bounded exception approved — currents-only Smoke investigation.** The user reports missing hydrology as a longstanding enjoyment blocker during preparation. Evaluate upstream Dynamic Waters on an isolated branch with a disposable world and collect errors. A fork, later evaluation stages and pack adoption remain deferred. The goal is a downstream current for boats, swimmers and dropped items without sacrificing existing terrain or river habitats. This is an intermediate option, not finite-volume transport, erosion or proof of an ocean connection.
 
 **Prefer one fork at most.** Start from [Dynamic Waters 14.1.0 for Forge 1.20.1](https://www.curseforge.com/minecraft/mc-mods/dynamic-waters/files/9876393) ([inspected source](https://github.com/AdamNewGames/dynamicwaters-public/tree/c0d741c205e0a5c3b3786b9cb233238ca827dd84)). Compare upstream configuration first. If fixes are needed, maintain them in Better Hydrology rather than porting Streams/Farseek or forking C2ME and Tectonic. Keep Better Finite Water separate: a current vector must never create, destroy or authorize exchange of ledger water.
 

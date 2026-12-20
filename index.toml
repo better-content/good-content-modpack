@@ -2369,6 +2369,10 @@ file = "config/dynamictreesplus-common.toml"
 hash = "cabd47cb17c0259108df37d86adbd71309a2d2cf52c842fbd28becdc964120ae"
 
 [[files]]
+file = "config/dynamicwaters-common.toml"
+hash = "03b7540adcf75f5e5f45e8ad83d64d109e0d5ef8eb19c65ad1e925606470fca1"
+
+[[files]]
 file = "config/embeddium-options.json"
 hash = "18b453ebd91dfaa8e6e50b68453f8445e5477c81f926c5a5c539fd35d10f46cc"
 
@@ -2538,7 +2542,7 @@ hash = "f1d7bd782ae6603b429b3e5b7ce958deea5d2876fc03fc5e9d71feb7d7e152cb"
 
 [[files]]
 file = "config/globalgamerules-common.toml"
-hash = "33ea27736af82a472f1170b1cf79b5ff96c24d0590a5363e457d358f26945420"
+hash = "663bd468e45f81eedba190bf9e1ffc58d0ed31e4d287de8be1863650611024c9"
 
 [[files]]
 file = "config/goety/goety-attributes.toml"
@@ -16115,6 +16119,11 @@ metafile = true
 [[files]]
 file = "mods/dynamic-trees-the-twilight-forest.pw.toml"
 hash = "fbd9628f2ed4f16ed992894279c280c10c5fc9bb5b80b72a62be8edf1d5f9eea"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-waters.pw.toml"
+hash = "2a0a706911a0941e0324f95c82bade7c64f62bdfb7029f17a72649da7a2421ec"
 metafile = true
 
 [[files]]

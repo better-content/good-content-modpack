@@ -1,6 +1,6 @@
 {
   "source": {
-    "mod_pins": "805aa9127a71c5696f1209e07b350cdeeec0b4a0d38ab80932aaefdb396a39cc",
+    "mod_pins": "6204fe56104c3b2ccdbf84c9b0086485e0ea613f06b39d12e1b6ee805dae7bc6",
     "other_loot_scripts": {
       "kubejs/server_scripts/compat/retained/check__10_overworld_block_drops.js": "34ea47bd461f5f5239187f4a4ac23694245130979738ac1dd49db6209ac7398a",
       "kubejs/server_scripts/compat/retained/check__12_unearthed_regolith_identity.js": "7b6f993ab92b919019dcd09b191add597ba5290f21155325e84673e48027eb6f",
@@ -110,7 +110,7 @@
       "locations/ubesdelight.json": "526113718efb4fd378ab71ecb219a2ac42a5d9773ef5d20b48a30529f2d74de8",
       "providers.json": "5af56c1b6d4d9892593c7544ba1f020aca0cd6c1cfa4db326cc8de4756b4c1f5"
     },
-    "excluded": "3c5f1e07b84d58268af9a8631f3196341fafa9479dd13a4b365d516fc2365b15",
+    "excluded": "a4936ddf54537fdb197303c9de556d188d73ad28b5b5316357b55cce9e67f4d0",
     "providers": "c68d692dbde1c091c42621cd5b99d20b3fd3aac28b4d6b7b0283b826afa71f23",
     "hooks": "ac02abe0b51d29d8e3cb587267bcce3a16c5835146d95a50537956451df8cdd9",
     "marker_rules": "fe0c58970c59480486f01437a7b79b1345348fdae9eb11b63f6a167499f4b643",
@@ -149,6 +149,7 @@
       "epic-fight-mod.pw.toml": "cf3a80686e7134fffba1454f6464f625f066fa6da11ee5bc70e34f57b1d65d9c",
       "etst-lib.pw.toml": "ad667139254b24f85b0d2a836b1284eb32969f53ac698dfebbd5f4345d5be666",
       "everythingcopper.pw.toml": "0aab84350e35c6179e14c75b93109440f41bfee633ec677723c3d030b2e2bf79",
+      "exposure.pw.toml": "205ad3060760dc03f4ae7e48c3e5bc184d1c0471e9dd6a4e2171cfc2c069f065",
       "fallout-wastelands.pw.toml": "61e5a2bb20ac6b6d86484fa22812201f023120ee80d9b4b54c7333d92facea51",
       "farmers-delight.pw.toml": "9258c68161fc983fcf22f64616b514334846181107bb9560ccc0d23322007608",
       "forgotten-ruins.pw.toml": "0fded03d3e2c34ce09434a0014112db5faa28124a45bddfb14d257640ff9278a",
@@ -198,7 +199,7 @@
       "zeta.pw.toml": "1e0db5ccd57185b16be927e5897ef36510c362753e0a5a6bf042a868c3f7d512"
     },
     "layers": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-    "modifiers": "01bd35160bc938ddd8e13be6dedf96582011d976d21f9e4d64ac5a0402cfa7dd",
+    "modifiers": "0c7d63aeae58922d773d01d147f5b65a3cd792395f2596dfb14543f26d448967",
     "selectors": "731704f2a18b08fd1abf3255388d3dbbe70e2a439459db141f30e4a7105031b7",
     "worldgen": "6207fb1438de64d8224259279e177cbb85576edc283551a5f806d7d672077df3",
     "placements": "c7edcc061232db96cf5307ff6b035ba23a850847fd984a5a848b86e1aa9aa5cd",

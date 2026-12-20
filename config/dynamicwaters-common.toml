@@ -1,0 +1,10 @@
+["River Flow Speeds"]
+vanillaRiverFlow = true
+
+[Generation]
+normalRiverMode = "VANILLA"
+enableWatersheds = false
+
+[General]
+disableTectonicUndergroundRivers = false
+distantHorizonsRivers = false
