@@ -1,4 +1,4 @@
-// Installed Heart Fragments are the early LP/t path. Other Blood Magic LP
+// Better RPG Progression owns both Still Beating Heart recipes. Other Blood Magic LP
 // throughput tools are pushed deeper.
 
 ServerEvents.recipes(function (event) {
@@ -17,19 +17,6 @@ ServerEvents.recipes(function (event) {
         D: 'minecraft:deepslate',
         C: 'minecraft:cauldron'
     }).id('kubejs:bloodmagic/heart_bound_blood_altar')
-
-    if (Platform.isLoaded('better_rpg_progression')) {
-        // The one fragment in this craft remains installed in the block item.
-        event.shaped(Item.of('better_rpg_progression:heart_block', '{BlockEntityTag:{id:"better_rpg_progression:heart_block",Fragments:1L}}'), [
-            'BIB',
-            'IHI',
-            'BIB'
-        ], {
-            B: 'minecraft:bone_block',
-            I: 'minecraft:iron_ingot',
-            H: 'better_rpg_progression:heart_fragment'
-        }).id('kubejs:bloodmagic/first_heart_block')
-    }
 
     if (event.recipes.bloodmagic && event.recipes.bloodmagic.altar) {
         event.remove({ id: 'bloodmagic:altar/daggerofsacrifice' })

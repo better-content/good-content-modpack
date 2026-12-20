@@ -471,10 +471,13 @@ stop_failed_server() {
   local path="$ACTIVE_PROCESS_FILE"
   process_contract_is_live "$path" || return 0
   request_successor_shutdown "$PROCESS_TRANSACTION"
-  local deadline=$((SECONDS+30))
+  # Native shutdown owns the chunk I/O drain. Never move a candidate out
+  # from under a live writer or kill it halfway through a region write.
+  local deadline=$((SECONDS+180))
   while process_contract_is_live "$path" && (( SECONDS < deadline )); do sleep 1; done
-  if process_contract_is_live "$path"; then kill -TERM "$PROCESS_PID" 2>/dev/null || true; sleep 5; fi
-  if process_contract_is_live "$path"; then kill -KILL "$PROCESS_PID" 2>/dev/null || true; fi
+  if process_contract_is_live "$path"; then
+    die "successor pid=$PROCESS_PID still draining after shutdown request; retaining process contract and world for recovery"
+  fi
   wait "$PROCESS_PID" 2>/dev/null || true
 }
 
@@ -741,8 +744,19 @@ finalize_success() {
   event INFO "transaction=$REQUEST_TRANSACTION committed; successor world is active"
 }
 
+# A failed Forge exit is not proof that pending writes reached disk. Keep
+# the veto across supervisor restarts until the operator verifies recovery.
+require_clean_reset_exit() {
+  if [[ -e "$RESET_FILE" && "$1" != 0 ]]; then
+    printf '%s\n' "$1" > "$CONTROL_DIR/failed-reset-exit"
+    sync -f -- "$CONTROL_DIR/failed-reset-exit"
+    die "Forge exited $1 with a pending reset; verify the source world before clearing failed-reset-exit"
+  fi
+}
+
 load_allowed_biomes
 ensure_lineage
+[[ ! -e "$CONTROL_DIR/failed-reset-exit" ]] || die "unclean Forge reset exit; verify the source world before clearing failed-reset-exit"
 reconcile_active_process
 if [[ ! -e "$RESET_FILE" ]]; then
   ACTIVE_WORLD_NAME="$(server_property level-name)"; validate_world_name "$ACTIVE_WORLD_NAME"
@@ -760,6 +774,7 @@ if [[ ! -e "$RESET_FILE" ]]; then
   event INFO "launching current world under lifecycle supervision"
   set +e; "$SCRIPT_DIR/run-forge.sh" "$@"; INITIAL_EXIT=$?; set -e
   event INFO "current world Forge process exited code=$INITIAL_EXIT reset_pending=$([[ -e "$RESET_FILE" ]] && printf yes || printf no)"
+  require_clean_reset_exit "$INITIAL_EXIT"
   [[ -e "$RESET_FILE" ]] || exit "$INITIAL_EXIT"
 fi
 parse_reset
@@ -937,6 +952,7 @@ for ((attempt=START_ATTEMPT; attempt<=MAX_ATTEMPTS; attempt++)); do
   if run_successor_attempt "$attempt" "$ATTEMPT_SEED" "$@"; then
     finalize_success
     set +e; wait "$SUCCESSOR_PID"; EXIT_CODE=$?; set -e
+    require_clean_reset_exit "$EXIT_CODE"
     stop_console_relay; clear_active_process
     if [[ -e "$RESET_FILE" ]]; then restart_supervisor "$@"; fi
     exit "$EXIT_CODE"

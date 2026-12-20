@@ -26,7 +26,6 @@
     {"category": "minecraft:tag_recipes/item", "id": "jei:/c//sandstone_blocks"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/c//stone"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/c//uncolored_sandstone_blocks"},
-    {"category": "minecraft:tag_recipes/item", "id": "jei:/cataclysm//bone_item"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/cold_sweat//boiler_craftable_deepslate"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/cold_sweat//icebox_valid"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/create//stone_types/andesite"},

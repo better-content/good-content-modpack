@@ -122,14 +122,6 @@
       "maximum_per_encounter": 1
     },
     {
-      "entity": "cataclysm:aptrgangr",
-      "role": "heavy",
-      "minimum_depth": 0.78,
-      "cost": 10,
-      "maximum_per_packet": 1,
-      "maximum_per_encounter": 1
-    },
-    {
       "entity": "iceandfire:deathworm",
       "role": "heavy",
       "minimum_depth": 0.68,

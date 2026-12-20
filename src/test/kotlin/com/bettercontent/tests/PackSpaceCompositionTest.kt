@@ -47,8 +47,10 @@ class PackSpaceCompositionTest {
         // Settlement Roads retired after World Management replaced Buried Encounters.
         // ChemLib Hazards and Celestial Events are compile-only fixtures and must not ship.
         // Compat Fixes and Runtime Diagnostics now own the former Load Control hooks.
-        assertEquals(46, mods.size())
+        assertEquals(48, mods.size())
         val rows = mods.associateBy { it.path("repository").asText() }
+        assertEquals("midgard", rows.getValue("better-midgard").path("modId").asText())
+        assertEquals("better_seasonal_flora", rows.getValue("better-seasonal-flora").path("modId").asText())
         assertEquals(mods.size(), rows.size, "active repository identities must be unique")
         val indexed = Files.readString(root.resolve("index.toml"))
         for (repository in listOf("better-electrochemistry", "better-arena-trials", "better-buried-encounters", "better-celestial-events", "better-chemlib-hazards", "better-exploration-load-control", "better-settlement-roads", "better-spaceflight")) {

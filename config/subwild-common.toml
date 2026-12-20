@@ -22,7 +22,7 @@
 	#Enable to generate slabs in cave biomes. Slope Generation Chance must also be above 0 for slabs to generate.
 	"Generate Slabs" = true
 	#Enable to generate patches (varying heights of slabs and snow) in cave biomes.
-	"Generate Patches" = true
+	"Generate Patches" = false
 	#Enable to generate speleothems in cave biomes.
 	"Generate Speleothems" = true
 	#Allows waterloggable cave features like speleothems, slabs, and stairs to generate inside water-filled caves and cave lakes.

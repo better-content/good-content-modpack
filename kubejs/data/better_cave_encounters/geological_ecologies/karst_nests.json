@@ -59,14 +59,6 @@
       "maximum_per_packet": 1,
       "maximum_per_encounter": 2,
       "condition": "water_nearby"
-    },
-    {
-      "entity": "cataclysm:coralssus",
-      "role": "heavy",
-      "minimum_depth": 0.82,
-      "cost": 12,
-      "maximum_per_packet": 1,
-      "maximum_per_encounter": 1
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "speciesId": "dtarsnouveau:yellow_archwood",
+  "habit": "TEMPERATE",
+  "requiredMods": [
+    "dynamictrees",
+    "dtarsnouveau",
+    "ars_nouveau",
+    "ars_elemental"
+  ],
+  "leafOutStart": 0.5,
+  "leafOutDuration": 0.33,
+  "shedStart": 8.67,
+  "shedEnd": 9,
+  "bloomStart": 5,
+  "bloomEnd": 6,
+  "autumnColor": "#FCE38C",
+  "bloomVisual": "archwood_yellow"
+}

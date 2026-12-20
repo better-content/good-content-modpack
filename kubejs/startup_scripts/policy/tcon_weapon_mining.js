@@ -4,20 +4,16 @@ JSON.parse(JsonIO.readString('kubejs/config/tcon_edps_catalogue.json')).weapons.
     bcNonMiningWeapons[row.item] = true
 })
 
-function bcDenyWeaponMining(stack, event) {
-    const item = String(stack.id)
-    if (bcNonMiningWeapons[item] !== true) return false
-    if (item !== 'additionalweaponry:butcher_knife') return true
-    // Share cut targets with ButcherKnifeDurability; leave drops to the normal break path.
-    return !event.getLevel().getBlock(event.getPos()).hasTag('kubejs:butcher_knife_cuts')
+function bcDenyWeaponMining(stack) {
+    return bcNonMiningWeapons[String(stack.id)] === true
 }
 
 // Stop the mining interaction before the block or its harvesting hooks run.
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$LeftClickBlock', function (event) {
-    if (bcDenyWeaponMining(event.getItemStack(), event)) event.setCanceled(true)
+    if (bcDenyWeaponMining(event.getItemStack())) event.setCanceled(true)
 })
 
 // Also reject player breaks that reach the server without a normal left click.
 ForgeEvents.onEvent('net.minecraftforge.event.level.BlockEvent$BreakEvent', function (event) {
-    if (bcDenyWeaponMining(event.getPlayer().getMainHandItem(), event)) event.setCanceled(true)
+    if (bcDenyWeaponMining(event.getPlayer().getMainHandItem())) event.setCanceled(true)
 })

@@ -762,11 +762,11 @@ The reference is the former same-material TCon Sword baseline. Native attack spe
 
 #### Epic Fight form map
 
-The pack replaces Better Combat with Epic Fight. Every chassis in the 45-entry balance catalogue has an explicit item capability that selects an existing Epic Fight form; the pack does not author bespoke movesets for each TCon item. Longbow, Crossbow, and Swasher retain the integration's dedicated ranged capabilities. Tools are mining-preferred and weapons combat-preferred.
+The pack replaces Better Combat with Epic Fight. Every chassis in the 45-entry balance catalogue has an explicit item capability that selects an existing Epic Fight form; the pack does not author bespoke movesets for each TCon item. Longbow, Crossbow, and Swasher retain the integration's dedicated ranged capabilities. Tools are mining-preferred and weapons combat-preferred. The Butcher Knife follows normal tool rules. `#kubejs:butcher_knife_cuts` selects vegetation cuts that cost three base durability, not the blocks the knife is allowed to break.
 
 | Tool form | Tools |
 |---|---|
-| Axe | Hand Axe, Broad Axe, Wrench |
+| Axe | Hand Axe, Broad Axe, Wrench, Butcher Knife |
 | Fist | Sniffer Claws |
 | Greatsword | Sledge Hammer, Vein Hammer, Scythe, Blockram |
 | Pickaxe | Mattock, Pickaxe, Pickadze, War Pick, Chisel |
@@ -776,7 +776,7 @@ The pack replaces Better Combat with Epic Fight. Every chassis in the 45-entry b
 
 | Weapon form | Weapons |
 |---|---|
-| Axe | Butcher Knife, Minotaur Axe |
+| Axe | Minotaur Axe |
 | Bow | Shortbow |
 | Crossbow | Blowpipe |
 | Dagger | Dagger, Rapier |

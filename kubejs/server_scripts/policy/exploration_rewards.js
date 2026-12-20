@@ -43,12 +43,12 @@ LootJS.modifiers(event => {
         "better_content:expeditions/beach_command",
         "better_content:expeditions/challenge_tower",
         "better_content:expeditions/coven_post",
-        "better_content:expeditions/cursed_pyramid",
         "better_content:expeditions/dungeon_core",
-        "better_content:expeditions/frosted_prison",
         "better_content:expeditions/garrison",
         "better_content:expeditions/lab_reserve",
-        "better_content:expeditions/lookout"
+        "better_content:expeditions/lookout",
+        "better_content:expeditions/monastery_reliquary",
+        "better_content:expeditions/ocean_mothership"
     )
         .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
         .removeLoot('better_tinkers_loot_affixes:recasting_flux')
@@ -56,14 +56,9 @@ LootJS.modifiers(event => {
         .removeLoot('better_tinkers_loot_affixes:grafting_flux')
         .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
     event.addLootTableModifier(
-        "better_content:expeditions/monastery_reliquary",
-        "better_content:expeditions/ocean_mothership",
         "better_content:expeditions/osprey",
         "better_content:expeditions/ossuary",
         "better_content:expeditions/penitentiary",
-        "better_content:expeditions/ruined_citadel",
-        "better_content:expeditions/sunken_cargo",
-        "better_content:expeditions/sunken_treasury",
         "better_content:expeditions/trapped_monolith",
         "better_content:expeditions/village_trade",
         "better_content:expeditions/void_archive",
@@ -87,7 +82,12 @@ LootJS.modifiers(event => {
         "bloodmagic:chests/simple_dungeon/simple_armoury",
         "bloodmagic:chests/simple_dungeon/simple_blacksmith",
         "bloodmagic:chests/standard_dungeon/decent_alchemy",
-        "bloodmagic:chests/standard_dungeon/decent_loot"
+        "bloodmagic:chests/standard_dungeon/decent_loot",
+        "bloodmagic:chests/standard_dungeon/enchanting_loot",
+        "bloodmagic:chests/standard_dungeon/great_loot",
+        "bloodmagic:chests/standard_dungeon/mines_key",
+        "bloodmagic:chests/standard_dungeon/poor_loot",
+        "bloodmagic:chests/standard_dungeon/strong_alchemy"
     )
         .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
         .removeLoot('better_tinkers_loot_affixes:recasting_flux')
@@ -95,17 +95,6 @@ LootJS.modifiers(event => {
         .removeLoot('better_tinkers_loot_affixes:grafting_flux')
         .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
     event.addLootTableModifier(
-        "bloodmagic:chests/standard_dungeon/enchanting_loot",
-        "bloodmagic:chests/standard_dungeon/great_loot",
-        "bloodmagic:chests/standard_dungeon/mines_key",
-        "bloodmagic:chests/standard_dungeon/poor_loot",
-        "bloodmagic:chests/standard_dungeon/strong_alchemy",
-        "cataclysm:chests/abandoned",
-        "cataclysm:chests/abandoned_treasure",
-        "cataclysm:chests/acropolis_treasure",
-        "cataclysm:chests/amethyst_nest_chest",
-        "cataclysm:chests/desert_treasure",
-        "cataclysm:chests/frosted_prison_treasure",
         "fallout_wastelands_:chests/ammotier_1",
         "fallout_wastelands_:chests/bo_stier_1",
         "fallout_wastelands_:chests/cannibaltier_1",
@@ -126,14 +115,7 @@ LootJS.modifiers(event => {
         "fallout_wastelands_:chests/scraptier_1",
         "fallout_wastelands_:chests/trashtier_1",
         "goety:chests/assembly_treasure",
-        "goety:chests/crypt_book"
-    )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
-    event.addLootTableModifier(
+        "goety:chests/crypt_book",
         "goety:chests/crypt_loot",
         "goety:chests/crypt_tomb",
         "goety:chests/crypt_urn",
@@ -144,7 +126,14 @@ LootJS.modifiers(event => {
         "goety:chests/dark_manor_treasure",
         "goety:chests/graveyard_loot",
         "goety:chests/graveyard_treasure",
-        "goety:chests/ruined_monastery_alchemy",
+        "goety:chests/ruined_monastery_alchemy"
+    )
+        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
+        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
+        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
+        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
+        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+    event.addLootTableModifier(
         "goety:chests/ruined_monastery_clutter",
         "goety:chests/ruined_monastery_crypt",
         "goety:chests/ruined_monastery_loot",
@@ -165,14 +154,7 @@ LootJS.modifiers(event => {
         "goety:chests/spider_den_treasure",
         "hexerei:chests/courier_package",
         "hexerei:chests/dark_coven_basic",
-        "hexerei:chests/dark_coven_coffer"
-    )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
-    event.addLootTableModifier(
+        "hexerei:chests/dark_coven_coffer",
         "hexerei:chests/nature_coven_coffer",
         "hexerei:chests/nature_coven_crow",
         "hexerei:chests/nature_coven_herbs",
@@ -183,7 +165,14 @@ LootJS.modifiers(event => {
         "minecraft:chests/basic_chest",
         "minecraft:chests/bastion_bridge",
         "minecraft:chests/bastion_hoglin_stable",
-        "minecraft:chests/bastion_other",
+        "minecraft:chests/bastion_other"
+    )
+        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
+        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
+        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
+        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
+        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+    event.addLootTableModifier(
         "minecraft:chests/bastion_treasure",
         "minecraft:chests/buried_treasure",
         "minecraft:chests/chest_level_1",
@@ -204,14 +193,7 @@ LootJS.modifiers(event => {
         "minecraft:chests/shipwreck_treasure",
         "minecraft:chests/simple_dungeon",
         "minecraft:chests/spawn_bonus_chest",
-        "minecraft:chests/stronghold_corridor"
-    )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
-    event.addLootTableModifier(
+        "minecraft:chests/stronghold_corridor",
         "minecraft:chests/stronghold_crossing",
         "minecraft:chests/stronghold_library",
         "minecraft:chests/underwater_ruin_big",
@@ -222,7 +204,14 @@ LootJS.modifiers(event => {
         "minecraft:chests/village/village_fisher",
         "minecraft:chests/village/village_fletcher",
         "minecraft:chests/village/village_mason",
-        "minecraft:chests/village/village_plains_house",
+        "minecraft:chests/village/village_plains_house"
+    )
+        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
+        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
+        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
+        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
+        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+    event.addLootTableModifier(
         "minecraft:chests/village/village_savanna_house",
         "minecraft:chests/village/village_shepherd",
         "minecraft:chests/village/village_snowy_house",
@@ -243,14 +232,7 @@ LootJS.modifiers(event => {
         "the_deep_void:chests/void_chest_treasure",
         "twilightforest:chests/aurora_cache",
         "twilightforest:chests/aurora_room",
-        "twilightforest:chests/basement"
-    )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
-    event.addLootTableModifier(
+        "twilightforest:chests/basement",
         "twilightforest:chests/darktower_boss",
         "twilightforest:chests/darktower_cache",
         "twilightforest:chests/darktower_key",
@@ -261,7 +243,14 @@ LootJS.modifiers(event => {
         "twilightforest:chests/hill_1",
         "twilightforest:chests/hill_2",
         "twilightforest:chests/hill_3",
-        "twilightforest:chests/labyrinth_dead_end",
+        "twilightforest:chests/labyrinth_dead_end"
+    )
+        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
+        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
+        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
+        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
+        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+    event.addLootTableModifier(
         "twilightforest:chests/labyrinth_room",
         "twilightforest:chests/labyrinth_vault",
         "twilightforest:chests/labyrinth_vault_jackpot",
@@ -540,7 +529,6 @@ LootJS.modifiers(event => {
         "artifacts:chests/campsite_barrel",
         "better_content:expeditions/coven_post",
         "better_content:expeditions/ocean_mothership",
-        "better_content:expeditions/sunken_cargo",
         "better_content:expeditions/village_trade",
         "better_content:expeditions/void_workshop",
         "better_content:expeditions/watch_library",
@@ -557,16 +545,15 @@ LootJS.modifiers(event => {
         "bloodmagic:chests/simple_dungeon/nether",
         "bloodmagic:chests/simple_dungeon/potion_ingredients",
         "bloodmagic:chests/simple_dungeon/simple_armoury",
-        "bloodmagic:chests/simple_dungeon/simple_blacksmith"
+        "bloodmagic:chests/simple_dungeon/simple_blacksmith",
+        "bloodmagic:chests/standard_dungeon/decent_alchemy"
     ).apply(addDrink)
     event.addLootTableModifier(
-        "bloodmagic:chests/standard_dungeon/decent_alchemy",
         "bloodmagic:chests/standard_dungeon/decent_loot",
         "bloodmagic:chests/standard_dungeon/decent_smithy",
         "bloodmagic:chests/standard_dungeon/enchanting_loot",
         "bloodmagic:chests/standard_dungeon/poor_loot",
         "bloodmagic:chests/standard_dungeon/strong_alchemy",
-        "cataclysm:chests/abandoned",
         "fallout_wastelands_:chests/ammotier_1",
         "fallout_wastelands_:chests/bo_stier_1",
         "fallout_wastelands_:chests/cannibaltier_1",
@@ -591,11 +578,11 @@ LootJS.modifiers(event => {
         "goety:chests/blacksmith_loot",
         "goety:chests/crypt_loot",
         "goety:chests/dark_manor_apothecary",
-        "goety:chests/dark_manor_attic"
+        "goety:chests/dark_manor_attic",
+        "goety:chests/dark_manor_clutter",
+        "goety:chests/dark_manor_loom"
     ).apply(addDrink)
     event.addLootTableModifier(
-        "goety:chests/dark_manor_clutter",
-        "goety:chests/dark_manor_loom",
         "goety:chests/graveyard_loot",
         "goety:chests/ruined_monastery_alchemy",
         "goety:chests/ruined_monastery_clutter",
@@ -625,11 +612,11 @@ LootJS.modifiers(event => {
         "kaisyn:village/exclusives/village_classic_blacksmith",
         "kaisyn:village/exclusives/village_mediterranean_house",
         "kaisyn:village/exclusives/village_piglin_barrel",
-        "kaisyn:village/exclusives/village_piglin_house"
+        "kaisyn:village/exclusives/village_piglin_house",
+        "kaisyn:village/exclusives/village_wandering_trader_hut",
+        "kaisyn:village/village_badlands_house"
     ).apply(addDrink)
     event.addLootTableModifier(
-        "kaisyn:village/exclusives/village_wandering_trader_hut",
-        "kaisyn:village/village_badlands_house",
         "kaisyn:village/village_birch_forest_house",
         "kaisyn:village/village_forest_ruins/forest_ruins_butcher",
         "kaisyn:village/village_forest_ruins/forest_ruins_library",
@@ -659,11 +646,11 @@ LootJS.modifiers(event => {
         "minecraft:chests/village/village_armorer",
         "minecraft:chests/village/village_butcher",
         "minecraft:chests/village/village_cartographer",
-        "minecraft:chests/village/village_desert_house"
+        "minecraft:chests/village/village_desert_house",
+        "minecraft:chests/village/village_fisher",
+        "minecraft:chests/village/village_fletcher"
     ).apply(addDrink)
     event.addLootTableModifier(
-        "minecraft:chests/village/village_fisher",
-        "minecraft:chests/village/village_fletcher",
         "minecraft:chests/village/village_mason",
         "minecraft:chests/village/village_plains_house",
         "minecraft:chests/village/village_savanna_house",
@@ -693,11 +680,11 @@ LootJS.modifiers(event => {
         "the_bumblezone:structures/mite_fortress_barrel",
         "the_bumblezone:structures/pirate_ship/storage",
         "the_bumblezone:structures/sempiternal_sanctum/blue_generic",
-        "the_bumblezone:structures/sempiternal_sanctum/green_generic"
+        "the_bumblezone:structures/sempiternal_sanctum/green_generic",
+        "the_bumblezone:structures/sempiternal_sanctum/purple_generic",
+        "the_bumblezone:structures/sempiternal_sanctum/red_generic"
     ).apply(addDrink)
     event.addLootTableModifier(
-        "the_bumblezone:structures/sempiternal_sanctum/purple_generic",
-        "the_bumblezone:structures/sempiternal_sanctum/red_generic",
         "the_bumblezone:structures/sempiternal_sanctum/white_generic",
         "the_bumblezone:structures/sempiternal_sanctum/yellow_generic",
         "the_bumblezone:structures/spider_infested_bee_dungeon",

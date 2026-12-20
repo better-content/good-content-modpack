@@ -1,11 +1,6 @@
 [
   {
     "dimension": "minecraft:overworld",
-    "structure": "cataclysm:acropolis",
-    "result": "deny"
-  },
-  {
-    "dimension": "minecraft:overworld",
     "structure": "tconstruct:sky_slime_island",
     "result": "deny"
   },

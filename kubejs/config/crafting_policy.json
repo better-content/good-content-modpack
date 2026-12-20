@@ -383,10 +383,6 @@
       "primary_role": "infrastructure",
       "support_state": "not_applicable"
     },
-    "cataclysm": {
-      "primary_role": "content",
-      "support_state": "not_applicable"
-    },
     "better_spawns": {
       "primary_role": "gameplay_system",
       "support_state": "not_applicable"
@@ -976,10 +972,6 @@
       "support_state": "not_applicable"
     },
     "lithostitched": {
-      "primary_role": "infrastructure",
-      "support_state": "not_applicable"
-    },
-    "lionfishapi": {
       "primary_role": "infrastructure",
       "support_state": "not_applicable"
     },

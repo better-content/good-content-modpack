@@ -11,7 +11,15 @@ vm.runInNewContext(read('kubejs/startup_scripts/policy/tcon_weapon_mining.js'), 
 })
 
 const knife = 'additionalweaponry:butcher_knife'
+const catalogue = JSON.parse(read('kubejs/config/tcon_edps_catalogue.json'))
+assert.equal(catalogue.tools.filter(row => row.item === knife).length, 1)
+assert.ok(!catalogue.weapons.some(row => row.item === knife))
 const data = p => JSON.parse(read(`kubejs/data/${p}.json`))
+// Compat Fixes uses this hook to distinguish normal tools from combat-only items.
+assert.ok(data('additionalweaponry/tinkering/tool_definitions/butcher_knife').modules
+    .some(module => module.type === 'tconstruct:is_effective'))
+assert.ok(data('farmersdelight/tags/items/straw_harvesters').values.includes(knife))
+assert.ok(data('forge/tags/items/tools/knives').values.includes(knife))
 const cuts = new Set(data('kubejs/tags/blocks/butcher_knife_cuts').values.map(v => v.id || v))
 const straw = new Set()
 const active = data('forge/loot_modifiers/global_loot_modifiers').entries
@@ -26,7 +34,11 @@ for (const source of ['grass', 'tall_grass', 'sandy_shrub']) {
         }
     }
 }
-assert.equal(straw.size, 16)
+assert.deepEqual(straw, new Set([
+    'minecraft:grass', 'minecraft:tall_grass', 'farmersdelight:sandy_shrub',
+    'projectvibrantjourneys:short_grass', 'projectvibrantjourneys:beach_grass', 'projectvibrantjourneys:watergrass',
+    'midgard:beach_grass', 'midgard:golden_grass'
+]))
 assert.deepEqual(cuts, new Set([...straw, 'minecraft:fern', 'minecraft:large_fern']))
 for (const [type, stackAccess] of [
     ['net.minecraftforge.event.entity.player.PlayerInteractEvent$LeftClickBlock', id => ({ getItemStack: () => ({ id }) })],
@@ -49,7 +61,13 @@ for (const [type, stackAccess] of [
         check(knife, plant, false)
         check('additionalweaponry:cutlass', plant, true)
     }
-    for (const other of ['minecraft:grass_block', 'minecraft:stone', 'minecraft:seagrass']) check(knife, other, true)
+    for (const other of ['minecraft:grass_block', 'minecraft:stone', 'minecraft:seagrass']) {
+        assert.ok(!cuts.has(other))
+        check(knife, other, false)
+        check('additionalweaponry:cutlass', other, true)
+    }
+    for (const row of catalogue.tools) check(row.item, 'minecraft:dirt', false)
+    for (const row of catalogue.weapons) check(row.item, 'minecraft:dirt', true)
     check('minecraft:iron_pickaxe', 'minecraft:stone', false)
 }
-console.log('Butcher Knife grass/fern exception and non-breaking controls passed for both Forge handlers')
+console.log('Butcher Knife tool classification, vegetation wear targets and weapon restrictions passed for both Forge handlers')

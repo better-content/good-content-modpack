@@ -3709,42 +3709,6 @@
       "reason": "Retain previously authored recipe role; do not change native food properties.",
       "snapshot_id": "d09754bdfb41ed7b54900bc0"
     },
-    "cataclysm:amethyst_crab_meat": {
-      "classification": "ingredient",
-      "evidence": "explicit_recipe_role_decision",
-      "food_properties": {
-        "always_edible": false,
-        "nutrition": 6,
-        "saturation_modifier": 1.2
-      },
-      "no_change": true,
-      "reason": "Retain native gathered or basic culinary material; recipe role does not alter edibility or effects.",
-      "snapshot_id": "d09754bdfb41ed7b54900bc0"
-    },
-    "cataclysm:blessed_amethyst_crab_meat": {
-      "classification": "special",
-      "evidence": "explicit_recipe_role_decision",
-      "food_properties": {
-        "always_edible": true,
-        "nutrition": 6,
-        "saturation_modifier": 1.2
-      },
-      "no_change": true,
-      "reason": "Keep native utility, magical, harmful or unusual food behavior; an edible registry entry is not an ordinary meal rebalance instruction.",
-      "snapshot_id": "d09754bdfb41ed7b54900bc0"
-    },
-    "cataclysm:lionfish": {
-      "classification": "ingredient",
-      "evidence": "explicit_recipe_role_decision",
-      "food_properties": {
-        "always_edible": false,
-        "nutrition": 1,
-        "saturation_modifier": 0.1
-      },
-      "no_change": true,
-      "reason": "Retain native gathered or basic culinary material; recipe role does not alter edibility or effects.",
-      "snapshot_id": "d09754bdfb41ed7b54900bc0"
-    },
     "cold_sweat:soul_sprout": {
       "classification": "special",
       "evidence": "explicit_recipe_role_decision",
@@ -30192,16 +30156,6 @@
       },
       "show_notification": true,
       "type": "minecraft:crafting_shaped"
-    },
-    "cataclysm:amethyst_bless/blessed_amethyst_crab_meat": {
-      "ingredients": {
-        "item": "cataclysm:amethyst_crab_meat"
-      },
-      "result": {
-        "item": "cataclysm:blessed_amethyst_crab_meat"
-      },
-      "time": 120,
-      "type": "cataclysm:amethyst_bless"
     },
     "complicated_bees:ambrosia": {
       "category": "misc",
@@ -135882,65 +135836,6 @@
       },
       "source_sha256": "da186b42d74f8c69d564d9eae4403e1e2a48a12f9816bc8222fcd0c1215df40b"
     },
-    "cataclysm:amethyst_bless/blessed_amethyst_crab_meat": {
-      "action": "retain",
-      "alternative_comparisons": [],
-      "family": "explicit_native_specialist_exception",
-      "reason": "Retain this identified native specialist or delegated recipe with its existing costs and effects; no artificial premium-meal classification or new gameplay gate.",
-      "same_output_vector_routes": [],
-      "serializer": "cataclysm:amethyst_bless",
-      "source_output_evidence": "native_recipe_graph",
-      "source_output_vector": [
-        {
-          "chance": 1,
-          "count": 1,
-          "id": "cataclysm:blessed_amethyst_crab_meat",
-          "nbt": null
-        }
-      ],
-      "source_recipe_facts": {
-        "catalysts": [],
-        "fluids_in": [],
-        "fluids_out": [],
-        "input_groups": [
-          {
-            "alternatives": [
-              {
-                "count": 1,
-                "id": "cataclysm:amethyst_crab_meat",
-                "kind": "item",
-                "semantic_path": "getbaseIngredient()"
-              }
-            ],
-            "ingredient": {
-              "item": "cataclysm:amethyst_crab_meat"
-            },
-            "semantic_path": "getbaseIngredient()",
-            "slot": 0
-          }
-        ],
-        "inputs": [
-          {
-            "count": 1,
-            "id": "cataclysm:amethyst_crab_meat",
-            "kind": "item",
-            "semantic_path": "getbaseIngredient()"
-          }
-        ],
-        "normalization": "adapter",
-        "outputs": [
-          {
-            "count": 1,
-            "id": "cataclysm:blessed_amethyst_crab_meat",
-            "kind": "item"
-          }
-        ],
-        "requirements": {
-          "time": 120
-        }
-      },
-      "source_sha256": "3735d3e4fcbec974c3fe85b2502c0bd7872841a66cda7bbbefcfe8cde3984f9b"
-    },
     "complicated_bees:ambrosia": {
       "action": "retain",
       "alternative_comparisons": [],
@@ -154892,13 +154787,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -155376,13 +155264,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -156447,13 +156328,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -156931,13 +156805,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -157577,13 +157444,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -158061,13 +157921,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -159233,13 +159086,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -159717,13 +159563,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -160524,13 +160363,6 @@
           {
             "count": 1,
             "id": "the_deep_void:bloodstone_shovel",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_shovel",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -161955,13 +161787,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -162439,13 +162264,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -163109,13 +162927,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -163599,13 +163410,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -164042,13 +163846,6 @@
           {
             "count": 1,
             "id": "the_deep_void:bloodstone_shovel",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_shovel",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -164860,13 +164657,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -165344,13 +165134,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -166265,13 +166048,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -166749,13 +166525,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -167577,13 +167346,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -168061,13 +167823,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -170828,13 +170583,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -171312,13 +171060,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -172344,13 +172085,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -172828,13 +172562,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -174302,13 +174029,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -178345,13 +178065,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -178760,13 +178473,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -179381,31 +179087,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_pickaxe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:brontes",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:void_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:infernal_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_pickaxe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -179848,13 +179529,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -180263,13 +179937,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -180830,13 +180497,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -181245,13 +180905,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -181875,31 +181528,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_pickaxe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:brontes",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:void_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:infernal_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_pickaxe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -182342,13 +181970,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -182757,13 +182378,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -183324,13 +182938,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -183739,13 +183346,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -184293,13 +183893,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -184708,13 +184301,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -185338,31 +184924,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_pickaxe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:brontes",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:void_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:infernal_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_pickaxe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -185805,13 +185366,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -186184,13 +185738,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -186557,13 +186104,6 @@
           {
             "count": 1,
             "id": "the_deep_void:bloodstone_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -186978,13 +186518,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -187903,13 +187436,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -188318,13 +187844,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -188957,31 +188476,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_pickaxe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:brontes",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:void_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:infernal_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_pickaxe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -189424,13 +188918,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -189839,13 +189326,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -190478,31 +189958,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_pickaxe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:brontes",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:void_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:infernal_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_pickaxe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -191045,13 +190500,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -191460,13 +190908,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -192153,31 +191594,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_pickaxe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:brontes",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:void_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:infernal_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_pickaxe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -192620,13 +192036,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_hoe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_hoe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -193035,13 +192444,6 @@
           {
             "count": 1,
             "id": "born_in_chaos_v1:sweet_axe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_axe",
             "kind": "item",
             "nbt": "{Damage:0}",
             "semantic_path": "getTool()"
@@ -302437,31 +301839,6 @@
           },
           {
             "count": 1,
-            "id": "cataclysm:black_steel_pickaxe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:brontes",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:void_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:infernal_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
             "id": "undergarden:cloggrum_pickaxe",
             "kind": "item",
             "nbt": "{Damage:0}",
@@ -302901,31 +302278,6 @@
             "id": "occultism:iesnium_pickaxe",
             "kind": "item",
             "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:black_steel_pickaxe",
-            "kind": "item",
-            "nbt": "{Damage:0}",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:brontes",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:void_forge",
-            "kind": "item",
-            "semantic_path": "getTool()"
-          },
-          {
-            "count": 1,
-            "id": "cataclysm:infernal_forge",
-            "kind": "item",
             "semantic_path": "getTool()"
           },
           {
@@ -332908,7 +332260,6 @@
     "brewinandchewin:quiche_from_mushroom": "38273846077459096ba1354bfb03f7b05752a73b75a9dd55e84c644f9b6f9b24",
     "brewinandchewin:quiche_from_slices": "6d21dbd9c2f3e731048cb67083d8cbd58301b9b2d60220ce5cbe2f0f7ce2142c",
     "brewinandchewin:scarlet_cheese_wheel_from_wedges": "da186b42d74f8c69d564d9eae4403e1e2a48a12f9816bc8222fcd0c1215df40b",
-    "cataclysm:amethyst_bless/blessed_amethyst_crab_meat": "3735d3e4fcbec974c3fe85b2502c0bd7872841a66cda7bbbefcfe8cde3984f9b",
     "complicated_bees:ambrosia": "707f956c0d4d87cb292aaf27c61840b0a830f6ecb21658b3d96de7e55bdbd4cd",
     "complicated_bees:centrifuge/rotten_comb": "064b509447b72868706f2ded10ce1bcf805dc96037c7dd3fb903cdb519bfece3",
     "complicated_bees:droplet_to_bottle": "42bf7cb0b506293704cc3a72e147a006dd5eb604be93c36216c4b19a8bcea265",

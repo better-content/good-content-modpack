@@ -15,8 +15,6 @@ var BC_CLASH_PATTERNS = {
     'hexerei:polished_mahogany_stairs': ['###', '# #', ' # '],
     'hexerei:polished_mahogany_trapdoor': ['###', '#  ', '## '],
     'goety:end/chiseled_end_stone': ['##'],
-    'cataclysm:chiseled_purpur_block': ['##'],
-    'cataclysm:end_stone_pillar': ['##'],
     'immersive_weathering:prismarine_brick_wall': ['SSS', 'S S', ' S '],
     'supplementaries:stone_tile': ['000', ' 0 '],
     'untamedwilds:blocks/candle_from_fat': ['#S'],

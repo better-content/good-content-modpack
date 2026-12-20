@@ -104,6 +104,199 @@ Run IDs cannot overwrite an existing tier result. Inspect the first useful error
 
 Smoke, Overworld Tele Soak, full Tele Soak and fresh releases share a fail-fast kernel-backed runner lock. Contention exits 75 with owner metadata. The lock is a safety primitive, not a coordinator/queue service. Do not bypass the supported facade to run heavyweight Gradle tasks.
 
+## Standalone Lineage checks (diagnostic only)
+
+Run one phase at a time from the pack checkout. Use a Smoke-passed local build,
+Java 17, Python 3.11+, the normal Forge client launcher cache (`BC_TEST_CLIENT_MAIN`),
+`pipx`, `xauth`, Xvfb, Mesa, and a warm offline `test-support/forge` cache.
+The fixtures accept the workspace Minecraft EULA, bind offline servers to loopback,
+and retain new evidence in `generated/test-evidence/lineage-<phase>-*/`. Allow
+room for several separate client/server extractions. No existing server or world
+path is accepted. Do not reuse extracted historical fixtures or patch their JARs
+in place: identical files in stopped runs may share inodes.
+
+```sh
+python3 -B -m unittest discover -s scripts/lineage_checks
+phase=persistence
+./pack-test-lock.main.kts run test "lineage-$phase" -- \
+  python3 -B -u scripts/lineage_checks/run.py "$phase" 155
+```
+
+- `persistence`: plant markers, check five supervised reopens, restore a real
+  manual FTB ZIP with separately preserved lifecycle state, recheck markers.
+- `peers`: two real Forge players, shared barrel transfer, shaft and block
+  changes, tree felling, respawn, dimensions, reconnect and restored player.
+- `succession`: three operator commits, cancellation, both players online at
+  first commit, supervisor interruption **after** the source is stopped and
+  staged, continuation, archived markers, active perk and reset checks.
+- `split`: simultaneous generation in two fresh regions, client-visible blocks,
+  recovery sampling, full chunk reads and restart. `aquifer` independently
+  compares 27 same-seed chunks with optimization off/on from Y −128 to 31.
+  That strict comparison reports differences as failures, not a playability
+  gate. `aquifer-continuity` checks the configured setting across a restart;
+  it does not compare two generators.
+- `seasons`: accelerate the calendar through three years, two winter restarts,
+  an unloaded flower patch, maple/pine, fertility, snow eligibility and first-year
+  client calendar checks. Eligibility does not prove accumulation in a storm.
+- `load`: synthetic Create shafts, power, hoppers, crops and cattle. Separate
+  quiet-server and stationary software-client recordings, each after five
+  minutes of warmup for ten minutes. Not a GPU benchmark or a capacity limit.
+
+The runner builds the nonshipping Forge probe from source when needed, checks
+both archive hashes, and records phase results in `events.jsonl`. Inspect failures
+before rerunning. These are not release tiers, player journeys, or proof of
+friends' gameplay. See [backup precautions](world-and-player.md#new-worlds-and-backups).
+
+### Build 155 diagnostic results (not friends' playtest results)
+
+- `lineage-persistence-vz5ngdmg`: five clean reopens and a paired FTB restore
+  succeeded on seed `2035470883242020178`. The final original and restored
+  regions both showed a powered two-member Create network at speed 16, a
+  white pine with maximum radius 20 and 16 surface root blocks in its trunk
+  chunk. These extended NBT checks were applied after the run, not at every
+  intermediate stop. No player was present. The ZIP did not include Lineage.
+- Three same-seed [aquifer comparisons](implementation.md) failed equivalence.
+  Keep optimization enabled unless underground gameplay reveals a problem.
+- Both clients joined `lineage-peers-a7qfyqda`, but the unsupported elevated
+  test structure disappeared; the shaft was saved at Y −2 instead of Y 240.
+  The replacement setup includes a bedrock foundation. No container pass.
+- **Autosave watchdog failure:** `lineage-peers-1_ou5uhq` stopped at the first
+  autosave with one player connected while preparing the second. The 60-second
+  watchdog found the server thread in directory `force(true)` at
+  `AxiomContracts.atomic:202`. The host was under high I/O pressure; this
+  stack does not time the individual flush or identify the cause of that pressure.
+  The stopped `level.dat` had `Time=0`, but all 25 sampled chunks around the
+  saved player had `LastUpdate=5552..6000`. Inspect copies **before reboot**:
+  `lineage-crash-reopen-r2faugdi` reopened and saved with matching player-file
+  digest and Lineage, but rewrote the sampled timestamps to 15. This is a
+  mixed save point, not proof of intact recovery. Keep the original stopped;
+  reproduce on representative storage without weakening atomic writes or
+  increasing the watchdog. Multiplayer and subsequent load-dependent phases
+  are unqualified.
+
+### First-autosave fix (diagnostic fixtures, not a new distribution)
+
+On Serene Seasons 9.1.0.3 the weather handler reads the season before checking
+which dimensions have seasons. `lineage-force-trace-omms3_y4` traced 17 empty
+calendars to that read. The first save forced 18 files and 18 directories.
+For the native provider and fixed early-spring start, Better Compat Fixes now
+uses the initial season for weather in excluded dimensions **only if** no
+calendar exists. The persistence diagnostic expects only `data/seasons.dat`
+after the first no-player cycle; don't apply that invariant to visited worlds
+or worlds with explicit calendars.
+
+With the rebuilt server mod substituted into disposable Build 155 fixtures:
+
+- `lineage-clock-fix-vedhr0jx`: weather received early spring in all 18
+  dimensions. At tick 6000 only the Overworld calendar was written (two
+  forces). An explicit Nether mid-summer calendar then survived restart
+  byte-for-byte and drove Nether weather. The Overworld kept advancing.
+- `lineage-clock-peers-mgv7mts4`: the first save completed with one player
+  connected (3.34 s in calendar forces); the second client's Forge window
+  timed out before joining. Not a two-client pass.
+- `lineage-clock-peers-ist6bkvf`: started the second client earlier. The first
+  player was saved at tick 6000 during second-client startup. The two calendar
+  forces took 1.82 s; the server reported 3.95 s backlog. Both clients then
+  responded in the Overworld, shutdown was clean, and sampled chunk timestamps
+  around both saved positions did not exceed level time. Atomic writes and the
+  60-second watchdog were unchanged. Storage stalls remain possible; this does
+  not qualify the full multiplayer phase or the unmodified Build 155 ZIP.
+
+### Follow-up Lineage diagnostics (modified Build 155 fixtures)
+
+The following results use the calendar fix above, not a new release. The
+original ZIPs are unchanged. Each fixture records its own substitutions.
+
+- `lineage-persistence-40fpvrtm`: five reopens, the per-cycle machinery and
+  tree checks, first-save calendar assertion and paired FTB restore passed.
+- `lineage-peers-vegk944_`: with spawn radius 10, both players joined,
+  transferred the shared stack, felled the pine, tested respawn, dimension
+  separation and reconnect, and verified restored player data.
+- `lineage-split-fafhtwe6`: also using the active-loader DH leaf fix, both
+  clients reached their remote regions in 13.8 s, recovery measured 20 TPS
+  by 60.8 s and all 50 sampled chunks reopened. No DH render-worker linkage
+  error was seen. The earlier `lineage-split-ok3iqp_t` had passed the server
+  assertions despite client `class_1922` errors; check both client logs.
+- `lineage-succession-s1k7sc_j`: same fixes, three promotions and final
+  restart passed. After cancellation and a rejected commit, both players
+  disconnected at the planned `world-staged` interruption. Only one departure
+  was broadcast. Both clients confirmed disconnect and both staged saves had
+  their inventory, capabilities and coherent surrounding chunks at tick 11298.
+  Resume verified the archive and the reset. Each generation got a distinct
+  seed, the active perk and the expected Lineage count. The score reset check
+  first creates the old objective: querying an absent objective is a command
+  error, not a negative match.
+- `lineage-load-k_ggeyot` (temporary aquifer-off trial) and
+  `lineage-load-o1grhhi7` (on) lost nine horizontal creative motors. The latter
+  traced removal to RBP creating falling blocks near a player, not failed
+  shaft serialization. The motor shape contacts its rear face, not the floor.
+  A wall alone did not solve it (`lineage-load-qdphddav`). The fixture seats
+  each motor upright on the foundation and adds a gearbox to turn the drive.
+  In `lineage-load-au4e5vfv` a player-arrival stall delayed the console checks
+  by about 56 s. All motors and endpoints were powered in stopped NBT, but
+  that run failed. The cause of that stall is not established.
+- `lineage-load-7h8c7b1f`: with the parked coupling fix below, all 16 drives
+  at +16 RPM and 24 Enhanced Animals cows passed. After separate 300 s warmups,
+  the 600 s server window held 20 TPS (592 rolling samples, median 3.53 ms,
+  P95 4.31 ms, zero backlog warnings). The stationary software-rendered client
+  averaged 22.93 FPS for 600 s; P95 frame 51.10 ms, worst 91.56 ms. This is
+  a synthetic workshop with a different view than the quiet spawn profiles.
+- `lineage-seasons-s3ujddsn` and `lineage-ticket-origins-lwsux1gv` isolated
+  a chunk retention problem next to the flower plot. Create's coupling physics
+  read rails in two parked sidings every tick, renewing FULL tickets after
+  force loading ended. Loss of ticking alone does not prove unload; require
+  the Forge unload event plus absence before checking annual recovery.
+- `lineage-siding-reopen-62id2759`: the Create 6.0.8 guard allowed both
+  sidings to unload twice. On reload all six carts had the same UUIDs and
+  expected Create coupling data. Active collision processing still ran.
+- `lineage-seasons-atevm7hz`: three accelerated years on seed `424242`, two
+  dormant restarts, first-year client phase checks, fertility, snow eligibility,
+  and annual harvest including the unloaded plot passed. Natural maple summer
+  leaf counts were 1,117 / 1,110 / 925; isolated maple 1,536 / 1,990 / 1,981.
+  Both had zero leaves each winter, with 120 and 226 branches respectively.
+  The pine retained 115 leaves. The flower year ended at 3, early spring.
+  These are observations of two stands, not a claim about every forest.
+- Accelerated calendar caveat: `lineage-seasons-pnkfkb47` retained 21 detached
+  maple leaves near X 320 after jumping from spring to summer in seconds, at
+  the boundary of chunks first seen in different seasons. Do not generalize
+  the later pass to arbitrarily fast admin jumps. `lineage-grove-backlog-ropilm10`
+  observed real recovery on a stopped copy of `lineage-seasons-dzjwnfc8`.
+  Over 1,200 roots may queue at once. Allow the native work to run before
+  advancing the calendar; check budgets and actual leaves, not just the clock
+  or a global scan count that includes unpublished chunks. The fixture does
+  not change growth rates, work limits or leaf blocks.
+- `lineage-aquifer-continuity-kzn5p7bb`: configured ON, all 270 sections
+  matched on restart after settling. See [the earlier flowing-fluid result
+  and limits of this test](implementation.md#c2me-distant-horizons-and-world-generation).
+
+### Combined candidate and remaining watchdog risk
+
+All seven operational checks have passing runs on the same two substituted
+runtime JARs (SHA-256 prefixes: Better Compat Fixes `64763f9acd3f`, Better
+Seasonal Trees `36f1fc06fa3c`), radius 10 at setup and aquifer optimization
+ON. Prestige still sets the successor radius to zero as designed. In addition
+to the seasons, workshop and continuity results above, the combined reruns were:
+
+- `lineage-persistence-x4xujxu0`: five restarts and paired restore; preserve
+  the external lifecycle state separately from FTB.
+- `lineage-peers-7andp8mr`: two players, reconnect and restored player passed.
+- `lineage-split-5_yhcvm2`: 11.3 s to arrival, 20 TPS by 60.8 s, both clients
+  free of the previous DH linkage error, 50 chunks reopened.
+- `lineage-succession-ipkk173l`: interrupted promotion, three distinct
+  successor seeds, archive checks, player reset and final restart passed.
+
+**Unresolved technical risk:** the preceding `lineage-peers-pvh1ibx_` run
+hit the 60 s watchdog with both players online. The server was synchronously
+waiting inside `ForceLoadCommand` while preparing the 3×3 workshop area at
+320/448; all six C2ME workers were waiting at the snapshot. This is not the
+calendar flush stack. The original remains stopped: level time 0, no player
+files, one readable full chunk at tick 442 among 49 sampled around spawn.
+The same commands completed on retry with server recording enabled. That
+is not proof the stall is fixed. Avoid bulk forced generation during live
+play; if it recurs, capture in-flight chunk requests, worker stacks and host
+I/O before the watchdog, and inspect the stopped save before reboot. Keep
+this distinct from OFF/ON mask differences and from release qualification.
+
 ## Standalone start/stop stress (server only)
 
 ```sh

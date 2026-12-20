@@ -44,11 +44,11 @@ class GroutRecipeContractTest {
             });
             const palette = JSON.parse(fs.readFileSync('kubejs/data/kubejs/tags/items/grout_linings.json', 'utf8')).values;
             if (palette.length !== 103 || new Set(palette).size !== 103 ||
-                palette.some(id => typeof id !== 'string' || !/^(minecraft|unearthed|subwild|regions_unexplored):[a-z_]+$/.test(id)))
+                palette.some(id => typeof id !== 'string' || !/^(minecraft|unearthed|subwild|midgard):[a-z_]+$/.test(id)))
                 throw Error('expected 103 unique exact item IDs in the approved palette');
             const eligible = new Set(palette);
             for (const id of ['minecraft:granite', 'minecraft:magma_block', 'minecraft:mossy_cobblestone', 'unearthed:rhyolite', 'subwild:mossy_stone',
-                'regions_unexplored:chalk', 'regions_unexplored:argillite', 'regions_unexplored:mossy_stone',
+                'midgard:white_sandstone', 'midgard:cut_white_sandstone', 'midgard:smooth_white_sandstone',
                 'unearthed:gabbro', 'unearthed:slate', 'unearthed:cobbled_slate', 'unearthed:phyllite',
                 'unearthed:cobbled_phyllite', 'unearthed:quartzite', 'unearthed:schist']) {
                 if (!eligible.has(id)) throw Error('missing grout ingredient ' + id);

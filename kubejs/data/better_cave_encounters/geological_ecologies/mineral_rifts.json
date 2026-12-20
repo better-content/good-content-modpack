@@ -19,15 +19,6 @@
       "minimum_depth": 0.55
     },
     {
-      "entity": "cataclysm:endermaptera",
-      "role": "line",
-      "minimum_depth": 0.35,
-      "weight": 2,
-      "cost": 4,
-      "maximum_per_packet": 1,
-      "maximum_per_encounter": 4
-    },
-    {
       "entity": "minecraft:enderman",
       "role": "line",
       "minimum_depth": 0.25,
@@ -65,14 +56,6 @@
           "tconstruct:ender_slime": 20
         }
       }
-    },
-    {
-      "entity": "cataclysm:ender_golem",
-      "role": "heavy",
-      "minimum_depth": 0.86,
-      "cost": 14,
-      "maximum_per_packet": 1,
-      "maximum_per_encounter": 1
     },
     {
       "entity": "minecraft:spider",

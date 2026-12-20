@@ -16,14 +16,6 @@
           },
           {
             "condition": "forge:loot_table_id",
-            "loot_table_id": "cataclysm:chests/desert_treasure"
-          },
-          {
-            "condition": "forge:loot_table_id",
-            "loot_table_id": "cataclysm:chests/frosted_prison_treasure"
-          },
-          {
-            "condition": "forge:loot_table_id",
             "loot_table_id": "minecraft:chests/abandoned_mineshaft"
           },
           {

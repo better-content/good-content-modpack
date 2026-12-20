@@ -1,0 +1,17 @@
+{
+  "speciesId": "dtarsnouveau:blue_archwood",
+  "habit": "EVERGREEN",
+  "requiredMods": [
+    "dynamictrees",
+    "dtarsnouveau",
+    "ars_nouveau"
+  ],
+  "leafOutStart": 0,
+  "leafOutDuration": 0,
+  "shedStart": 0,
+  "shedEnd": 0,
+  "bloomStart": 9,
+  "bloomEnd": 10,
+  "autumnColor": "#A3F0FF",
+  "bloomVisual": "archwood_blue"
+}

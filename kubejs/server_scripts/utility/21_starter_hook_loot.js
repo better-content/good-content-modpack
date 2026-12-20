@@ -58,7 +58,6 @@ LootJS.modifiers(event => {
             "artifacts:chests/campsite_barrel",
             "better_content:expeditions/coven_post",
             "better_content:expeditions/ocean_mothership",
-            "better_content:expeditions/sunken_cargo",
             "better_content:expeditions/village_trade",
             "better_content:expeditions/void_workshop",
             "better_content:expeditions/watch_library",
@@ -75,16 +74,15 @@ LootJS.modifiers(event => {
             "bloodmagic:chests/simple_dungeon/nether",
             "bloodmagic:chests/simple_dungeon/potion_ingredients",
             "bloodmagic:chests/simple_dungeon/simple_armoury",
-            "bloodmagic:chests/simple_dungeon/simple_blacksmith"
-        ).addLoot(Item.of(item).withCount(1)).randomChance(0.03)
+            "bloodmagic:chests/simple_dungeon/simple_blacksmith",
+            "bloodmagic:chests/standard_dungeon/decent_alchemy"
+        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
         event.addLootTableModifier(
-            "bloodmagic:chests/standard_dungeon/decent_alchemy",
             "bloodmagic:chests/standard_dungeon/decent_loot",
             "bloodmagic:chests/standard_dungeon/decent_smithy",
             "bloodmagic:chests/standard_dungeon/enchanting_loot",
             "bloodmagic:chests/standard_dungeon/poor_loot",
             "bloodmagic:chests/standard_dungeon/strong_alchemy",
-            "cataclysm:chests/abandoned",
             "fallout_wastelands_:chests/ammotier_1",
             "fallout_wastelands_:chests/bo_stier_1",
             "fallout_wastelands_:chests/cannibaltier_1",
@@ -109,11 +107,11 @@ LootJS.modifiers(event => {
             "goety:chests/blacksmith_loot",
             "goety:chests/crypt_loot",
             "goety:chests/dark_manor_apothecary",
-            "goety:chests/dark_manor_attic"
-        ).addLoot(Item.of(item).withCount(1)).randomChance(0.03)
-        event.addLootTableModifier(
+            "goety:chests/dark_manor_attic",
             "goety:chests/dark_manor_clutter",
-            "goety:chests/dark_manor_loom",
+            "goety:chests/dark_manor_loom"
+        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
+        event.addLootTableModifier(
             "goety:chests/graveyard_loot",
             "goety:chests/ruined_monastery_alchemy",
             "goety:chests/ruined_monastery_clutter",
@@ -143,11 +141,11 @@ LootJS.modifiers(event => {
             "kaisyn:village/exclusives/village_classic_blacksmith",
             "kaisyn:village/exclusives/village_mediterranean_house",
             "kaisyn:village/exclusives/village_piglin_barrel",
-            "kaisyn:village/exclusives/village_piglin_house"
-        ).addLoot(Item.of(item).withCount(1)).randomChance(0.03)
-        event.addLootTableModifier(
+            "kaisyn:village/exclusives/village_piglin_house",
             "kaisyn:village/exclusives/village_wandering_trader_hut",
-            "kaisyn:village/village_badlands_house",
+            "kaisyn:village/village_badlands_house"
+        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
+        event.addLootTableModifier(
             "kaisyn:village/village_birch_forest_house",
             "kaisyn:village/village_forest_ruins/forest_ruins_butcher",
             "kaisyn:village/village_forest_ruins/forest_ruins_library",
@@ -177,11 +175,11 @@ LootJS.modifiers(event => {
             "minecraft:chests/village/village_fisher",
             "minecraft:chests/village/village_fletcher",
             "minecraft:chests/village/village_mason",
-            "minecraft:chests/village/village_plains_house"
-        ).addLoot(Item.of(item).withCount(1)).randomChance(0.03)
-        event.addLootTableModifier(
+            "minecraft:chests/village/village_plains_house",
             "minecraft:chests/village/village_savanna_house",
-            "minecraft:chests/village/village_shepherd",
+            "minecraft:chests/village/village_shepherd"
+        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
+        event.addLootTableModifier(
             "minecraft:chests/village/village_snowy_house",
             "minecraft:chests/village/village_tannery",
             "minecraft:chests/village/village_temple",
@@ -211,11 +209,11 @@ LootJS.modifiers(event => {
             "the_bumblezone:structures/sempiternal_sanctum/white_generic",
             "the_bumblezone:structures/sempiternal_sanctum/yellow_generic",
             "the_bumblezone:structures/spider_infested_bee_dungeon",
-            "the_bumblezone:structures/subway_tunnel"
-        ).addLoot(Item.of(item).withCount(1)).randomChance(0.03)
-        event.addLootTableModifier(
+            "the_bumblezone:structures/subway_tunnel",
             "the_bumblezone:structures/tree_dungeon",
-            "the_deep_void:chests/hunter_cabin",
+            "the_deep_void:chests/hunter_cabin"
+        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
+        event.addLootTableModifier(
             "the_deep_void:chests/void_chest_common",
             "the_deep_void:chests/void_chest_treasure",
             "twilightforest:chests/aurora_cache",
@@ -228,12 +226,12 @@ LootJS.modifiers(event => {
             "twilightforest:chests/tower_room",
             "twilightforest:chests/tree_cache",
             "wythers:chests/village/forest_ruins_big_house"
-        ).addLoot(Item.of(item).withCount(1)).randomChance(0.03)
+        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
         tables.forEach(table => {
             const chance = earlyTables[table]
             event.addLootTableModifier(table)
-                .addLoot(Item.of(item).withCount(1))
                 .randomChance(chance)
+                .addLoot(Item.of(item).withCount(1))
         })
     })
 })

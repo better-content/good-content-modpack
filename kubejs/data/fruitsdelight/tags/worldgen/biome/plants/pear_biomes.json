@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "midgard:aspen_forest",
+    "midgard:autumnal_aspen_forest",
+    "midgard:sparse_aspen_forest",
+    "midgard:sparse_autumnal_aspen_forest"
+  ]
+}

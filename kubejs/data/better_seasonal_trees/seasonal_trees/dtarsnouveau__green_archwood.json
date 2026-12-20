@@ -1,0 +1,17 @@
+{
+  "speciesId": "dtarsnouveau:green_archwood",
+  "habit": "TEMPERATE",
+  "requiredMods": [
+    "dynamictrees",
+    "dtarsnouveau",
+    "ars_nouveau"
+  ],
+  "leafOutStart": 0,
+  "leafOutDuration": 0.33,
+  "shedStart": 6,
+  "shedEnd": 9,
+  "bloomStart": 1,
+  "bloomEnd": 2,
+  "autumnColor": "#B7D537",
+  "bloomVisual": "archwood_green"
+}

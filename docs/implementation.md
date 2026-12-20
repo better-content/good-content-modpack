@@ -745,10 +745,13 @@ own tinted grass beneath an untinted mineral layer. Registering ore IDs directly
 
 ### C2ME, Distant Horizons, and world generation
 
-C2ME remains active with threaded world generation and no-tick view distance. In `config/c2me.toml`,
-`ioSystem.replaceImpl = "false"` and `ioSystem.async = "false"` are a paired compatibility boundary
-for Dynamic Trees and World Lifecycle Manager recovery. Do not enable either path without a
-thread-safe compatibility change and an explicitly authorized server lifecycle gate.
+After Build 152 the fresh-world candidate enables paired async I/O and replacement storage in both `config/c2me.toml` and `server-config/config-overrides/c2me.toml`. Parallel features are enabled separately following Cataclysm retirement. GC-free serialization stays off for Architectury. These are source settings, not runtime qualification.
+
+**Build 155 aquifer equivalence failed.** On fresh disposable seed `2035470883242020178`, `lineage-aquifer-kr4u3hjz` and `lineage-aquifer-_yirg909` compared C2ME `optimizeAquifer` off/on, with Better Caves present in all four launches and the optimizer mixins verified only when enabled. The 27 chunks (3×3 from each of `-80/-160`, `10000/0`, `320/448`) had 1,105,920 cells at Y −128 through 31. Counting exact water and lava block IDs, 2,568 then 2,844 cells differed. Repeats also varied (704 off/off, 342 on/on), but 2,211 cells changed identically in both pairs, including 1,021 neither-to-lava and 1,067 neither-to-water. The third comparison (`lineage-aquifer-p3qyicd9`, with the server calendar fix) differed at 2,591 cells. Across all three pairs, 2,156 cells changed in the same direction. This is not proof of corruption or attribution to a specific mixin. Do not assume seed parity. **Decision: leave `optimizeAquifer=true` in both configs.** The strict comparison remains a diagnostic, not an assertion that different terrain is broken. Revisit for reported underground gameplay problems or a demonstrated technical failure. Record seed, build, position and fluid behavior; compare fresh fixtures, not changes to a shared world. No change to paired async I/O is implied.
+
+**Restart continuity is a separate check.** On modified Build 155 with optimization enabled, the first quick restart (`lineage-aquifer-continuity-pwch9q1k`) added six water and four lava blocks, all flowing, with 13 fluid ticks still scheduled in the sample after shutdown. `lineage-aquifer-continuity-kzn5p7bb` allowed a fixed minute of simulation before taking the baseline. At 1,205 additional ticks no fluid updates were pending in the sampled sections; all 1,105,920 mask cells matched after reboot. This is a one-seed observation, not an underground gameplay assessment.
+
+**Parked Create couplings (after Build 155).** Create 6.0.8 still iterates parked minecart controllers after entity ticking ends. Its rail read can renew FULL chunk tickets, including around Rail Beetle sidings. Better Compat Fixes skips a coupling physics step only on the server when both carts exist and neither position is entity-ticking. Checking simulation status does not read blocks or request chunks. Leave active pairs, boundary pairs with a ticking end, client simulation, controller persistence and ticket expiry to their owners. See [Lineage diagnostics](testing.md#follow-up-lineage-diagnostics-modified-build-155-fixtures).
 
 `config/DistantHorizons.toml` sets the client LOD render radius to 256 chunks
 (`client.advanced.graphics.quality.lodChunkRenderDistanceRadius`). This is not a server
@@ -780,7 +783,13 @@ profiles, measurements, and sorted SHA-256 manifest under
 `workspace_artifacts/evidence/performance-fonts/<UTC>/`; do not treat paused time, maintenance
 commands, or the pre-event-driven Heat Sync profile as a gameplay baseline.
 
-Creating Space has range-gated Earth-orbit routes to Twilight Forest, Fallout Wastelands and Abyssal City. The Ruined Citadel encounter remains deferred; no portal or Font route is added. The Flesh That Hates is retained only in `the_deep_void:deep_void`. Six pack structure overrides target the Deep Void flesh-biome tag, and `better_compat_fixes` gates the pinned native incubator and servant paths to that dimension. Its ordinary site search samples at most 4,096 positions in loaded chunks; its servant column walk is capped at 32 block-state reads per attempt. The native callers handle missing sites. Exact-artifact runtime verification still must prove mixin application, structure placement and exclusive habitat; no existing saved entities are removed.
+#### Guarded C2ME async I/O
+
+Better Compat Fixes snapshots Dynamic Trees' mutable Poisson bytes under the provider monitor and detaches C2ME alpha.13 cached NBT before completing a pending read. The supervisor waits for native shutdown instead of forcing a second flush or killing a live successor writer. A failed Forge exit with a pending reset leaves `control/failed-reset-exit`; verify the stopped source world before manually clearing that veto.
+
+Before adoption, verify the guards load and stress concurrent chunk reloads, ordinary restart and a supervised successor transition in disposable fixtures. Check saved chunks and tree data for hangs, loss and cross-world leakage. Roll back `ioSystem.async` and `ioSystem.replaceImpl` together if this fails.
+
+Creating Space has range-gated Earth-orbit routes to Twilight Forest, Fallout Wastelands and Abyssal City. The Ruined Citadel encounter was retired with Cataclysm. The Flesh That Hates is retained only in `the_deep_void:deep_void`. Six pack structure overrides target the Deep Void flesh-biome tag, and `better_compat_fixes` gates the pinned native incubator and servant paths to that dimension. Its ordinary site search samples at most 4,096 positions in loaded chunks; its servant column walk is capped at 32 block-state reads per attempt. The native callers handle missing sites. Exact-artifact runtime verification still must prove mixin application, structure placement and exclusive habitat; no existing saved entities are removed.
 
 `datapacks/hyle_deep` owns the exhaustive Hyle/Unearthed deep-stone pass beginning at Y -64.
 `better_compat_fixes` moves Hyle and SGI terrain conforming to decoration tail, completes only

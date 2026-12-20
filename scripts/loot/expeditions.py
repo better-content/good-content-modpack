@@ -10,7 +10,6 @@ from catalog import ROOT, SOURCE, load_owners, read, require
 CASES = {
     'alexscaves:disc_fragment_tasty': (9, {'alexscaves:chests/licowitch_tower': 5,
                                           'alexscaves:chests/licowitch_tower_secret': 1}),
-    'cataclysm:amethyst_crab_shell': (8, {'cataclysm:chests/amethyst_nest_chest': 2}),
     'iceandfire:manuscript': (3, {'iceandfire:chest/ice_dragon_roost': 1}),
     'the_bumblezone:pollen_puff': (1, {'the_bumblezone:structures/pirate_ship/storage': 2,
                                        'the_bumblezone:structures/pirate_ship/storage_compass': 1}),

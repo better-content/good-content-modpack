@@ -27,3 +27,17 @@ val heatFixtureJar by tasks.registering(Jar::class) {
     from(heatFixture.output)
 }
 reobf { create("heatFixtureJar") }
+
+// Only the standalone disposable Lineage checks install this JAR.
+val lineageFixture by sourceSets.creating {
+    compileClasspath += sourceSets.main.get().compileClasspath
+    providers.gradleProperty("lineageApiDir").orNull?.let { directory ->
+        compileClasspath += fileTree(directory) { include("SereneSeasons-*.jar", "GlitchCore-*.jar", "better-seasonal-trees-*.jar") }
+    }
+}
+val lineageFixtureJar by tasks.registering(Jar::class) {
+    archiveFileName.set("lineage-fixture.jar")
+    destinationDirectory.set(layout.buildDirectory.dir("lineage-fixture"))
+    from(lineageFixture.output)
+}
+reobf { create("lineageFixtureJar") }

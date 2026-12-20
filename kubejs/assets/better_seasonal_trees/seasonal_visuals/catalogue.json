@@ -1,5 +1,45 @@
 {
   "families": {
+    "archwood_green": {
+      "greenLeaves": "better_seasonal_trees:block/archwood/green_normal",
+      "autumnLeaves": "better_seasonal_trees:block/archwood/green_shade",
+      "sparseLeaves": "better_seasonal_trees:block/archwood/green_sparse",
+      "fullLeaves": "better_seasonal_trees:block/archwood/green_full",
+      "branchFlowers": null,
+      "petalSprite": null
+    },
+    "archwood_red": {
+      "greenLeaves": "better_seasonal_trees:block/archwood/red_normal",
+      "autumnLeaves": "better_seasonal_trees:block/archwood/red_shade",
+      "sparseLeaves": "better_seasonal_trees:block/archwood/red_sparse",
+      "fullLeaves": "better_seasonal_trees:block/archwood/red_full",
+      "branchFlowers": null,
+      "petalSprite": null
+    },
+    "archwood_yellow": {
+      "greenLeaves": "better_seasonal_trees:block/archwood/yellow_normal",
+      "autumnLeaves": "better_seasonal_trees:block/archwood/yellow_shade",
+      "sparseLeaves": "better_seasonal_trees:block/archwood/yellow_sparse",
+      "fullLeaves": "better_seasonal_trees:block/archwood/yellow_full",
+      "branchFlowers": null,
+      "petalSprite": null
+    },
+    "archwood_blue": {
+      "greenLeaves": "better_seasonal_trees:block/archwood/blue_normal",
+      "autumnLeaves": "better_seasonal_trees:block/archwood/blue_shade",
+      "sparseLeaves": "better_seasonal_trees:block/archwood/blue_sparse",
+      "fullLeaves": "better_seasonal_trees:block/archwood/blue_full",
+      "branchFlowers": null,
+      "petalSprite": null
+    },
+    "archwood_purple": {
+      "greenLeaves": "better_seasonal_trees:block/archwood/purple_normal",
+      "autumnLeaves": "better_seasonal_trees:block/archwood/purple_shade",
+      "sparseLeaves": "better_seasonal_trees:block/archwood/purple_sparse",
+      "fullLeaves": "better_seasonal_trees:block/archwood/purple_full",
+      "branchFlowers": null,
+      "petalSprite": null
+    },
     "generic": {
       "greenLeaves": "better_seasonal_trees:block/seasonal/seasonal_green",
       "autumnLeaves": "better_seasonal_trees:block/seasonal/seasonal_autumn",
@@ -170,6 +210,11 @@
     }
   },
   "visuals": {
+    "archwood_green": "archwood_green",
+    "archwood_red": "archwood_red",
+    "archwood_yellow": "archwood_yellow",
+    "archwood_blue": "archwood_blue",
+    "archwood_purple": "archwood_purple",
     "apple": "fruit",
     "azalea": "white",
     "blue_wisteria": "blue_wisteria",

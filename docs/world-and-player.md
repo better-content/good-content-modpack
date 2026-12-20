@@ -13,7 +13,7 @@ runtime logic.
 | Radiation and pollution | Retained native mods, including AdPother for its pollutants | Emission, detection and protection stay with their respective systems; the pack does not supply a shared radiation simulation |
 | Heat storage/transport and Create Boiler Heater | Heat Sync | Provides era placement; native UI and hover own operating facts |
 | Dimension Font obelisks, travel sessions, charge, and arrival sites | Dimension Drink | Pack recipes and learning surfaces may point to Fonts; the mod owns neutral charge generation/drain, session lifecycle, chunk tickets, and destination placement |
-| Blood Altar bootstrap and tier reference | Blood Magic | Ordinary materials open the altar; a Heart Block made with one final-death fragment supplies 1 LP/t per installed fragment beside it. Blood Magic's in-game guide remains the authoritative Tier 1-5 multiblock reference. |
+| Blood Altar bootstrap and tier reference | Blood Magic | Ordinary materials open the altar; craft four final-death fragments around rotten flesh and insert the Still Beating Heart for 1 LP/t per fragment. Combine hearts or add fragments in a crafting grid. Remove the heart to use the altar for crafting. Blood Magic's in-game guide remains the authoritative Tier 1-5 multiblock reference. |
 | Occult physical components | Hexerei | The mixing cauldron uses iron and a vanilla cauldron; impure chalk requires the three live Font trophies plus finite amethyst. Occultism retains rituals, spirit fire, bindings, servants, and the finite dimensional matrix |
 | Occult storage | None | Controllers, stabilizers, remotes, satchel, wormholes, mineshaft, and miners are closed; finite AE2 storage and meteor-certus-rooted logistics remain |
 | Vanilla boat durability, vessel-drop suppression, reinforced recipes | Better Content Fixes | No boat mutation or hiding scripts |
@@ -159,6 +159,18 @@ before catalogue/recipe follow-up and authorized runtime qualification.
 
 ### New worlds and backups
 
+**Lineage needs more than the FTB ZIP.** A manual FTB Backups 2 archive on
+Build 155 (`lineage-persistence-vz5ngdmg`, disposable generation zero) contained
+`world/` but not the external `.better_world_management/lineage-v5.tsv`.
+For a recovery point, cleanly stop the supervised server outside a succession,
+verify a successful save and no pending reset, then preserve the world, the
+entire matching `.better_world_management/` directory, server properties,
+configuration and build identity together. Keep an independent copy off-host.
+Do not mix generations, clear recovery vetoes, or boot a restored world with
+missing lifecycle state. Test on an isolated copy using `./run.sh`; compare
+lineage ID, generation, seed, inventories and important builds before admitting
+players. A ZIP alone or a successful server start isn't a recovery test.
+
 The refactor supplies no old-world identity migration. Create a tested backup
 before updating an existing world. New worlds are the supported baseline because
 deposit identities, placed small chunks, disturbed radioactivity, and Machine
@@ -218,7 +230,13 @@ The former Ratlantis-depths design is retired. Historical distribution ZIPs and 
 
 Use this list when changing the **fresh-world** biome pack. Start with where biomes actually generate, then check what players can find and survive there. A biome need not offer every resource. A required resource does need a reachable habitat and a usable drop before its first mandatory use. Keep older worlds on their original builds; never regenerate a shared world to test a change.
 
-**Evidence so far.** Build 150 passed Smoke (`20261219T043050Z-723987`). Its saved Overworld used `midgard:midgard_noise_settings`. A read-only count of the biome cells in all 590 fully generated Overworld chunks in that save found ten vanilla biome IDs and **no Midgard biome**. Six Seasonal Flora species occurred there. This proves neither that Midgard is missing nor that its habitats work. A separate, smaller fixture found `midgard:maple_forest` near `(432, 111, 480)` on seed `220033`. Use that as a search lead, not a full-pack result.
+**Build 152 · first integration candidate.** [Completion plan](#midgard-completion-plan) · [Detailed checks](#first-checks-where-things-generate). Run `20261219T083850Z-3616258` force-compiled all 48 mods. Both archives contain the 33 checked habitat, climate and preset inputs. Exact-pair Smoke passed; the six stair-model warnings did not recur. Check separate receipts for the two Tele Soaks. Smoke is not survival, multiplayer or visual qualification.
+
+**Generated evidence · Build 152 Smoke** · `2035470883242020178` · `midgard:snowy_windswept_hills` spawn `(-80, 95, -160)` · season tick 973. The stopped save retained all 204 expected climate entries. Of 669 full chunks, 204 had a section at Y=80–95 or 96–111 entirely in this biome. Counting only single-biome Snowy Windswept Hills sections in those chunks found 327 pine branches, 1,296 pine leaves and all six land forage blocks: 16 wild tomatoes, 14 carrots, eight onions, eight beetroots, five potatoes and one cabbage. This confirms generation, not harvest, travel or annual availability. Check the other habitats in fresh chunks.
+
+**Pre-integration baseline: Build 151.** Exact-pair Smoke passed (`20261219T070829Z-2549858`): all 48 source mods rebuilt, real client joined, renderer and heartbeat verified, world saved and server stopped. The saved Overworld used the rebalanced 204-entry table. Neither Tele Soak nor visual review ran. This is preparation evidence, not a friends' playtest result.
+
+**Historical baseline.** Build 150 passed Smoke (`20261219T043050Z-723987`). Its saved Overworld used `midgard:midgard_noise_settings`. A read-only count of the biome cells in all 590 fully generated Overworld chunks in that save found ten vanilla biome IDs and **no Midgard biome**. Six Seasonal Flora species occurred there. This proves neither that Midgard is missing nor that its habitats work. A separate, smaller fixture found `midgard:maple_forest` near `(432, 111, 480)` on seed `220033`. Use that as a search lead, not a full-pack result.
 
 ### Local rarity in Build 150
 
@@ -238,7 +256,7 @@ Use this list when changing the **fresh-world** biome pack. Start with where bio
 
 ### Midgard land coverage after Build 150
 
-**Fresh-world candidate, not a packaged build.** The [normal preset](../datapacks/worldgen_compat_fixes/data/minecraft/worldgen/world_preset/normal.json) now targets **45–55% of land** in actual `midgard:` biomes after TerraBlender. Exclude oceans and vanilla rivers; don't count vanilla IDs with Midgard vegetation. The fork's `forest/land.py` splits 45 existing ranges across 16 vanilla biome types, retaining part of each. It uses the existing ridge noise (`weirdness`) for inland variants and `erosion` for mountain flanks. No noise function, terrain setting, climate scale, biome temperature or provider weight changed. The resulting 204 entries still select the same 67 IDs.
+**Preset shipped in Build 151; coverage measured separately in a disposable diagnostic.** The [normal preset](../datapacks/worldgen_compat_fixes/data/minecraft/worldgen/world_preset/normal.json) now targets **45–55% of land** in actual `midgard:` biomes after TerraBlender. Exclude oceans and vanilla rivers; don't count vanilla IDs with Midgard vegetation. The fork's `forest/land.py` splits 45 existing ranges across 16 vanilla biome types, retaining part of each. It uses the existing ridge noise (`weirdness`) for inland variants and `erosion` for mountain flanks. No noise function, terrain setting, climate scale, biome temperature or provider weight changed. The resulting 204 entries still select the same 67 IDs.
 
 [Local before/after maps](assets/midgard-land-local.png) · [Regional before/after maps](assets/midgard-land-regional.png) · Maps show the original eight seeds at finer spacing. The table uses equal spacing within each row and pools land samples, not per-seed percentages. Forest means a `midgard:` ID ending in `_forest`, not measured tree cover.
 
@@ -267,6 +285,45 @@ Build 150 inherited these omissions from [Midgard Forge 1.3](https://www.cursefo
 
 The [1.3 placement rewrite](https://github.com/SbeevYT/Midgard-Forge-1.20.1/commit/05e87ce3b9e4bcec449a1ba16e9936db4faffa65) preceded the [move to world presets](https://github.com/SbeevYT/Midgard-Forge-1.20.1/commit/c1971e6ebb3d8436d8e2b5195c96acf2744fd7e4); the move retained all 150 entries. No alternate normal placement was found in upstream code or Build 150's mod and pack references. Surface rules, structure tags, tree stands and Cold Sweat settings act on a biome **after** selection. The history doesn't establish why the author left these out or whether they're finished. Keep them out of normal generation and don't count them as resource locations.
 
+### Midgard completion plan
+
+**Goal:** players can start, survive, progress and return to the same world. A biome can intentionally lack a resource. A required resource cannot depend on an unselected biome, an inaccessible region or a tool made from that resource. Use the 21 checks below as the record; the phases describe the order of work, not a second checklist.
+
+| Phase | Work | Evidence needed to close the phase |
+|---|---|---|
+| 1. Establish habitats | For each of the 17 selected biomes, inherit the appropriate integrations of its nearest vanilla habitat without erasing local differences. Check effective tags, provider overrides and mods that name biome IDs directly. | Confirm terrain, surface, vegetation and biome ID in generated chunks. Record actual sites for third-party and reduced vanilla habitats. A registry entry or `/locate` result alone doesn't count. |
+| 2. Prove a viable start | Check spawn, water, food, shelter, tools, forage, farming and fruit. Verify access, not parity with previous abundance: the pack has no settled resource balance. | Demonstrate a first-day survival route from spawn without commands. For all 18 fruit selectors record a suitable habitat or intentional exclusion. Verify usable drops and regrowth without duplicate static trees, displaced stands or propagation bypass. Don't tune spawn rates to compensate for changes in land area. |
+| 3. Verify climate and seasons | Run alongside phase 2. Use Cold Sweat's climate bands to guide snow, weather and fertility; treat Monsoon Forest as tropical. Keep every biome's ambient baseline habitable year-round without flattening climate differences. | Check the full seasonal range, day/night and shade against the default limits. In generated biomes compare summer/winter and wet/dry conditions at similar elevation. Verify body response, snow/ice, rainfall, refill, crop fertility and travel across borders. Test local hazards separately. |
+| 4. Trace progression | Bees and rare woods, wildlife and fishing, structures, geology/caves, materials, fire and physics. Start with resources required by the earliest recipes. | Trace each required input from a natural site through harvest to its first use with gear available at that point. Verify viable alternative sources before accepting a missing habitat. Check village access, loot and the two `424242` barrel errors after reload. |
+| 5. Verify living plants and finish repairs | Dynamic Trees, seasonal canopies, Seasonal Flora, stairs, RU retirement and obsolete contracts. Start the dependency audit in phase 1; add regressions with each fix. | Check all eight tree species through growth, felling and seasonal recovery; all 46 flower definitions and natural examples across the eight habitats. Verify picking, relocation and annual renewal through restart. Resolve six stair warnings in-world and on reload. No mandatory RU references or unreachable required stock. Update and run the five approved contract replacements below with equivalent or stronger coverage. |
+| 6. Qualify the intended build | Multiplayer and performance. Retest changed areas first, then use the [release workflow](testing.md#fresh-distributions-explicit-optional-runtime-tiers) when requested. | Two clients agree on harvest, tree state and seasonal changes after unload, reconnect and restart. Check generation stalls, tick time and save cost. Force-rebuild a new pair after fixes; run Smoke and both Tele Soaks on that same pair. Record visual review separately. Neither a soak nor a single-client Smoke substitutes for the two-player checks. |
+
+**First field pass.** Use fresh disposable copies, not the saved Smoke fixture. Start on `424242` (four nearby Midgard forests), `-1535490660543788666` (dry-region lead), `1772019404930784439` (frozen-region lead) and `-7160160516302792529` (coastal control). Confirm each actual spawn before measuring travel. Use scouting only to identify sites, then test access in survival. Search outward to 2,048 and 8,192 blocks, recording elapsed travel, gear, season, searched area and misses. These are reporting distances, not acceptable walking distances for essentials. Add targeted seeds for missing habitats. Prioritize old-growth pine taiga/white pine, meadow forage, desert resources, Arid Peaks and Monsoon Forest.
+
+**Repair rule.** Determine whether a miss comes from biome selection, a consumer's selector, feature order, soil, season, rarity or drops. Compare with the same seed and a suitable vanilla control before editing. A miss in both is inconclusive. Prefer a narrow consumer tag or configuration change. Repeat in newly generated chunks, including a negative control where the feature should stay absent. Keep the 45–55% aggregate land target, both `0.025` scales, Tectonic terrain, regional providers and five upstream omissions. Rerun the [coverage comparison](#midgard-land-coverage-after-build-150) if placement inputs change.
+
+**Before the shared world:** resolve save, restart, synchronization, survival and mandatory progression blockers, including impractical travel or grind. Resolve generation-dependent gaps before settling terrain: new placements won't reliably populate explored chunks. Keep a matching build and backup for recovery; test restores on copies, never assume a reset or downgrade is safe. **Full checklist closure** requires evidence or a justified intentional exclusion for every item. Cosmetic refinements and optional rarity tuning can remain explicitly deferred for player feedback unless they obstruct play. Record why, what would reopen them, and any unrun checks; deferred does not mean passed.
+
+### Midgard habitat checks after Build 151
+
+**Build 152 scouting plan, not field results.** The overrides extend specific consumers, not the global terrain, temperature limits or spawn rates. The four seeds below cover all 17 selected IDs in the earlier [biome-source diagnostic](#midgard-land-coverage-after-build-150). Coordinates are **scouting leads** (X/Z), not verified sites, harvests or spawn distances. Confirm at the actual surface before sampling. Fruit names indicate selector eligibility only; check Dynamic Trees' splice order and actual species, especially where a mod supplies a static nest tree.
+
+| Seed | Midgard biome and X/Z | Vanilla comparison | What to check |
+|---|---|---|---|
+| `424242` | Maple Forest −256/512 | Forest | Apple, fig, kiwi, forest nests |
+| `424242` | Aspen Forest 640/320; Autumnal Aspen Forest 256/640 | Birch forest −3328/−2304 | Pear, forest nests, autumn palette |
+| `424242` | Sparse Aspen Forest 3328/1280; Sparse Autumnal Aspen Forest 3072/−1536 | Meadow −3328/3968 | Pear, plains nests, land forage |
+| `424242` | Pine Forest −192/−320; Sparse Pine Forest −896/−2688 | Old-growth pine taiga −2688/1536 | Hawberry, blueberry, cold weather; white pine in control |
+| `424242` | Forest Edge −384/−3840 | Plains/forest margin | Apple, fig, kiwi, orange, lemon, plains nests |
+| `424242` | White Shore 64/−512 | Beach 192/−128 | Pineapple soil, coastal fishing |
+| `-1535490660543788666` | Xeric Shrubland 896/−128 | Desert −896/−384 | Hamimelon, desert nests, camel, monitor, snake, sand |
+| `1772019404930784439` | Autumnal Maple Forest −8192/−1024 | Forest | Apple, forest nests, cold weather |
+| `1772019404930784439` | Boreal Forest −3584/−6656 | Taiga 4608/2048 | Blueberry, persimmon, taiga villages |
+| `-7160160516302792529` | Monsoon Forest 1024/448 | Jungle −1280/1408 | Tropical calendar, four Ube's crops, jungle nests, orange, cranberry, mango, lychee, mangosteen, durian, peach, bayberry |
+| `-7160160516302792529` | Riverbank 2432/−1664 | Swamp 1472/−1856 | Rice and cranberry; tea in swamp control |
+| `-7160160516302792529` | Steppe 1600/−448 | Plains 2688/1024 | Plains nests, savanna wildlife, villages, outposts |
+| `-7160160516302792529` | Arid Peaks 0/−320; Snowy Windswept Hills 768/−1920 | Stony peaks / windswept hills | Emerald eligibility in both; mountain skarn in Arid Peaks, not inferred from hill status |
+
 ### First checks: where things generate
 
 - [ ] **Preset and biome reachability.** Confirm the 17 selected Midgard biomes in fresh full-pack chunks. Verify white pine in `minecraft:old_growth_pine_taiga` and golden and warm sand in `midgard:xeric_shrubland`. All eight Seasonal Flora habitat tags still name selected biomes, including five for meadow and three for warm. These are possible sites, not observed yields.
@@ -276,7 +333,7 @@ The [1.3 placement rewrite](https://github.com/SbeevYT/Midgard-Forge-1.20.1/comm
 
 ### Food, temperature and first settlement
 
-- [ ] **Fruits Delight — habitat gap.** Its 18 `fruitsdelight:plants/*_biomes` tags resolve through vanilla IDs and optional Biomes O' Plenty/Terralith entries, with no Midgard IDs in Build 150. DT Fruits Delight reuses those tags for 13 tree selections including apple oak. Check the following candidates against their vanilla controls **before** adding tags. Don't assign every fruit to every forest.
+- [ ] **Fruits Delight — selector additions awaiting field checks.** Its 18 `fruitsdelight:plants/*_biomes` tags resolve through vanilla IDs and optional Biomes O' Plenty/Terralith entries, with no Midgard IDs in the Build 151 server archive, including nested tag references. DT Fruits Delight reuses those tags for 13 tree selections including apple oak. Verify the effective runtime order against Midgard's stands. [Additive plant tags](../kubejs/data/fruitsdelight/tags/worldgen/biome/plants) now cover all 18 in source. Compare the [specific assignments](#midgard-habitat-checks-after-build-151) with vanilla controls. Don't assign every fruit to every forest.
 
   | Habitat to compare | Vanilla control | Check first |
   |---|---|---|
@@ -285,10 +342,10 @@ The [1.3 placement rewrite](https://github.com/SbeevYT/Midgard-Forge-1.20.1/comm
   | Monsoon and wet river margins | Jungle, sparse jungle, swamp | Mango, lychee, peach and cranberry fields; distinguish wet ground from tropical canopy |
   | White shore and dry lowlands | Beach, desert | Pineapple on suitable beach soil; hamimelon only where desert conditions fit |
 
-- [ ] **Wild fruit abundance and ownership.** Check DT selector order against `better-midgard/forest/stands.json`; no duplicate static fruit trees or displaced stands. Better Wild Fruit Trees applies additional 1-in-8 gates to random fruit selections and bush fields. Measure travel to a productive tree/field, harvest, return after regrowth and use the food in cooking/drinks. Keep protected stock non-plantable. Check sweet berries and sourceberries too; don't count retired salmonberries.
-- [ ] **Cold Sweat — configured, not balanced in play.** [Dry baselines](../config/coldsweat/world.toml) cover all 22 IDs. Check actual ambient and body response at dawn/noon/night, summer/winter peaks, shade, elevation, rain and immersion. Compare unprotected starts and equipped travel. Recheck Snowy Windswept Hills (19–21.5 °C) and Xeric Shrubland, Arid Peaks and Dunes (30–32.5 °C; Dunes not in normal). Keep units distinct: the standard bands use `mc`, these exceptions use `c`.
-- [ ] **Serene Seasons, Weather2 and water.** Native temperature is `2.0` in the four aspen variants and both regular and sparse pine forests despite temperate/cold Cold Sweat bands. Check snow, ice, storms, crop fertility and rain collection there. Decide whether monsoon forest should follow the tropical calendar; the shipped Serene Seasons tropical list names vanilla biomes. Check drinking-water access and refill behavior in dry starts. Don't change world climate noise to fix body temperature.
-- [ ] **Forage and farming.** The pack disables seven Farmer's Delight wild-crop modifiers in favor of [pack patches](../kubejs/data/kubejs/forge/biome_modifier/forage). Check six land crops on real soils and rice at water level: `#kubejs:forage_rice` uses river/swamp selectors, not `midgard:riverbank` by name. Verify Farmer's Respite tea and Ube's Delight garlic, ginger, lemongrass and ube; the latter four name vanilla jungles, not the jungle tag. Preserve finite Overworld forage versus renewable Bumblezone stock.
+- [ ] **Wild fruit access and ownership.** Check DT selector order against `better-midgard/forest/stands.json`; no duplicate static fruit trees or displaced stands. Account for Better Wild Fruit Trees' additional 1-in-8 gates when investigating misses. Find a productive tree/field, harvest, return after regrowth and use the food in cooking/drinks. Keep protected stock non-plantable. Check sweet berries and sourceberries too; don't count retired salmonberries.
+- [ ] **Cold Sweat — ambient habitability.** Check all 22 [Midgard baselines](../config/coldsweat/world.toml) against the unmodified [habitable limits](../config/coldsweat/main.toml) (10–37.78 °C), including seasonal offsets and shade. Convert `mc` to °C before comparing. Build 151's dry single-biome calculation gives a winter minimum of **7.5 °C** for Autumnal Maple, Boreal, Pine and Sparse Pine forests and a summer maximum of **38.1 °C** for Monsoon Forest, Steppe, Subtropical Pine Forest, Eroded Steppe and Westlands. That's nine of 22 definitions, six of 17 selected. Source now uses 19–21.5 °C and 30–32.5 °C respectively, giving 11–36.5 °C across all 22 with seasonal offsets and shade, without activating unused biomes or widening global player limits. Verify actual ambient and body response in fresh chunks; record elevation, wetness, immersion and nearby heat separately. This is a configuration calculation, not a gameplay result. Track non-Midgard coverage separately: 31 configured vanilla biomes also cross a limit, including deliberately extreme climates in the [existing five-band design](design.md#five-band-biome-temperature-baselines). Don't claim pack-wide habitability from a Midgard pass.
+- [ ] **Serene Seasons, Weather2 and water.** Source changes native `2.0` to `0.6` for four aspen variants and `0.25` for regular and sparse pine forests, matching birch and taiga respectively. Check snow, ice, storms, crop fertility and rain collection there. The new tropical tag adds `midgard:monsoon_forest`; verify seasonal behavior against jungle. Check drinking-water access and refill behavior in dry starts. Don't change world climate noise to fix body temperature.
+- [ ] **Forage and farming.** The pack disables seven Farmer's Delight wild-crop modifiers in favor of [pack patches](../kubejs/data/kubejs/forge/biome_modifier/forage). Check six land crops on real soils and rice at water level: `#kubejs:forage_rice` now includes `midgard:riverbank` alongside river/swamp selectors. Verify Farmer's Respite tea in swamps and the four new Monsoon Forest placements for Ube's Delight garlic, ginger, lemongrass and ube alongside the original vanilla jungle sites. Preserve finite Overworld forage versus renewable Bumblezone stock.
 - [ ] **Spawn and navigation.** Check ordinary generation-zero spawn and Better Spawns scouting separately from [successor preferences](../config/better_world_management-successor-biomes.txt). Test safe ground, water, food, wood and shelter without creative travel. Check that offered successor choices and Nature's Compass searches lead to real sites, not just registered IDs.
 
 ### Other biome-dependent systems
@@ -306,9 +363,9 @@ The [1.3 placement rewrite](https://github.com/SbeevYT/Midgard-Forge-1.20.1/comm
 
 ### Known corrections and follow-up
 
-- [ ] **Six client model warnings.** Aspen, maple and pine stair blockstates omit the wood subfolder on bottom south `outer_left` and bottom west `inner_left`. Correct the references and check both turns in-world and on resource reload.
+- [ ] **Six client model warnings.** Source now includes the wood subfolder on bottom south `outer_left` and bottom west `inner_left` for aspen, maple and pine. Check both turns in-world and on resource reload.
 - [ ] **Retired dependencies.** Check that RU-only inputs, drinks, stock, tags, guides and EMI routes are absent or safely conditional. Keep optional compatibility distinct from a mandatory dependency. Don't restore RU to satisfy a stale assertion.
-- [ ] **Five local contracts still expect the old pack:** seasonal temperature extremes, grout palette, active source count, Bumblezone flower catalogue and knife/straw coverage. Review equivalent coverage for the new IDs and counts before changing tests. Keep these separate from Smoke status.
+- [x] **Five contract replacements passed locally after Build 151.** `test_seasonal_temperature_window.py` checks all 22 Midgard temperature ranges including seasons and shade. `GroutRecipeContractTest` and `PackSpaceCompositionTest` cover the three white sandstone replacements and the 48-source roster including both new mods. `check-flower-contract.py` verified 47 retained flower definitions, no RU catalogue entries and 248 pinned inputs. `test_tcon_weapon_mining.js` checked the exact eight straw sources including both Midgard grasses plus knife wear. These are not Smoke or in-world results.
 
 **How to update:** mark a row verified only for the scope observed. Record `build/run · seed · biome ID and XYZ · season/time · expected → observed · next action or evidence`. For a missing resource include search radius, terrain sampled and a vanilla control. Distinguish an unselected biome, a failed placement, and a rare but valid result. Reopen affected rows when presets, tags, selectors or provider pins change.
 
@@ -332,7 +389,9 @@ EMI Loot excludes only Untamed's baleen whale preview. Its client worker otherwi
 
 ## Cataclysm and Depth Director placement
 
-This pack integrates L_Ender's Cataclysm 3.31 for Forge 1.20.1 with Lionfish API 3.0. The pack owns the placements through biome-tag data and In Control rules; it does not use a Cataclysm dimension add-on. Cataclysm's arena structures remain intact so each boss keeps its native arena mechanics, including its respawner and activation altar.
+**Historical — through Build 152 only.** Fresh candidates retire Cataclysm and Lionfish API because the Burning Arena wrote outside the generation region during parallel feature placement. None of the arenas, minibosses, drops or expedition overrides below are available in the new pack. Other Depth Director entries remain. Keep existing worlds on their original distribution.
+
+Build 152 integrates L_Ender's Cataclysm 3.31 for Forge 1.20.1 with Lionfish API 3.0. The pack owns the placements through biome-tag data and In Control rules; it does not use a Cataclysm dimension add-on. Cataclysm's arena structures remain intact so each boss keeps its native arena mechanics, including its respawner and activation altar.
 
 The table separates retained placement intent from deferred destinations. It is
 not proof that every arena is reachable or generated in the candidate.
@@ -398,13 +457,13 @@ teaching cues. No shared gameplay-state service is introduced.
 | Aspect / Life / core spirit ID | Actual Diet group / ID | Glyph | Teaching palette (sRGB) | Ore representatives |
 | --- | --- | --- | --- | --- |
 | Power / `power` | Protein / `proteins` | ✦ | `#FF4055` | Ghostpitch, Embercrown, Tin Quartz |
-| Motion / `motion` | Carbs / `carbs` | ➜ | `#E0B01F` | Copper Bloom, Brassroot |
-| Endurance / `endurance` | Spice / `spice` | ∞ | `#52606A` | Coal Measures, Ironstone, Highland Skarn |
+| Motion / `motion` | Fruit / `fruits` | ➜ | `#E0B01F` | Copper Bloom, Brassroot |
+| Endurance / `endurance` | Grains / `grains` | ∞ | `#52606A` | Coal Measures, Ironstone, Highland Skarn |
 | Renewal / `renewal` | Vegetables / `vegetables` | ✚ | `#6CCAF0` | No current deposit |
-| Control / `control` | Alcohol / `alcohol` | ⊕ | `#8E5BB7` | Black Shale |
+| Control / `control` | Dairy / `dairy` | ⊕ | `#8E5BB7` | Black Shale |
 
 Sprite-sheet indices are owner-local: Life and Physiology use different existing
-atlases, and nutrition retains a distinct paid-Spice food badge. Matching identities
+atlases, and the Endurance badge retains its existing art. Matching identities
 and teaching colors do not mean that copying one mod's numeric atlas slot selects
 the correct art in another.
 
@@ -477,47 +536,38 @@ Slice of Life: Carrot remains the sole owner of maximum-health progression.
 
 ### Nutrition
 
-Diet's native registry, `builtin` suite and tracker own exactly **Protein, Carbs,
-Spice, Vegetables and Alcohol**. Retired group definitions are excluded at native
-loading, including reload, rather than hidden in the UI. Physiology retains only
-cooldown/event state, not independent Sugar or Alcohol balances. The Journal reads
-the synced native suite/values; Physiology owns their effects and the Diet suite
-has no competing effects.
+**Source changes only, not a deployed pack.** Diet tracks **Protein, Fruit, Grains,
+Vegetables and Dairy**. All five count toward balanced nutrition and use native
+decay. The pack replaces Diet 2.1.1’s Sugars group with Dairy, keeping the sugar
+item tags. Physiology applies the benefits; the Diet suite has no competing effects.
 
 - **Protein / Power:** melee support and Heavy Blow/cleave, plus continuous
   correct-tool mining. No Work Rhythm, grace period or mining-burst layer.
-- **Carbs / Motion:** movement/swimming, safer falls and the sprint-jump leap;
-  existing sugar amplification and accelerated expenditure now apply to all
-  Carbs. No hidden Sugar meter or extra sprint-speed stack.
-- **Spice / Endurance:** paid seasoning health cost, capped mining/movement
-  benefits, resource conservation and Deep Reserve. Merely reading a Spice value
-  never charges health or awards a dose.
-- **Vegetables / Renewal:** harmful-effect expiry, meal recovery and cleansing;
-  no new maximum-health progression.
-- **Alcohol / Control:** optional protection with impairment, blackout and
-  recovery, retaining Carb interactions. Drinking is not required for nutrition
-  completeness or progression.
+- **Fruit / Motion:** movement, swimming, safer falls and the sprint-jump leap.
+- **Grains / Endurance:** resource conservation and Deep Reserve.
+- **Vegetables / Renewal:** harmful-effect expiry and meal recovery.
+- **Dairy / Control:** cleanse a timed harmful effect at 80% Dairy.
 
-Native tags and recipe inheritance remain authoritative for unmanaged foods;
-there is no manually rewritten whole-food catalogue. Old grains, fruit and sugar
-source contributions become Carbs. Dairy defaults to a configurable **80% Protein
-/ 20% Carbs**, conserving the contribution. Unambiguously dairy-only native recipe
-trails can use that split; mixed native membership retains native set-based shares,
-not invented ingredient weights. Paid preparation provenance resolves each ingredient
-before aggregation. Canonical five-key vectors are explicitly typed and never
-remapped; mirrors, quality and portions are resolved once.
+Diet uses native food tags and recipe inheritance. Milk contributes Dairy directly;
+there is no Protein/Carbs redistribution or dairy-specific classification packet.
+Sugar, spice and alcohol are temporary effects, not food groups. Physiology saves
+remaining strengths with player cooldowns. Sugar amplifies benefits and alcohol
+penalties and increases expenditure. Spice costs health and temporarily boosts
+mining and movement. Drinking alcohol is optional and grants protection with
+impairment and blackout risk. Dose sources are sugar tags or authored drink data,
+actual seasoning and beverage potency, not the player's nutrition levels.
 
 Ordinary consumption stays native/Diet-owned; Better Cooking is not active. For native KC placed bites, Spice observes the debit and owns seasoning, Physiology owns five-group nutrition, and Water owns hydration. Managed drinks use paid serving facts; previews and cancellation award nothing. Fractional water intake advances its paid
-reserve before releasing the serving. Native Carbs/Alcohol decay multipliers are
-zero because their existing metabolic clocks update the native values directly;
-Protein, Spice and Vegetables retain ordinary Diet decay and applicable upper-band
-behavior. Native final-death reset and non-death clone semantics are retained.
+reserve before releasing the serving. Native final-death reset and non-death
+clone semantics are retained.
 
-Food tooltips and the Journal use the same canonical results, not an alternate
-hidden roster. Source/fixture/test compilation is available for the Diet/intake
-batch; authored native integration and regression tests are **UNRUN**. Mixin
-application, remote-client synchronization, real completion and lifecycle behavior
-still require later authorized runtime acceptance.
+Local source checks passed: `verifyFast` for Physiology, Spicy Farmers, Drinking
+Water, Survival HUD and Discovery Guides; Physiology’s combined source-provider
+`verifyNativeBeverages` passed 22/22 Forge GameTests, including native save/load,
+reload, clone, two-player isolation, packet round-trip and paid portions. The
+Spice test checks both the whole dose delivered and elapsed decay between sips.
+These are disposable fixture results, not a friends’ playtest. Full-pack
+connected-client synchronization and fresh-world restart still need acceptance.
 
 ### Ores
 
@@ -605,8 +655,10 @@ especially for solo and multiplayer travel, distant deaths, and repeated deaths.
    priority over ordinary non-forced bed and anchor changes. The native death
    screen remains visible because `do_immediate_respawn=false` in
    [Global Game Rules](../config/globalgamerules-common.toml). Generation zero uses normal Minecraft/Forge shared-spawn selection, not a staged Cold Sweat biome search. Better Spawns' first-join scouting and permanent personal respawn are separate from the shared spawn and from World Management's successor-world landing. The player's permanent personal respawn can
-   be selected in any biome; `spawn_radius=256` remains the configured fallback on established
-   worlds where no personal spawn governs the return.
+   be selected in any biome. The shared-spawn fallback now uses Minecraft's
+   `spawn_radius=10`: the former 256-block radius could require fresh chunk
+   generation during login, before the client finished connecting. This
+   does not move a personal spawn or change successor biome selection.
 
 The event boundary is deliberately narrow. The feeling of death tension emerges
 from independently owned systems. A death attempt, an accepted death, and a
@@ -645,7 +697,7 @@ state. Each name links to its owning source repository.
 | [Pillager Campaigns](https://github.com/better-content/better-pillager-campaigns) | Surface scouts and warned multi-wave assaults; Death's Door players remain targets, and the death observer retires a target and starts death grace |
 | [Dimension Drink](https://github.com/better-content/better-dimension-fonts) | Font run ends on final death; actual transport back to the origin is a separate successful-return event |
 | [Player Traces](https://github.com/better-content/better-player-traces) | Records recent pose as a final-death echo and marks respawn in the world; ongoing Door play still generates traces |
-| [Learning Surfaces](https://github.com/better-content/better-discovery-guides) | Injury discoveries, final-cause death tips, and a lineage memory that survives ordinary death |
+| [Learning Surfaces](https://github.com/better-content/better-discovery-guides) | Injury discoveries and a lineage memory that survives ordinary death |
 | [Dynamic Survival HUD](https://github.com/better-content/better-survival-hud) | Shows semantic-zero danger and changed injury risk without owning the health or injury calculation |
 | [Systemic Salience](https://github.com/better-content/better-survival-physiology) | Diet, temperature, thirst, and stamina interactions that change survival margins; resets its temporary metabolic state on death clone |
 | [Realistic Ores](https://github.com/better-content/better-ore-geology) | Geographically distinct finite deposits, including deep Ghostpitch and shallow Embercrown; makes travel and return matter |
@@ -675,8 +727,7 @@ nutrition, while [Thirst Was Taken](../mods/thirst-was-taken.pw.toml) and
 [Ars Nouveau](../mods/ars-nouveau.pw.toml), [Occultism](../mods/occultism.pw.toml),
 [Twilight Forest](../mods/the-twilight-forest.pw.toml),
 [Born in Chaos](../mods/born-in-chaos.pw.toml),
-[Artifacts](../mods/artifacts.pw.toml), [Goety](../mods/goety.pw.toml), and
-[Cataclysm](../mods/cataclysm.pw.toml) expose native saves, totems, charms,
+[Artifacts](../mods/artifacts.pw.toml), and [Goety](../mods/goety.pw.toml) expose native saves, totems, charms,
 or death-related item behavior. Installation does not establish that these
 effects can override Revival's current player-death rule. Treat each as a
 conditional compatibility surface; especially do not promise that a totem
@@ -697,8 +748,7 @@ none of these is the pack's intended gear-recovery loop.
 damage, or death-dependent side effects worth checking against the accepted-death
 boundary. [Enhanced AI](../mods/enhanced-ai.pw.toml),
 [Farsighted Mobs](../mods/farsighted-mobs-forge.pw.toml),
-[In Control](../mods/in-control.pw.toml), [The Deep Void](../mods/the-deep-void.pw.toml),
-[Cataclysm](../mods/cataclysm.pw.toml) affect where and how dangerous encounters
+[In Control](../mods/in-control.pw.toml), and [The Deep Void](../mods/the-deep-void.pw.toml) affect where and how dangerous encounters
 occur. Forge selects the initial shared spawn normally in fresh worlds.
 [Tectonic](../mods/tectonic.pw.toml), [Nature's Spirit](../mods/natures-spirit.pw.toml),
 [Large Ore Deposits](../mods/large-ore-deposits.pw.toml), and
@@ -718,7 +768,7 @@ reproduced bug.
 | Accepted death versus event observation | Threads consumes Revival's `InjuryEvent.FinalDeath`. RPG Stats, Player Traces, Dimension Drink, Pillager Campaigns, and Depth Director also subscribe to `LivingDeathEvent` at differing priorities; Class Selector refreshes its personal spawn at that hook. Pillager Campaigns and Depth Director do not explicitly inspect `event.isCanceled` in their death subscribers | For each side effect, decide whether it needs the accepted-death signal, can safely observe a possibly canceled attempt, or belongs at respawn. Preserve early XP capture where later handlers can clear it |
 | Retention authority | Configurable Death keeps normal gear while the vanilla `keep_inventory` rule is false; Curios and KeepCuriosInventory add their own policies | Observe normal, Curios, and modded inventory slots across representative final deaths before promising complete gear retention |
 | Native saves and corpse artifacts | Revival says totems do not prevent player death; several installed mods provide save or death-artifact mechanisms | Record each actual activation path and whether it cancels a death, runs after acceptance, or remains irrelevant when no items drop |
-| Teaching and configuration drift | Revival's source now describes active play at Death's Door with no bleed-out, while its tracked common config still contains bleed/revive-era keys. Death tips and other pack copy may describe older treatment or totem behavior | Reconcile player-facing language and identify which config keys are live before editing either mechanics or copy |
+| Teaching and configuration drift | Revival's source now describes active play at Death's Door with no bleed-out, while its tracked common config still contains bleed/revive-era keys. Pack copy may describe older treatment or totem behavior | Reconcile player-facing language and identify which config keys are live before editing either mechanics or copy |
 | Geography and task choice | Return location and resource geography are independently owned; there is no explicit distance-to-base rule | Judge travel tension and post-respawn choice in play before adding a mechanic or moving repository boundaries |
 
 Keep the domain owners separate while those seams are investigated. A shared
@@ -790,9 +840,8 @@ to their recipients.
 Native Body and contextual tips cover Death's Door, persistent injuries, trauma, and treatment. Injury region determines impairment. The inventory’s Mend action treats injuries in sequence without consuming medicine. HP healing, trauma expiry, and injury treatment
 remain different systems.
 
-Main-menu tips are stable per application launch. Esc-menu tips are disabled.
-Final-death advice uses the committed final cause and shares
-measured space with the native injury/treatment recap. See the [learning-surfaces contract](#learning-surfaces) for the teaching definitions.
+Main-menu tips are stable per application launch. Esc-menu and death tips are disabled.
+The native injury/treatment recap remains on the death screen. See the [learning-surfaces contract](#learning-surfaces) for the teaching definitions.
 
 ### Review
 
@@ -815,7 +864,7 @@ content. Their tasks and rewards are not transferred into Learning Surfaces or a
 | Loading lessons and Threads Lessons | Spoiler-free fundamentals and changed mental models, available before the relevant event |
 | Main-menu tips | One stable preparation or possibility tip per application launch |
 | Esc-menu tips | Disabled; the pause menu remains free of tip overlays |
-| Death tips and native recap | Final-cause advice plus the current life’s injury and treatment history |
+| Native death recap | The current life’s injury and treatment history |
 | Contextual Thread cards | A broader rule discovered through actual play evidence and remembered across the lineage |
 | Item-hover annotations | Concise item-local facts, identical in inventory and EMI hover |
 | EMI, Ponder, native guides and system screens | Exact recipes, apparatus, multiblocks, operating instructions, and native state |
@@ -935,16 +984,12 @@ framework. Durable guidance belongs here; raw evidence belongs outside living do
 
 The fixed advice catalogue declares each tip's eligible surface, requirements, relevant
 mods, concept, and mechanical source. The main menu chooses one stable preparation or
-possibility tip per application launch. Esc-menu tips are disabled; existing pause
-entries remain in the catalogue but are not shown. Death uses the committed final
-cause, including the injury provider's final-death event when present, and stays
-fixed until respawn or logout. Contextual relevance takes priority over unseen novelty.
+possibility tip per application launch. Pause and death entries remain in the catalogue
+but are not shown. The death screen reserves no recap space for tips.
 
 Each active surface keeps its own client-local exposure history. A tip counts as seen only
 when its copy is actually rendered. Hidden or clipped advice does not consume history.
-The native injury recap owns death controls and space; Learning Surfaces uses its measured
-remaining area and omits a tip if the full copy will not fit. Tips never delay respawn
-or alter normal and hardcore death controls. The packaged catalogue is fixed for a
+The packaged catalogue is fixed for a
 release; invalid packaged data fails validation rather than silently swapping copy.
 
 ## Thread art direction

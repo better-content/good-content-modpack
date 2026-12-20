@@ -12,7 +12,7 @@ def config(name):
 
 
 class SeasonalWindowTest(unittest.TestCase):
-    def test_regions_unexplored_extremes_with_shade(self):
+    def test_midgard_extremes_with_shade(self):
         world = config('coldsweat/world.toml')
         limits = config('coldsweat/main.toml')['Difficulty']
         shade, unit = world['Misc']['Shade Temperature Offset']
@@ -22,23 +22,30 @@ class SeasonalWindowTest(unittest.TestCase):
         for *temps, unit in world['Compatibility']['Seasons'].values():
             self.assertEqual(unit, 'C')
             offsets.extend(temps)
-        expected = {
-            'cold_boreal_taiga', 'cold_deciduous_forest', 'frozen_pine_taiga',
-            'frozen_tundra', 'icy_heights', 'spires', 'arid_mountains',
-            'ashen_woodland', 'dry_bushland', 'joshua_desert', 'outback', 'saguaro_desert',
-        }
+        cold = {'autumnal_maple_forest', 'boreal_forest', 'pine_forest', 'sparse_pine_forest',
+                'snowy_windswept_hills'}
+        hot = {'monsoon_forest', 'subtropical_pine_forest', 'steppe', 'westlands',
+               'eroded_steppe', 'xeric_shrubland', 'arid_peaks', 'dunes'}
+        mild = {'aspen_forest', 'autumnal_aspen_forest', 'forest_edge', 'maple_forest',
+                'sparse_aspen_forest', 'sparse_autumnal_aspen_forest', 'riverbank', 'clearing', 'white_shore'}
+        expected = {'midgard:' + name: bounds for group, bounds in (
+            (cold, (19, 21.5, 'c')), (hot, (30, 32.5, 'c')), (mild, (.94, 1.12, 'mc'))
+        ) for name in group}
         checked = []
         for names, lo, hi, unit in world['Biomes']['Biome Temperatures']:
+            if unit == 'mc' and 'midgard:' not in names:
+                continue  # Other standard bands covered by test_full_calendar.
+            for name in names.split(','):
+                self.assertEqual((lo, hi, unit), expected[name], name)
+                checked.append(name)
             if unit == 'mc':
-                continue  # Standard bands covered by test_full_calendar.
-            self.assertEqual(unit, 'c')
-            checked.extend(names.split(','))
+                lo, hi = lo * 25, hi * 25
             self.assertLess(lo, hi)
             self.assertGreater(lo + min(offsets) + min(0, shade),
                                limits['Minimum Habitable Temperature'] * 25, names)
             self.assertLess(hi + max(offsets) + max(0, shade),
                             limits['Maximum Habitable Temperature'] * 25, names)
-        self.assertCountEqual(checked, ['regions_unexplored:' + name for name in expected])
+        self.assertCountEqual(checked, list(expected))
 
     def test_full_calendar(self):
         world = config('coldsweat/world.toml')

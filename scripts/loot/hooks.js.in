@@ -17,8 +17,8 @@ LootJS.modifiers(event => {
         tables.forEach(table => {
             const chance = earlyTables[table]
             event.addLootTableModifier(table)
-                .addLoot(Item.of(item).withCount(1))
                 .randomChance(chance)
+                .addLoot(Item.of(item).withCount(1))
         })
     })
 })

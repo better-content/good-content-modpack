@@ -32,3 +32,5 @@ for (const row of annotations) {
     }
 }
 assert.ok(lines.has('create:brass_ingot'), 'Missing molten brass guidance')
+assert.ok(lines.get('additionalweaponry:butcher_knife')?.some(line => line.includes('Also suited to gathering.')),
+    'Butcher Knife should display the tool tooltip')

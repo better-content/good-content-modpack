@@ -133,6 +133,21 @@ while request.exists() and not (control/'shutdown-request-v5.tsv').exists(): tim
 
 
 class WorldAxiomSupervisorTests(unittest.TestCase):
+    def test_failed_forge_exit_blocks_pending_reset_across_restart(self):
+        fixture = SupervisorFixture()
+        reset = fixture.control / 'reset-request-v5.tsv'
+        reset.rename(fixture.control / 'held-request')
+        launcher = fixture.root / 'run-forge.sh'
+        launcher.write_text('#!/bin/bash\ncd "$(dirname "$0")/.better_world_management/control" || exit 2\n'
+                            'mv held-request reset-request-v5.tsv || exit 3\nexit 17\n')
+        for _ in range(2):
+            result = fixture.run()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('failed-reset-exit', result.stderr)
+            self.assertEqual('17', (fixture.control / 'failed-reset-exit').read_text().strip())
+            self.assertTrue((fixture.root / 'world/level.dat').exists())
+            self.assertFalse(fixture.tx.exists())
+
     def test_ordinary_boot_restores_projection_before_launcher(self):
         fixture = SupervisorFixture()
         for name in ('reset-request-v5.tsv', 'reset-perks-v2.tsv', 'world-axiom-reset-v1.json'):

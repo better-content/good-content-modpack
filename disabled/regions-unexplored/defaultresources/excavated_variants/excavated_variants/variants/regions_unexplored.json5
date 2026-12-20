@@ -1,0 +1,24 @@
+{
+  "mod_id": "regions_unexplored",
+  "provided_stones": [
+    {
+      "id": "regions_unexplored_chalk",
+      "block_id": "regions_unexplored:chalk",
+      "lang": {"en_us": "Chalk"},
+      "types": ["stone"]
+    },
+    {
+      "id": "regions_unexplored_argillite",
+      "block_id": "regions_unexplored:argillite",
+      "lang": {"en_us": "Argillite"},
+      "types": ["stone"]
+    },
+    {
+      "id": "regions_unexplored_mossy_stone",
+      "block_id": "regions_unexplored:mossy_stone",
+      "lang": {"en_us": "Mossy Stone"},
+      "types": ["stone"]
+    }
+  ],
+  "provided_ores": []
+}

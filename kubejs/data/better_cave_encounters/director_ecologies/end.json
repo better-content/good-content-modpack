@@ -69,14 +69,6 @@
       "maximum_per_encounter": 2
     },
     {
-      "entity": "cataclysm:ender_golem",
-      "role": "heavy",
-      "minimum_depth": 0.86,
-      "cost": 14,
-      "maximum_per_packet": 1,
-      "maximum_per_encounter": 1
-    },
-    {
       "entity": "minecraft:spider",
       "role": "common",
       "cost": 1,

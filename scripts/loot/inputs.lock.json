@@ -1,6 +1,6 @@
 {
   "source": {
-    "mod_pins": "2280d4211d84f4c54e772ca74e2892858bb492a799f0e9112ca1b5d808a74c72",
+    "mod_pins": "805aa9127a71c5696f1209e07b350cdeeec0b4a0d38ab80932aaefdb396a39cc",
     "other_loot_scripts": {
       "kubejs/server_scripts/compat/retained/check__10_overworld_block_drops.js": "34ea47bd461f5f5239187f4a4ac23694245130979738ac1dd49db6209ac7398a",
       "kubejs/server_scripts/compat/retained/check__12_unearthed_regolith_identity.js": "7b6f993ab92b919019dcd09b191add597ba5290f21155325e84673e48027eb6f",
@@ -67,8 +67,8 @@
       "kubejs/config/quarantined_items.json": "b4337c6922dd05223539f72fac45fae89837bd65725b33ad86f89c8985425111",
       "kubejs/config/crafting_policy.json#families": "e5d0f34d7c836c391f992925aafd50164cad0f02b35fce641d3385649383290d"
     },
-    "placement_rules": "a722e48cfa083fb166ac012f71b1ddef03668243e2747f170eabcea5434fc329",
-    "bindings": "fd8d60973f9914db60bf251af9d3f8fc3897a8001e4d7637e19873e9695df832",
+    "placement_rules": "836f5620c0b1dfbec64c79e2b921565263b904d747d20ba41ce038d0a7f2f080",
+    "bindings": "2b486772536d7e41e567836216a4f91ed192cf8615c57b779685cf5513838dea",
     "matched": {
       "locations/aether/bronze.json": "c2e6b31a446283f6da0994ed819e0eb46eb91ad103d12d48ec62f229817fab6a",
       "locations/aether/gold.json": "b761863888500991341b805285866ec13b950fb10024ed5837a43ddfe33e77e4",
@@ -136,7 +136,6 @@
       "blueprint.pw.toml": "76e35e281a2e20ab7b2103f0d44275bc5c1b761bd684920087ce20cfe9e81a26",
       "born-in-chaos.pw.toml": "5088049e57c9e88acb0792e30c3def40a5a2a76132fa1f93091c173bc6279d57",
       "brewin-and-chewin.pw.toml": "5618fb0744956151f5c8dfc4f6b48c2408e30b9464a5e7ff026e5ce555fcc097",
-      "cataclysm.pw.toml": "730cd7734001ea924c9fb5cfbced3de09e5a71fe1fb635c11aa05b7df18ad84d",
       "cold-sweat.pw.toml": "4a0e5c0d55ed384395ed1417b17639a047bf54a64f68bbc8b1cc6cdbda023148",
       "collective.pw.toml": "f89927552337eb8c6e0856a4a375b09224f1d6a29b3d1f82dc188c23c7039fdf",
       "create-aquatic-ambitions.pw.toml": "40526cf7d7ecff0ec8c54ef60e9dff96197982d3984fb28f8179fad366427cb1",
@@ -202,8 +201,8 @@
     "modifiers": "01bd35160bc938ddd8e13be6dedf96582011d976d21f9e4d64ac5a0402cfa7dd",
     "selectors": "731704f2a18b08fd1abf3255388d3dbbe70e2a439459db141f30e4a7105031b7",
     "worldgen": "6207fb1438de64d8224259279e177cbb85576edc283551a5f806d7d672077df3",
-    "placements": "d5f7cc7fc850e9fc412cb07a645c701c1ee93e05ecbacbbea373f9439fec71b7",
-    "markers": "5a722b2bbc6c01d02084fdf0b9cea2639239875e950481466c1011e140bdf608",
-    "prefilled": "a288e87801a819b4644a27c26aabf04078fbc4a9a36b36a4a1a4af1bcac54f54"
+    "placements": "c7edcc061232db96cf5307ff6b035ba23a850847fd984a5a848b86e1aa9aa5cd",
+    "markers": "ad4ca7a536f906d57987d61b6bc1abbb93e63253c3e7d6e1434a66c738a6ce8d",
+    "prefilled": "f55feb3ce7a2f5fa711a36b6d9c0f91ad6cfaeffa49f334f305b0b21a045e8bb"
   }
 }

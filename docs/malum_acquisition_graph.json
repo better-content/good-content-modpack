@@ -94,9 +94,14 @@
       "evidence": "../mod_source/better-ore-geology/tools/geological_worldgen.json"
     },
     {
-      "id": "player:positive_xp_level",
+      "id": "minecraft:rotten_flesh",
+      "status": "world-root",
+      "evidence": "Minecraft zombie drops"
+    },
+    {
+      "id": "player:xp_level_at_least_four",
       "status": "conditional-world-root",
-      "evidence": "Ordinary XP earning; final-death reward is zero at level zero"
+      "evidence": "Ordinary XP earning; at the default scale, levels 0–3 pay nothing"
     },
     {
       "id": "player:confirmed_final_death",
@@ -316,20 +321,20 @@
       ],
       "requiresAnyOf": [
         [
-          "player:positive_xp_level"
+          "player:xp_level_at_least_four"
         ],
         [
           "player:confirmed_final_death"
         ]
       ],
-      "status": "source-backed-conditional-on-positive-xp-final-death",
+      "status": "source-backed-conditional-on-level-four-or-higher-final-death",
       "malum08Legacy": false,
       "evidence": [
         "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/event/CommonForgeEvents.kt",
         "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/item/HeartFragmentData.kt",
         "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/item/HeartFragmentEntitlements.kt"
       ],
-      "boundary": "The checked-in handler captures level at final death; the fragment formula returns zero at level zero and a positive entitlement for a positive level. This is not a guaranteed first-life resource."
+      "boundary": "The handler captures level at final death; the default formula awards one fragment at level 4 and four at level 10. This is not a guaranteed first-life resource."
     },
     {
       "id": "bloodmagic.initial_altar_lp",
@@ -341,16 +346,16 @@
           "bloodmagic:altar"
         ],
         [
-          "better_rpg_progression:heart_block_with_fragment"
+          "better_rpg_progression:still_beating_heart"
         ]
       ],
       "status": "source-backed-conditional-on-heart-fragment",
       "malum08Legacy": false,
       "evidence": [
         "kubejs/server_scripts/compat/retained/refactor__balance__82_blood_magic_lifeforce_rework.js",
-        "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/block/entity/HeartBlockEntity.kt"
+        "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/event/StillBeatingHeartAltarHandler.kt"
       ],
-      "boundary": "The pack crafts a Blood Altar from ordinary blocks and a Heart Block with one installed fragment; that block transfers LP to an adjacent Blood Altar. Positive-XP final-death access remains conditional."
+      "boundary": "The pack crafts a Blood Altar from ordinary blocks. Insert a Still Beating Heart for 1 LP/t per fragment; remove it before crafting."
     },
     {
       "id": "bloodmagic.tier_zero_blank_slate",
@@ -376,27 +381,24 @@
       ]
     },
     {
-      "id": "bloodmagic.heart_block_with_fragment",
+      "id": "bloodmagic.still_beating_heart",
       "outputs": [
-        "better_rpg_progression:heart_block_with_fragment"
+        "better_rpg_progression:still_beating_heart"
       ],
       "requiresAnyOf": [
         [
           "better_rpg_progression:heart_fragment"
         ],
         [
-          "minecraft:bone_block"
-        ],
-        [
-          "minecraft:iron_ingot"
+          "minecraft:rotten_flesh"
         ]
       ],
       "status": "source-backed",
       "malum08Legacy": false,
       "evidence": [
-        "kubejs/server_scripts/compat/retained/refactor__balance__82_blood_magic_lifeforce_rework.js"
+        "../mod_source/better-rpg-progression/src/main/resources/data/better_rpg_progression/recipes/still_beating_heart.json"
       ],
-      "boundary": "Recipe stores one fragment in the Heart Block's BlockEntityTag; block placement/ticking remains runtime-dependent."
+      "boundary": "The four cardinal slots need one fragment each, with rotten flesh in the center."
     },
     {
       "id": "malum.spirit_altar_craft",
@@ -722,7 +724,7 @@
     "malum:cursed_grit"
   ],
   "knownConditionalRoots": [
-    "player:positive_xp_level",
+    "player:xp_level_at_least_four",
     "player:confirmed_final_death"
   ],
   "excludedLegacyRouteIds": [

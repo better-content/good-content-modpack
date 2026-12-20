@@ -124,23 +124,30 @@ class Projections(unittest.TestCase):
         js = r'''
 const vm = require('node:vm'), fs = require('node:fs')
 const scripts = JSON.parse(fs.readFileSync(0, 'utf8'))
-function run(loaded, missing) {
+function run(loaded, missing, roll = 0) {
   const calls = []
   const ctx = { Platform: {isLoaded: () => loaded},
     Item: {exists: id => id !== missing, of: (id, tag) => ({id, tag, withCount(n) {this.n = n; return this}})},
     LootJS: {modifiers: fn => fn({ addLootTableModifier(...tables) {
-      return {addLoot(item) {this.item = item; return this},
-        randomChance(chance) { for (const table of tables) calls.push([table,this.item.id,chance,this.item.tag,this.item.n]) },
+      // LootJS executes in order: a failed condition cannot undo an earlier addition.
+      let chance = 1, passed = true
+      return {randomChance(p) {chance = p; passed = passed && roll < p; return this},
+        addLoot(item) {
+          if (passed) for (const table of tables) calls.push([table,item.id,chance,item.tag,item.n])
+          return this
+        },
         removeLoot(item) { for (const table of tables) calls.push([table,item]); return this }}
     }})} }
   for (const code of scripts) vm.runInNewContext(code, ctx)
   return calls
 }
-console.log(JSON.stringify([run(true), run(false), run(true, 'better_rehooked_grappling:grapnel_bundle')]))
+console.log(JSON.stringify([run(true), run(false), run(true, 'better_rehooked_grappling:grapnel_bundle'),
+                            run(true, undefined, 0.99)]))
 '''
         programs = [self.outputs[BEETLES], self.outputs[HOOKS], self.outputs[PNCR][self.outputs[PNCR].index('LootJS.modifiers'):]]
-        active, absent, missing = json.loads(subprocess.check_output(
+        active, absent, missing, failed = json.loads(subprocess.check_output(
             ['node', '-e', js], input=json.dumps(programs), text=True))
+        self.assertEqual(0, len([a for a in failed if len(a) > 2]), 'Failed rolls must not add hooks or beetles')
         self.assertEqual([[MINE, 'better_rail_beetle:better_rail_beetle', .08, '{RailBeetleStarterPackage:1b}', None],
                           ['minecraft:chests/village/village_toolsmith', 'better_rail_beetle:better_rail_beetle', .04,
                            '{RailBeetleStarterPackage:1b}', None]], active[:2])

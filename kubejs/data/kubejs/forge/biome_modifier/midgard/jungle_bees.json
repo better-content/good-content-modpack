@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "midgard:monsoon_forest"
+  ],
+  "features": "complicated_bees:jungle_bee_nest",
+  "step": "vegetal_decoration"
+}

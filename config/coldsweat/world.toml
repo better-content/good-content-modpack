@@ -63,7 +63,7 @@
 	    # Cold: normally habitable; 15.5 C midnight low crosses 10 C only near peak winter.
 	    ["minecraft:taiga,minecraft:old_growth_pine_taiga,minecraft:old_growth_spruce_taiga,minecraft:windswept_forest,minecraft:windswept_hills", 0.62, 0.71, "mc"],
 	    ["minecraft:windswept_gravelly_hills,minecraft:snowy_beach,minecraft:stony_shore,minecraft:cold_ocean,minecraft:deep_cold_ocean", 0.62, 0.71, "mc"],
-	    ["midgard:autumnal_maple_forest,midgard:boreal_forest,midgard:pine_forest,midgard:sparse_pine_forest", 0.62, 0.71, "mc"],
+	    ["midgard:autumnal_maple_forest,midgard:boreal_forest,midgard:pine_forest,midgard:sparse_pine_forest", 19.0, 21.5, "c"],
 
 	    # Temperate
 	    ["minecraft:plains,minecraft:sunflower_plains,minecraft:forest,minecraft:birch_forest,minecraft:old_growth_birch_forest", 0.94, 1.12, "mc"],
@@ -78,8 +78,8 @@
 	    # Hot: normally habitable; 34.1 C noon high crosses the heat limit near peak summer.
 	    ["minecraft:desert,minecraft:savanna,minecraft:savanna_plateau,minecraft:windswept_savanna,minecraft:jungle,minecraft:bamboo_jungle", 1.264, 1.364, "mc"],
 	    ["minecraft:sparse_jungle,minecraft:mangrove_swamp", 1.264, 1.364, "mc"],
-	    ["midgard:monsoon_forest,midgard:subtropical_pine_forest,midgard:steppe,midgard:westlands", 1.264, 1.364, "mc"],
-	    ["midgard:eroded_steppe", 1.264, 1.364, "mc"],
+	    ["midgard:monsoon_forest,midgard:subtropical_pine_forest,midgard:steppe,midgard:westlands", 30.0, 32.5, "c"],
+	    ["midgard:eroded_steppe", 30.0, 32.5, "c"],
 
 	    # Scorching
 	    ["minecraft:badlands,minecraft:eroded_badlands,minecraft:wooded_badlands", 1.70, 1.78, "mc"],

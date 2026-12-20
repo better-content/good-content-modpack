@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="bc_lineage_fixture"
+version="1.0"
+displayName="Disposable Lineage Checks"

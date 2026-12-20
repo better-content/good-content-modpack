@@ -25,7 +25,6 @@
     "mods/born-in-chaos.pw.toml": "4d616e1ccef4c55e14b04ca63228d826f4fdda5e",
     "mods/brewin-and-chewin.pw.toml": "b11a91386ef9da2569b69fd4c229b1c31dcc2eb9",
     "mods/building-gadgets.pw.toml": "d06a806e8ca84a9e96a69c32da4b43226a51e0c9",
-    "mods/cataclysm.pw.toml": "4f1165cb39521292e826b471b4808bb89f0f4f3f",
     "mods/citadel.pw.toml": "fb0b1fa96ce28e4be77b38ad95d83c3da7ec8316",
     "mods/cloth-config.pw.toml": "c65d07748acc57ceb45d53b3964368b84f34d54f",
     "mods/cold-sweat.pw.toml": "e5e12a8b01f6b26be3e0bd5e0f819b92bd7d4a2f",
@@ -125,7 +124,6 @@
     "mods/kubejs-create.pw.toml": "cbeb6643d1cea979a7e01c87cfb08b9210a1c393",
     "mods/kubejs.pw.toml": "93fcf0eacc5dc08a4f719eaaed1dc93f0dc80f66",
     "mods/large-ore-deposits.pw.toml": "854e53de4c33c21735efe526f3579a84ec39503e",
-    "mods/lionfishapi.pw.toml": "79d0404f87fa066480b18c844c1e0b1c5f5475f9",
     "mods/lithostitched.pw.toml": "d1a755de84ee5d8910ff1e65e815473056e93ece",
     "mods/little-logistics.pw.toml": "0ad9a31ec3be326be5367128a53e175c9da8be13",
     "mods/lodestone.pw.toml": "e6346060ae70cbf103b231d8a1536bcd044c84a8",
@@ -2298,150 +2296,6 @@
     {
       "input": "born_in_chaos_v1:webbed_cobblestone",
       "reason": "magical/living/ore or manufactured material, not ordinary soil/rock"
-    },
-    {
-      "input": "cataclysm:azure_seastone",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_cindaria",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_clawdian",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_empty",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_harvest",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_hippocamtus",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_sea",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_smithing",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_thunder",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_underworld",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_urchinkin",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:azure_seastone_mural_wisdom",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:cursed_tombstone",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_cindaria_1",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_cindaria_2",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_cindaria_3",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_cindaria_4",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_clawdian_1",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_clawdian_2",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_clawdian_3",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_clawdian_4",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_hippocamtus_1",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_hippocamtus_2",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_hippocamtus_3",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_hippocamtus_4",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_scylla_1",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_scylla_2",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_scylla_3",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_scylla_4",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_scylla_5",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_scylla_6",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_scylla_7",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_scylla_8",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_scylla_9",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:curved_azure_seastone_urchinkin",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
-    },
-    {
-      "input": "cataclysm:void_stone",
-      "reason": "manufactured decoration, machine, shaped block, or non-terrain material"
     },
     {
       "input": "create:asurine",

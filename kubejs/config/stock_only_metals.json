@@ -1,10 +1,7 @@
 {
-  "ancient_metal": "Ancient Metal",
   "azure_neodymium": "Azure Neodymium",
-  "black_steel": "Black Steel",
   "compressed_iron": "Compressed Iron",
   "cursed": "Cursed Metal",
-  "cursium": "Cursium",
   "dark": "Goety Dark Metal",
   "dark_metal": "Born in Chaos Dark Metal",
   "deep_void_dark_steel": "Deep Void Dark Steel",
@@ -15,13 +12,11 @@
   "hallowed_gold": "Hallowed Gold",
   "hellforged": "Hellforged Metal",
   "iesnium": "Iesnium",
-  "ignitium": "Ignitium",
   "industrial_iron": "Industrial Iron",
   "ironwood": "Ironwood",
   "malignant_pewter": "Malignant Pewter",
   "pale_steel": "Pale Steel",
   "scarlet_neodymium": "Scarlet Neodymium",
   "soul_fused": "Soul-Fused Metal",
-  "soul_stained_steel": "Soul-Stained Steel",
-  "witherite": "Witherite"
+  "soul_stained_steel": "Soul-Stained Steel"
 }

@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "midgard:xeric_shrubland"
+  ],
+  "features": "complicated_bees:desert_bee_nest",
+  "step": "vegetal_decoration"
+}

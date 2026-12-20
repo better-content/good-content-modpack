@@ -19,24 +19,6 @@
       "maximum_per_encounter": 10
     },
     {
-      "entity": "cataclysm:koboleton",
-      "role": "line",
-      "minimum_depth": 0.35,
-      "weight": 2,
-      "cost": 4,
-      "maximum_per_packet": 1,
-      "maximum_per_encounter": 4
-    },
-    {
-      "entity": "cataclysm:draugr",
-      "role": "common",
-      "minimum_depth": 0.15,
-      "weight": 3,
-      "cost": 2,
-      "maximum_per_packet": 2,
-      "maximum_per_encounter": 6
-    },
-    {
       "entity": "born_in_chaos_v1:barrel_zombie",
       "role": "line",
       "minimum_depth": 0.32,
@@ -72,14 +54,6 @@
       "cost": 6,
       "maximum_per_packet": 1,
       "maximum_per_encounter": 2
-    },
-    {
-      "entity": "cataclysm:aptrgangr",
-      "role": "heavy",
-      "minimum_depth": 0.78,
-      "cost": 10,
-      "maximum_per_packet": 1,
-      "maximum_per_encounter": 1
     }
   ]
 }

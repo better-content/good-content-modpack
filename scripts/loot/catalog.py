@@ -118,8 +118,8 @@ def lootjs(owners, root, actions):
     for key, row in sorted(owners.items()):
         if 'beetle' in row:
             lines += [f"    event.addLootTableModifier('{key}')",
-                      f"        .addLoot(Item.of('{beetle['item']}', '{beetle['nbt']}'))",
-                      f"        .randomChance({chance(row['beetle'])})"]
+                      f"        .randomChance({chance(row['beetle'])})",
+                      f"        .addLoot(Item.of('{beetle['item']}', '{beetle['nbt']}'))"]
     yield BEETLES, '\n'.join(lines + ['})', ''])
 
     order = actions['hook_order']
@@ -147,7 +147,7 @@ def lootjs(owners, root, actions):
     for key, row in sorted(owners.items()):
         if 'general' in row and 'hooks' not in row:
             general[row['general']['hook_chance']].append(key)
-    groups = [f'{group}.addLoot(Item.of(item).withCount(1)).randomChance({chance(rate)})'
+    groups = [f'{group}.randomChance({chance(rate)}).addLoot(Item.of(item).withCount(1))'
               for rate, keys in general.items() for group in modifier_groups(keys, '        ')]
     template = (root / SOURCE / 'hooks.js.in').read_text()
     template = template.replace('@general@', '\n'.join(groups))

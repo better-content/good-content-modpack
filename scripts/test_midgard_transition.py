@@ -61,6 +61,31 @@ class MidgardTransition(unittest.TestCase):
         self.assertEqual(len(selected),17)
         self.assertTrue(selected <= all_ids)
 
+    def test_native_climate_and_stair_models(self):
+        jar = self.jar('better-midgard')
+        def resource(path):
+            return json.loads(jar.read(path + '.json'))
+
+        for family, variants, temperature in (
+            ('pine', ('', 'sparse_'), 0.25),
+            ('aspen', ('', 'sparse_', 'autumnal_', 'sparse_autumnal_'), 0.6),
+        ):
+            for prefix in variants:
+                name = prefix + family + '_forest'
+                biome = resource('data/midgard/worldgen/biome/' + name)
+                self.assertTrue(biome['has_precipitation'], name)
+                self.assertEqual(biome['temperature'], temperature, name)
+
+        for family in ('maple', 'pine', 'aspen'):
+            variants = resource(f'assets/midgard/blockstates/{family}_stairs')['variants']
+            self.assertEqual(len(variants), 40)
+            for key, entry in variants.items():
+                shape = dict(part.split('=') for part in key.split(','))['shape']
+                suffix = '' if shape == 'straight' else '_' + shape.split('_')[0]
+                model = f'block/{family}/{family}_stairs{suffix}'
+                self.assertEqual(entry['model'], 'midgard:' + model, key)
+                self.assertIn(f'assets/midgard/models/{model}.json', jar.namelist())
+
     def test_species_profiles_and_art(self):
         jar = self.jar('better-midgard')
         species = {Path(p).stem for p in jar.namelist() if p.startswith('trees/dtmidgard/species/') and p.endswith('.json')}

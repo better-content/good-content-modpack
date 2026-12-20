@@ -4,7 +4,7 @@
   "category": "bloodmagic:altar",
   "priority": "true",
   "extra_recipe_mappings": {
-    "bloodmagic:daggerofsacrifice": 13
+    "bloodmagic:daggerofsacrifice": 14
   },
   "pages": [
     {
@@ -14,6 +14,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "kubejs:bloodmagic/heart_bound_blood_altar"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "better_rpg_progression:still_beating_heart",
+      "text": "Final death at XP level 4 or above grants Heart Fragments. Level 10 grants four. Craft the heart shown above, then combine it with more fragments or hearts in any arrangement to increase output."
     },
     {
       "type": "patchouli:text",
@@ -27,7 +32,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "To supply $(blood)Life Essence$() continuously, place a $(item)Heart Block$() beside the Altar. Each installed Heart Fragment supplies 1 LP per tick. The $(item)Sacrificial Knife$() is another source. By pressing [$(k:use)] while aiming at air with the knife, you can \"extract\" $(blood)200 LP$() for the cost of one heart, placing it into a nearby Altar. The Altar starts with a maximum capacity of 10,000LP, and the blood level in the basin indicates the percentage filled. The $(l:bloodmagic:alchemy_array/sigil/divination)Divination Sigil$(/l) allows more detailed information about the Altar."
+      "text": "Insert a $(item)Still Beating Heart$() for 1 LP per tick per fragment. Remove it to craft. The heart is reusable. The $(item)Sacrificial Knife$() is another source. By pressing [$(k:use)] while aiming at air with the knife, you can \"extract\" $(blood)200 LP$() for the cost of one heart, placing it into a nearby Altar. The Altar starts with a maximum capacity of 10,000LP, and the blood level in the basin indicates the percentage filled. The $(l:bloodmagic:alchemy_array/sigil/divination)Divination Sigil$(/l) allows more detailed information about the Altar."
     },
     {
       "type": "patchouli:crafting",
