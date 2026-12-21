@@ -1,5 +1,7 @@
 ["River Flow Speeds"]
 vanillaRiverFlow = true
+# Avoid a synchronous river lookup during Seasonal Trees chunk-load edits.
+livingCurrent = false
 
 [Generation]
 normalRiverMode = "VANILLA"

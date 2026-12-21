@@ -431,6 +431,10 @@
       "primary_role": "content",
       "support_state": "not_applicable"
     },
+    "createrailwaysnavigator": {
+      "primary_role": "content",
+      "support_state": "not_applicable"
+    },
     "createsifter": {
       "primary_role": "content",
       "support_state": "full"
@@ -491,6 +495,10 @@
       "primary_role": "gameplay_system",
       "support_state": "not_applicable"
     },
+    "dragonlib": {
+      "primary_role": "infrastructure",
+      "support_state": "not_applicable"
+    },
     "dtaether": {
       "primary_role": "world",
       "support_state": "not_applicable"
@@ -532,6 +540,10 @@
       "support_state": "not_applicable"
     },
     "dynamictreesplus": {
+      "primary_role": "world",
+      "support_state": "not_applicable"
+    },
+    "dynamicwaters": {
       "primary_role": "world",
       "support_state": "not_applicable"
     },
@@ -584,6 +596,10 @@
       "support_state": "not_applicable"
     },
     "explosionoverhaul": {
+      "primary_role": "content",
+      "support_state": "not_applicable"
+    },
+    "exposure": {
       "primary_role": "content",
       "support_state": "not_applicable"
     },
@@ -1021,6 +1037,10 @@
     },
     "mantle": {
       "primary_role": "infrastructure",
+      "support_state": "not_applicable"
+    },
+    "map_atlases": {
+      "primary_role": "content",
       "support_state": "not_applicable"
     },
     "markdown_manual": {
@@ -1474,6 +1494,10 @@
     "tomeofblood": {
       "primary_role": "edge_provider",
       "support_state": "full"
+    },
+    "toms_trading_network": {
+      "primary_role": "content",
+      "support_state": "not_applicable"
     },
     "tponder": {
       "primary_role": "presentation",

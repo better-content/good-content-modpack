@@ -2370,7 +2370,7 @@ hash = "cabd47cb17c0259108df37d86adbd71309a2d2cf52c842fbd28becdc964120ae"
 
 [[files]]
 file = "config/dynamicwaters-common.toml"
-hash = "03b7540adcf75f5e5f45e8ad83d64d109e0d5ef8eb19c65ad1e925606470fca1"
+hash = "8366a329d1be4e20eeba0d4dddb2de28d74a1494f0e9adef527bf404aa2e3523"
 
 [[files]]
 file = "config/embeddium-options.json"
@@ -8230,7 +8230,7 @@ hash = "85d47bbca36c09befe935d2fb7cf25b57f3752866e16993d02be27d20da19d0e"
 
 [[files]]
 file = "kubejs/config/crafting_policy.json"
-hash = "d7609fc59212ed654f23ad0f63b0e10848b9bdc92c35ae0c68dac80b5a4a301c"
+hash = "97e429954fa1be65116424c2a166943b427df41fce71f974ba7ff1277cbf162c"
 
 [[files]]
 file = "kubejs/config/cross_mod_boundaries.json"
