@@ -8250,7 +8250,7 @@ hash = "6181168e9102850d02ed064efe4e699e55489c4ca81365d210de60910fbc7e44"
 
 [[files]]
 file = "kubejs/config/hover_annotations.json"
-hash = "895667fb311db40b46315673edcd2cfca754798fdd36c5e928d9bee75a25ea80"
+hash = "007b216ca958196a88e381acbbdc82a2836a85cdfddbba705ed47af440906e53"
 
 [[files]]
 file = "kubejs/config/input_rewrites.json"
@@ -9111,6 +9111,10 @@ hash = "5a8f45330d564c66a96d6ac97ab52b544e18efc6661ded81bbf9fe28c0282535"
 [[files]]
 file = "kubejs/data/better_content/recipes/chemistry/household/tallow_soap_batch.json"
 hash = "a86d9a3910677fcb055613296c14aa0914f7a1c76b48e2a24f8a31f56d9fc443"
+
+[[files]]
+file = "kubejs/data/better_content/tags/fluids/finite_extraction.json"
+hash = "96afda2badc075fd26ba8b6243b59ca45cd39bfa061434b6421c13607efe7276"
 
 [[files]]
 file = "kubejs/data/better_cooking/tags/items/preparation_tools.json"
@@ -15740,7 +15744,7 @@ hash = "e8da5ad7b024d5edf4c789a6c0539f2066c1f2e8951cd9352a867e51be659796"
 
 [[files]]
 file = "mods/better-compat-fixes-0.1.9.jar"
-hash = "493446c09204b0a0f740589b61aece328ebb8dcff0f625ca9179359a9e504267"
+hash = "356555b06d657307a071b0c3bcd1a66690b4340eaa070c4d80e8ddb639f99bf0"
 
 [[files]]
 file = "mods/better-craftable-bouquets-0.1.0.jar"
@@ -15768,7 +15772,7 @@ hash = "739c399256b481443f40231a916afef058823838b47cd44a3da371609ac67b14"
 
 [[files]]
 file = "mods/better-drinking-water-1.1.0.jar"
-hash = "0a6b77ed5cf8f3b287c2d6a2e450b8b2134c58e74a79f5679d205ac7c71fb1c5"
+hash = "53d42e426f533625431b8d44ac48c5404adc75c73bbb7b348482a804e31677cc"
 
 [[files]]
 file = "mods/better-gameplay-notices-1.0.1.jar"
