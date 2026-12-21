@@ -17,3 +17,9 @@ riverFords = true
 [General]
 disableTectonicUndergroundRivers = false
 distantHorizonsRivers = true
+
+[Visuals]
+enableRiverFoam = false
+enableRiverMist = false
+riverBankSpray = false
+oldRiverParticles = false
