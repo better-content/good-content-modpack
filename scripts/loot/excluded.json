@@ -49,6 +49,13 @@
   "native helper not reached after Artifacts override": [
     "artifacts:items/drinking_hat"
   ],
+  "Exposure photograph helpers: add_table modifiers inactive under the pack's replacement Forge registry": [
+    "exposure:chests/abandoned_mineshaft",
+    "exposure:chests/shipwreck_map",
+    "exposure:chests/simple_dungeon",
+    "exposure:chests/stronghold_crossing",
+    "exposure:chests/village_plains_house"
+  ],
   "datagen-only witnesses in structure_loot_unused.py": [
     "bloodmagic:chests/simple_dungeon/test_gems",
     "rats:chest/plague_doctor_hut"
