@@ -1,12 +1,14 @@
 ["River Flow Speeds"]
 vanillaRiverFlow = true
-# Avoid a synchronous river lookup during Seasonal Trees chunk-load edits.
-livingCurrent = false
+livingCurrent = true
+waterfallCurrents = true
 
 [Generation]
-normalRiverMode = "VANILLA"
-enableWatersheds = false
+normalRiverMode = "DYNAMIC"
+enableWatersheds = true
+enableMountainLakes = true
+mountainRiverWaterfalls = "NORMAL"
 
 [General]
 disableTectonicUndergroundRivers = false
-distantHorizonsRivers = false
+distantHorizonsRivers = true

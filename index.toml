@@ -2370,7 +2370,7 @@ hash = "cabd47cb17c0259108df37d86adbd71309a2d2cf52c842fbd28becdc964120ae"
 
 [[files]]
 file = "config/dynamicwaters-common.toml"
-hash = "8366a329d1be4e20eeba0d4dddb2de28d74a1494f0e9adef527bf404aa2e3523"
+hash = "7f349d6be2028d9035a9dc0bd1906888fb3be2c3e4fc633e80780cc9754c8dc9"
 
 [[files]]
 file = "config/embeddium-options.json"
@@ -15740,7 +15740,7 @@ hash = "e8da5ad7b024d5edf4c789a6c0539f2066c1f2e8951cd9352a867e51be659796"
 
 [[files]]
 file = "mods/better-compat-fixes-0.1.9.jar"
-hash = "b538846416d0cf99d50704346513e50774a9f4fe060192c87a960e6ae2dc6181"
+hash = "493446c09204b0a0f740589b61aece328ebb8dcff0f625ca9179359a9e504267"
 
 [[files]]
 file = "mods/better-craftable-bouquets-0.1.0.jar"
