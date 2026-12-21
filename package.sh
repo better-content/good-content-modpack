@@ -70,6 +70,10 @@ manifest_files = []
 for folder in ('mods','resourcepacks','shaderpacks','tacz'):
     manifest_files.extend((folder, manifest) for manifest in sorted((root / folder).glob('*.pw.toml')))
 classified_paths = {manifest for _, manifest in manifest_files}
+# These pins feed the cave-encounters native fixture only. Never ship them or
+# exempt other, unreviewed manifests from the unclassified-input check.
+classified_paths.update(root / 'test-support' / 'cave-encounters' / name
+                        for name in ('cataclysm.pw.toml', 'lionfishapi.pw.toml'))
 ignored_roots = tuple(root / folder for folder in ('build', 'dist', 'generated', '.gradle', '.git'))
 unclassified = sorted(
     path for path in root.rglob('*.pw.toml')
