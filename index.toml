@@ -2369,6 +2369,10 @@ file = "config/dynamictreesplus-common.toml"
 hash = "cabd47cb17c0259108df37d86adbd71309a2d2cf52c842fbd28becdc964120ae"
 
 [[files]]
+file = "config/dynamicwaters-common.toml"
+hash = "87d851e931eea809aa68be743b8e4f4f49355abee03fac293d150c47a8ab1ff1"
+
+[[files]]
 file = "config/embeddium-options.json"
 hash = "18b453ebd91dfaa8e6e50b68453f8445e5477c81f926c5a5c539fd35d10f46cc"
 
@@ -8226,7 +8230,7 @@ hash = "85d47bbca36c09befe935d2fb7cf25b57f3752866e16993d02be27d20da19d0e"
 
 [[files]]
 file = "kubejs/config/crafting_policy.json"
-hash = "d433d171ff873fed0f19afc6684193533e855656711a429b3e454cd85499915b"
+hash = "97e429954fa1be65116424c2a166943b427df41fce71f974ba7ff1277cbf162c"
 
 [[files]]
 file = "kubejs/config/cross_mod_boundaries.json"
@@ -8246,7 +8250,7 @@ hash = "6181168e9102850d02ed064efe4e699e55489c4ca81365d210de60910fbc7e44"
 
 [[files]]
 file = "kubejs/config/hover_annotations.json"
-hash = "895667fb311db40b46315673edcd2cfca754798fdd36c5e928d9bee75a25ea80"
+hash = "007b216ca958196a88e381acbbdc82a2836a85cdfddbba705ed47af440906e53"
 
 [[files]]
 file = "kubejs/config/input_rewrites.json"
@@ -9107,6 +9111,10 @@ hash = "5a8f45330d564c66a96d6ac97ab52b544e18efc6661ded81bbf9fe28c0282535"
 [[files]]
 file = "kubejs/data/better_content/recipes/chemistry/household/tallow_soap_batch.json"
 hash = "a86d9a3910677fcb055613296c14aa0914f7a1c76b48e2a24f8a31f56d9fc443"
+
+[[files]]
+file = "kubejs/data/better_content/tags/fluids/finite_extraction.json"
+hash = "96afda2badc075fd26ba8b6243b59ca45cd39bfa061434b6421c13607efe7276"
 
 [[files]]
 file = "kubejs/data/better_cooking/tags/items/preparation_tools.json"
@@ -15736,7 +15744,7 @@ hash = "088a7ea4f09c4f904f0e1139d8c7be315f7ff1fe55b75ad74803eb9b8199ab86"
 
 [[files]]
 file = "mods/better-compat-fixes-0.1.9.jar"
-hash = "0ac44b13c4b2169d013ef172b241d6decf9347f3ce05bde00b786fc488ac1643"
+hash = "d59b9f872ab4c5ed4992e43e6e71f9dff669e437e951abc93630bf9c4c5f8107"
 
 [[files]]
 file = "mods/better-craftable-bouquets-0.1.0.jar"
@@ -15764,7 +15772,7 @@ hash = "f17363bd004295df363003bb37bd91acd1d4f4fb1395bdbfb348d3c187e87c2a"
 
 [[files]]
 file = "mods/better-drinking-water-1.1.0.jar"
-hash = "db14133db0e859cbc22b11e719e563e326ede54856d6131178ea36d2a58cf383"
+hash = "bb4d5cbd70c986716934db368d7b99a94fbc40b47d6af22dac950e83d4bef6d8"
 
 [[files]]
 file = "mods/better-gameplay-notices-1.0.1.jar"
@@ -16115,6 +16123,11 @@ metafile = true
 [[files]]
 file = "mods/dynamic-trees-the-twilight-forest.pw.toml"
 hash = "fbd9628f2ed4f16ed992894279c280c10c5fc9bb5b80b72a62be8edf1d5f9eea"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-waters.pw.toml"
+hash = "2a0a706911a0941e0324f95c82bade7c64f62bdfb7029f17a72649da7a2421ec"
 metafile = true
 
 [[files]]

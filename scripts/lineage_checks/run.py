@@ -5,7 +5,7 @@ import subprocess
 import traceback
 from pathlib import Path
 
-import aquifer, load, peers, persistence, seasons, succession
+import aquifer, load, peers, persistence, seasons, succession, water
 from session import PACK, Run, require, sha
 
 
@@ -33,7 +33,7 @@ def build_probe(run):
 if __name__=='__main__':
     phases={'persistence':persistence.main,'peers':peers.main,'succession':succession.main,
             'split':lambda run:peers.main(run,True),'aquifer':aquifer.main,'aquifer-continuity':aquifer.continuity,
-            'seasons':seasons.main,'load':load.main}
+            'seasons':seasons.main,'load':load.main,'water':water.main}
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('phase',choices=phases)
     parser.add_argument('build',type=int)

@@ -1,6 +1,6 @@
 {
   "source": {
-    "mod_pins": "f32115219a805e7c32084a99f2fbb39a8c7c0e343209bbced78494d0057acb7c",
+    "mod_pins": "6204fe56104c3b2ccdbf84c9b0086485e0ea613f06b39d12e1b6ee805dae7bc6",
     "other_loot_scripts": {
       "kubejs/server_scripts/compat/retained/check__10_overworld_block_drops.js": "34ea47bd461f5f5239187f4a4ac23694245130979738ac1dd49db6209ac7398a",
       "kubejs/server_scripts/compat/retained/check__12_unearthed_regolith_identity.js": "7b6f993ab92b919019dcd09b191add597ba5290f21155325e84673e48027eb6f",

@@ -1,0 +1,25 @@
+["River Flow Speeds"]
+vanillaRiverFlow = true
+livingCurrent = true
+waterfallCurrents = true
+
+[Generation]
+normalRiverMode = "DYNAMIC"
+enableWatersheds = true
+enableMountainLakes = true
+mountainRiverWaterfalls = "NORMAL"
+normalRiverTunnels = true
+mountainRiverTunnels = true
+mountainRiverReach = "ONE_TILE"
+riverArches = true
+riverFords = true
+
+[General]
+disableTectonicUndergroundRivers = false
+distantHorizonsRivers = true
+
+[Visuals]
+enableRiverFoam = false
+enableRiverMist = false
+riverBankSpray = false
+oldRiverParticles = false
