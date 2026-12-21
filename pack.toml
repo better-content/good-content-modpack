@@ -1,11 +1,11 @@
 name = "Better Content Modpack"
-version = "Build 160"
+version = "Build 161"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "8622eaf43442467f048b7c1c6751e8af4ade957baee95559b82bb99191b7eb23"
+hash = "a0e71155c2e3b9bef4b35445ce845ae330fc61e2016616eb54256f6e83ea0c29"
 
 [versions]
 forge = "47.4.29"

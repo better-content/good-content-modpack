@@ -2370,7 +2370,7 @@ hash = "cabd47cb17c0259108df37d86adbd71309a2d2cf52c842fbd28becdc964120ae"
 
 [[files]]
 file = "config/dynamicwaters-common.toml"
-hash = "7f349d6be2028d9035a9dc0bd1906888fb3be2c3e4fc633e80780cc9754c8dc9"
+hash = "4589da3cf01e73d1610544209d79e565f5625536d90862fc756be3c94f44bfc8"
 
 [[files]]
 file = "config/embeddium-options.json"

@@ -8,6 +8,11 @@ normalRiverMode = "DYNAMIC"
 enableWatersheds = true
 enableMountainLakes = true
 mountainRiverWaterfalls = "NORMAL"
+normalRiverTunnels = true
+mountainRiverTunnels = true
+mountainRiverReach = "ONE_TILE"
+riverArches = true
+riverFords = true
 
 [General]
 disableTectonicUndergroundRivers = false
