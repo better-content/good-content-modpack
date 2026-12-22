@@ -9,8 +9,8 @@
   "leafOutDuration": 0.3333333333333333,
   "shedStart": 7.05,
   "shedEnd": 8.95,
-  "bloomStart": 0.52,
-  "bloomEnd": 1.35,
+  "bloomStart": 0.1,
+  "bloomEnd": 0.9,
   "autumnColor": "#E8B438",
   "bloomVisual": "midgard_aspen"
 }

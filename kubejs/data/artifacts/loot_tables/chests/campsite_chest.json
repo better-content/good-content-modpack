@@ -333,11 +333,6 @@
           "type": "minecraft:item",
           "name": "minecraft:name_tag",
           "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "better_mining_lamp:better_mining_lamp",
-          "weight": 1
         }
       ]
     },

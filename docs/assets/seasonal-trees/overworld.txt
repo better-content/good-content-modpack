@@ -1,0 +1,20 @@
+Generator: OpenAI native image_gen (image_gen__imagegen)
+Mode: text-to-image, transparent_background=false, no reference images
+Native source: /home/dev/.codex-local/generated_images/01a29a8f-b412-7b42-8e62-5327f8f5139d/exec-4d36bf8e-d1a1-4652-a2b4-38d1254e2fbc.png
+Output: overworld.png, 1254 × 1254 RGB PNG, byte-for-byte copy of the native source
+Selection: First of two native renders, selected for more consistent spacing across the four rows.
+Verification: Sixteen motifs in the requested order. The generated cyan varies from #00FFFF, and some margins are under 10%.
+
+Exact generation prompt
+
+Create one original square botanical pixel-art sprite atlas for a voxel game's overworld. Arrange exactly sixteen isolated sprites in a strict 4 by 4 invisible grid of equal square cells, with the cell centers at 12.5%, 37.5%, 62.5%, and 87.5% of the canvas along both axes. Keep at least 10% of each cell clear on every edge. Use a single opaque, perfectly flat, pure cyan #00FFFF (RGB 0, 255, 255) background across the whole canvas, behind and between the sprites. Keep the cyan uniform all the way to the sprite edges.
+
+Use crisp, chunky, hard-edged voxel-game pixel art with a limited palette. Design each motif as if drawn on a 16 by 16 logical pixel grid, with bold, readable silhouettes, rendered at a larger scale with nearest-neighbor edges. No antialiasing, gradients, background texture, shadows, grid lines, borders, labels, letters, isometric cubes, whole trees, or ground tiles.
+
+Place these motifs left to right in each row:
+Row 1: slender dark green pine twig with little upright gold pollen cones | tropical green jungle leaf spray with understated tiny pale cream flowers | mulberry twig with dangling short fuzzy green catkins | windblown upland twig with tiny white clusters.
+Row 2: swamp twig with thin lime catkins | compact dark green leafy broadleaf cluster for summer | medium green windblown foliage cluster | gray-green swamp leaf cluster.
+Row 3: soft golden yellow autumn mulberry leaf cluster | copper autumn windblown leaf spray | ochre autumn swamp leaf spray | sparse interlocking thin brown winter twigs crossing diagonally within the cell, with subtle tan buds and no leaves.
+Row 4: rich dark green pine needle cluster | tropical forest leaf cluster | dark green spiky yucca foliage with one upright pale ivory flower spike | tiny pale ivory cocoa flowers attached directly to and hugging a dark brown woody stem.
+
+Exactly four rows and four columns, one complete motif per cell. The image is the atlas alone.

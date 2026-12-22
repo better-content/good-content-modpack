@@ -23,6 +23,26 @@ ServerEvents.tags('block', function (event) {
             var id = String(entry.getKey().location())
             pickaxe.remove(id)
             shovel.add(id)
+            hosts.add(id)
+        }
+    })
+
+    // Tinkers' copper heads mine at iron tier. Add a floor, never remove
+    // stricter requirements. Copper Bloom, Coal Measures and Black Shale
+    // aren't metal targets even when processing yields metal byproducts.
+    var ironTier = event.get('minecraft:needs_iron_tool')
+    var metals = 'iron|gold|zinc|tin|aluminum|nickel|lead|silver|cobalt|osmium|tungsten|titanium|uranium|thorium|iesnium|bismuth|dark_steel|voidrium|oratchalcum'
+    var tagged = new Set()
+    metals.split('|').forEach(function (metal) {
+        event.get('forge:ores/' + metal).getObjectIds().forEach(function (id) { tagged.add(String(id)) })
+    })
+    // Not every dimension or generated variant supplies Forge ore tags.
+    var ordinary = new RegExp('(?:[:_])(' + metals + ')_ore$')
+    var deposit = /^(better_ore_geology:(core_|deepslate_)?|excavated_variants:.*_)(ironstone|brassroot|tin_quartz|highland_skarn|ghostpitch|embercrown)$/
+    pickaxe.getObjectIds().forEach(function (key) {
+        var id = String(key)
+        if (!hosts.has(id) && (tagged.has(id) || ordinary.test(id) || deposit.test(id))) {
+            ironTier.add(id)
         }
     })
 })

@@ -1,0 +1,77 @@
+[
+  {
+    "_comment": "After default stands, give unassigned Overworld biomes one native-weight apple oak choice. Keep normal tree density, chance and fallback.",
+    "select": {
+      "name": ".*",
+      "tags": [
+        "!#fruitsdelight:plants/pear_biomes",
+        "!#fruitsdelight:plants/hawberry_biomes",
+        "!#fruitsdelight:plants/persimmon_biomes",
+        "!#fruitsdelight:plants/lychee_biomes",
+        "!#fruitsdelight:plants/peach_biomes",
+        "!#fruitsdelight:plants/orange_biomes",
+        "!#fruitsdelight:plants/mangosteen_biomes",
+        "!#fruitsdelight:plants/mango_biomes",
+        "!#fruitsdelight:plants/durian_biomes",
+        "!#fruitsdelight:plants/bayberry_biomes",
+        "!#fruitsdelight:plants/kiwi_biomes",
+        "!#fruitsdelight:plants/fig_biomes",
+        "!#fruitsdelight:plants/apple_biomes"
+      ]
+    },
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 40, "apple_oak": 1}}}
+  },
+  {
+    "_comment": "Only where the pack's final Midgard stand replaced the native fruit selectors, restore their original tags, order and weights.",
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/pear_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 40, "dtfruitsdelight:pear": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/hawberry_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 90, "dtfruitsdelight:hawberry": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/persimmon_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 40, "dtfruitsdelight:persimmon": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/lychee_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 80, "dtfruitsdelight:lychee": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/peach_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 40, "dtfruitsdelight:peach": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/orange_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 70, "dtfruitsdelight:orange": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/mangosteen_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 100, "dtfruitsdelight:mangosteen": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/mango_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 180, "dtfruitsdelight:mango": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/durian_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 240, "dtfruitsdelight:durian": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/bayberry_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 70, "dtfruitsdelight:bayberry": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/kiwi_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 90, "dtfruitsdelight:kiwi": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/fig_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 60, "dtfruitsdelight:fig": 1}}}
+  },
+  {
+    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/apple_biomes"]},
+    "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 40, "apple_oak": 1}}}
+  }
+]

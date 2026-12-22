@@ -15,6 +15,7 @@ riverArches = true
 riverFords = true
 
 [General]
+showWelcomeMessage = false
 disableTectonicUndergroundRivers = false
 distantHorizonsRivers = true
 

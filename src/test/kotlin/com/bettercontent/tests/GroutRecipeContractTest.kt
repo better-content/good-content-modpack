@@ -43,9 +43,9 @@ class GroutRecipeContractTest {
                 }
             });
             const palette = JSON.parse(fs.readFileSync('kubejs/data/kubejs/tags/items/grout_linings.json', 'utf8')).values;
-            if (palette.length !== 103 || new Set(palette).size !== 103 ||
+            if (palette.length !== 101 || new Set(palette).size !== 101 ||
                 palette.some(id => typeof id !== 'string' || !/^(minecraft|unearthed|subwild|midgard):[a-z_]+$/.test(id)))
-                throw Error('expected 103 unique exact item IDs in the approved palette');
+                throw Error('expected 101 unique exact item IDs in the approved palette');
             const eligible = new Set(palette);
             for (const id of ['minecraft:granite', 'minecraft:magma_block', 'minecraft:mossy_cobblestone', 'unearthed:rhyolite', 'subwild:mossy_stone',
                 'midgard:white_sandstone', 'midgard:cut_white_sandstone', 'midgard:smooth_white_sandstone',
@@ -53,7 +53,7 @@ class GroutRecipeContractTest {
                 'unearthed:cobbled_phyllite', 'unearthed:quartzite', 'unearthed:schist']) {
                 if (!eligible.has(id)) throw Error('missing grout ingredient ' + id);
             }
-            for (const id of ['minecraft:moss_block', 'natures_spirit:red_moss_block', 'minecraft:fire_coral_block', 'minecraft:blue_ice', 'minecraft:snow_block', 'minecraft:clay',
+            for (const id of ['minecraft:stone', 'minecraft:cobblestone', 'minecraft:moss_block', 'natures_spirit:red_moss_block', 'minecraft:fire_coral_block', 'minecraft:blue_ice', 'minecraft:snow_block', 'minecraft:clay',
                 'minecraft:gravel', 'minecraft:sand', 'subwild:mossy_gravel', 'natures_spirit:sandy_soil', 'unearthed:slate_regolith']) {
                 if (eligible.has(id)) throw Error('excluded block added to grout palette: ' + id);
             }
@@ -98,9 +98,13 @@ class GroutRecipeContractTest {
                 byItem.set('kubejs:'+id,index);
             }
             if (registered.get('calcite_shard')?.sprite !== 'kubejs:item/crushed_lining_base') throw Error('missing calcite shard');
+            for (const rock of ['stone','cobblestone']) {
+                if (registered.has('crushed_lining_minecraft_'+rock) || recipes.has('kubejs:grout_milling/minecraft/'+rock))
+                    throw Error('Still registered or milled: crushed '+rock);
+            }
             for (const retired of ['minecraft:moss_block','natures_spirit:red_moss_block']) {
                 if (!registered.has('crushed_lining_'+retired.replace(':','_')) ||
-                    recipes.has('kubejs:grout_milling/'+retired.replace(':','/'))) throw Error('retired moss contract: '+retired);
+                    recipes.has('kubejs:grout_milling/'+retired.replace(':','/'))) throw Error('retired aggregate contract: '+retired);
             }
             const triples = new Set();
             const n = palette.length;

@@ -18,7 +18,7 @@ hash = "da41baa38cd86e7388841af4095cb06b9f6f3a1c883cedfe6f0632ea129f4f06"
 
 [[files]]
 file = "config/Deep Void Config.toml"
-hash = "60167f24c9036d0ed2ca1b576ecc9a513a188c9a57bdb305ed71d5506404ad71"
+hash = "a3b6cf700bad01c878dbce98b1a1d4cf49a306b612b82a8c79a20e04b152702e"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -31,14 +31,6 @@ hash = "7d12c0046fcaea165680eb9842fc06de03e832d93c2aa218286616bb29738501"
 [[files]]
 file = "config/Hexerei-common.toml"
 hash = "8321b0035c8685cb15adfdd1274124b7a636a7adafed29d1b041a274e5355600"
-
-[[files]]
-file = "config/TFTH-Data.toml"
-hash = "4433b685b8d10a10456160e910460b24b13ab78a410016f5db75c1be218f4582"
-
-[[files]]
-file = "config/TFTH.toml"
-hash = "edb51be8a4f0de39abc0bbdf061c68266663a1c392f4484f513ba69c6dfae4e1"
 
 [[files]]
 file = "config/Weather2/Debug.toml"
@@ -2370,7 +2362,7 @@ hash = "cabd47cb17c0259108df37d86adbd71309a2d2cf52c842fbd28becdc964120ae"
 
 [[files]]
 file = "config/dynamicwaters-common.toml"
-hash = "87d851e931eea809aa68be743b8e4f4f49355abee03fac293d150c47a8ab1ff1"
+hash = "b019f6301c4845c212285a9c2c92058d377ef8e0a782220b339f309502df3529"
 
 [[files]]
 file = "config/embeddium-options.json"
@@ -2542,7 +2534,7 @@ hash = "f1d7bd782ae6603b429b3e5b7ce958deea5d2876fc03fc5e9d71feb7d7e152cb"
 
 [[files]]
 file = "config/globalgamerules-common.toml"
-hash = "3517b1003ec495a17a17044ea20d1987ef79432143fdc4e123185f2380304a5e"
+hash = "2765c46ddeff492f4ae6067d28bbbdbab9d0ae955d518507651cf72726bc3f10"
 
 [[files]]
 file = "config/goety/goety-attributes.toml"
@@ -2650,7 +2642,7 @@ hash = "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
 
 [[files]]
 file = "config/incontrol/spawn.json"
-hash = "a3428b3fc23f5111be2594427542c55bae57d0f15638431d53e25177b26c3584"
+hash = "a7573abd0b93e3e9910601eb7e46b1900784829235edb6397e4e6c9439a4866f"
 
 [[files]]
 file = "config/incontrol/spawner.json"
@@ -2946,15 +2938,15 @@ hash = "a28644f6b56c8bfcdc82f00016b76fcd6b8912e8a780291bd26e70b213b31a08"
 
 [[files]]
 file = "config/rbp/block_definitions/generated_modded_sand.toml"
-hash = "b8abbb068b58ccdf7dabf606fc364c4d8b79351a630c674242222c049a5fee36"
+hash = "b3159abbe87ea372a33513d168694b7f3a4bbe185004bb21acf4f7b710766fb8"
 
 [[files]]
 file = "config/rbp/block_definitions/generated_modded_stone.toml"
-hash = "7f5c8eeb6f7ab8bf924a495d6b1aa2ff3802a20e2a16a836cb7b60363969c0d3"
+hash = "ee640837d7ebf90b216a77eeef75180be4c7524d2000cf2621f8b8df1db0d753"
 
 [[files]]
 file = "config/rbp/block_definitions/generated_modded_wood.toml"
-hash = "6d55949b050d9c61aeba821864dd10c8b049189c463045032286f1cde26a8021"
+hash = "5e0d149ae2b4730be16084e86524a424bf6f58b33085d1c795f19a3bd1289af0"
 
 [[files]]
 file = "config/rbp/block_definitions/generated_modded_wooden_fence.toml"
@@ -2962,7 +2954,7 @@ hash = "4ff4dd38afe018ef5924aa75ef0f7bcce647ef920e6e6293d49c1970c4e76ade"
 
 [[files]]
 file = "config/rbp/block_definitions/generated_pack_solid_blocks.toml"
-hash = "9b0e133acd35f66cce2a8c7fe523d791fe501ec15d24dafdf9bb8a278fbc6265"
+hash = "89d301be4c0c47e99e97a401a43d575a78451ce7f73df0740c63ea4569b2b1ad"
 
 [[files]]
 file = "config/rbp/block_definitions/glass.toml"
@@ -3258,7 +3250,7 @@ hash = "6a8ae3b04816750702cea582b5da604a6d0fb32d73c90cc55ff2451eebc25168"
 
 [[files]]
 file = "config/sodiumdynamiclights-client.toml"
-hash = "655cea78625fb8fe10c2ff8933dbedbb1297692e02dd2182a5ff6e686951e2c2"
+hash = "ed372c2a34b91deae87dfcc58ac560183c0ef39c17a89f12273a1252470ce3ed"
 
 [[files]]
 file = "config/solcarrot-client.toml"
@@ -4373,30 +4365,6 @@ file = "datapacks/worldgen_compat_fixes/data/the_deep_void/forge/biome_modifier/
 hash = "9c6cd5ba46daa1e1a1b0b5da1d8577300721a5471917981c86a82156eef6ea54"
 
 [[files]]
-file = "datapacks/worldgen_compat_fixes/data/the_flesh_that_hates/worldgen/structure/house1.json"
-hash = "f53b9ea765939de719c021fe16a4efc5f962bc16b4b4e986972324de194a12f4"
-
-[[files]]
-file = "datapacks/worldgen_compat_fixes/data/the_flesh_that_hates/worldgen/structure/mouth1.json"
-hash = "1f5d06d5d4106e745eda9be4d5b046f0498016e8c0fbdbc69716bea7a2f2a782"
-
-[[files]]
-file = "datapacks/worldgen_compat_fixes/data/the_flesh_that_hates/worldgen/structure/pus.json"
-hash = "a4b3b7f786d9c659be8e70966ea8e4df8d5958b9136249c4186725f2ee95fa85"
-
-[[files]]
-file = "datapacks/worldgen_compat_fixes/data/the_flesh_that_hates/worldgen/structure/spawnmouth.json"
-hash = "fce0f4a5c2774b9e71187390f7bce59826aa30588ceb7520c0b2b1a8c4861c8e"
-
-[[files]]
-file = "datapacks/worldgen_compat_fixes/data/the_flesh_that_hates/worldgen/structure/spine1.json"
-hash = "feaae6a53becba666078834f2fbf0b340e5221d49eba58196f3820a594cf019a"
-
-[[files]]
-file = "datapacks/worldgen_compat_fixes/data/the_flesh_that_hates/worldgen/structure/tree.json"
-hash = "5cdffe35aaa769ef8bb7e439fe4785300e1cae5ceb2d684caf7a0cda5a8d6e0e"
-
-[[files]]
 file = "datapacks/worldgen_compat_fixes/pack.mcmeta"
 hash = "510b26be752bf1c917063b9042af1e90bd20e8f107d719595ed1c25ddbcfdfef"
 
@@ -4423,6 +4391,10 @@ hash = "7f38e343fac1c852ffe4e905f1eee5fb6ec5fd742d902cd4844d60dd45e07d4b"
 [[files]]
 file = "defaultconfigs/ars_nouveau/glyph_touch.toml"
 hash = "7f38e343fac1c852ffe4e905f1eee5fb6ec5fd742d902cd4844d60dd45e07d4b"
+
+[[files]]
+file = "defaultconfigs/better_abyssal_horror-server.toml"
+hash = "20433ea2db4834de39d3dcbd66174313e4b21d71a1929d39aafb6700765a2cc3"
 
 [[files]]
 file = "defaultconfigs/better_magic_chunk_anchors-server.toml"
@@ -4638,7 +4610,7 @@ hash = "271882a3559fdad0b0c4c575106accc90a365d58d207ba9d63a5d9510031691a"
 
 [[files]]
 file = "kubejs/assets/ae2/ae2guide/ae2-mechanics/energy.md"
-hash = "54325cfa7be3f4a4545a409201e3e5840490bf66894e98ea3b388e85c32706d4"
+hash = "b325d0e61937317ccf28753b32b6c3da0f895c05fb0ffbe7080b60f387338734"
 
 [[files]]
 file = "kubejs/assets/ae2/ae2guide/example-setups/furnace-automation.md"
@@ -4650,7 +4622,7 @@ hash = "ea0e19b4510d081ac02b5396ad3835f772fee25d610ec19721e18ef11d367030"
 
 [[files]]
 file = "kubejs/assets/ae2/ae2guide/getting-started.md"
-hash = "565a13cc095813b92b8d044765f6ea5e58f93c447dd0e73d1828d685aec02780"
+hash = "98e1d5dcce9c53bb6ad210b8437279bdd0cfbd6faf2b0d4b1ebf67ffd22c0728"
 
 [[files]]
 file = "kubejs/assets/ae2/ae2guide/items-blocks-machines/inscriber.md"
@@ -5389,8 +5361,452 @@ file = "kubejs/assets/better_seasonal_trees/models/block/archwood/yellow_sparse.
 hash = "65443a6b343fdc5374d995dd12fe1a647e8c723481117f5e7563f9a184646c86"
 
 [[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/acacia_branch.json"
+hash = "d2adf874a6b0016e911cd4c13d9f0f9ad4428056393ae48e465eb230823eb2c6"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/acacia_full.json"
+hash = "fae0780a12fbb3585bcf8205e77c01a4c83fc79be2455f8f823e06fe850c5fe7"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/acacia_sparse.json"
+hash = "0e7205c80c356bf2a46a40a4058abb7ed7b157f862cc2c5adcf2d710ddb8741c"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/apple_branch.json"
+hash = "593a67532abde15068a758135648fb60d6f9a1d68c58fd11d9bcd63dbee7c40e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/apple_full.json"
+hash = "b8e966362ee25ac6fb800849f0d661efc53022864ac12b6a54b281be6c5dc10f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/apple_sparse.json"
+hash = "aacd9c39b0dcc5f85f37115e31f7623d2a20fcc61aaa59fcf4a567ebb806df4e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/aspen_branch.json"
+hash = "47a1abee2ed1e3dc36cc194b931d0aaa95e38b2e6ee2852dbd1dba5bbcd4960d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/azalea_branch.json"
+hash = "e36929852cd03d4031fdc34dbca1af7bfc020a6c721d651e962ccbd3a34a2412"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/azalea_full.json"
+hash = "6b4231e6992965b07f9bc0fa146239a7e1d027cefd1dbe71a0ac30d5e7985053"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/azalea_sparse.json"
+hash = "c7f387ba5631b0e684db53ca88459ac803e698fab3b67885945211d809a63d97"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/bayberry_branch.json"
+hash = "80b885623354cb9914e7cdff7cf73214708d44852ad27a1a52935547caaab3bb"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/bayberry_full.json"
+hash = "68ba76dfdd8b2b8523885411a178057425e5f6d0fbf121f711a049db0a979e80"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/bayberry_sparse.json"
+hash = "90e26417a3ea8fc1b48b550f9a8845dc87fe86a8a4057e2d4abbd67971db860f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/birch_branch.json"
+hash = "7d3c41c7eb6e5559e578cd413418162624d6ecf8ff76c640434ed7b4c1101678"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/birch_full.json"
+hash = "c46c73330cd44b956a16a099ad9e582381594c53a86606957f72961f877d162a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/birch_sparse.json"
+hash = "547dca63a9b321f9ee71d6b91586c4b08858775d2adf4dcdf96501f1c6614d50"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/blue_wisteria_branch.json"
+hash = "395b676daed01409bf8b43556ff0b70b408df737db44ee5f7814565c94ad499a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/blue_wisteria_full.json"
+hash = "1ab536c2b34cef412d517a1cbc3436ae455c28a3edba4a0df4f2711b95221e2d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/blue_wisteria_sparse.json"
+hash = "5252787245900b40eedeaa77b2e11438000280d81f968c98d5e475984b9fe28a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/cinnamon_branch.json"
+hash = "ccb3b031594762feb769b50200a9ca77cfd9c3522c6a879a54977e4f1bb1050f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/cinnamon_full.json"
+hash = "3f701c05ac541ccad090af20cf0cb749e5d5816f1458ebed0a3127525f3efc2a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/cinnamon_sparse.json"
+hash = "ddd612994f5c795a50024551b9b218954251bc21cfc2e32607d42a780a48df54"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/clove_branch.json"
+hash = "c221736767cb1958e797bbe964d1197043b52ad2a2914d85ee7bbc7de301374f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/clove_full.json"
+hash = "9ae1be92bc591bdb92f4f1dcf0c45a8d63a1fcffee5e174cc07921b864ef9d6d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/clove_sparse.json"
+hash = "9fa12833793d4d16b73e7d43c2a13e397888f1628a24f67d9185b0690105985f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/cocoa_branch.json"
+hash = "d0dcef07af59474a13e8e4bb923e8735df8e9bba2ab239efe382ffaa00ebca16"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/durian_branch.json"
+hash = "6c74c380d579b3a6372bda6b964c33fcd9e9b00b37f60f9ae5123300f6eb682d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/durian_full.json"
+hash = "16343539a6920fcee324981f3722b7b99b7b39479ff3b1f9c86b8f379da4f1b5"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/durian_sparse.json"
+hash = "8c74d9ca18795efc93f5a9f2894eb0da7b1a22d202d141f441139331d18f5900"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/forest_pine_full.json"
+hash = "f41451fb5a64d491e8b6e53f7857fb0ff6e7ea8ab42e4a5b87f3f8bb03287f67"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/forest_pine_sparse.json"
+hash = "4c42cfdaa8b9ff09892888dd45695c0561e1611c2f36513c41db23a1a0a5e1e1"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/hawberry_branch.json"
+hash = "b8836f5b28b021ea9a19ba22cba67397f81712f94991cc70b56bab27e928a4c8"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/hawberry_full.json"
+hash = "467c5a0f1b42557dbe12160bbab0157aefe730091d7fc37de046137255851eec"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/hawberry_sparse.json"
+hash = "38d558af5032b67e794874b7cc870dbb60b1fff06ceb41b11ff6219109ab9c4c"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/joshua_branch.json"
+hash = "caaace292972896f95730f52a64a27e37bb758f5694ecf864ffb77307e073a35"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/joshua_full.json"
+hash = "d440e2d551fe92d894b858c44d32eb5c337e2ce57847c8d474f8cf7935a6d9a5"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/joshua_sparse.json"
+hash = "390622a793362d32a9eb6f9168d8fedbee1b879b02735b4e2792711875334675"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/jungle_branch.json"
+hash = "d74abf2ef94a5078e08233852dcf11bdef8817c38ef1f19a4d5e1fd7f4f1543d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/jungle_full.json"
+hash = "e90b731e1246eeda3b9768c25aa4c5ac3aa9b9f81d9f361908e0aeaff5a6bf0e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/jungle_green.json"
+hash = "c14547dce5669106d620297cd36cd518c31ac272d3a3affa917e61973f53e979"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/jungle_sparse.json"
+hash = "ccce688446b265a22e76f92882a428eef5dfe6a8edd1500ee10bfa52097fa9a5"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/kiwi_branch.json"
+hash = "2b7668e9ee130d164718fc7a4f0df86c2ba824a1e1c752dda22f1581895cac0a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/kiwi_full.json"
+hash = "5ac72119186f77400054c81133ef03791421fd726c791b449c9e83e3f3f29f12"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/kiwi_sparse.json"
+hash = "45c57932d24c99292d9cca82653b99d6ac56a8d7e3eae478b3cc7ae21a0b1efb"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/lychee_branch.json"
+hash = "456ad394c6f211a065668a32374f851307ea53a4b9fe76967bd83a26ed285d4e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/lychee_full.json"
+hash = "fd1d6a3f4435a0ceb0f2665531bab84f568715e21b2accbcdde0b0adb294cafe"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/lychee_sparse.json"
+hash = "4e1fec015053768f7ecb48127a886d5256c97e0d930e42163c7fbfe4750a0fba"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mahogany_branch.json"
+hash = "0fb3c258b78471f1a37b86c1830a77de5b1062abb22ad5e289dbbde15a81132f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mahogany_full.json"
+hash = "4e13bd7a8bab3a7de0e7cb6ea6a48248019278c1c28c12cf36f38862cfbeace0"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mahogany_sparse.json"
+hash = "1de2e009b823bea3d8ba83828c8422f0c2f4dcc7b73a87edc7558e0794fdd288"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mango_branch.json"
+hash = "64faa469c28cd3047f8650bc99c1d40fb962ffed97bec2d8d9ec518a81dac790"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mango_full.json"
+hash = "77135d5f7de1e5d5548ac84aa3c787e7bb285c9357551eac55925d1dc0b2fef2"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mango_sparse.json"
+hash = "2280fbf41ca439caab118dd8906a9136bf4de3a478590fcd10afde9e3b27be10"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mangosteen_branch.json"
+hash = "93c14c18fe4ab1fd9fcfda4498382f4b6730c645171a974a0a2077bec0440d73"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mangosteen_full.json"
+hash = "0fabc41162afd1b3b28401dd44ac71b061a421d7740413d1064b33f18d8c150c"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mangosteen_sparse.json"
+hash = "e947f51c7e815c22bbe0360cf032ca1f8d97cbc976d8e6d965fc4b11b0a5cc97"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mangrove_branch.json"
+hash = "8cd4fd7e6b379e8ca917d9466bfdf3edbba4aedf0e4c232bfb685828c27b5380"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mangrove_full.json"
+hash = "f2702b5f6e452b5d5334e797834fa93b150d5799af3a7542b769fb7e63037b94"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/mangrove_sparse.json"
+hash = "de8d2a7491f45d8741a6cc744cb447600e6c42eb6615a04d7c75517ff8c19917"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/maple_branch.json"
+hash = "a8d322392676120f47a5aec947136abdbea1075173ee02903c078791e86b2845"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/marsh_autumn.json"
+hash = "61f37eb5d520dd10825f2cb9d0e0b53f21c97f65cc54d2d1737bc1c0e838bc42"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/marsh_full.json"
+hash = "f50d3076384d6d0d3cc071c1c24f5b99412642d21d29f3e4f33f601a782c8e0f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/marsh_green.json"
+hash = "6f3dc3cd08409addd7088ca6b28bd7eedefc960f4947ca37c2affae24c5bcbf0"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/marsh_sparse.json"
+hash = "25b0157779da97bec8bf7a5789c0c7ac1694e1df7552abb35e50a78c2f1f9993"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/oak_branch.json"
+hash = "079c8fdf12cbc8fc07f1c4b488bf7aef8ee132bcb60271534c06204ff1fa2a0d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/oak_full.json"
+hash = "e528c3350c793bc44f5f1649c583cd48056bbb541984aa883827811cdb52528f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/oak_sparse.json"
+hash = "376f7d012fe587ea46f4eb66f759482c4a4e54ccd31647ccd46bd8fc14679831"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/olive_branch.json"
+hash = "31b63349c6916d2f32d92ee66460d29096d4885dee13cd85c4f58108af689798"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/olive_full.json"
+hash = "0d9d2ae09e33d4850b3b2435c8c6f81e544a2dd29d6b4a6401182bb2fe29a289"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/olive_sparse.json"
+hash = "ffda8b2645176ec64e8756fc70919d1d5cde3839b8dc7fd983d5f8b86dcd42eb"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/orange_branch.json"
+hash = "703881b33e51f055da327d4ff9e7d6e9f522bb129118b3c1763a81bc6ec21fc2"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/orange_full.json"
+hash = "4bf8913d7a0302d67def94a3666446d1d40afe30e8133f40b705d71b70009ce9"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/orange_sparse.json"
+hash = "f8ab519747d510e350b5108899276cefba60658b75f4b627b9637125fee2de32"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/palo_verde_branch.json"
+hash = "1310e137ad4491471cc3fa9f878e743095e069728de12ef178bb3daeac8d7304"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/palo_verde_full.json"
+hash = "4fd2d1ffebe7335333d35f06abcef132771d632ed1b3a6cd29d855f913285d2e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/palo_verde_sparse.json"
+hash = "c8ca63e087be31633a11e8e09b255195105b48aa077bc4adbd3e32b6c8ae5f50"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/peach_branch.json"
+hash = "e8e10be94bdb70bd2adf8fb2e558a16ceeb44f090e9bc7791f1108f214c7b042"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/peach_full.json"
+hash = "f8e5faab54867f34c5502b2ed1fee1be7b79121bbd68d7e7436cfce36bb6f6e1"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/peach_sparse.json"
+hash = "41040dcda3b9429c7c1bf398338d52055caca4b62b61bdadfece1c0a9258ae4b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/pear_branch.json"
+hash = "05d6a9a3d4c7a6e0fe10f59d32062f060c0b6528fd672dd247692761f826752b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/pear_full.json"
+hash = "5d6266e637ddd4f6b008f22a204afabdf3dadfb58a33dfc42ca7089fcf27d195"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/pear_sparse.json"
+hash = "966b9397bf01d4509b28cf6f0d056000bdb8260c328b74095e41ff66f53d9bba"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/persimmon_branch.json"
+hash = "df2b7cdf3962c87f2cfd5e6d8291096144eb462852273840e18118a7090abc6a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/persimmon_full.json"
+hash = "6514f31974ba04f276014d487a98faaabc4ed90afdd68034b643d1b0f3cbb742"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/persimmon_sparse.json"
+hash = "669cca40b74b84c510f5a133035443f6506501242938fb69f475ca34a0e8bf14"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/pine_green.json"
+hash = "75d3e95d2d0a039f669210efc3957e8240baf3971070503107e71ed0d774dc17"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/pink_wisteria_branch.json"
+hash = "6581e8df26cd8e5df0f04baf250c99b9c79d5da623ff9dc8f007a4e84af370d7"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/pink_wisteria_full.json"
+hash = "1eabaa1c825a9956f35e862a07afafdac612c9aa9190943ee5fe9909465e192e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/pink_wisteria_sparse.json"
+hash = "0be3754481e55ff6cf3c3d3a738b8b10fa3fd4ab0ef6b202ff0217e7cfe2c1c0"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/purple_wisteria_branch.json"
+hash = "de6305cb0858cedc1718c623d48279c3e7cd367beb2516443748b006de3479f6"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/purple_wisteria_full.json"
+hash = "827bd881247be1ec6e26a12922403f21e8a6816c235091b51a3af7ec4c5bc696"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/purple_wisteria_sparse.json"
+hash = "61f8498fb6d7acda3c82c3087aebabb07c623d07c79e839b1d4f716529b767fa"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/red_maple_branch.json"
+hash = "0a9fec290873282071e2aa3d25ee7f45c9c53e1bbe2fbf5f01c412327b04d75b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/river_autumn.json"
+hash = "22414667530f0022cca84811fd4e81f4dc95c6cad8081857651093dd9da9f091"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/river_green.json"
+hash = "48bcf2e41e67ea67160d97ec554885c3c5fcbe0d2b90316c0b81c065b34062e9"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/river_mulberry_full.json"
+hash = "6e0ba75907ffa07b1eee678aacc1d897a598e6610bf08985fc7da9e6932620cb"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/river_mulberry_sparse.json"
+hash = "f5a4de017b9cabecf9a627b72dd0a623d11819073abf528904e88f7e6f163537"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/white_wisteria_branch.json"
+hash = "15471ca392e288aa7312c5f3f603cb112e51022befefa585626f88b362d5fa84"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/white_wisteria_full.json"
+hash = "686a4799c64cc959489cc2df288b9974645aeb64a57ec3b8546f371e82b47500"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/white_wisteria_sparse.json"
+hash = "2e562097ed9cd0930554d34b7b4de4c3ec980ca68a32cae21e6cee0d9da21bd2"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/willow_branch.json"
+hash = "b9e427741c76deecd5d5b274d97ec09b214b7e52819aca02f72ed55a4945049c"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/willow_full.json"
+hash = "791383b5d59e5767d13ed4a2e0aa1a3ea7f2e9fbebf8a2acb4e3fec84096e13b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/willow_sparse.json"
+hash = "ddfb57a01f84b745a49346b4803f56c314053a5e035ee788f7ac71171f21542c"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/windswept_autumn.json"
+hash = "94f0d3947dc73505572f354dbc56efc56781c123055fdb7c5aa5851312db1962"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/windswept_full.json"
+hash = "777df8b6fa4ff314ac687202ad53a472f80a39108d249f1ec91e228da62b3342"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/windswept_green.json"
+hash = "5713a9a70c682e7e7361fb80e01a4653df0a6a779c11ecf7a230f8d98b06e5da"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/windswept_sparse.json"
+hash = "2abb99fde8c80d5636caab054ddbc0e313dc01df660298a7c50d7399f52d5d00"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/winter_twigs.json"
+hash = "bcdedcf51e0f1728d1c964c1b21f4580f60e399125fe32b2228ff12b35a8dcdd"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/witch_hazel_branch.json"
+hash = "6793a06e6dcbead0cc3581636265f6e916f448adcc4d41d18ca4209dc3938deb"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/witch_hazel_full.json"
+hash = "df776e490cc2537823266918d1b1904d8e70a71b5c75ba4daffc94b2305df8a3"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/models/block/botanical/witch_hazel_sparse.json"
+hash = "f68718c5efeaeaa71220daabd6f629e226c85cf8923484472d876045044fde4f"
+
+[[files]]
 file = "kubejs/assets/better_seasonal_trees/seasonal_visuals/catalogue.json"
-hash = "45d84fc872cf9991be1301f7cb836638965d4449fee55ed752b3c137c8762b5b"
+hash = "2984297d4a44b290711368398e5d83ff446718a9d6f56e5df48936ed48719687"
 
 [[files]]
 file = "kubejs/assets/better_seasonal_trees/textures/block/archwood/blue_full.png"
@@ -5451,6 +5867,562 @@ hash = "a8d9cbc102f6770b594c9a2bb64c8a5c7698392e00de168b5cb6c6c957b7f74d"
 [[files]]
 file = "kubejs/assets/better_seasonal_trees/textures/block/archwood/yellow_sparse.png"
 hash = "b3e19a5192ff2f5ef6f9890a9b2afb79f6b0bc2b5837032a3dd752ba3a5446f8"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/blue_wisteria_full.png"
+hash = "365eabf0b31294c9a2a0b46a8c607a32b710b70418209cc3e99847bf9a552037"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/blue_wisteria_petals.png"
+hash = "c982f895a0fab33308949bbc215f77c873568158230e14720b160fc83ab8bbbd"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/blue_wisteria_sparse.png"
+hash = "0d2d2415eb5d7c843d4b981d528387e4c0e80a09a78c259f3f07594ebab389d5"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/acacia_branch.png"
+hash = "568e7dc8930279dba10d460a8564da44dacaa324f2da439d17a5883e3d59b33a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/acacia_full.png"
+hash = "254838445d807c8ec4d4f0e75fad8946593e4c52a360239d8aeafa5d564ea8e8"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/acacia_petal.png"
+hash = "05cd38ae40dcc7a43adbc485ebf7639a7aeae7c168e065afd022293187ea2d8b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/acacia_sparse.png"
+hash = "a7be7991a5db4e36f3800934d702c67095bd1527c3cc8c08ba02b31403f2b88e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/apple_branch.png"
+hash = "e4dc7eecebb596965051ce1bdd838a49393a205cb3bfe11b5ddd95b8ea8f885d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/apple_full.png"
+hash = "8e34e2267bfb3535b845dc262b38e5a93dbb6e894f37c5ce53133948b4c6037d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/apple_petal.png"
+hash = "13107becba42c7b3d8f97fe9e1bdcfd770ef71b1ff0f557175c0fdf5fd1cfece"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/apple_sparse.png"
+hash = "bffad391eba8afc0e59ab1c180324d6755ddfc3c66f3b6cecbd5266ad304b429"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/aspen_branch.png"
+hash = "38efdb805fd36f9322a54c1f0167c90cd298b0b1bbcd32b693aee45a5f0f5211"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/azalea_branch.png"
+hash = "f5ab41c10b0196343b6465c9b2d8b9eba8007b4907f81544e6638bd0bf7c83d3"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/azalea_full.png"
+hash = "6381ec71511e99a7ecd8128541beba97b5bcd679ddce44b6c2ccf1e0e32decfa"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/azalea_petal.png"
+hash = "5506780817859776b948b998d7c979eba44608b4d609e6b7eb2f3d7de99467d9"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/azalea_sparse.png"
+hash = "0170e9fcde315217ba40915c311f7a81ebfe525ad969a42046ca8ee80d8b1b95"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/bayberry_branch.png"
+hash = "087268d2eda5aeae47261f36b258b771eda5f69bfc756e2d90a9978a445af439"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/bayberry_full.png"
+hash = "7ed064102377f634913e849294257d03b57b4bc6e1c6c9ed3bda79bdd01700f3"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/bayberry_sparse.png"
+hash = "16d3b2b6f4cc3abdf0625cb34d61df68d0ab72da565bbbae38b5fa993ad8de32"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/birch_branch.png"
+hash = "0d5a914d578d334afa53ee67a67d80c034e1f449d436da3d1163dfda947ca3dc"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/birch_full.png"
+hash = "a3ceda79673be3f40e3c1d00505e4923247231de1be53f771b8f6b3a070c2f87"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/birch_sparse.png"
+hash = "316b97f4f30cff347fec59fc5e96e83de6882d878848fe6bc87221269b2209db"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/blue_wisteria_branch.png"
+hash = "a9de0cec8558376ced31d43f916ec3c6de0dba17b564faf0e6c4cdf6a2ef79d1"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/blue_wisteria_full.png"
+hash = "285e4dc42d890a8bf1d75fa6a53e167940bbf18c55fb866c1ea40eee57d09279"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/blue_wisteria_sparse.png"
+hash = "fda8dd4900e86196898ced5ffb1f1b6f5953f819abc674f4c155b2596046ac80"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/cherry_petal.png"
+hash = "880092dbc95ac233938005e27baecd08b4435ccc2ce4c3b15c845fb4095a3282"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/cinnamon_branch.png"
+hash = "eeb35787f3271a3f04fa5a3d7f5d7040ec5565819189ca77dac9ed7f067ef450"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/cinnamon_full.png"
+hash = "716dcae9f20b05c230b5ac0a10781bdf533242a79451ef35d98400198a3bc3ef"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/cinnamon_sparse.png"
+hash = "f80d427c2de7a90debd92e78f6da9001a6553b49024d83c3435ff0edd6cc3a22"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/clove_branch.png"
+hash = "04b4e2109af6da7aa49f21a4e9cc38ea1beacc75d82454f842036fac6fd846ad"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/clove_full.png"
+hash = "9daab0fa834efd3d3f2992c6ba1730a869317df08573ad1bb4636a21dc3fe207"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/clove_sparse.png"
+hash = "4faae5c7a1d3e0adb32186459e31eebc070b3da05198cd32fdc1316242057410"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/cocoa_branch.png"
+hash = "1b3decccf99fa1276c63f4add0137253d961649bcefcac298184df0418994e0f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/durian_branch.png"
+hash = "46d814b764a19a8594a07ece20966d98880d493b4a6e10b4b011d6118ce5c9bb"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/durian_full.png"
+hash = "3b2c37490c69128975969c99975214dd3d2c892ae6606400208b572c36877702"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/durian_petal.png"
+hash = "077d58742e71777f5460fba6ee760d8cf9379ed2e410a1f41cf71d9f1b645e44"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/durian_sparse.png"
+hash = "ff16d3c652796c8d23df3d394765b7ccaa607d0273db9b5c954390b503eb773d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/forest_pine_full.png"
+hash = "1a76a4e0cd29b1bbb0d4c18913544cf294d224e923557b9b24122333a335f649"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/forest_pine_sparse.png"
+hash = "bfb911a962eb50caeb0b8fb9f0299a20efbb15786d5e5d3f31aa6346c65b55d3"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/hawberry_branch.png"
+hash = "c859e6fb9a6898e9fd5f1c403a3db9143ff5f4bb72b07147edd726aebc38438b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/hawberry_full.png"
+hash = "cd13f597c8761536476ca806d1e5f5332829de0e05e3b6f7936bb515537c56c8"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/hawberry_petal.png"
+hash = "961fcf5db17d067cb738e610f30d1795968e3b5f6581683d0efa11629f73b6ad"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/hawberry_sparse.png"
+hash = "c6c56cc90326bc4100484dc2abd93870745d7f5eff342c102ab6ad68db47aa4f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/joshua_branch.png"
+hash = "bac2c4531406a401bc6fdf077e4ca385d0a55b48f67b2fc82bac294bd1e20504"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/joshua_full.png"
+hash = "8768447d803a5c2e26b1a0243ce3ea811b42a241c0cd775c9201cf7ccf3e8b2b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/joshua_sparse.png"
+hash = "6ed34ea29e216ad9456f1327103e2591de04b4ee5891a7f327684530a45acf70"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/jungle_branch.png"
+hash = "4b2775da9c276d8fa9a674ed1e67990db07a17689c4853a08a3f117254728a44"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/jungle_full.png"
+hash = "4f7e4864a76361e8b9047703e6752330c3604c598598f0f11fb60de1d3379754"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/jungle_green.png"
+hash = "617bf3fdb225eae1de169d82b14e2976993ecbdc785e79242730ada633aacac8"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/jungle_sparse.png"
+hash = "f5c881a6972ae9a196985ff91a988d3f948ad9d35b4bc01dfc5fca16b3d5b2aa"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/kiwi_branch.png"
+hash = "ca3380e9b45abb9057c2f7b334b4e256181e6f1c9bf258a26e6c25907e35bdb3"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/kiwi_full.png"
+hash = "0b98c3dee301e14a5e9d079bc9e8fa99957c10bd6c6ec1d58c2876fb67ab7b09"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/kiwi_petal.png"
+hash = "24644397266b60157287b5d731973c2d7cb284216c1bcc639e5eb76a38fb91c7"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/kiwi_sparse.png"
+hash = "5907dd3fd915ffaf41895fde32ca32746320487c9c60f2dc0873160a8daf2329"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/lychee_branch.png"
+hash = "79545586c065387e7bd0fb7b73110748527c50f3c612971c0beb26529807418c"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/lychee_full.png"
+hash = "e48d0d5c1c58fb4318f13120b2caffc6fe191da0fbe88f83365de9213af3e656"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/lychee_petal.png"
+hash = "a5ab9acd0633e3b19e83766879c9c79f26a8545df7f282883621639ab81474ae"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/lychee_sparse.png"
+hash = "bbc6180e3dc1b170ee22250e2b9e74cb2fa6188c5486bec2cc8a9e09816ced19"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mahogany_branch.png"
+hash = "b0421923a4cd6d0e1caf9da46edb32591a6854c3ae9a86d6ca8ae6b710bba50e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mahogany_full.png"
+hash = "a79353bb313191e9c9a294b143c22251cfbf6437cb8f43c32d367f70ebca6469"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mahogany_sparse.png"
+hash = "f5b3e1f7f489ee195ea1453a1d7fc512f187e0d1640ab9fcf2bf16144a46750f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mango_branch.png"
+hash = "9bd6b9b6ff0aa9e7842230ebd247c4dcc2432b680e2e1ea0edd037fbeb939177"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mango_full.png"
+hash = "8e657fe4a6069784c29aef19d580ca0cb96e2301a5d012be049fb4e426c6a44f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mango_petal.png"
+hash = "3491f3c26b8099a68a2b503ee44076dfe2f6d7da493470afd5d765358826e260"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mango_sparse.png"
+hash = "130618eb85a15e44421b5dacdcbfe1d38c812dacdcacbc4e05285926122e9ceb"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mangosteen_branch.png"
+hash = "a539dafe2a6186febfab3943c8bdaa863723fcf49af9a9ae0e0665e286a5ec1e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mangosteen_full.png"
+hash = "7b7bbba086b5b7cf62d8f2d8043d66ab7716780cc4c2babba9e7e255a46d249f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mangosteen_petal.png"
+hash = "3ac20bb137278a269e9b34796448cd4a08b939831156bc748ce44c3e60c653fd"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mangosteen_sparse.png"
+hash = "056978a58274565336c6b6a13629f28634bc432f5fbed72a582557fe80fbfa16"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mangrove_branch.png"
+hash = "e82c6fcfe87c4a09d2abbf74a5e7276c18aac7b7b0b2202310db444987baa029"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mangrove_full.png"
+hash = "52aa135ab6f85728753cca29aaab9e98f4a2f70fd462b14bee7bb0b52a1de4b5"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/mangrove_sparse.png"
+hash = "a86711f052530aa9a47e9ae1d07c0c9d95f39bfa611367af0a13b8a3ea481959"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/maple_branch.png"
+hash = "7cb3801e351aca471c2895a3f2c00bd9014d2483bebd7b6be1aff3fddd0a0490"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/marsh_autumn.png"
+hash = "bddfab10c986f32d53e573e2510b667f009ee0cace18e98bd91a652bf3eb7c1f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/marsh_full.png"
+hash = "8768c1f7515328b7d1a0a880a0870755a6800dc66453dc1f3d0b1a98927517d3"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/marsh_green.png"
+hash = "cc477a2e3a5529039a0f707aa8e52fcfe1eb4f40a244bacec01dedde19fe9c3b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/marsh_sparse.png"
+hash = "112b92dcf9ec246c7220e631a38cbc72a70f6295b64823f28475f8a409fc7465"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/oak_branch.png"
+hash = "e41d2d7a5ea36b2ea443ed2c218ec9b2699f6e04602ac263a0b2e2ea19eedfa4"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/oak_full.png"
+hash = "52732abc07ba1131a906993a7fbf699b253180acf1d64d06f0974be2006793d4"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/oak_sparse.png"
+hash = "3f7d9d33b98a308016eb557296d4d5cdd484799b4d007cb4d7eb4390d6104847"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/olive_branch.png"
+hash = "d19e7f14783ef8b53310a4417152eda531167e2d9495f95d906ad94a2d6a2a24"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/olive_full.png"
+hash = "7692e7c6b150eafc4fd7f156fed5589a49dc89847cbc39ad929d45d94ec87104"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/olive_petal.png"
+hash = "40fc44279645abb8991e9129eccefd923704d696af7120160d76d7b7861129aa"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/olive_sparse.png"
+hash = "f3e6157d300f78d90b6a041343602cd807260d919e7da4b33f4af31bff111857"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/orange_branch.png"
+hash = "6c3527a1ec417bf6ad7a050fc34f20fa7a94a8cc1b981812516e080bc7bf2739"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/orange_full.png"
+hash = "a4421d22614bee7a6e28247e2f73beeef03f1387e355a2101e9b301e53c7d0af"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/orange_petal.png"
+hash = "aa3feba8cd99b0d59dc5572fd4c5c71b2bf74302b167a8c028880d48f872a98a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/orange_sparse.png"
+hash = "06927771bc82eaaa7847dc3086037aa3d434c375780b2f3d80abcb53f5c2095b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/palo_verde_branch.png"
+hash = "fa9b43ea0875f0074f15263260c06e5fae13ccf79c99631c8a4bab4dfe81837d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/palo_verde_full.png"
+hash = "7ce50ff35cb9a3d9c12e2ab36f5c5ac04808b838a8ed3c9906448fec39dbeb06"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/palo_verde_sparse.png"
+hash = "7fef7f21e0d0bb948f10dee304ff82c804c4c388e9b41b6d7641bf03eae136fc"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/peach_branch.png"
+hash = "7385f59ddc490950338882d02457347019bf2ccc83f2eb8a4c3df727457cd008"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/peach_full.png"
+hash = "b90e011e7a96470a4cb058563e341f87cf9ca52c76885a2243ef284f326ceb66"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/peach_petal.png"
+hash = "2a5b5497e1d5dde25cee5a9add8a5bc30f5263cdf57738418d7977b3f69ae57a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/peach_sparse.png"
+hash = "8288e6205b8444ef2480f65aaaaa2ba3e3daeffa7cae1cc92d0561b350346a76"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/pear_branch.png"
+hash = "e54640235ed17c63fc2a937396a94aa3ae18a0ebd719ef310a0bd00b5f5acf8f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/pear_full.png"
+hash = "ecf5325c7fb112f1ad5b4d15310b4502d5f73bba82397147589aa2b19c9e4a35"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/pear_petal.png"
+hash = "f7a8a9c4c54a0dccb3c8d12f8c3c9c7129a44b4a11757afb203509672ea8811b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/pear_sparse.png"
+hash = "80278fa2875f43e15fb5aed4143e8b6b4fb7b2f45e3fd54e1959980a57e0f85a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/persimmon_branch.png"
+hash = "87684aabe4e7e434f7b9284381a5558d0610f6febea71f10fad47ebe789a9e6a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/persimmon_full.png"
+hash = "ce365a9def7cad23fb1cb8fc6f38a75ccc1368132d8d2fa51f31420292d8a56e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/persimmon_petal.png"
+hash = "19662d1e598a186c84899119c955d462d5626eb5f4a7f264d1290f813a125e7f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/persimmon_sparse.png"
+hash = "7daaa22d09039f3711a614ec75b11c0768402c992b4956210140e48a5a7a1710"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/pine_green.png"
+hash = "43f71bb16afdb6653559112cf04a4abebacd6a099ba51eace4f63a41d1bc5555"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/pink_wisteria_branch.png"
+hash = "8b6f173aa11d987ce68cdd6861e61624b7b796533e079c0356c68dac56b47801"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/pink_wisteria_full.png"
+hash = "42e3352fb03dcd5382e8923a0b91f6c518f5f14d2197c5e27d6dd018d36f1337"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/pink_wisteria_sparse.png"
+hash = "b64d8b92398a7079e52ef2f37dc9c679d098ec773a1a753428865a0d5e2a2466"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/purple_wisteria_branch.png"
+hash = "ab794b5b1cd89a3e03f568e5b7fcd921532b4820c0d2094c5a43074162118a8e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/purple_wisteria_full.png"
+hash = "f872cc9be39c5f555428bf7293e801bf452ae6f838e852d4f2bfdcd303126546"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/purple_wisteria_sparse.png"
+hash = "ad45cad75edd252ef374ad4a6938d8ade14c56efcbd8110f05d3bfc98a836275"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/red_maple_branch.png"
+hash = "ef370a6ebdf1ff8a666eb1f2740c95a84e0ddd3f22f8e062cf9c96be5150e87e"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/river_autumn.png"
+hash = "686faae16fb7a2f91f9387afd63bc60ea30c1cd97a2baddcd6b77a66e0c4ad30"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/river_green.png"
+hash = "4f4a19e55ee8bacf07b9eb787df2e96c16073a42bc19dd624b699f689991ba49"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/river_mulberry_full.png"
+hash = "6fe71d43cf50885f05432d40301c680c1b66c9df67a1d6a5586d53b61fd674e8"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/river_mulberry_sparse.png"
+hash = "09db2aa325a73d7806a3adb823ca40109fb4c4ec14fbfa351b364b7feeaf23ca"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/white_wisteria_branch.png"
+hash = "ad0a35a79f70c0b918d1935f6621983e33517bed706366b06e45eedfb64e8094"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/white_wisteria_full.png"
+hash = "56b31ada31138ef8d071824e0e2d8543a694e06309f47c86058aef1646479cd9"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/white_wisteria_sparse.png"
+hash = "2944b6c7d28ffa46af1a65342a943c5e711e5242660be6f3d771469335c5ca9f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/willow_branch.png"
+hash = "835c0d55a383bbcd27d913cd42e6e5f1dc04c7b328e998da576067789f8c7c84"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/willow_full.png"
+hash = "28f52ae82087a03653dd38b01684aac4e9ec28193075ddbd10162fda1969c939"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/willow_sparse.png"
+hash = "1ba39216d4e3726275bb3eef80df48d21a7a4b54d9f128543c8482a3c3e3ccfc"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/windswept_autumn.png"
+hash = "d45fa7c6403a247aa10d8acf161c54d6c51de6569733c90bf8112a49a8d2810b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/windswept_full.png"
+hash = "7ad149fe7b41cd0a431baaf73c9974230c97d5d0aa4f7ea6ba35b358c279ae0f"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/windswept_green.png"
+hash = "fbd5aba76300303b986ce581597fd32d056cd0a936892a101951fc75d5aa6e1d"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/windswept_sparse.png"
+hash = "7669565bf7d79fc3a451a49e2f5c6ec459da9c7218f82a0f3c08a71fabc0a559"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/winter_twigs.png"
+hash = "a82e2ec1818b465cec5f86d1fc091a5fe2a0ef79831f87c0103ea571dba8ceb3"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/witch_hazel_branch.png"
+hash = "d096f2fb9ff993cfcec96cd55fc2d842d1eb83b60f97e1be6c60cb0080236bf8"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/witch_hazel_full.png"
+hash = "e43934664e02f226d8b348192f5562cf35a7cd1e35265426b1fd69bcf121c49a"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/witch_hazel_petal.png"
+hash = "314366ed7d4737094f4b3cba05d039074a7661831eebd593f7e41a2728be5cf8"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/botanical/witch_hazel_sparse.png"
+hash = "a05c4603265eb1ac5d509dba04da21c52c8870846675b88acae228a1d9642874"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/pink_blossom_full.png"
+hash = "3c5bd7831578465763c2ea479442fe30639865ce8f7760b17653cf4164155042"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/pink_petals.png"
+hash = "880092dbc95ac233938005e27baecd08b4435ccc2ce4c3b15c845fb4095a3282"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/pink_wisteria_petals.png"
+hash = "880092dbc95ac233938005e27baecd08b4435ccc2ce4c3b15c845fb4095a3282"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/purple_wisteria_petals.png"
+hash = "51c407aa0abb5aa3a8d87411758e0df8253573b9120da11ecd438d16b054c012"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/white_blossom_full.png"
+hash = "861c17cc148f5c2898ec4e21c518cfcc6176f1ceaf6938c879746cde68ab7f07"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/white_branch_flowers.png"
+hash = "861c17cc148f5c2898ec4e21c518cfcc6176f1ceaf6938c879746cde68ab7f07"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/white_petals.png"
+hash = "f7a8a9c4c54a0dccb3c8d12f8c3c9c7129a44b4a11757afb203509672ea8811b"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/yellow_blossom_full.png"
+hash = "9950e974dfa062bc7e61160a4b30639011364a0bea7b90cd9ec1ec58962690a9"
+
+[[files]]
+file = "kubejs/assets/better_seasonal_trees/textures/block/yellow_petals.png"
+hash = "05cd38ae40dcc7a43adbc485ebf7639a7aeae7c168e065afd022293187ea2d8b"
 
 [[files]]
 file = "kubejs/assets/better_world_management/lang/en_us.json"
@@ -5625,8 +6597,16 @@ file = "kubejs/assets/construct_arsenal/item_skins/quarterstaff.json"
 hash = "d31cf6e72a3c79b6368dd018450f0c47a94997bfb12f597340616c3a9b77ce57"
 
 [[files]]
+file = "kubejs/assets/coroutil/textures/particles/downfall3.png"
+hash = "70a213096a8a3aa52d8b05ee5ff5f8d14305a01d51f9305d2555880a4a2b458c"
+
+[[files]]
 file = "kubejs/assets/create/lang/en_us.json"
-hash = "f87d0015b6ef972c0fe0591c7940c3383e237424add7665788fe1bd60bfeedfc"
+hash = "7300b058ee36fc8d0fe03f24e1b4a42d950641f6aab227dc962bfe48b8489464"
+
+[[files]]
+file = "kubejs/assets/create/models/block/andesite_alloy_block.json"
+hash = "18c9f41467d6e7b249c6ad96dd0a86f13f77c5d3acf4c121b6d47d8d0ccd96a6"
 
 [[files]]
 file = "kubejs/assets/create/models/block/belt.json"
@@ -5882,7 +6862,7 @@ hash = "73bc3a949ca7929d6f3638cec53e28a24714e0fb60aa13a0bb676bf70dc5bf10"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/aspen_full.png"
-hash = "9bae1ec1b193234e267686fc2cc115c23ef010c57639a80c8f7bc6996fcf8f5d"
+hash = "a9a9e82847680bdc1e8754a4c226a2d3940b70ea48259db03cfd8678f19c80cd"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/aspen_green.png"
@@ -5890,7 +6870,7 @@ hash = "27344af24af04a318ea9143711b78d5c9b0b8975a2e986466c4c411910004dd0"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/aspen_sparse.png"
-hash = "c797c20b632a98aef6da8d641cb381d4852e5c46d03a8960324c2c3a200cdc64"
+hash = "51f738d4782b15f063aa4b7bec7ace36a53787ece36d4ec95f2f237704cf260e"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/maple_autumn.png"
@@ -5898,7 +6878,7 @@ hash = "f4136ecb56fa72e0417db1918b5d7217729dd4be471a8c055bc1660be12e8a4e"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/maple_full.png"
-hash = "50a5ac35ca6fe4ac56568fa80288e69c43441b049ccf9ae137c5a3b3b63eda10"
+hash = "815a7ca04700e4a4e549f119ae7f2d620f1458b7304b0d7b15d909d59bb5ef49"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/maple_green.png"
@@ -5906,7 +6886,7 @@ hash = "22052cb22ff7208bebbf818ab84161b464e364922a66cc291cbf118c92bf00c9"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/maple_sparse.png"
-hash = "97561f5f8fbd35d6e066c17d51a7ce60ea5e10c3ace8dc93875482ad0d23f3b9"
+hash = "bee14174198472f61ad84c53b6fe17f5e2deda36a8f8c7a09a40374712bca5d2"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/orange_maple_autumn.png"
@@ -5914,7 +6894,7 @@ hash = "f4136ecb56fa72e0417db1918b5d7217729dd4be471a8c055bc1660be12e8a4e"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/orange_maple_full.png"
-hash = "996971bc3e58d40298433ea6b2039b217156673d1eb60c04c73e6199f91efbc8"
+hash = "13cf27c5977dae7f6af116f60ff735b09cb845069dd43bb6fe8e8d5c754c925f"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/orange_maple_green.png"
@@ -5922,7 +6902,7 @@ hash = "9859434abd44c09aaaa1f197b6d072696f3e432a7e5b1b0925e32c7b9642252f"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/orange_maple_sparse.png"
-hash = "4c4710aa7da90ef0e7616953c421ec8846156974f1b84db7ce2c880b62ce7d0e"
+hash = "b4cf0935e6f737be46fc70ca8012859d8982f4c9f704c6a38745f3e5612b088f"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/pine_autumn.png"
@@ -5946,7 +6926,7 @@ hash = "95a49f0a3a111882c40af767aa02e0da290461dacd7b62a21ebab7e32369d5b8"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/red_maple_full.png"
-hash = "d2a85adf3d17aebcd90e1a87830ad0c4a105527c0112795843f124ae1796b4bf"
+hash = "6dced2f1536a2a4d0d6a7f507cc9705c57dc062ddda3923adda671b0c6ceb933"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/red_maple_green.png"
@@ -5954,7 +6934,7 @@ hash = "0cd7a9d1e3a2a365cf3695f311092141603fbce6b51583cee42644ff9b7d1fad"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/red_maple_sparse.png"
-hash = "fb2b4b218fa59c72b8ea6b89805dc627e596016558aa896429d8eb822283f4b1"
+hash = "1659cfad0542de0abd3cbc06783e61b0462157ced395bad438db6f8a9669760f"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/white_pine_autumn.png"
@@ -5978,7 +6958,7 @@ hash = "73bc3a949ca7929d6f3638cec53e28a24714e0fb60aa13a0bb676bf70dc5bf10"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/yellow_aspen_full.png"
-hash = "b901d4b80ac6eeabca3a4130a4be5c90d75163745fd99bc1aa4a984a25d574bc"
+hash = "e9a9da45172b957a035bf9cef784477a1a734f5721009768285fab0e2bd3aa7b"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/yellow_aspen_green.png"
@@ -5986,7 +6966,7 @@ hash = "24f713f3615195edf1c83b08c47c152d4a564a1fab094ca8448bfa786847a4cf"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/yellow_aspen_sparse.png"
-hash = "23a82a0d41d1407957d3c9c9f8ea3524c69dbd33d2c34975a7272984de7f215c"
+hash = "b153c8dd1e0843c426faf7fca9618366f8a98995bb61a4161b7b33009e2a0d3b"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/yellow_maple_autumn.png"
@@ -5994,7 +6974,7 @@ hash = "dc026c66ecaaf9339eecdcf793fc61d244547b1b5595a6b262c0d485445055c4"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/yellow_maple_full.png"
-hash = "433836bbd47028a2af833a82bdd8f955986e3f1105c79aa01e7b7799a97c6cf8"
+hash = "3527e1c6e1517b92a1bce0590a4074efcc5145e36d5841be0e5bf09620397285"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/yellow_maple_green.png"
@@ -6002,7 +6982,7 @@ hash = "469192e48a56419861587c3ffd3553626ef34ce9ca5aac1247b5677be46005b2"
 
 [[files]]
 file = "kubejs/assets/dtmidgard/textures/block/seasonal/yellow_maple_sparse.png"
-hash = "fce8a2cd1634ea80adeff040cff963e3e5f2ca5b3c8083d4f91ee1d0dd21484f"
+hash = "36b39914960c63d15fd01a82a67b5769b2616c25077939f0f83aaa58ca29f922"
 
 [[files]]
 file = "kubejs/assets/dynamictrees/patchouli_books/guide/en_us/entries/mechanics/dirt_bucket.json"
@@ -6641,6 +7621,22 @@ file = "kubejs/assets/kubejs/textures/block/space_machine_block_top.png"
 hash = "2351a24d9794a8f70d804930cd899275b200222864cad864ac1748aedfa1fbd2"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/colormap/refractory_block_source.png"
+hash = "7abf7157ceb0c078c3d6e8cfd04cdac9b264c1e045dbe8d0301f2001bd31d098"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/colormap/refractory_block_target.png"
+hash = "c98c6b8bc5e8587ed14e2bbd31559d10beacbd9301786cdca73b1ba754e9372b"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/colormap/refractory_item_source.png"
+hash = "feabebb997b78be03ffa9ff11b91c24b9076712897f66550a9a44520183a6727"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/colormap/refractory_item_target.png"
+hash = "2206155dfc22a1c24215f6738e5e3583f4af4c9f0f09f500f2ab667764588d26"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/ae_logic_package.png"
 hash = "b24f61e157a6579231552fc04d6b05eec456d45ab0140bfae778dc0513c7c6a6"
 
@@ -6839,6 +7835,10 @@ hash = "06746ecdab46ca3a2e94cba9d3337b8030f7c5f1f7be790dfd555010f7f812ff"
 [[files]]
 file = "kubejs/assets/malum/textures/block/weeping_well/primordial_soup.png.mcmeta"
 hash = "8b07edd3ae213d69023e15ecb2ccd6c94dfd937f7cb682514a6c610409c71e82"
+
+[[files]]
+file = "kubejs/assets/minecraft/atlases/blocks.json"
+hash = "f8db32bc40f8f90acbce98714008e141633dc89410c9ed151de822193b23d8d1"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/32pistol.json"
@@ -7134,22 +8134,6 @@ hash = "70c7c34e0e719aa7f3e6535462303af2c49c2c833c91f90adda4f453de398e5d"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/assets/thalassophobia/models/custom/shock_stab.json.json"
-hash = "70c7c34e0e719aa7f3e6535462303af2c49c2c833c91f90adda4f453de398e5d"
-
-[[files]]
-file = "kubejs/assets/minecraft/models/assets/the_flesh_that_hates/models/custom/clay_grenade.json.json"
-hash = "70c7c34e0e719aa7f3e6535462303af2c49c2c833c91f90adda4f453de398e5d"
-
-[[files]]
-file = "kubejs/assets/minecraft/models/assets/the_flesh_that_hates/models/custom/flesh_terns.json.json"
-hash = "70c7c34e0e719aa7f3e6535462303af2c49c2c833c91f90adda4f453de398e5d"
-
-[[files]]
-file = "kubejs/assets/minecraft/models/assets/the_flesh_that_hates/models/custom/flesh_veins.json.json"
-hash = "70c7c34e0e719aa7f3e6535462303af2c49c2c833c91f90adda4f453de398e5d"
-
-[[files]]
-file = "kubejs/assets/minecraft/models/assets/the_flesh_that_hates/models/custom/hysterizerrevenge.json.json"
 hash = "70c7c34e0e719aa7f3e6535462303af2c49c2c833c91f90adda4f453de398e5d"
 
 [[files]]
@@ -7570,7 +8554,7 @@ hash = "52fe2c4a02fd950e601988e0a8ccec48ca847b3be02c8f5e830246ad6d106915"
 
 [[files]]
 file = "kubejs/assets/pneumaticcraft/patchouli_books/book/en_us/entries/manufacturing/assembly_system.json"
-hash = "5acb28859e06dcbc6d5da36e7e867a4b7b7ac7976aca0f344b5e8f47aa8f53c6"
+hash = "6f67bdd9bc410dd8f24a1401a63608e96459568f28387e11b009936b908c01c5"
 
 [[files]]
 file = "kubejs/assets/pneumaticcraft/patchouli_books/book/en_us/entries/manufacturing/pressure_chamber.json"
@@ -7741,8 +8725,16 @@ file = "kubejs/assets/tconstruct/item_skins/war_pick.json"
 hash = "2637af6a6dc5b0376043b6aa174b0c6a9df3779ddcb5b4d05ea260cb0b9865b4"
 
 [[files]]
+file = "kubejs/assets/tconstruct/lang/en_us.json"
+hash = "01107382ee63d1600f8fd47bddb273e7556eabe1e69b756abfb65baa2c28808f"
+
+[[files]]
 file = "kubejs/assets/tconstruct/models/block/storage/queens_slime.json"
 hash = "6eaad9e176da85849cbb009e395f16c9f14324ecb238510d9865461a2242aab6"
+
+[[files]]
+file = "kubejs/assets/tconstruct/models/item/seared_brick.json"
+hash = "0687f1e25848cdd2bbc27e368decbe97e0854c1844bc01106083539481e7e235"
 
 [[files]]
 file = "kubejs/assets/the_deep_void/models/custom/bone_helix.json"
@@ -7755,82 +8747,6 @@ hash = "8cdcd9d51ded277075cb3d5b7a85e024be3eda7fbc072642c5bd5659820af602"
 [[files]]
 file = "kubejs/assets/the_deep_void/models/custom/falsehydrahead.json"
 hash = "a338ab572576a98eb97a2f986ec781441bc87068e50b4fefcc4e6f4209ee160e"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds.json"
-hash = "96af90b24b7cd07ddadf123ac3ca1f510dce30ed025862bd67122786d9697a04"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/creaturethreeagro.ogg"
-hash = "6e1a1aa081f44fed23d78816d8289ba654e649ed1d681fa4ecfd5cc06e5cdfbc"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/creaturethreeidle.ogg"
-hash = "604b64495f2061764d75f0662af6d3a79ed0f21c691aa80dc13b9a665a21d505"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/flesh_suffer_idle.ogg"
-hash = "25fa9f2e0e62e2a0c3b6957848559873a2e4b712de5842f86ec066c6d6666ac9"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/fleshboomerboom.ogg"
-hash = "105d52f3746361352235ea43cf1322b371a2b2c82fa6783f482dc982a05f3692"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/fleshboomeridle.ogg"
-hash = "42e34f48ab93b710390e97ffa99fa8b81dbfbef6d24eaf94e282e2d085b310a8"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/fleshcow_idle.ogg"
-hash = "9ec0c367696f7d62a1b049b53a07dacd02d50bc48dce318487d1cd61e45f579f"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/fleshhuntertwoidle.ogg"
-hash = "59e944e20f40c6786aa7c47bd980494cf2f6db340c3277f3d6df31f858692b23"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/fleshidle.ogg"
-hash = "8c2d97f1d944d66a75eeb05e8ab67b4fc557e53c96d7de5102b4aa37106ba0e8"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/fleshpig_idle.ogg"
-hash = "8b6dd3df98ffc3e97be1eb855ff89492fabef000fba35c20b68fafdf37d991b6"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/fleshsheep_idle.ogg"
-hash = "c1b1e76af462bc24268a92a1bb48e7995dbed7fa64fdfd11f9bbd321998c96a4"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/fleshwalk.ogg"
-hash = "f9d2c303460a6beeda78b7d18168e42e92c6e92b5e9e26a7b0cf53a688227739"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/humanagro.ogg"
-hash = "a32970c1d6b75e292753690e6a426c8ea2264237e3fa32e3525f3734540528b7"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/humanidleone.ogg"
-hash = "25fa9f2e0e62e2a0c3b6957848559873a2e4b712de5842f86ec066c6d6666ac9"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/nightmareplaqueidle.ogg"
-hash = "604b64495f2061764d75f0662af6d3a79ed0f21c691aa80dc13b9a665a21d505"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/skeletonplaqueidle.ogg"
-hash = "b2f5c1bd7e2e360543316801343f610b8c3eba3e7eda2e609fda9a234fc8dc18"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/smallplaqueidle.ogg"
-hash = "1f2526439b305971ba6477f8c34d23b6e709732d07327ca83ecb21029baf4e20"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/sounds/swarmeragro.ogg"
-hash = "56d2c5ee8cc1fec1d22598895aef3c2e3785297ec90652891e1975bab91c21ce"
-
-[[files]]
-file = "kubejs/assets/the_flesh_that_hates/textures/item/plaqueblock.png"
-hash = "4b2ecf4e3b86a3c1d06f90c34fc456bb68bdbceb4130e6373b159e8e6d043a1e"
 
 [[files]]
 file = "kubejs/assets/thirst/lang/en_us.json"
@@ -8201,6 +9117,10 @@ file = "kubejs/client_scripts/policy/hide_fire_content.js"
 hash = "a06a21772639f65af8d40da523ebb8873ed52de0959edc309e74ef1eb904bf37"
 
 [[files]]
+file = "kubejs/client_scripts/policy/hide_legacy_andesite_alloy.js"
+hash = "7ddb74c919e1c8e2b162b73e7bc3d14fd3d9fd294c5c7713b578269bd3752261"
+
+[[files]]
 file = "kubejs/client_scripts/policy/hide_native_ordinary_spirits.js"
 hash = "c2c33410ac811ab439f61abfafed3b972b29647a45f1c1fb4f2efbd8e9b0a120"
 
@@ -8210,11 +9130,11 @@ hash = "5effcdd5b989b58104a1646a0586974df843871992b0dee873f433ec3735d69b"
 
 [[files]]
 file = "kubejs/client_scripts/policy/hide_vanilla_tools.js"
-hash = "0da12b94112b647d4c9a68ed719d0458a5e3b9c85d8d2f4d3baf80adb18f9082"
+hash = "e5c2cc7e5a17f968ad6c3d1da8d79ffdc13d1a3f42e3378ef6825e1fed0d3af1"
 
 [[files]]
 file = "kubejs/config/brass_inputs.json"
-hash = "f5aea4a0947c30657e6d6adf66f536708a3d7669734db91ba8f5ec32c08ebf79"
+hash = "0be8760b419fd84bf313ed217a3768ca89a3161dd22025bdf9a285e7440d570f"
 
 [[files]]
 file = "kubejs/config/client.properties"
@@ -8226,11 +9146,11 @@ hash = "46a66b6e003ba7953c9a13428fd9c1967e862a673d7fd849831defab59eb08f1"
 
 [[files]]
 file = "kubejs/config/cooking_recipes.json"
-hash = "85d47bbca36c09befe935d2fb7cf25b57f3752866e16993d02be27d20da19d0e"
+hash = "56aa130f2b173f6295fc8767cf9a5236ad1522e83ccdcbd3312e3c071b9583cc"
 
 [[files]]
 file = "kubejs/config/crafting_policy.json"
-hash = "97e429954fa1be65116424c2a166943b427df41fce71f974ba7ff1277cbf162c"
+hash = "502c74e0d6f0e79fb6724e6b458b1c32c44ee6e484992e53ee82d7f085ca58e3"
 
 [[files]]
 file = "kubejs/config/cross_mod_boundaries.json"
@@ -8242,15 +9162,15 @@ hash = "407e140bae40fcfe6765331b86ab791bc7b1706d3371342033d0432c58c170d3"
 
 [[files]]
 file = "kubejs/config/formal_magic_domains.json"
-hash = "19167e554c44791c1be8056c0fefb458760179cb91cbd15694d99d9a15a58981"
+hash = "7e19377734a626d89906322841cf6fcb7ddf23a20f96387974d3eba8d536c56e"
 
 [[files]]
 file = "kubejs/config/grout_tints.json"
-hash = "6181168e9102850d02ed064efe4e699e55489c4ca81365d210de60910fbc7e44"
+hash = "98dcc394ec955ccf388ae72d674eedbc61d47902cf2f4a8b015eac22f87f9f02"
 
 [[files]]
 file = "kubejs/config/hover_annotations.json"
-hash = "007b216ca958196a88e381acbbdc82a2836a85cdfddbba705ed47af440906e53"
+hash = "0d96d879c8e6ebbe68e7f6b358630990b40974fd2bc42d7041a5abb8678ae3d0"
 
 [[files]]
 file = "kubejs/config/input_rewrites.json"
@@ -8262,7 +9182,7 @@ hash = "dd5d86a21560f6468d0df679ffe6068a2cf4a6f9c972276fe2d5acc693fb5a85"
 
 [[files]]
 file = "kubejs/config/metal_stock.json"
-hash = "53d38d92ab6153ef88882fe3adef7361807595b20bfd3867fd14381c42f2e6ba"
+hash = "3004e32069ef97ad6a228d73729582f743d954f916bdbea9d38e54bfd4a50214"
 
 [[files]]
 file = "kubejs/config/ore_products.json"
@@ -8418,7 +9338,7 @@ hash = "d821fc52b6b07e02dd62e11d6b335c3f332b8517d32eb037faf75db9cade9885"
 
 [[files]]
 file = "kubejs/data/ae2/recipes/network/blocks/energy_energy_cell.json"
-hash = "5d1add7a522e018d131b8f13554eef7e60feb3f3e21838309f02097d6eb40166"
+hash = "7aa3be1d279a86d3bdc0c3bad73bd2ff1a6ec603524f0fde8f2219ac562d2bb0"
 
 [[files]]
 file = "kubejs/data/ae2/recipes/network/blocks/inscribers.json"
@@ -8535,6 +9455,10 @@ hash = "a68a56494fcb3e7651683d93004738339011f598efeb500370f59548317c6b5f"
 [[files]]
 file = "kubejs/data/aether/loot_tables/chests/ruined_portal.json"
 hash = "fd68a3437b7de0246f7eec1f193eee93cc4a9993782cfa1c64b4fbe1bc0152e8"
+
+[[files]]
+file = "kubejs/data/aether/worldgen/configured_feature/berry_bush_patch.json"
+hash = "67669b2d28111c6b762ca4e31543be563f5bad22f926f91d255941dfab39d71f"
 
 [[files]]
 file = "kubejs/data/alexscaves/loot_tables/chests/abyssal_ruins.json"
@@ -8734,7 +9658,7 @@ hash = "c12f3d0fc7b1ac4c6b0e309e3f69b4360c03a54bbca678366639aa599743b980"
 
 [[files]]
 file = "kubejs/data/artifacts/loot_tables/chests/campsite_chest.json"
-hash = "c1e6e3be2c505dac6c0655d03afb6cc85758b90e86ed21a750f4edff6a664dc4"
+hash = "8036c7c227e9a012f82e37acc54fe192666b82d0498748215883d0ee14dd47bb"
 
 [[files]]
 file = "kubejs/data/artifacts/loot_tables/entity_equipment/drowned.json"
@@ -9046,7 +9970,7 @@ hash = "20f0f6c25bf5c7f8db7ea93a9c3405ac6dda84afff31052d3ba7250543911e1f"
 
 [[files]]
 file = "kubejs/data/better_content/loot_tables/expeditions/dungeon_core.json"
-hash = "d86c6c229ae0ee80b3258fd950086d15fc19a9026103ec31e8c8fd078d86e011"
+hash = "53a934af15d09ff743d148ce04e3d20b3c3b3e041c256ea2d05c7656818bbb2e"
 
 [[files]]
 file = "kubejs/data/better_content/loot_tables/expeditions/garrison.json"
@@ -9305,6 +10229,34 @@ file = "kubejs/data/better_rail_beetle/recipes/route_beacon.json"
 hash = "87b75b9c1fbe6961f468957be84455c88e03c0f9fbbc467657eb59967ed48238"
 
 [[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/better_hexerei_dynamic_trees__mahogany.json"
+hash = "d97da944073a85e9260c8b0c62f24973fd42bb7998eb4bf8a2e34175c3e11cbb"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/better_hexerei_dynamic_trees__willow.json"
+hash = "7db795c1fd982c8c88d519a27dc471aacba91fec0676c064f2daa180336c1c58"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/better_malum_dynamic_trees__azure_runewood.json"
+hash = "dd6121c418ae5090b6b645887988445c6f2b55e737069919bd6399e4305847c8"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/better_malum_dynamic_trees__runewood.json"
+hash = "ad54b044174c58174eb19e235b72e5a2c9188d5983c28a4b71a5455b987c74cb"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/better_spicy_farmers__cinnamon.json"
+hash = "a2763358b2c623b44b804d63ea491ef29648ff2613ade27f253beacdb093dfcc"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/better_spicy_farmers__clove.json"
+hash = "df0e424fd139d4a9133573b159bb204254f886230465640a878cc72802f22323"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/birch.json"
+hash = "6368da332e3f2d3f94eb6e6376bb96f3626812c021b4e1a3f3bb0bc8a8b1f553"
+
+[[files]]
 file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtarsnouveau__blue_archwood.json"
 hash = "8d6acb6c56657a5d90dbd6c3bcff1a67c9327d7fe2d6dbab62c59872c5eb338e"
 
@@ -9325,16 +10277,60 @@ file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtarsnouveau__yellow_ar
 hash = "5f648bfc6cb0d0343694d3fa37d861fde68d4f0f7cd38dd05f8680e23c5c1084"
 
 [[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__bayberry.json"
+hash = "0c49cdd7884f9c9aeb4dc60998fb93633a5c64a5feda85b8c88508b07cbe3623"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__durian.json"
+hash = "abba4a1ffa0a3fd17d80989c1efe181081a13e6a689dce55630cffcb954b2bb3"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__hawberry.json"
+hash = "ace9e873ac90db50ce0d36ff26fbd23f653b99b67acd83bae94232a1038ffa49"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__kiwi.json"
+hash = "825579aa1bdfbf37b4555f58007c7c12dc3ff5bbcf95d549f454aaee97a5aa83"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__lychee.json"
+hash = "4bf71d685322bc2d3c69306b224098eae3fb0e8167d0ebf40fc4e95b9d9fc84f"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__mango.json"
+hash = "fb47d7955853ce5fb2320c81982c9118e2b3b7dc846abb33473aac944f0f7fd2"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__mangosteen.json"
+hash = "be1ab2f29a29ef8b2bd19d090bc04a58fde9de1e6972e1f8dfabb79de57b9113"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__orange.json"
+hash = "8fe3d064b8c91a4584775cc931085d6e9d2d43b33af5d22e0f59b55d4c5e90ef"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__peach.json"
+hash = "89f5dd4ecd6f0b47e929bd5fe2ad83e6eb22e5e6b85b6ec6c655aff10eb1be5e"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__pear.json"
+hash = "71ffac0051e477fe36333802ea35891bd96c3ba9c1d98042ccffa2b2693a6161"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtfruitsdelight__persimmon.json"
+hash = "0240eb6081f0d29a7ac6df6238ad5eb3d23503f8d54335f6e80245e2cb90076b"
+
+[[files]]
 file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtmidgard__aspen.json"
-hash = "88cf0f9eed92cddff33610c71960f08c4984e3a45feb67857cd67515161f6171"
+hash = "db5c9e8dbe63a889c4875d9faae5271e7173eb760a122c830a0760516a765c75"
 
 [[files]]
 file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtmidgard__maple.json"
-hash = "ae745e9b027d1d3e2798e16b2128dea7f723ce4d440f7d207304e9f38d16800f"
+hash = "95d5a2866aad2f6975ed0980f96100b629ca0b9e158ff90c47be84637491f714"
 
 [[files]]
 file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtmidgard__orange_maple.json"
-hash = "db464ffff9eaeda46ed1dddb5fbfc232e29e1e637fe5b46740833a927feab7e1"
+hash = "9cd4c9c4d89543973fb7a5fb79ad9df45e86eddd87ff80ae852231c77fdb85d6"
 
 [[files]]
 file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtmidgard__pine.json"
@@ -9342,7 +10338,7 @@ hash = "ae2b0c9c6b71a65fca621e69119348b94a5be6087bd83996c49d9e3369f74281"
 
 [[files]]
 file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtmidgard__red_maple.json"
-hash = "65353faba9f558247a67b3a300dacde202939dfa941a341a656f1eedb6ec33bf"
+hash = "77144ffd17b8e91771bbd4ac75e5d4fed101e22cc29a4e6a398b9a96abb9154a"
 
 [[files]]
 file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtmidgard__white_pine.json"
@@ -9350,11 +10346,87 @@ hash = "b072f18f5b774abcfd795a3b55e1e7a6d567e0b69a410bfe506cfd35342018cd"
 
 [[files]]
 file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtmidgard__yellow_aspen.json"
-hash = "57d69ea1d71a4768dff71399ff8761f6287ca4aa5cb5172e64516b53e7514c36"
+hash = "eb9a3dd6c84d012c98f57bc0a408bd2584ff302ac40ef9ec232dc38b17585399"
 
 [[files]]
 file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtmidgard__yellow_maple.json"
-hash = "b4a69cdf0dbc0491f0091cb94d7ead31f5757cd798646f6dd38f1d024dbd57ae"
+hash = "2f3e77714624fcbc33317ab4826de72ce80e5b26c4066d50ffeabe3dfc3ac23a"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dtquark__ancient.json"
+hash = "c2ac813dfceec26099598693f4561b56ca8090f5c990ac6b3ccda285494962dc"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__acacia.json"
+hash = "57d03b8ce1b8e35fb0b4caa39ecde11089b4eb6dbf0382a3ac51fe65b0cf7b3f"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__apple_oak.json"
+hash = "335dc4756228f3e688f3d36be73604e78dbab91bdc0dfa5a4836675984eefc31"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__azalea.json"
+hash = "92fce481032e321d3e8fd7b68edbc7e8f6142590363eaa4600b2f05ae8bc138b"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__cocoa.json"
+hash = "289d35e433d61caf7ce693bfb382a2823fe1dff649b72cd83743e2534a9ea20a"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__dark_oak.json"
+hash = "861eb3efc77ba04b9b75ef6a84f461878ccf72e9abac17e5827c728189c9a4cd"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__jungle.json"
+hash = "56b8c224e521e221647553a3f651bb55007894f522e661b35994746182194db9"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__jungle_undergrowth.json"
+hash = "851956baf4b0fd4d0b5d0db372a6af1a192b7a9719c1e25c89fd5f2ae86d872f"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__mangrove.json"
+hash = "3969f7e1885a49993656a292b13370828e06b9fa09c21d85e01ddd7fb9fa406a"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__mega_jungle.json"
+hash = "eaaf0a67147f5ca3684defdcab54cb1c430abed6856f0fc2c4e7ba9272e036cc"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__mega_spruce.json"
+hash = "fa648ff6f2744ee31500fe43a5445ae2f8125f1a3faf27d8bc081bb25a83a2c1"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__oak.json"
+hash = "14a66741906fa7bc7abfee61ed07a27181621de5b160c07fb8dc430ca91a0e76"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__oak_undergrowth.json"
+hash = "ee5107b96c7d072a4277a13bc0c859dd9ee0cc485cf91bcf6514444dc1bd4139"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__swamp_oak.json"
+hash = "e1a80913cd43313f754ca1cdfb6e65993f73324be50c3f73c472268c9dda23ad"
+
+[[files]]
+file = "kubejs/data/better_seasonal_trees/seasonal_trees/dynamictrees__tall_birch.json"
+hash = "a9734ec721828613c8b6ba74583d4df6f1107730c592726fbaa1602d0753e291"
+
+[[files]]
+file = "kubejs/data/better_wild_fruit_trees/forge/biome_modifier/firethorn.json"
+hash = "6d165c625ea0e56e18681ff0e38d7f6a9363458f40e9017404b53ef2d68eb731"
+
+[[files]]
+file = "kubejs/data/better_wild_fruit_trees/tags/worldgen/biome/replaced_stands.json"
+hash = "a4938f2363e8683951c73f87e8c827056374dad9071683072b6609fec398e132"
+
+[[files]]
+file = "kubejs/data/better_wild_fruit_trees/worldgen/configured_feature/firethorn.json"
+hash = "c8ade06c6c4b20b724fe8947b9dd5d89c015c8ebeb59eaf87a7bcb80402f87bf"
+
+[[files]]
+file = "kubejs/data/better_wild_fruit_trees/worldgen/placed_feature/firethorn.json"
+hash = "8826b53c1615130d87475b6f15e8eb9a6f3cb05ab502d04784aa8c660bd93821"
 
 [[files]]
 file = "kubejs/data/better_world_management/worldgen/biome/vexing_forest.json"
@@ -9522,7 +10594,7 @@ hash = "675a6b0461deeca7d618aae2b77e88ddab6479516927b33c5d07545ff2c3fab6"
 
 [[files]]
 file = "kubejs/data/complicated_bees/recipes/gyrofuge_advanced_extraction_unit.json"
-hash = "258684062510a7e5f784d3bb95aa82c49137b56bbbbd601717c63f8ea8a203ea"
+hash = "98dfd43676da0e1c2781a74315e536dd1887db4982f9023b0c719f78d1063ed4"
 
 [[files]]
 file = "kubejs/data/complicated_bees/recipes/gyrofuge_advanced_processing_unit.json"
@@ -9755,6 +10827,10 @@ hash = "dc01ac4f09c102bc82cb1c3247463de1b21c45bd0f5e0ba1338957fb426559e2"
 [[files]]
 file = "kubejs/data/construct_arsenal/tinkering/tool_definitions/quarterstaff.json"
 hash = "08b18845bedfc47549acb21bff717462232f49d54caf48bcbd4a132f7412362c"
+
+[[files]]
+file = "kubejs/data/create/advancements/andesite_alloy.json"
+hash = "bbd93bd0d8e8b77836efad7316b220d38d1b140a3954276df3eb2402891ce316"
 
 [[files]]
 file = "kubejs/data/create/loot_tables/blocks/basin.json"
@@ -11269,8 +12345,12 @@ file = "kubejs/data/forgottenruins/loot_tables/chest/sanctuary_golem.json"
 hash = "3d1f63360630247454af876c02197a9ca932901030c82919747473b2acdc0e48"
 
 [[files]]
+file = "kubejs/data/fruitsdelight/tags/blocks/pineapple_grows_on.json"
+hash = "ce8b093207ab6d8c36da615a47347a1a6130dc4eb1a2ae743641ac05f7ea570a"
+
+[[files]]
 file = "kubejs/data/fruitsdelight/tags/worldgen/biome/plants/apple_biomes.json"
-hash = "e851c8caa7ede29651e40a045518597d0404b4974e235add63b3da72b49111ef"
+hash = "b4aaacc29c76f4b45369a0697db6ee6ef182bed92e4a0f57addc235c413049e0"
 
 [[files]]
 file = "kubejs/data/fruitsdelight/tags/worldgen/biome/plants/bayberry_biomes.json"
@@ -11290,7 +12370,7 @@ hash = "7a2641bee4f43ed19b197983b4caae72cfbecea431d04c48345b24af111f82b0"
 
 [[files]]
 file = "kubejs/data/fruitsdelight/tags/worldgen/biome/plants/fig_biomes.json"
-hash = "9853262c11715e3d9dc5c5d4f14df60aa26db0263ac466030dc416e71bfb23db"
+hash = "345a9a03c5e605d2a49d0a3571aaf7088918bb159b28119f413c40fddc39bb4b"
 
 [[files]]
 file = "kubejs/data/fruitsdelight/tags/worldgen/biome/plants/hamimelon_biomes.json"
@@ -11298,7 +12378,7 @@ hash = "6d20a7080e154570f4ea5caaad225c31a926c75df981d058f657b6376b8029c2"
 
 [[files]]
 file = "kubejs/data/fruitsdelight/tags/worldgen/biome/plants/hawberry_biomes.json"
-hash = "6cb411be9724073543dcbc866e7421548b47cc4a1dc56a24257d8b24e33b8dc6"
+hash = "db2c7a7e3fec835780be13e619f81d6340236c14c16c62ad8099cdb2497d7f89"
 
 [[files]]
 file = "kubejs/data/fruitsdelight/tags/worldgen/biome/plants/kiwi_biomes.json"
@@ -11330,15 +12410,27 @@ hash = "7a2641bee4f43ed19b197983b4caae72cfbecea431d04c48345b24af111f82b0"
 
 [[files]]
 file = "kubejs/data/fruitsdelight/tags/worldgen/biome/plants/pear_biomes.json"
-hash = "b145066a0c5773a819a4903281a793b5808e556760d77afd6dadb3b87057a8d6"
+hash = "bc72986bbef227532897b17f5c9bfc862ed383ad60bc74e7c16f42753c5d35f6"
 
 [[files]]
 file = "kubejs/data/fruitsdelight/tags/worldgen/biome/plants/persimmon_biomes.json"
-hash = "224ea7828a953ded5de07495fe8b694aaf706a8a27a5d3ee718bb5ce14f92f22"
+hash = "db2c7a7e3fec835780be13e619f81d6340236c14c16c62ad8099cdb2497d7f89"
 
 [[files]]
 file = "kubejs/data/fruitsdelight/tags/worldgen/biome/plants/pineapple_biomes.json"
 hash = "729b4204f01dfe3b14fd47c304dc216ae460e982cb04a9d92ee77014e47bd8b2"
+
+[[files]]
+file = "kubejs/data/fruitsdelight/worldgen/configured_feature/hamimelon.json"
+hash = "63f292c78b5f489ee5814f37ac85ace6f50def4ae7faba12fb1896a170213fd2"
+
+[[files]]
+file = "kubejs/data/fruitsdelight/worldgen/configured_feature/lemon_tree.json"
+hash = "19d8d56f0f45bbd0a9c9dcc86bbb32b4b47fe8d6a5055aecb21ac7bbf6f4a580"
+
+[[files]]
+file = "kubejs/data/fruitsdelight/worldgen/configured_feature/pineapple.json"
+hash = "f35e6d9ff58152bc916eb495e7532de36a4fa50ad35df4c029980cb5049f8c2d"
 
 [[files]]
 file = "kubejs/data/goety/loot_tables/chests/assembly_treasure.json"
@@ -11463,6 +12555,10 @@ hash = "90f70e8f0bcda8916c6cda466367258ca22f5bae4e4252a18e17534c880cbed9"
 [[files]]
 file = "kubejs/data/goety/structures/ruined_monastery/boss_room.nbt"
 hash = "471accf24f9400bbf6f1f9fab20e7c7d94a1e3bc3f14a51173879596cc976db0"
+
+[[files]]
+file = "kubejs/data/goety/worldgen/configured_feature/red_moss_bonemeal.json"
+hash = "f72de5519095cfe9d31016daa324171eecc7a8e46d25c18f532a3e10982cbcb6"
 
 [[files]]
 file = "kubejs/data/hexerei/loot_tables/chests/dark_coven_basic.json"
@@ -12154,15 +13250,15 @@ hash = "30adfb9f4c8d9d0335effa6347320ce107b8c74532111df9e26a9f53dd3ff72c"
 
 [[files]]
 file = "kubejs/data/kubejs/tags/blocks/grass_like.json"
-hash = "0d4c434fd304ed33ba96c5958ffbc183574aff1a9445706f5247569b352d0a7e"
+hash = "be94866acb23553c7180e54cb6aa6a30d03be23d677b1fcebd1f33df00a395be"
 
 [[files]]
 file = "kubejs/data/kubejs/tags/blocks/hand_breakable.json"
-hash = "90a849f7f9ee52a8b611ae42898cbc05f1eb640ec5a4d6e763d8bf197a092ab0"
+hash = "f2073781c886cd6a40079645550a436f17a814948755ea93d3470ab8d81fdeb8"
 
 [[files]]
 file = "kubejs/data/kubejs/tags/items/grout_linings.json"
-hash = "7457c4615c8f760a61921b2e9b4cf6bb4017ddde7ad2749919096e3a46233ec1"
+hash = "2951077378f9f86ff0117c72c6f88ae8772a973fa938e20b48b148b9d334da11"
 
 [[files]]
 file = "kubejs/data/kubejs/tags/items/ordinary_sand.json"
@@ -12830,7 +13926,7 @@ hash = "496321e3841636a6b78205a3b1ff038fa904a2122472e6a613167f67c5e94567"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/blocks/leaves.json"
-hash = "32d749bb078264dab949d9bf5b101d6a46a541e77720cc07786b4c308b981b0b"
+hash = "6ea700b997849c652290da5b403c33e64a610ce8fd6d34b748d6ecf20986cb29"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/blocks/logs.json"
@@ -12999,6 +14095,10 @@ hash = "d1ae3b4065d1d47d052fe43dfa67a742feb3256cc205af2f05998cb747374933"
 [[files]]
 file = "kubejs/data/minecraft/tags/worldgen/biome/is_overworld.json"
 hash = "d1ae3b4065d1d47d052fe43dfa67a742feb3256cc205af2f05998cb747374933"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/configured_feature/patch_melon.json"
+hash = "dc3c2cb13653280d18a52b5f46444e2f4caa2c2b8a2bec315b00fc7d8ba96312"
 
 [[files]]
 file = "kubejs/data/nethersdelight/recipes/cutting/hoglin_sausage_alt.json"
@@ -14369,30 +15469,6 @@ file = "kubejs/data/the_deep_void/weapon_attributes/the_catcher.json"
 hash = "b0a1099378e9c6c6fa7987ea2d8e7ea48630d16a12586deebce67d8016856ed7"
 
 [[files]]
-file = "kubejs/data/the_flesh_that_hates/worldgen/structure/house1.json"
-hash = "ed425f300f867650a68b8e20fc21d31c9857418b1fdefaf6d3a34bd0d084289d"
-
-[[files]]
-file = "kubejs/data/the_flesh_that_hates/worldgen/structure/mouth1.json"
-hash = "37124bdad87f203cc18b776d00314f05a2e237c3b15fcec577232de931009197"
-
-[[files]]
-file = "kubejs/data/the_flesh_that_hates/worldgen/structure/pus.json"
-hash = "510cecd51893d29257b68a8f25cd4665170cb0a1e0fe3dfb309d04fea72933e1"
-
-[[files]]
-file = "kubejs/data/the_flesh_that_hates/worldgen/structure/spawnmouth.json"
-hash = "0dd841c6f0cf00ec32a9ad3bc5391c5b114cd5fef55e4bf9b34c141c4e53a5f4"
-
-[[files]]
-file = "kubejs/data/the_flesh_that_hates/worldgen/structure/spine1.json"
-hash = "2295fd348c56bf2125e34ca2cf327143865a091ac34c2dfc2e7274bf11d75b82"
-
-[[files]]
-file = "kubejs/data/the_flesh_that_hates/worldgen/structure/tree.json"
-hash = "4a37bad8fa2c07db79d4ed05bb1020e4a2402e66bef650e5fc31912199f5221a"
-
-[[files]]
 file = "kubejs/data/tinker_rapier/capabilities/weapons/estoc_tic.json"
 hash = "f78e9a00bcab72a69fb7d4483eca985e7022cc6b7b22c0acee6aefad49a63c7c"
 
@@ -15230,7 +16306,7 @@ hash = "ca187a35616ae9bcb132e435ee7fa1772a5fa195239a0b4d0ea3d92963f837f7"
 
 [[files]]
 file = "kubejs/server_scripts/compat/retained/refactor__balance__127_ars_manuscript_progression.js"
-hash = "0ff89ce49aa12226872458515bb9e76ff5d97677e6824738ab25f6ddd5d8b754"
+hash = "ec34f1fd0487cbf73daf9171814dbbbd8719629336a221f7250c25c72d0cecf6"
 
 [[files]]
 file = "kubejs/server_scripts/compat/retained/refactor__balance__165_protection_pixel_post_ae2_gates.js"
@@ -15266,7 +16342,7 @@ hash = "e1a2fc3098002756009453634a849a2baaec822975b70876f520acd551f910a7"
 
 [[files]]
 file = "kubejs/server_scripts/compat/retained/refactor__balance__82_blood_magic_lifeforce_rework.js"
-hash = "99510e90b7ef728b08fe031a99bf7c4f282fb711914c5fd3f55f8f674d0c6eac"
+hash = "0b74f35d1e26a655a82e8704f639fc706c1c5ab8dbfba18e50dd4ca11a2758aa"
 
 [[files]]
 file = "kubejs/server_scripts/compat/retained/refactor__compatability__45_stone_surface_tool_compat.js"
@@ -15301,12 +16377,16 @@ file = "kubejs/server_scripts/compat/retained/remove__10_campfire_recipe.js"
 hash = "0a13658f89679d53da0dc380c83f689f688f4201055278a6b19215eb8dda6177"
 
 [[files]]
+file = "kubejs/server_scripts/compat/reviewed/conventional_tool_inputs.js"
+hash = "7a89dd0aab8e75f8fa39f165651570fd97ebbe58017a2b574462ad49816d6228"
+
+[[files]]
 file = "kubejs/server_scripts/compat/reviewed/furnace_policy.js"
 hash = "c79beda30fd4533b5e0d222f75e26820f93da10e8ac362b58095b4d3511c1753"
 
 [[files]]
 file = "kubejs/server_scripts/compat/reviewed/ingot_rewrites.js"
-hash = "67fd5ba76998755d19f60f14c0c9e2ac8e5e4549173c5228032030cf77319779"
+hash = "da03e957d47486cc834a40ca8bbd4f31aea8b050c18e3ecec8c6488f0321ed3b"
 
 [[files]]
 file = "kubejs/server_scripts/compat/reviewed/kettle_rune_swap.js"
@@ -15330,15 +16410,15 @@ hash = "912288ee706e90cd0450b251712cc8aa66d942306d1eeca5588ea5bbec195968"
 
 [[files]]
 file = "kubejs/server_scripts/policy/better_ore_geology_tag_policy.js"
-hash = "b098542ef801f883925c6349eef85930112967bec8c582d243ba7e51f654692c"
+hash = "194298ac303303d8cf1517ebfe7e0ee0aa60b70c4fc75806944dc9b43f13c2c5"
 
 [[files]]
 file = "kubejs/server_scripts/policy/closed_end_dragon_replacements.js"
-hash = "dc9e55dd985977aeb8005ff4795f13ecc0f1f9f9314b2c1f208248a60d269a3b"
+hash = "b7ebf5942de9bc063ab84dbed610480f96c57210700ef58993697c8429a7674f"
 
 [[files]]
 file = "kubejs/server_scripts/policy/conventional_tool_authority.js"
-hash = "c4bcb6a67c8ed5e09406a2fbfbc0c6544cce989477c4747a4abba21cc5983a4c"
+hash = "06f6f8b0ca3af34544f0d0435b884c08862b2c0e3e66748f17642bd29468b5a8"
 
 [[files]]
 file = "kubejs/server_scripts/policy/dimension_access.js"
@@ -15353,12 +16433,16 @@ file = "kubejs/server_scripts/policy/disable_sophisticatedbackpack_jukebox.js"
 hash = "93977064d27b211cfff591179b38933fbd01188d764da5e596e5b1fb000d3184"
 
 [[files]]
+file = "kubejs/server_scripts/policy/enderman_armor.js"
+hash = "21e64bbcbae7f4b515729a258c4c011635716d521c89fc49bc487a481820c717"
+
+[[files]]
 file = "kubejs/server_scripts/policy/exploration_rewards.js"
-hash = "2ad182a7d1318e520533c5d20419f2af8f2297711953923f0b4eac51b5827fee"
+hash = "d328adba0cdcb04ccac947131723342e982d397125bcab5e233c3a8ecd68e96f"
 
 [[files]]
 file = "kubejs/server_scripts/policy/global_loot_progression.js"
-hash = "75b6a2c894eb7dce473974369a2c90251a840248c1ec1bc0ed6d5d41f8d7d65b"
+hash = "863534a11f1631e0e3c291353c76b9644538a1ebf17ee08925e9162732004cdb"
 
 [[files]]
 file = "kubejs/server_scripts/policy/native_material_cost_prewarm.js"
@@ -15394,11 +16478,11 @@ hash = "c8b309ea2c637208562f4373034af881f179a6cae1fc8c923df2bdeca382b910"
 
 [[files]]
 file = "kubejs/server_scripts/processing/lining_splits.js"
-hash = "137611631a1a018ef5abaa48b1d872bbe871616d37de2a0b746bf6da1b26b231"
+hash = "04710ab93175b16ebcc4879e4da259973908c6296547ad66a7fa526c9469f8ab"
 
 [[files]]
 file = "kubejs/server_scripts/processing/metal_stock.js"
-hash = "f153676e63052d918a8299a96ba4615262a537d8f44eea9a976771fe8347255b"
+hash = "79e811bf395c159db68d3914ddab97af35c1cb58d8bbd1ae9b1e95261badb019"
 
 [[files]]
 file = "kubejs/server_scripts/processing/ore_alloys.js"
@@ -15406,7 +16490,7 @@ hash = "98f5fa70137c1ac6f412efaed2805c0c3c9a6fc84b74519deec17dbf597c3fa0"
 
 [[files]]
 file = "kubejs/server_scripts/processing/ore_crushing.js"
-hash = "cdca5340d276738644755cd8a3751e2382e08bbb53f020eb472c38d18ae17e45"
+hash = "4f4c46a5724f154aaa1891c98d4e5f3e2aaabc090d5c9a14f1c94a8ad974c2e3"
 
 [[files]]
 file = "kubejs/server_scripts/processing/ore_sifting_and_spouting.js"
@@ -15422,7 +16506,7 @@ hash = "3922e4735f8a520c00fe65d6ec15baabcbe3c7a8f145a7a437787b7e034c9a0c"
 
 [[files]]
 file = "kubejs/server_scripts/progression/10_hand_workshop.js"
-hash = "8ad308dbc6b12fcbd132e93205acfae406656f84164b4e7ac800859f221794a5"
+hash = "b5b6ebabec1456e162862594f00eabb924f64e1fd5e1b737b33b5659a1491657"
 
 [[files]]
 file = "kubejs/server_scripts/progression/20_logistics_roots.js"
@@ -15434,7 +16518,7 @@ hash = "6f1e17221137b88fd987320a072c9ed2287cf961efbfaf13099c23b79bf908ea"
 
 [[files]]
 file = "kubejs/server_scripts/progression/20_powered_works.js"
-hash = "cb87bd90b327c3f30fd68d4009c2a47202015982b73087653cc2cc8d502ed4b0"
+hash = "f9d445087695a6f9144f03685397748bd512e3e0d95d983b1ea1966ec137f23f"
 
 [[files]]
 file = "kubejs/server_scripts/progression/21_better_bumblezone_crops.js"
@@ -15486,11 +16570,11 @@ hash = "29da423880759eb35e9d35be2a199d5627615a00eaff70fc3f685447e36f4902"
 
 [[files]]
 file = "kubejs/server_scripts/progression/80_tech_palette.js"
-hash = "1e032f39f725f69dddfdf29cb68b843d323bd8809d3e61a855952a9b07e2a4b5"
+hash = "eb63acaa9245eac366c6d57b6882088c632f8f9f6871eda605b698dd4046dd17"
 
 [[files]]
 file = "kubejs/server_scripts/progression/81_pneumaticcraft_progression.js"
-hash = "7a8ca0388340e861ffe99b0b2c06890142cabf441483cb677fca6e24ac520f76"
+hash = "7ebf137a084c6ca91b303792cb08e4dbdb3c194e1f116367329b491cc7e3d1ad"
 
 [[files]]
 file = "kubejs/server_scripts/progression/82_food_drying.js"
@@ -15535,6 +16619,10 @@ hash = "a32569af925f83f918464efb141aa41866fc5f532ffd861d0adb967b5aa41cd0"
 [[files]]
 file = "kubejs/server_scripts/progression/plant_drinks.js"
 hash = "9e4bec0a216a07ed7833391167fe1a5d24e8c724892e21c7847cbcbbcbf814af"
+
+[[files]]
+file = "kubejs/server_scripts/progression/refractory_alloy.js"
+hash = "1a2babc4313df0deaf92007b2a5af36b2500f7a4ffd5b3d24a626ded1a34b2b6"
 
 [[files]]
 file = "kubejs/server_scripts/transport/10_optional_engineering_roots.js"
@@ -15593,10 +16681,6 @@ file = "kubejs/startup_scripts/policy/disable_trickster_weight.js"
 hash = "b4fb3f90c62078c6a9fe4b947511028496a38e2c3ce355956623996ffe02e73c"
 
 [[files]]
-file = "kubejs/startup_scripts/policy/enderman_armor.js"
-hash = "eefa8a22c437484b819ea1ad97c448e5c359db3e6babf294da28ca379c9ef9a9"
-
-[[files]]
 file = "kubejs/startup_scripts/policy/hide_vanilla_tools_from_creative.js"
 hash = "7e72dcc1fd5a724d36dc9e7145c4f26901e282a4384ce984b7acea08c528dbe5"
 
@@ -15631,6 +16715,10 @@ hash = "871088c1d9d3d648f35e3c5dffc08a02411bec481f07a0bd1ae422804e90d048"
 [[files]]
 file = "kubejs/startup_scripts/progression/ore_nuggets.js"
 hash = "5858d796a1e23a1f564e1e380fdb03561b49724d294fa5b5a3c098ccfb08cdf2"
+
+[[files]]
+file = "kubejs/startup_scripts/progression/refractory_lining_fluids.js"
+hash = "9a933942c990c4a65de7e0675ea84d683f747bfbc566315a383ee367d6044523"
 
 [[files]]
 file = "mods/accelerated-rendering.pw.toml"
@@ -15724,107 +16812,103 @@ metafile = true
 
 [[files]]
 file = "mods/better-abyssal-city-0.1.0.jar"
-hash = "15f027e95e0002da93d5bf64099aec8eb730bbace53c1779584d212451d91cc6"
+hash = "7183174a11bce5b80ae9e59b84090563a4ba34389e6b0b822bfe5e3703792c7b"
+
+[[files]]
+file = "mods/better-abyssal-horror-0.1.0.jar"
+hash = "563b27756dabf84d949217248c06c09a9d36f311a4820b53fd3a3440a9b8e315"
 
 [[files]]
 file = "mods/better-bee-swarms-0.1.0.jar"
-hash = "5f8d2ab2b114e8e25c3c2eb141c5eb3c7ab2a2fac2b624f7f63f866d65d1af0d"
+hash = "1aa59c4b4a47e467862b210e2159f6e3f6a2ab8ea19578787af76a7077649513"
 
 [[files]]
 file = "mods/better-block-placement-preview-0.1.0.jar"
-hash = "eb1ee43cfd5ab7a6eb5529b4824e57a00145033fdfe18ba4fe69de7b35896839"
+hash = "3045161d67fd95b0692570e084e6e8782a6f76d2832cccc5e14d8d3c3195188c"
 
 [[files]]
 file = "mods/better-bumblezone-crops-0.1.0.jar"
-hash = "27e19fa0848515c27845ae9ff664a8ea94407fc44589bfe88b886458d87d7cbf"
+hash = "189a20d2c78a0ceba8d2b84c03f2c98b03a3acc3b1e8d60003eff9059659bd0f"
 
 [[files]]
 file = "mods/better-cave-encounters-0.2.1.jar"
-hash = "3e1344747b81e2d40dca5f9a099728c46f678c8a5d66808111e9ea49543b33fe"
+hash = "54677b13fabbebe6157daa544e3b4511784a3cb6bb6c004e3d38f325aed24d2d"
 
 [[files]]
 file = "mods/better-compat-fixes-0.1.9.jar"
-hash = "d59b9f872ab4c5ed4992e43e6e71f9dff669e437e951abc93630bf9c4c5f8107"
+hash = "d64088e6fa193b2c29fd89bcf9158677d6b78a2e8551906f5683de867d7f2b5c"
 
 [[files]]
 file = "mods/better-craftable-bouquets-0.1.0.jar"
-hash = "69a0396667425477d541339d67b7e960414595ff0bb7d67e3c53c0345de3d56e"
+hash = "5c72f69538657f5611bb75beb5b9be3d676ba70659404036ea67af23358b042d"
 
 [[files]]
 file = "mods/better-create-kinetic-loss-0.1.0.jar"
-hash = "3f51bcbc2c86f1d926ebbe02225cf60c7ddd814e47ae9793050fa8a3c2fcee64"
+hash = "4a58c2b9b79b111f3406fbe5f46de1a007189f8748717d78e6e00fb6f8d8481e"
 
 [[files]]
 file = "mods/better-create-train-fuel-0.1.0.jar"
-hash = "35e1fcd232dbedc799a7b72fe95592564167b0c4ffa210ccf06d638429370df9"
+hash = "e46f9f2184883eb38e79a2c63432b1fe0231b0c17672a6f2667f5557ad6962fa"
 
 [[files]]
 file = "mods/better-deaths-door-1.0.0.jar"
-hash = "bde9e059fdb00d7ebb377468652b9ba60fe9b154bf024d06e2ce019351ff2922"
+hash = "fa1b15b628d6b9112faa32102be98a867352eeda3531fd0aaa8a4481d74b325d"
 
 [[files]]
 file = "mods/better-dimension-fonts-1.0.0.jar"
-hash = "01fa104ea5f98cfdc0bedd46b8c828d2a00f76c84507454396aafc2dd449ffeb"
+hash = "77cacb60ad96dc7b8d047d841cb52f9942df0a2e49c3e919d13de7218885049e"
 
 [[files]]
 file = "mods/better-discovery-guides-1.0.0.jar"
-hash = "f17363bd004295df363003bb37bd91acd1d4f4fb1395bdbfb348d3c187e87c2a"
+hash = "2bb5233694de1178155affb51dd729ec90f35f26d5367e100918cefcc262f2f4"
 
 [[files]]
 file = "mods/better-drinking-water-1.1.0.jar"
-hash = "bb4d5cbd70c986716934db368d7b99a94fbc40b47d6af22dac950e83d4bef6d8"
+hash = "29261cb220bf9e79b13a9d9e1e32007b53c9aa0b38705afab13767190f007275"
 
 [[files]]
 file = "mods/better-gameplay-notices-1.0.1.jar"
-hash = "2eb4bc09ada7bf9f074c6692b127b3e4e98f67a970ccdb97b44936ee17269007"
+hash = "aa8f8c8ad84afe296b3d7602d6d59031ec236f36d96fb85cc1fca42108deca0d"
 
 [[files]]
 file = "mods/better-hexerei-dynamic-trees-1.0.1.jar"
-hash = "363a0f276c216c79f750194dfb9f1e20dcd60c8056b626aa363f63cf2ea85c24"
+hash = "b45a933f9b003d80a8dff061d5ea9872a5553f65ca7ce2347f001c2c56c56142"
 
 [[files]]
 file = "mods/better-industrial-heat-0.1.0.jar"
-hash = "02b7fbb158f2d3b6e30d134133cf1ed485381471aa1067609079efa90126b15d"
+hash = "e8a02e8867629bbb316e2d49d6282b7f8ab7216e249a634092fec51f1b31afaa"
 
 [[files]]
 file = "mods/better-journal-inventory-0.1.0.jar"
-hash = "fcb0d167d1c16e2db1d2fd9354301cb8adaaba521c6efd58f1bab8d8135976b3"
+hash = "e702733fc51b463fdc668d26db432a3ac57d901b130863b67a9f24fe3940250e"
 
 [[files]]
 file = "mods/better-magic-chunk-anchors-0.1.0.jar"
-hash = "12a0d460bd5e594f8b13e4a7c7a540599d1b00b69f93cf2ee59eec647bbeaec7"
+hash = "4e8504d1e98e89a4327b2552f17df1ffc5f7be3e7b5a282fe92a10f0f87ac2c9"
 
 [[files]]
 file = "mods/better-malum-dynamic-trees-1.0.1.jar"
-hash = "074c4b5f2811a926e3cf8fd5f5c3ae0c5fd5d3687c29f66265b305d2e1f5fcd2"
+hash = "78f92666ce54ac9ae9b1fd3105dc819a4892be32a528c94c306018ec2fb4a636"
 
 [[files]]
 file = "mods/better-manufacturing-0.1.0.jar"
-hash = "32527bfb6cf4eda6547a971e6d2dca72a4d4e5c88bb4131d1e3a19e5bc0e00ef"
+hash = "79bb05488d5274cadb338e335d46cdc701e35b1cb454aca9d45e148a28fcfa13"
 
 [[files]]
 file = "mods/better-midgard-1.3.1.jar"
-hash = "2e70ec1e5e3329ad3ec8055240ae4ce061e91ebc0604b5453166cc2cdb2b1b3f"
-
-[[files]]
-file = "mods/better-mining-lamp-0.1.0.jar"
-hash = "f80c107a24ef455a603db68bb00032d6d27e57b27b73108bc2aed8f55bff6002"
-
-[[files]]
-file = "mods/better-nuclear-engineering-0.1.0.jar"
-hash = "40e697ade5b9f33901c6689f8e9138f885e8c5ac6f3c19c93d5c0867c661474a"
+hash = "23e76644d4c54287f146c911cc139f6d4c57b2aac5bf331aecb2a65fa580f9e4"
 
 [[files]]
 file = "mods/better-oc2r-create-controls-0.1.0.jar"
-hash = "d44a523a5fe462ffc9889efa005659a1f73ceb09311b489e95bded4f69047e3d"
+hash = "654d3f23b66c9590125c221699f9e93fe99fe2c6cf0facbfb9f1b3b16af9deee"
 
 [[files]]
 file = "mods/better-oc2r-wireless-messaging-1.0.0.jar"
-hash = "18c699257665888194e290259ef21f9ed705a7218c569eeb41cde0e6cbe9256a"
+hash = "3a89c038976307695dddf34169ee27baa144d2215fc72cea0f4eee582185e01e"
 
 [[files]]
 file = "mods/better-ore-geology-0.3.0.jar"
-hash = "235acfc163b85997fd6accd0941e926137610398becf8ee42952de8ebdd7aa91"
+hash = "30d3dd9287b3d88f3a1ae91f7d55050a6a6fd906455592d7a6dba1f57fe994c6"
 
 [[files]]
 file = "mods/better-party.pw.toml"
@@ -15833,87 +16917,83 @@ metafile = true
 
 [[files]]
 file = "mods/better-pillager-campaigns-0.5.4.jar"
-hash = "7824e768819b459cac7891cccd8a822bf8b91f0389f493800427c29436330c7f"
+hash = "a099e06e8e6796c42fd72b35b8de34810ab161bac4dcd68a772452b3ed45345f"
 
 [[files]]
 file = "mods/better-player-traces-0.1.0.jar"
-hash = "89b68ee5de90a5f08d0148846818e6da30b65c5ef27ab51951b967bf10679060"
+hash = "fc74de26e4e89d2382a6c01dcf02a92a6c07e2b6def863be6be2b7e47fd71160"
 
 [[files]]
 file = "mods/better-rail-beetle-0.1.0.jar"
-hash = "3a5bbf7e01a3ecacffb394bdf3864a39c867f410716f1ba5dc70554ae95a4acc"
+hash = "e67cb234afeed56564077fa86ed6fcf7acae4af1e7620e1e1e1fdfd8a69c5790"
 
 [[files]]
 file = "mods/better-regolith-farming-0.1.0.jar"
-hash = "561fe321a3b529588c6c093a5bb8a8b95837033731cca23abb3799e02ab9cbe4"
+hash = "30b5f9b295ffa98f52ade5a5c014738358d17f29c5188431801c7792f6d256b5"
 
 [[files]]
 file = "mods/better-rehooked-grappling-0.1.0.jar"
-hash = "f5710f12a4ff26d77cc3207d28a6a7fb29af5be494ad5c2b4c80deb8e314e58d"
+hash = "3727f02d8aa129a5bd47f74679664265d816d14d4d77a780a6c0baa82d31bfbd"
 
 [[files]]
 file = "mods/better-rpg-progression-1.0.1.jar"
-hash = "e5005f6bcdedc85345dffc538f20a30d074a1cf0534063bf45d6c5df2ce8bb2d"
+hash = "19e248488968a9f62946388c687d998cfa6225e17d9b3bed9911eaedf8de50e7"
 
 [[files]]
 file = "mods/better-runtime-diagnostics-0.1.0.jar"
-hash = "3406aba1bbc0b8ea95a905f5eef47888ac697ee746453faa6af54daff597cf8b"
-
-[[files]]
-file = "mods/better-seasonal-daylight-0.1.0.jar"
-hash = "3751543827c0eb24d14255ad64b6236cb39cc43a4325fd0f668a32d1a09e86e8"
+hash = "3096dfbd368909fc3d98f0217de5e5440bfd0debe5ba1a7c4f867ada0963f081"
 
 [[files]]
 file = "mods/better-seasonal-flora-0.1.0.jar"
-hash = "be92edc688f677dec7fc139a21d6245ff4378b71077105789f0589ba8fc959f1"
+hash = "720474d2d7e63299bba832bb5eaded1ec6a71864bd11c89fd5307d079122a692"
 
 [[files]]
 file = "mods/better-seasonal-trees-0.1.0.jar"
-hash = "889090cabc89a627a24536ab842d6e62523923822ee9cf81fbc2ebc5557fcfb2"
+hash = "9603dff54b03d4e12c3969a246090fa69bbf309d9df256de57f9ec5d7695301f"
 
 [[files]]
 file = "mods/better-spawns-1.0.0.jar"
-hash = "ad03d021f307a8eab6cdd0f40ed50fe8d5e9ca3526e232c85031bdd4759f802c"
+hash = "0dd1dc9e55b5e9a5ba777c7d5a633fa6edd20a2175088b30b61564fd2c88a5e6"
 
 [[files]]
 file = "mods/better-spicy-farmers-0.1.0.jar"
-hash = "3f1e6f7dc5715b19dcb99dcc55307cf687ce08d17d1f3c239f04fe20f1cd4432"
+hash = "342eff6185a591e0639f44a17328bbc423a6a3cbf0cc46ca22f5bd7e982791f2"
 
 [[files]]
 file = "mods/better-spirit-commerce-1.0.1.jar"
-hash = "f05bd49a54706a70013263958990b6564532e09ad8b4e7f8e29c77ab04fc1ecf"
+hash = "7f518ab5d0080111610a7313735f43314b257e897c51987fcd5f2b87ac6ef09d"
 
 [[files]]
 file = "mods/better-survival-hud-1.0.0.jar"
-hash = "3202046b5e71ed02e928b9656729996b877a1629eeaf68b1f55610fcfb16357d"
+hash = "5e6f03bcb8c0ab25679d50dc9785a3444732dd619a493b091d0977bed885ff9e"
 
 [[files]]
 file = "mods/better-survival-physiology-0.1.1.jar"
-hash = "93f0394d5828650f211170d3277ad86cbbfd1b71f0e79697abbebae12475e0bd"
+hash = "60d957126391b1e1cf7abcbaeaacf8d5361c4d528574d567a62f3a7d5ae4a9f1"
 
 [[files]]
 file = "mods/better-tinkers-loot-affixes-1.0.0.jar"
-hash = "0ca52dc451ff4b874d81e584c49eede62c38a3abf4a65847684dcdd1ea08cf4a"
+hash = "4289a007f5de1f106c3bf88a3d880ed6adf0ed1445097fb83be4dbf1c5c87786"
 
 [[files]]
 file = "mods/better-village-fortifications-1.0.0.jar"
-hash = "783f1fba3478f1ba04fa1568efabf54f0b796ec03a71a329f46a47aacef8574b"
+hash = "a20662d488d424dbcc1ff6bcc41524f83103e371adf188c8a68f903b5b22945c"
 
 [[files]]
 file = "mods/better-weathering-offline-progress-0.1.0.jar"
-hash = "31dbea2f8ff7de6faf9cc79141f02e40fd20abdd6b4b91fb0146e4c481aeb8d0"
+hash = "81005d12975aea7dd20e188e908a7badf5950ee680a8645c76ddbcee46701602"
 
 [[files]]
 file = "mods/better-wild-fruit-trees-0.1.1.jar"
-hash = "79de34a89c4848150ed6bd1a9b7ed7a0b2bfcb9633285d9e211182b66d444d9f"
+hash = "f1de14c539638f794a25035bf15ffcafbca8767692d6798addb3ae7af67cdac5"
 
 [[files]]
 file = "mods/better-wildfire-0.1.0.jar"
-hash = "a2b8a50b9e8e4b90d4ba8c94e7a87fd835bf5fc715280628e6dbf3682b6d74fd"
+hash = "ace76bbc373c60456a08eb0f5c868a57678249dc4950038c77991d5d8ed0a694"
 
 [[files]]
 file = "mods/better-world-management-0.1.0.jar"
-hash = "444197f97230301e187ea53b2d65c2b3c80e2deddeb32cf4084704d4ea49dd70"
+hash = "f76f0bf7f377bc22313d74e67e4247d2eab8a750d12f6c04a2b2bd3dc2c7d4d9"
 
 [[files]]
 file = "mods/bettergrassify.pw.toml"
@@ -16762,7 +17842,7 @@ metafile = true
 
 [[files]]
 file = "mods/scalable-tnt-0.1.0.jar"
-hash = "4bb2fbb5d6db21b03ac85eefc591993acc0dfb3dadbc2425d37cb07b1b5e558f"
+hash = "1b5c40d6ad6fce76a9d0db6da4019d452b3a8352ca1f5f78ce7fb256c27f362e"
 
 [[files]]
 file = "mods/searchables.pw.toml"
@@ -16887,11 +17967,6 @@ metafile = true
 [[files]]
 file = "mods/the-deep-void.pw.toml"
 hash = "df8618aab2d88b806b38c84b87815661cf95567688fef3341068ed302eb4f158"
-metafile = true
-
-[[files]]
-file = "mods/the-flesh-that-hates.pw.toml"
-hash = "4ce2c62c813e65de9b648d0ae8575067b09c69045d6154afcd6139763e1860cb"
 metafile = true
 
 [[files]]
@@ -17154,7 +18229,7 @@ hash = "6bc01807b1b7792d9bbbebea33dae7d8ee7154d505e8209ae288246b8d9dcc81"
 
 [[files]]
 file = "shaderpacks/Mellow-v3.5.1.zip.txt"
-hash = "740ab96c8c72289051d824b2d7aa52d1fdd0be7510cd1f1b1436c52b78dfeaf4"
+hash = "60a64658fb0c8dff673277940ca1561140897dd71bf9c0aa4e57b1a293f99b2e"
 
 [[files]]
 file = "tacz/applied-armorer.pw.toml"
@@ -17174,3 +18249,7 @@ metafile = true
 [[files]]
 file = "tacz/tacz-pre.toml"
 hash = "380a3105e0739f6bbae202352d29d68a7a1e88bab8912c95cd9204492c7d48ae"
+
+[[files]]
+file = "trees/minecraft/world_gen/overworld.json"
+hash = "f933b380559e83375f9f1a4f34f684c56e971ea459dc149e67ddd255be2cd843"

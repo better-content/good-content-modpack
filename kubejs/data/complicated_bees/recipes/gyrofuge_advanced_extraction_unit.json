@@ -36,7 +36,7 @@
             "item": "minecraft:end_crystal"
           },
           "2": {
-            "item": "minecraft:dragon_breath"
+            "tag": "forge:bloods/dragon"
           },
           "3": {
             "item": "complicated_bees:gyrofuge_panel"
@@ -82,7 +82,7 @@
             "item": "complicated_bees:gyrofuge_extraction_unit"
           },
           "C": {
-            "item": "minecraft:dragon_breath"
+            "tag": "forge:bloods/dragon"
           },
           "G": {
             "item": "complicated_bees:ambrosia"

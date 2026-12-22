@@ -1,0 +1,15 @@
+{
+  "speciesId": "dynamictrees:oak_undergrowth",
+  "habit": "TEMPERATE",
+  "requiredMods": [
+    "dynamictrees"
+  ],
+  "leafOutStart": 0.95,
+  "leafOutDuration": 0.3333333333333333,
+  "shedStart": 8,
+  "shedEnd": 9,
+  "bloomStart": 1.05,
+  "bloomEnd": 1.8,
+  "autumnColor": "#BA8132",
+  "bloomVisual": "oak"
+}

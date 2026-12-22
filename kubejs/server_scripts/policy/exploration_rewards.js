@@ -292,7 +292,6 @@ LootJS.modifiers(event => {
     })
     event.addLootTableModifier('minecraft:chests/abandoned_mineshaft').apply(ctx => {
         roll(ctx, 0.6, 9, [["minecraft:rail", 7, 12, 4], ["minecraft:powered_rail", 2, 3, 1], ["minecraft:torch", 6, 12, 2], ["minecraft:coal", 4, 7, 2]])
-        roll(ctx, 0.075, 1, [["better_mining_lamp:better_mining_lamp", 1, 1, 1]])
     })
     event.addLootTableModifier('minecraft:chests/ancient_city').apply(ctx => {
         roll(ctx, 0.4, 3, [["minecraft:echo_shard", 1, 1, 1], ["minecraft:experience_bottle", 2, 4, 1], ["minecraft:amethyst_shard", 3, 6, 1]])

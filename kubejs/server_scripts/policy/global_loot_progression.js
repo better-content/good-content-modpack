@@ -168,12 +168,14 @@ function bcLootItemExists(id) {
 LootJS.modifiers(function (event) {
     // minecraft:empty is a protected built-in table and cannot be redefined.
     var allLoot = event.addLootTableModifier(/^(?!minecraft:empty$).*$/)
-    // Keep AE2's native one-block harvest; do not add loot or permit chest bypasses.
+    // Keep only each material's own native harvest, including the cluster's Fortune/Silk Touch rules.
     var outsideSkyStone = event.addLootTableModifier(/^(?!minecraft:empty$|ae2:blocks\/sky_stone_block$).*$/)
+    var outsideCertus = event.addLootTableModifier(/^(?!minecraft:empty$|ae2:blocks\/quartz_cluster$).*$/)
     for (var i = 0; i < BC_LOOT_REMOVE_ITEMS.length; i++) {
         var id = BC_LOOT_REMOVE_ITEMS[i]
         if (bcLootItemExists(id)) {
-            var target = id === 'ae2:sky_stone_block' ? outsideSkyStone : allLoot
+            var target = id === 'ae2:sky_stone_block' ? outsideSkyStone
+                : id === 'ae2:certus_quartz_crystal' ? outsideCertus : allLoot
             target.removeLoot(id)
         }
     }

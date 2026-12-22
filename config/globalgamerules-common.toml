@@ -144,7 +144,7 @@
 			doorKnightSpawn = true
 			boneImpSpawn = true
 			theappearanceoftheNightmareStalker = false
-			phantomCreeperSpawn = true
+			phantomCreeperSpawn = false
 			bonescallerSpawn = true
 			krampusSpawn = false
 			corpseFishSpawn = true

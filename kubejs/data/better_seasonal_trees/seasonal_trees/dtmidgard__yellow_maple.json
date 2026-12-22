@@ -9,8 +9,8 @@
   "leafOutDuration": 0.3333333333333333,
   "shedStart": 7.15,
   "shedEnd": 8.95,
-  "bloomStart": 0.95,
-  "bloomEnd": 1.85,
+  "bloomStart": 0.68,
+  "bloomEnd": 1.6,
   "autumnColor": "#DFAD33",
   "bloomVisual": "midgard_yellow_maple"
 }

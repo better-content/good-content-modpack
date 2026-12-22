@@ -5,3 +5,9 @@
 [Misc]
 	# The pinned mod otherwise gives its wiki book to players when they first join.
 	GiveWikiBook = false
+
+[Spawns]
+	# The Sleeper is the only predator in the Deep Void. In Control also gates scripted mob joins.
+	SpawnFallingCorpse = false
+	StalkerSpawns = false
+	StalkingStalkerSpawns = false

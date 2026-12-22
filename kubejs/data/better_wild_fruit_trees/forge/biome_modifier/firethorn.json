@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#goety:has_windswept_tree",
+  "features": "better_wild_fruit_trees:firethorn",
+  "step": "vegetal_decoration"
+}

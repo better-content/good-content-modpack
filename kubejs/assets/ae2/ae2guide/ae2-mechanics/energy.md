@@ -32,6 +32,8 @@ its own unit, AE. This conversion is one-way. Energy can be converted by <ItemLi
 <ItemLink id="controller" />s, though controller faces are better used for more [channels](../ae2-mechanics/channels.md).
 The Vibration Chamber is disabled. Supply external power to the network; a hand crank only runs a compatible device.
 
+Each Controller block consumes an Energy Acceptor in a 4-bar Pressure Chamber. Each ordinary Energy Cell also consumes an Energy Acceptor in Mechanical Crafters. Budget eight ordinary cells for a Dense Energy Cell. You don't need any of these to crank a Charger or Inscriber.
+
 All this means that it's best to consider an AE2 network as a single large multiblock machine when laying out your base's
 energy distribution infrastructure.
 

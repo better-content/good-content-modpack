@@ -1,0 +1,22 @@
+Forest botanical sprite atlas
+Generator: native OpenAI image_gen
+Source: /home/dev/.codex-local/generated_images/01a29a7f-c204-7e03-95ce-22e5b7dd63dd/exec-3c14bcc0-0038-42ba-a5b8-091bfaedb840.png
+Dimensions: 1254 × 1254 pixels
+Format: RGB PNG
+SHA-256: 7a85ea0832a80a52e25dc792a81feec7cb77f9bde5069a316831db22f717290e
+Processing: byte-for-byte copy of the single native output.
+Verification: 16 sprites in a 4 × 4 layout. The generated background is near cyan and varies slightly. Its two most common RGB values are (0, 252, 253) and (0, 251, 253). The native dimensions are not evenly divisible by four.
+
+Generation prompt
+
+Create ONE original square pixel-art atlas PNG. Use a precise even 4×4 grid of exactly 16 isolated botanical sprites, one centered in each of 16 equal square cells. The grid is invisible. Keep each sprite's major dimension around 80% of its cell, with clear cyan margins on all sides. The entire uncovered canvas must be a single flat opaque pure cyan #00FFFF (RGB 0,255,255). No text, labels, borders, divider lines, ground, cast shadows, gradient, antialiasing, or background texture.
+
+Every sprite is a short cut dark olive twig with flowers or catkins, with very few small leaves. Never depict entire trees. Bold crisp chunky voxel pixel art using a few flat colors and broad stepped pixel clusters, designed to stay readable when each cell is downscaled to 16×16 using nearest neighbor.
+
+Exact cell contents, left to right across each row:
+Row 1: (1) oak with three drooping yellow-green catkins; (2) birch with hanging slender brown-gold catkins; (3) mimosa acacia with cream pompoms; (4) mahogany with tiny lime-ivory star flowers.
+Row 2: (1) bayberry with short rusty olive catkins; (2) cinnamon with a warm cream plume; (3) clove with red nail-shaped buds and ivory stamens; (4) cacao with tiny ivory-pink flowers on dark bark.
+Row 3: (1) mangrove with pale waxy yellow flowers; (2) aspen with silver catkins; (3) willow with gray fuzzy catkins; (4) witch hazel with stringy yellow ribbon petals.
+Row 4: (1) azalea with white funnel flowers; (2) palo verde with golden-yellow blossoms; (3) wisteria with pale blue hanging racemes; (4) wisteria with purple hanging racemes.
+
+Maintain the exact four rows, four columns, and order. Keep all 16 silhouettes isolated inside their cells.

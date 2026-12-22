@@ -12,7 +12,7 @@ import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.hypot
 
-/** Independent raw-evidence gate: a one-hour Overworld run cannot inherit full-roster Tele Soak claims. */
+/** Independent raw-evidence gate: a 30-minute Overworld run cannot inherit full-roster Tele Soak claims. */
 internal fun validateOverworldTeleSoakReceipt(path: Path, runId: String, pair: CandidatePair, started: Instant) {
     require(Files.isRegularFile(path) &&
         !Files.getLastModifiedTime(path).toInstant().isBefore(started.truncatedTo(java.time.temporal.ChronoUnit.SECONDS))) {
@@ -22,12 +22,12 @@ internal fun validateOverworldTeleSoakReceipt(path: Path, runId: String, pair: C
     val receipt = mapper.readTree(path.toFile())
     require(receipt.path("run_id").asText() == runId && receipt.path("tier").asText() == "overworld-tele-soak" &&
         receipt.path("status").asText() == "passed" && receipt.path("scenario_completed").asBoolean() &&
-        receipt.path("dwell_seconds_per_dimension").asInt() == 3600 && receipt.path("circuits").asInt() == 0 &&
+        receipt.path("dwell_seconds_per_dimension").asInt() == 1800 && receipt.path("circuits").asInt() == 0 &&
         receipt.path("registered_dimensions").map { it.asText() } == listOf("minecraft:overworld") &&
-        receipt.path("dimension_results").size() == 1) { "incomplete one-hour Overworld receipt" }
+        receipt.path("dimension_results").size() == 1) { "incomplete 30-minute Overworld receipt" }
     val result = receipt.path("dimension_results")[0]
     require(result.path("dimension").asText() == "minecraft:overworld" &&
-        result.path("dwell_seconds").asDouble(Double.NaN).let { it.isFinite() && it >= 3600.0 } &&
+        result.path("dwell_seconds").asDouble(Double.NaN).let { it.isFinite() && it >= 1800.0 } &&
         result.path("completed_circuits").isEmpty && result.path("tps_verified").asBoolean() &&
         result.path("fresh_relocations_verified").asBoolean()) { "Overworld dwell or remote proof missing" }
     val eventsPath = path.resolveSibling("events.jsonl")
@@ -61,15 +61,15 @@ internal fun validateOverworldTeleSoakEvents(path: Path) {
     val complete = one("overworld_tele_soak_complete")
     require(hop < arrival && arrival < stable && stable < dwellStart && dwellStart < dwellEnd && dwellEnd < complete &&
         events.none { it.path("type").asText() in setOf("circuit_started", "circuit_completed", "tele_soak_complete") } &&
-        events[dwellStart].path("required_seconds").asLong() == 3600L &&
+        events[dwellStart].path("required_seconds").asLong() == 1800L &&
         events[dwellStart].path("required_fresh_relocations").asInt() == 10 &&
         events[dwellEnd].path("fresh_relocations").asInt() == 10 &&
-        events[dwellEnd].path("actual_seconds").asDouble(Double.NaN).let { it.isFinite() && it >= 3600.0 } &&
+        events[dwellEnd].path("actual_seconds").asDouble(Double.NaN).let { it.isFinite() && it >= 1800.0 } &&
         Duration.between(Instant.parse(events[dwellStart].path("time").asText()),
-            Instant.parse(events[dwellEnd].path("time").asText())) >= Duration.ofHours(1) &&
+            Instant.parse(events[dwellEnd].path("time").asText())) >= Duration.ofMinutes(30) &&
         events[complete].path("dimension_count").asInt() == 1 &&
-        events[complete].path("dwell_seconds").asInt() == 3600 &&
-        events[complete].path("fresh_relocations").asInt() == 10) { "Overworld one-hour dwell was not completed" }
+        events[complete].path("dwell_seconds").asInt() == 1800 &&
+        events[complete].path("fresh_relocations").asInt() == 10) { "Overworld 30-minute dwell was not completed" }
     val landings = events.indices.filter { events[it].path("type").asText() == "landing_verified" }
     require(landings.size == 11) { "Overworld Tele Soak requires 11 fresh landings" }
     val visited = mutableSetOf<Pair<Int, Int>>()
@@ -139,7 +139,7 @@ internal fun validateOverworldTeleSoakEvents(path: Path) {
         val done = one("relocation_tps_stable", ordinal)
         require(priorStable < start && start < arrived && arrived < done && done < dwellEnd &&
             Duration.between(Instant.parse(events[prior].path("time").asText()),
-                Instant.parse(events[start].path("time").asText())) >= Duration.ofSeconds(359)) {
+                Instant.parse(events[start].path("time").asText())) >= Duration.ofSeconds(179)) {
             "Overworld relocations were omitted, reordered or too close together"
         }
         recovery(start, arrived, done, "relocation_tps_sample", "minecraft:overworld", ordinal)

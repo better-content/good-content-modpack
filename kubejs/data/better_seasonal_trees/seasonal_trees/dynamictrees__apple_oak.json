@@ -1,0 +1,15 @@
+{
+  "speciesId": "dynamictrees:apple_oak",
+  "habit": "TEMPERATE",
+  "requiredMods": [
+    "dynamictrees"
+  ],
+  "leafOutStart": 0.78,
+  "leafOutDuration": 0.3333333333333333,
+  "shedStart": 8,
+  "shedEnd": 9,
+  "bloomStart": 0.85,
+  "bloomEnd": 1.65,
+  "autumnColor": "#C88B34",
+  "bloomVisual": "apple"
+}

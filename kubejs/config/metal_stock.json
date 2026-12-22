@@ -921,14 +921,9 @@
   ],
   "stock_melts": [
     [
-      "create:andesite_alloy",
-      "kubejs:molten_andesite_alloy",
-      90
-    ],
-    [
       "create:andesite_alloy_block",
-      "kubejs:molten_andesite_alloy",
-      810
+      "tconstruct:seared_stone",
+      2250
     ],
     [
       "createdeco:netherite_nugget",

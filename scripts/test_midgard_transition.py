@@ -41,6 +41,14 @@ class MidgardTransition(unittest.TestCase):
             self.assertRegex(props['production_fingerprint'], '^[0-9a-f]{64}$')
         return jar
 
+    def test_fruit_stand_repair_matches_midgard_replacements(self):
+        jar = self.jar('better-midgard')
+        rules = json.loads(jar.read('trees/dtmidgard/world_gen/default.json'))
+        repair = read(ROOT / 'kubejs/data/better_wild_fruit_trees/tags/worldgen/biome/replaced_stands.json')
+        self.assertFalse(repair['replace'])
+        self.assertCountEqual(repair['values'], [rule['select']['name'] for rule in rules
+                              if rule['apply']['species'].get('method', 'REPLACE') == 'REPLACE'])
+
     def test_fresh_world_preset(self):
         jar = self.jar('better-midgard')
         world = 'data/midgard/worldgen/'

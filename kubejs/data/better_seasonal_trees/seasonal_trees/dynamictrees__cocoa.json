@@ -1,0 +1,16 @@
+{
+  "speciesId": "dynamictrees:cocoa",
+  "habit": "EVERGREEN",
+  "requiredMods": [
+    "dynamictrees"
+  ],
+  "optionalMods": [],
+  "leafOutStart": 0,
+  "leafOutDuration": 0,
+  "shedStart": 0,
+  "shedEnd": 0,
+  "bloomStart": 3.1,
+  "bloomEnd": 4.2,
+  "autumnColor": "#FFFFFF",
+  "bloomVisual": "cocoa"
+}

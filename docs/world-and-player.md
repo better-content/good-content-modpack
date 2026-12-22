@@ -16,7 +16,7 @@ runtime logic.
 | Blood Altar bootstrap and tier reference | Blood Magic | Ordinary materials open the altar; craft four final-death fragments around rotten flesh and insert the Still Beating Heart for 1 LP/t per fragment. Combine hearts or add fragments in a crafting grid. Remove the heart to use the altar for crafting. Blood Magic's in-game guide remains the authoritative Tier 1-5 multiblock reference. |
 | Occult physical components | Hexerei | The mixing cauldron uses iron and a vanilla cauldron; impure chalk requires the three live Font trophies plus finite amethyst. Occultism retains rituals, spirit fire, bindings, servants, and the finite dimensional matrix |
 | Occult storage | None | Controllers, stabilizers, remotes, satchel, wormholes, mineshaft, and miners are closed; finite AE2 storage and meteor-certus-rooted logistics remain |
-| Vanilla boat durability, vessel-drop suppression, reinforced recipes | Better Content Fixes | No boat mutation or hiding scripts |
+| Vanilla boat durability, vessel-drop suppression, reinforced recipes | Better Content Fixes owns recipes and damage policy; Better Manufacturing rates handles and transfers vessel settings | No boat mutation or hiding scripts |
 | Player-kill spirit release, spirit commerce, and wandering-trader lifecycle | Better Spirit Commerce | The mod owns credited-kill release through Malum's animated spirit entities, authored spirit-priced villager and wandering offers, and Local Market. Village jobs and workstations are vanilla; coins, emerald commerce, and eldritch/umbral trade are closed. Resident needs, gathering, settlements, resident barter and Player Stalls were extracted to a private source-only repository and are not active pack content. |
 | TCon alloy composition and casting | Tinkers' Construct | Removes bypasses and authors exact cross-mod alloy recipes |
 | Kinetic assembly | Create | Uses Machine Blocks only at listed direct roots |
@@ -179,13 +179,11 @@ Block identities all participate in saved state.
 Electrochemistry and Arena Trials are excluded from the active pack as of 2026-11-17.
 Existing saves containing their fluids/items, arena sites or pending machine/match
 state require a separate recovery review; no migration or world reset is supplied.
-Seasonal Trees remains in the candidate for fresh worlds. Seasonal
-Daylight replaces Simple Day Length Extender atomically as the sole sky-clock owner;
-the old clock configuration is retained only for rollback. Its nominal full
-sunrise-to-sunrise cycle is 50,000 server ticks, while Minecraft and Serene
-Seasons still use a 24,000 logical day baseline. The daylight curve changes
-the day/night share through the year without changing `gameTime`, TPS or machine
-simulation. Seasonal Trees' new-world spring initialization does not reset old
+Seasonal Trees remains in the candidate for fresh worlds. Seasonal Daylight
+and its extended sky clock are no longer included. Nuclear Engineering and
+Mining Lamp are also removed. Do not open a valued save containing their
+blocks, fluids or items without a recovery review on a separate copy.
+Seasonal Trees' new-world spring initialization does not reset old
 saved calendars or reconstruct damaged old trees. None of these candidate
 behaviors has exact-pack runtime acceptance or an established-world migration.
 
@@ -337,12 +335,13 @@ The [1.3 placement rewrite](https://github.com/SbeevYT/Midgard-Forge-1.20.1/comm
 
   | Habitat to compare | Vanilla control | Check first |
   |---|---|---|
-  | Maple, aspen, forest edge | Forest, birch forest, plains | Apple, fig, pear and lemon; lemon uses a separate feature |
+  | Maple, aspen, forest edge | Forest, birch forest, plains | Apple and pear across all variants; check fig and the separate lemon feature at forest edges |
   | Boreal and pine | Taiga, snowy taiga | Hawberry, persimmon and blueberry fields |
-  | Monsoon and wet river margins | Jungle, sparse jungle, swamp | Mango, lychee, peach and cranberry fields; distinguish wet ground from tropical canopy |
+  | Monsoon and wet river margins | Jungle, sparse jungle, swamp | Mango, lychee and peach in monsoon forest; apple and fig on riverbanks; cranberry fields in both |
   | White shore and dry lowlands | Beach, desert | Pineapple on suitable beach soil; hamimelon only where desert conditions fit |
 
-- [ ] **Wild fruit access and ownership.** Check DT selector order against `better-midgard/forest/stands.json`; no duplicate static fruit trees or displaced stands. Account for Better Wild Fruit Trees' additional 1-in-8 gates when investigating misses. Find a productive tree/field, harvest, return after regrowth and use the food in cooking/drinks. Keep protected stock non-plantable. Check sweet berries and sourceberries too; don't count retired salmonberries.
+- [ ] **Wild fruit access and ownership.** The Build 169 Smoke debug log (`20261222T043610Z-1873877`) loads `dtmidgard:default` both before and after `dtfruitsdelight:default`. The pack's [Overworld rules](../trees/minecraft/world_gen/overworld.json) restore native fruit selections on [those replacement stands](../kubejs/data/better_wild_fruit_trees/tags/worldgen/biome/replaced_stands.json) and add apple oak only outside the thirteen fruit habitats. Recheck the final selector order on provider updates to avoid missing or doubled choices. Check new terrain for apple oak in plains, native pear in birch forest, and tropical fruit in monsoon forest; no duplicate static fruit trees or displaced stands. Check the thirteen core trees at native selector weights; wild fields retain the extra 1-in-8 roll. Find a productive tree/field, harvest, return after regrowth and use the food in cooking/drinks. Keep protected stock non-plantable. Check sweet berries and sourceberries too; don't count retired salmonberries.
+- [ ] **Fresh-world fruit handoff.** With both updated mods and pack data, check [all 19 families](design.md#fixed-location-forage-extensions). Confirm wild fields on white sand and xeric sand, attached stems after picking and regrowth, and persistent hanging supports. Have two players pick the same fruit, unload/rejoin and revisit; verify one yield, no ghost harvest and no catch-up burst. Try portable planting, fake-player use, bonemeal, Silk Touch, tree growing and nursery draws. Check slicing, cooking, pumpkin and ordinary forestry controls. Measure replenishment over 50,000 active ticks, not a calendar day; check native golden apple yield separately.
 - [ ] **Cold Sweat — ambient habitability.** Check all 22 [Midgard baselines](../config/coldsweat/world.toml) against the unmodified [habitable limits](../config/coldsweat/main.toml) (10–37.78 °C), including seasonal offsets and shade. Convert `mc` to °C before comparing. Build 151's dry single-biome calculation gives a winter minimum of **7.5 °C** for Autumnal Maple, Boreal, Pine and Sparse Pine forests and a summer maximum of **38.1 °C** for Monsoon Forest, Steppe, Subtropical Pine Forest, Eroded Steppe and Westlands. That's nine of 22 definitions, six of 17 selected. Source now uses 19–21.5 °C and 30–32.5 °C respectively, giving 11–36.5 °C across all 22 with seasonal offsets and shade, without activating unused biomes or widening global player limits. Verify actual ambient and body response in fresh chunks; record elevation, wetness, immersion and nearby heat separately. This is a configuration calculation, not a gameplay result. Track non-Midgard coverage separately: 31 configured vanilla biomes also cross a limit, including deliberately extreme climates in the [existing five-band design](design.md#five-band-biome-temperature-baselines). Don't claim pack-wide habitability from a Midgard pass.
 - [ ] **Serene Seasons, Weather2 and water.** Source changes native `2.0` to `0.6` for four aspen variants and `0.25` for regular and sparse pine forests, matching birch and taiga respectively. Check snow, ice, storms, crop fertility and rain collection there. The new tropical tag adds `midgard:monsoon_forest`; verify seasonal behavior against jungle. Check drinking-water access and refill behavior in dry starts. Don't change world climate noise to fix body temperature.
 - [ ] **Forage and farming.** The pack disables seven Farmer's Delight wild-crop modifiers in favor of [pack patches](../kubejs/data/kubejs/forge/biome_modifier/forage). Check six land crops on real soils and rice at water level: `#kubejs:forage_rice` now includes `midgard:riverbank` alongside river/swamp selectors. Verify Farmer's Respite tea in swamps and the four new Monsoon Forest placements for Ube's Delight garlic, ginger, lemongrass and ube alongside the original vanilla jungle sites. Preserve finite Overworld forage versus renewable Bumblezone stock.

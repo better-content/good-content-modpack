@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "midgard:maple_forest",
-    "midgard:forest_edge"
+    "midgard:forest_edge",
+    "midgard:riverbank"
   ]
 }

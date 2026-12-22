@@ -62,7 +62,7 @@ accelerates this process when placed adjacent to the budding block. You should b
 </GameScene>
 
 Attach a <ItemLink id="crank" /> to the accelerator for manual power. This turns one device, not an ME network.
-For a powered network, check the <ItemLink id="energy_acceptor" /> recipe in EMI. You will need a Generator Housing, an OC2 computer and an Impossible Support Matrix, not just quartz.
+For a powered network, check the <ItemLink id="energy_acceptor" /> recipe in EMI. Bring a PowerGrid Generator Housing, Certus, Sky Stone, Enchanted Gravitite, an OC2R Computer, an Impossible Support Matrix and a Tinkers’ Large Plate. Harvest mature clusters for more Certus; Sky Stone is finite.
 
 Harvesting the certus automatically is [described here](example-setups/simple-certus-farm.md).
 
@@ -135,7 +135,7 @@ Now that you have all of the basic materials and machines for Applied Energistic
 ---
 1.  Place the drive down.
 2.  The energy acceptor (and several other AE2 [devices](ae2-mechanics/devices.md)) comes in 2 modes, cube and flat. They can be switched between in a crafting grid. If your energy acceptor is a cube, place it down next to the drive. If it's a flat square, place a cable on the drive and place the acceptor on that.
-3.  Run energy into the energy acceptor with a cable/pipe/conduit from your favorite energy-generation mod.
+3.  Connect a PowerGrid Device Connector to the Energy Acceptor and supply it with electricity. A small network can run without a Controller. Each Controller block and each ordinary Energy Cell consumes an Energy Acceptor when crafted.
 4.  Place a cable on top of the drive (or otherwise at eye level) and place your terminal or crafting terminal on it.
 5.  Put your storage cells into the drive
 6.  Profit

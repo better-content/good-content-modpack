@@ -20,7 +20,12 @@ function bcFormalGlyphInput(input) {
 function bcFormalGlyph(event, spec) {
     var name = spec[0]
     var tier = spec[1]
-    var catalyst = spec[3]
+    // A fifth field constrains a part catalyst to its actual Tinkers material.
+    var catalyst = bcFormalGlyphInput(spec[3])
+    if (spec.length > 4) {
+        catalyst.item.type = 'forge:partial_nbt'
+        catalyst.item.nbt = { Material: String(spec[4]) }
+    }
     var output = name.indexOf(':') >= 0 ? name : 'ars_nouveau:glyph_' + name
     if (!bcFormalExists(output)) return
     var glyphName = output.substring(output.indexOf(':') + 1).replace(/^glyph_/, '')
@@ -39,7 +44,7 @@ function bcFormalGlyph(event, spec) {
             bcFormalGlyphInput('ars_nouveau:blank_parchment'),
             bcFormalGlyphInput(tierData.proof),
             bcFormalGlyphInput('#kubejs:formal_magic/glyph_origin/' + glyphName),
-            bcFormalGlyphInput(catalyst)
+            catalyst
         ],
         output: output
     }).id('kubejs:formal_magic/ars/glyph/' + name.replace(':', '/'))

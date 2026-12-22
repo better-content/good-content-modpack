@@ -1,0 +1,46 @@
+# Overworld tree bloom inventory and client changes
+
+Preparation work and disposable client fixtures, **not** a friends’ playtest or full-pack release qualification. The reported bright pink spruce is consistent with a concrete ownership error. Build 167's `DynamicTreesFruitsDelight` defines hawberry, persimmon and bayberry with `family: spruce` and distinct leaves. The old client chose a single seasonal profile per block, even though native spruce is omitted from visual packets. Hawberry could therefore decorate *all* spruce branches. The same problem affects oak, birch and jungle families. Recoloring hawberry alone would not fix it.
+
+The new client compares all registered owners, including those absent from the packet. Conflicting shared leaves stay native; unique fruit leaves can still bloom and emit petals. For shared wood, the client checks loaded DT roots within three chunks of the player, using the synced species entity on variants. Only a connected component with a single known root gets a branch overlay. Unloaded edges, ambiguous connections and oversize components (>128 wood blocks) stay native. No nearest-tree guesses, world traversal on mesh workers, new packets or saved ownership. One loaded chunk and at most two wood traversals per tick; a newly visible tree can take a sweep to resolve. Cacao and durian flowers attach to thicker wood; other flowers use twigs.
+
+## Inventory
+
+Inspected `trees/<namespace>/species/*.json` in the build 167 server JARs, deduplicated resource overrides by ID, checked the forest-fix datapack and overlaid this checkout's KubeJS profiles on the staged seasonal JAR **by resource path**. These are 55 candidate Overworld Dynamic Trees IDs, not a claim that every species generates naturally. All 55 have explicit profiles: 49 visual windows including conifer pollen and fantasy effects, fig with internal flowers, and five native controls. No registry additions.
+
+| Namespace | Species paths | Treatment |
+|---|---|---|
+| dynamictrees | birch, tall_birch; oak, oak_undergrowth, swamp_oak, dark_oak | Early brown-gold birch catkins; yellow-green oak catkins with later leaf-out. No petal rain. |
+| dynamictrees | cherry, apple_oak, azalea, acacia, mangrove | Pink cherry before leaves, blush apple, white azalea, wet-season acacia pompoms and evergreen mangrove. |
+| dynamictrees | spruce, mega_spruce | Both explicitly unchanged. No petal sprites. |
+| dynamictrees | jungle, mega_jungle, jungle_undergrowth, cocoa | Evergreen; restrained tropical spray versus small cacao flowers on mature wood. Native pods unchanged. |
+| dtfruitsdelight | peach, pear, hawberry, persimmon, kiwi, fig | Pink peach, white pear and haw, cream bells and pale kiwi in succession; fig stays deciduous with internal flowers. |
+| dtfruitsdelight | orange, lychee, mango, mangosteen, durian, bayberry | Evergreen. White citrus, tiny sprays, red-edged mangosteen, pendent durian and understated bayberry catkins. |
+| dtmidgard | aspen, yellow_aspen, maple, red_maple, orange_maple, yellow_maple, pine, white_pine | Silver catkins, early red versus yellow-green maple clusters; native seasonal pollen art retained on pines. |
+| better_hexerei_dynamic_trees | willow, witch_hazel, mahogany | Fuzzy catkins, late yellow ribbons, small tropical sprays. |
+| better_spicy_farmers | cinnamon, clove | Verified current species resources; evergreen cream panicles and crimson buds. No change to harvested buds. |
+| dtquark | fiery_blossom, frosty_blossom, serene_blossom, sunny_blossom, warm_blossom, ancient | Retain original fantasy families and timing, repair texture keying and stage separation. Ancient stays native. |
+| dtarsnouveau | blue_archwood, green_archwood, purple_archwood, red_archwood, yellow_archwood | All five custom colors and calendars unchanged. |
+| better_malum_dynamic_trees | runewood, azure_runewood | Both retain native fantasy behavior. |
+
+Aether, Twilight Forest, Nether fungi, cacti and giant mushrooms are not Overworld tree targets. Nature’s Spirit's provider is absent in this build; compatibility overrides and optional catalogue entries do not prove live species. The prepared optional art includes wisteria, olive, Joshua and palo verde, not new species registrations.
+
+**Non-DT trees.** Checked packaged blockstates, configured features and biome modifiers. `upgrade_aquatic:river_tree` targets river biomes and includes a mulberry-vine decorator. Goety adds pine and windswept features to its biome tags and has a marsh sapling tree. Natural, supported nonpersistent leaves in the Overworld get a client-only treatment: evergreen pine pollen cones; mulberry and marsh catkins; windswept white clusters. The latter three are artistic deciduous interpretations, with autumn and visible winter twig models, **not** physical leaf removal. Summer retains native models. No changes to collision, drops, decay, waterlogging, persistent player leaves or generation.
+
+**Native by design.** Keep special shapes, magical trees, dead wood, static counterparts of DT trees and non-Overworld candidates native: Alex’s Caves ancient/pewen/thornwood/licoroot, Goety chorus/haunted/rotten, Malum soulwood, Occultism otherworld, Tinkers' blood/earth/ender/ichor/sky slime, Rats pirat, The Flesh That Hates flesh and Deep Void gloom witness/watching willow. Fallout Joshua leaves use a directional model, not a proven natural `LeavesBlock` with a persistence marker; they are not the optional Nature's Spirit Joshua tree. A sapling or leaf asset alone does not prove an Overworld spawn. No global leaf-tag substitution.
+
+## Art and calendar
+
+[Originals, native generation prompts and provenance](../assets/seasonal-trees/) are outside shipped resources. `scripts/seasonal_tree_art.py` uses Pillow to key the original sheet backgrounds, crop the 4×4 grids, resize with nearest neighbour and package onto the existing green tiles. White racemes reuse the blue silhouette. Source art is not a screenshot. Sparse and full use different sprite coverage; catkin families use `branchCatkins` without falling petals. Earlier clients ignore this optional key and **do not** have the ownership fix.
+
+Timing uses existing half-open sub-season units, not exact horticultural dates: early spring 0, summer 3, autumn 6, winter 9. Wet/dry profiles retain their existing biome gate and phase offset; evergreen tropical fruit windows are stylized calendar approximations, not regional rainfall simulation. Selected references: NC State Extension [birch](https://plants.ces.ncsu.edu/plants/betula-pendula/), [oak](https://plants.ces.ncsu.edu/plants/quercus-robur/), [aspen](https://plants.ces.ncsu.edu/plants/populus-tremuloides/), [red maple](https://plants.ces.ncsu.edu/plants/acer-rubrum/), [sugar maple](https://plants.ces.ncsu.edu/plants/acer-saccharum/), [apple](https://plants.ces.ncsu.edu/plants/malus-domestica/), [pear](https://plants.ces.ncsu.edu/plants/pyrus-communis/), [peach](https://plants.ces.ncsu.edu/plants/prunus-persica/), [kiwi](https://plants.ces.ncsu.edu/plants/actinidia-deliciosa/), [citrus](https://plants.ces.ncsu.edu/plants/citrus-x-sinensis/), [persimmon](https://plants.ces.ncsu.edu/plants/diospyros-kaki/), [witch hazel](https://plants.ces.ncsu.edu/plants/hamamelis-virginiana/) and [Purdue mangosteen](https://hort.purdue.edu/newcrop/morton/mangosteen.html).
+
+## Verification and rollout
+
+Local checks: 50 seasonal mod tests and `verifyRuntimeJar` passed after recompilation. The pack's `scripts/test_seasonal_tree_blooms.py` (Pillow), `test_midgard_transition.py` and `test_archwood_seasons.py` passed 10 tests. Pack Gradle reported its test task up-to-date. The rebuilt mod's bundled data and assets matched the staged resource inputs byte-for-byte; the client code differs.
+
+`better-seasonal-trees/evidence/visual/tree-pass02` completed the seven baseline scenes. `tree-orchard01` and `02` exposed a fixture error: planting into air made DT skip variant identity initialization. The fixture now plants in dirt and asserts server-side species before checking client ownership. `tree-orchard03` completed all eight scenes with real Fruits Delight, 29 core/fruit profiles and the applicable pack artwork. At phase 1.95 it found 42 hawberry-owned branch blocks and 59 native spruce branch blocks. See `screenshots/08-hawberry-spruce.png` in that attempt. The isolated integrated client did not include the four static leaf providers' blocks, all other tree mods, or a dedicated server. No distribution was produced.
+
+Deploy the rebuilt mod and matching KubeJS resources together; do not present the old staged JAR as fixed. Verify on a disposable client/server pair: normal and mega spruce beside hawberry/persimmon, pear beside birch, peach beside jungle and apple beside oak. Check sparse/full/fade and bare-season transitions, reload and reconnect, no flowers on shared trunks, no square particles, fruit and harvest intact. Verify the server actually loads the profile overrides before touching a shared world.
+
+No schema, calendar reset, terrain or registry migration. Changed leaf-out windows can affect new generation and future seasonal cycles; retain a pre-upgrade backup and keep existing recovery records. Roll back the matched mod and resource set together, not the world or individual saved foliage records.

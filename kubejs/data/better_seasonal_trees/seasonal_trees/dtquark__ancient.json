@@ -1,0 +1,18 @@
+{
+  "speciesId": "dtquark:ancient",
+  "habit": "UNCHANGED",
+  "requiredMods": [
+    "dynamictrees"
+  ],
+  "optionalMods": [
+    "dtquark"
+  ],
+  "leafOutStart": 0,
+  "leafOutDuration": 0,
+  "shedStart": 0,
+  "shedEnd": 0,
+  "bloomStart": 0,
+  "bloomEnd": 0,
+  "autumnColor": "#FFFFFF",
+  "bloomVisual": "none"
+}

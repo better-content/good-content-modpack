@@ -20,8 +20,9 @@ ServerEvents.recipes(function (event) {
 
     if (event.recipes.bloodmagic && event.recipes.bloodmagic.altar) {
         event.remove({ id: 'bloodmagic:altar/daggerofsacrifice' })
+        // One altar entry: the craftable two-diamond longsword or a legacy vanilla sword.
         event.recipes.bloodmagic
-            .altar('bloodmagic:daggerofsacrifice', 'minecraft:diamond_sword')
+            .altar('bloodmagic:daggerofsacrifice', Ingredient.of(['epicfight:diamond_longsword', 'minecraft:diamond_sword']))
             .upgradeLevel(4)
             .altarSyphon(120000)
             .consumptionRate(80)

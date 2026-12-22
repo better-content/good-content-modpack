@@ -130,7 +130,7 @@ ServerEvents.recipes(event => {
     ;['metal/iron/cauldron', 'metal/iron/crossbow', 'metal/iron/tripwire',
         'metal/gold/clock', 'metal/gold/powered_rail', 'amethyst/spyglass',
         'metal/cobalt/scorched_duct', 'metal/cobalt/seared_duct', 'scorched/lantern',
-        'seared/fluid_cannon', 'seared/lantern', 'seared/seared_casting_tank'
+        'seared/lantern', 'seared/seared_casting_tank'
     ].forEach(path => edit(melting + path, brassMelt))
 
     // Shared melts also accept untouched items such as furnaces, bars and

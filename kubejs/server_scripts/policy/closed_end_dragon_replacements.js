@@ -24,6 +24,7 @@ ServerEvents.recipes(function (event) {
         'goety:void_staff',
         'occultism:ritual/familiar_fairy',
         'occultism:ritual/possess_shulker',
+        'tconstruct:tools/armor/slime_skull/dragon_scale',
         'tconstruct:tools/modifiers/worktable/enchantment_converting/unenchant_book',
         'tconstruct:tools/modifiers/worktable/enchantment_converting/unenchant_tool'
     ]

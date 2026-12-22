@@ -1,0 +1,15 @@
+{
+  "speciesId": "dynamictrees:birch",
+  "requiredMods": [
+    "dynamictrees"
+  ],
+  "habit": "TEMPERATE",
+  "leafOutStart": 0.0,
+  "leafOutDuration": 0.3333333333333333,
+  "shedStart": 8.0,
+  "shedEnd": 9.0,
+  "autumnColor": "#D7A937",
+  "bloomVisual": "birch",
+  "bloomStart": 0,
+  "bloomEnd": 0.7
+}

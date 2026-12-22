@@ -27,7 +27,7 @@ ServerEvents.recipes(event => {
     // Enumerate variants: names, colors, dimensions and stone tags are not assays.
     const roster = {
         minecraft: {
-            coarse: 'andesite basalt blackstone cobbled_deepslate cobblestone mossy_cobblestone stone',
+            coarse: 'andesite basalt blackstone cobbled_deepslate mossy_cobblestone',
             fired: 'brown_terracotta light_gray_terracotta orange_terracotta red_terracotta terracotta white_terracotta yellow_terracotta',
             mixed: 'diorite granite', magma: 'magma_block', prismarine: 'prismarine',
             red: 'red_sandstone', sand: 'sandstone smooth_sandstone'

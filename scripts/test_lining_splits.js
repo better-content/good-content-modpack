@@ -48,10 +48,14 @@ for (const [source, code] of group) {
     if (code==='O' && source.startsWith('subwild:')) expected.set(prefix+'wheels/'+source.split(':')[1], {
         type:'create:crushing',ingredients:[{item:source}],processingTime:500,results:[{item:'create:powdered_obsidian',chance:0.25}]})
 }
-assert.equal(group.size,103)
-assert.equal(expected.size,190)
+assert.equal(group.size,101)
+assert.equal(expected.size,186)
+for (const rock of ['stone','cobblestone']) {
+    assert(!group.has('minecraft:'+rock))
+    for (const state of ['dry','wet']) assert(!recipes.has(prefix+'minecraft/'+rock+'_'+state))
+}
 assert.deepEqual(recipes,expected)
-console.log('PASS source: 103 sources accounted for, 186 exact sift recipes, four whole-obsidian Wheels recipes and calcite assembly')
+console.log('PASS source: 101 sources accounted for, 182 exact sift recipes, four whole-obsidian Wheels recipes and calcite assembly')
 
 if (process.argv.length>2) {
     assert(process.argv.length===4 && ['--reference','--loaded'].includes(process.argv[2]),'expected --reference or --loaded and a dumps directory')
@@ -92,7 +96,7 @@ if (process.argv.length>2) {
     }
     const members=g=>new Set(g.alternatives.filter(a=>a.kind==='item').map(a=>a.id).concat(
         (Array.isArray(g.ingredient)?g.ingredient:[g.ingredient]).flatMap(i=>i?.tag?tags.item_tags[i.tag]||[]:i?.item?[i.item]:[])))
-    const inputs=new Set(palette.map(feed).concat(['kubejs:crushed_lining_minecraft_moss_block','kubejs:crushed_lining_natures_spirit_red_moss_block']))
+    const inputs=new Set(palette.map(feed).concat([feed('minecraft:stone'),feed('minecraft:cobblestone'),'kubejs:crushed_lining_minecraft_moss_block','kubejs:crushed_lining_natures_spirit_red_moss_block']))
     const obsidian=new Set(palette.filter(i=>group.get(i)==='O'))
     for (const r of rows.values()) {
         if (r.id.startsWith(prefix) || !['createsifter:sifting','create:crushing'].includes(r.type)) continue

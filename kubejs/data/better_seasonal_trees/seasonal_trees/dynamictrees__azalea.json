@@ -1,0 +1,15 @@
+{
+  "speciesId": "dynamictrees:azalea",
+  "habit": "EVERGREEN",
+  "requiredMods": [
+    "dynamictrees"
+  ],
+  "leafOutStart": 0,
+  "leafOutDuration": 0,
+  "shedStart": 0,
+  "shedEnd": 0,
+  "bloomStart": 1.35,
+  "bloomEnd": 2.3,
+  "autumnColor": "#FFFFFF",
+  "bloomVisual": "azalea"
+}

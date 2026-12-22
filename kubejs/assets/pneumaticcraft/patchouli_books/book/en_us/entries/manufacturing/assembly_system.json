@@ -11,7 +11,7 @@
     {
       "type": "spotlight",
       "item": "pneumaticcraft:assembly_controller",
-      "text": "The brain of the $(thing)Assembly System/$. It accepts $(l:manufacturing/assembly_programs)programs/$ which tell the $(item)Controller/$ how to control the other $(thing)Assembly Machines/$.$(p)The Controller's display shows diagnostics information about the its status. Open the GUI to see what's happening."
+      "text": "First make a $(item)Reinforced Pressure Tube/$ from a basic tube and 50 mB of liquid plastic in the Thermopneumatic Processing Plant at 1.5 bar. Advanced tubes come later, from the laser.$(p)The Controller needs 5 bar to craft. Check every chamber and supply component’s rating before pressurizing: a weak part can lower the danger threshold.$(p)Insert $(l:manufacturing/assembly_programs)programs/$ in the Controller and check its GUI for diagnostics."
     },
     {
       "type": "spotlight",

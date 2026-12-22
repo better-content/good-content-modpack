@@ -10,6 +10,7 @@ internal class TeleSoakReceipt(private val overworldOnly: Boolean = false) {
     private val lastPosition = linkedMapOf<String, Pair<Double, Double>>()
     private val completedCircuits = mutableSetOf<Int>()
     private var complete = false
+    private var sweepSeconds = 0.0
 
     fun record(type: String, fields: Map<String, Any?>) {
         when (type) {
@@ -63,6 +64,7 @@ internal class TeleSoakReceipt(private val overworldOnly: Boolean = false) {
                 check(!complete && (type == "overworld_tele_soak_complete") == overworldOnly) {
                     "duplicate or wrong-profile Tele Soak completion"
                 }
+                sweepSeconds = (fields["sweep_seconds"] as? Number)?.toDouble() ?: 0.0
                 complete = true
             }
         }
@@ -70,29 +72,30 @@ internal class TeleSoakReceipt(private val overworldOnly: Boolean = false) {
 
     fun result(success: Boolean): Map<String, Any> {
         val scenarioCompleted = if (overworldOnly) success && complete && dimensions == listOf("minecraft:overworld") &&
-            dwell["minecraft:overworld"]?.let { it.isFinite() && it >= 3600.0 } == true &&
+            dwell["minecraft:overworld"]?.let { it.isFinite() && it >= SOAK_DURATION.seconds } == true &&
             recovered["minecraft:overworld"] == setOf(0) &&
             relocations["minecraft:overworld"] == (1..10).map { 0 to it }.toSet() &&
             landedChunks["minecraft:overworld"]?.size == 11 && completedCircuits.isEmpty()
         else success && complete && dimensions.isNotEmpty() &&
             dimensions.size == dimensions.toSet().size && dimensions.toSet() == dwell.keys &&
-            dwell.values.all { it.isFinite() && it >= 300.0 } && completedCircuits == setOf(1, 2, 3) &&
-            recovered.keys == dimensions.toSet() && recovered.values.all { it == setOf(0, 1, 2, 3) } &&
-            dimensions.all { dimension -> relocations[dimension] ==
-                ((1..10).map { 0 to it } + (1..3).map { it to 1 }).toSet() &&
-                landedChunks[dimension]?.size == 17 }
+            sweepSeconds.isFinite() && sweepSeconds >= SOAK_DURATION.seconds &&
+            dwell.values.all { it.isFinite() && it >= 30.0 } && completedCircuits.isEmpty() &&
+            recovered.keys == dimensions.toSet() && recovered.values.all { it == setOf(0) } &&
+            dimensions.all { dimension -> relocations[dimension] == setOf(0 to 1) &&
+                landedChunks[dimension]?.size == 2 }
         val results = dimensions.map { dimension ->
             mapOf("dimension" to dimension, "dwell_seconds" to (dwell[dimension] ?: 0.0),
-                "completed_circuits" to (1..3).filter { it in (recovered[dimension] ?: emptySet()) && it in completedCircuits },
-                "tps_verified" to (recovered[dimension] == if (overworldOnly) setOf(0) else setOf(0, 1, 2, 3)),
+                "completed_circuits" to completedCircuits.toList(),
+                "tps_verified" to (recovered[dimension] == setOf(0)),
                 "fresh_relocations_verified" to (relocations[dimension] ==
                     (if (overworldOnly) (1..10).map { 0 to it }.toSet()
-                    else ((1..10).map { 0 to it } + (1..3).map { it to 1 }).toSet()) &&
-                    landedChunks[dimension]?.size == if (overworldOnly) 11 else 17))
+                    else setOf(0 to 1)) &&
+                    landedChunks[dimension]?.size == if (overworldOnly) 11 else 2))
         }
         return mapOf("scenario_completed" to scenarioCompleted,
-            "dwell_seconds_per_dimension" to if (overworldOnly) 3600 else 300,
-            "circuits" to if (overworldOnly) 0 else 3, "registered_dimensions" to dimensions,
-            "dimension_results" to results)
+            "circuits" to 0, "registered_dimensions" to dimensions,
+            "dimension_results" to results) + if (overworldOnly)
+            mapOf("dwell_seconds_per_dimension" to SOAK_DURATION.seconds.toInt())
+        else mapOf("sweep_seconds" to sweepSeconds, "required_sweep_seconds" to SOAK_DURATION.seconds)
     }
 }

@@ -1,6 +1,5 @@
-// TECH-01: the first AE2 palette is a native-component bridge from the
-// Nether and the meteor field. It gives Certus and the controller a visible
-// material gate without creating an ME network or a player progression flag.
+// TECH-01: the processor palette works before a network. Every Controller
+// can inject FE directly, so each block must also consume a full Energy Acceptor.
 ServerEvents.recipes(function (event) {
     event.remove({ output: 'ae2:quartz_glass' })
     event.shaped('ae2:quartz_glass', ['QGQ', 'GCG', 'QGQ'], {
@@ -9,6 +8,7 @@ ServerEvents.recipes(function (event) {
 
     event.remove({ output: 'ae2:controller' })
     var controllerInputs = [
+        global.bcPncrStack('ae2:energy_acceptor', 1),
         global.bcPncrStack('ae2:sky_stone_block', 1),
         global.bcPncrStack('ae2:charged_certus_quartz_crystal', 1),
         global.bcPncrStack('ae2:engineering_processor', 1),

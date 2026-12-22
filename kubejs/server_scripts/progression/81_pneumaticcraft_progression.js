@@ -25,8 +25,9 @@ ServerEvents.recipes(function (event) {
     // The sole thermopneumatic plant root is in 85_dimension_font_ecology.js.
 
     event.remove({ output: 'pneumaticcraft:assembly_controller' })
+    // Reinforced tubes come from the thermo plant. Advanced tubes need this controller's laser.
     var assemblyControllerInputs = [
-        'pneumaticcraft:advanced_pressure_tube', 'pneumaticcraft:printed_circuit_board',
+        'pneumaticcraft:reinforced_pressure_tube', 'pneumaticcraft:printed_circuit_board',
         'powergrid:integrated_circuit', 'kubejs:electrical_machine_block'
     ]
     if (partVariants) assemblyControllerInputs.push('tconstruct:large_plate')
@@ -91,7 +92,7 @@ ServerEvents.recipes(function (event) {
         ['pneumaticcraft:entity_tracker_upgrade', 3.5, ['minecraft:fermented_spider_eye', 'pneumaticcraft:printed_circuit_board', '#forge:bones', 'kubejs:ae_logic_package']],
         ['pneumaticcraft:charging_upgrade', 3.0, ['pneumaticcraft:charging_module', 'pneumaticcraft:pressure_tube', 'pneumaticcraft:printed_circuit_board', 'powergrid:integrated_circuit']],
         ['pneumaticcraft:jet_boots_upgrade_4', 4.5, ['pneumaticcraft:jet_boots_upgrade_3', 'pneumaticcraft:vortex_cannon', 'minecraft:phantom_membrane', 'minecraft:nether_star']],
-        ['pneumaticcraft:jet_boots_upgrade_5', 5.0, ['pneumaticcraft:jet_boots_upgrade_4', 'pneumaticcraft:vortex_cannon', 'minecraft:elytra', 'minecraft:dragon_breath']],
+        ['pneumaticcraft:jet_boots_upgrade_5', 5.0, ['pneumaticcraft:jet_boots_upgrade_4', 'pneumaticcraft:vortex_cannon', 'minecraft:elytra', '#forge:bloods/dragon']],
         ['pneumaticcraft:magnet_upgrade', 3.5, ['pneumaticcraft:printed_circuit_board', 'pneumaticcraft:plastic', 'powergrid:integrated_circuit', '#forge:ingots/compressed_iron']],
         ['pneumaticcraft:range_upgrade', 3.5, ['pneumaticcraft:printed_circuit_board', 'minecraft:bow', 'powergrid:integrated_circuit', '#minecraft:arrows']]
     ]

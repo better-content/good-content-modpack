@@ -1,12 +1,12 @@
-# What would you sift from the 103 crushed linings?
+# What would you sift from the 101 crushed linings?
 
 **Midgard transition.** Argillite, chalk and mossy stone from RU leave the roster. White sandstone and its cut and smooth forms follow the existing sandstone policy (code S). The earlier chalk, kaolin, chert, travertine and pink sandstone comparisons are historical. The pack-owned calcite shard preserves the four-to-one conversion.
 
 **Approved bounded exception; implemented in [pack source](../kubejs/server_scripts/processing/lining_splits.js), not in Build 114.** This covers recipe-only resource outlets, not the broader processing retier. The decision is what to do with spoil *instead of* making grout. Keep the three-different-aggregates + one clay ball → three grout recipe. Pure moss and red moss are no longer milled or usable as grout; their Build 114 crushed item IDs remain registered for saved stacks. Moss-covered stone stays in. No rock, ore placement, registry entry or new machine is needed.
 
-**Evidence used.** The [103-source palette](../kubejs/data/kubejs/tags/items/grout_linings.json) and [1:1 Kaleidoscope mill recipes](../kubejs/server_scripts/processing/grout_aggregate.js) define the inputs. The loaded `recipes.json` and matching `tags.json` from run `20261207T011046Z-4091531/tele-soak`, snapshot `b162ac0cdceb4846982ef9b8` (Dec 7, 02:36 UTC), supply the consumer slots, stations and conversion examples below. Use those for planning; use current source for [grout](../kubejs/server_scripts/progression/10_hand_workshop.js) and the [new ore assays](../kubejs/server_scripts/processing/family_splits.js). Neither the snapshot nor Build 114 Smoke measures survival yield. Of the 103 sources, 42 already have exact **whole-block** entries in the [terrain catalogue](../kubejs/config/terrain_recovery.json); the other 61 do not inherit a recipe just by looking similar.
+**Evidence used.** The [101-source palette](../kubejs/data/kubejs/tags/items/grout_linings.json) and [1:1 Kaleidoscope mill recipes](../kubejs/server_scripts/processing/grout_aggregate.js) define the inputs. The loaded `recipes.json` and matching `tags.json` from run `20261207T011046Z-4091531/tele-soak`, snapshot `b162ac0cdceb4846982ef9b8` (Dec 7, 02:36 UTC), supply the consumer slots, stations and conversion examples below. Use those for planning; use current source for [grout](../kubejs/server_scripts/progression/10_hand_workshop.js) and the [new ore assays](../kubejs/server_scripts/processing/family_splits.js). Neither the snapshot nor Build 114 Smoke measures survival yield. Of the 101 sources, 37 already have exact **whole-block** entries in the [terrain catalogue](../kubejs/config/terrain_recovery.json); the other 64 do not inherit a recipe just by looking similar.
 
-**103 sources: 94 crushed inputs with sifts, five obsidians processed directly on Wheels instead of sifted, four held.** The owner reports unused excavation spoil as an enjoyment blocker during preparation, not a friends' playtest finding. The goal is a useful outlet across the palette after grout startup, not a four-rock demo or a compulsory sift on every block. Sifts separate loose material; they never assemble a placeable block. The loose products are gravel piles, sand piles, red sand piles, dirt piles, clay balls, calcite shards, ordinary quartz, magma cream and prismarine shards. The holds are four smooth red sandstones (color conversion).
+**101 sources: 92 crushed inputs with sifts, five obsidians processed directly on Wheels instead of sifted, four held.** The owner reports unused excavation spoil as an enjoyment blocker during preparation, not a friends' playtest finding. The goal is a useful outlet across the palette after grout startup, not a four-rock demo or a compulsory sift on every block. Sifts separate loose material; they never assemble a placeable block. The loose products are gravel piles, sand piles, red sand piles, dirt piles, clay balls, calcite shards, ordinary quartz, magma cream and prismarine shards. The holds are four smooth red sandstones (color conversion).
 
 ## What the outputs pay for
 
@@ -60,7 +60,7 @@ The baseline terrain catalogue returns at most 25% in block-equivalent material;
 
 Prepend the heading namespace and a colon to each path. Section order matches `grout_linings.json`; each source's split, disposition, cost and consumer are given by its code above.
 
-### `minecraft` — 23
+### `minecraft` — 21
 
 | Source path | Code |
 |---|---|
@@ -69,7 +69,6 @@ Prepend the heading namespace and a colon to each path. Section order matches `g
 | `blackstone` | G |
 | `brown_terracotta` | T |
 | `cobbled_deepslate` | G |
-| `cobblestone` | G |
 | `diorite` | F |
 | `granite` | F |
 | `light_gray_terracotta` | T |
@@ -83,7 +82,6 @@ Prepend the heading namespace and a colon to each path. Section order matches `g
 | `sandstone` | S |
 | `smooth_red_sandstone` | H |
 | `smooth_sandstone` | S |
-| `stone` | G |
 | `terracotta` | T |
 | `white_terracotta` | T |
 | `yellow_terracotta` | T |
@@ -185,7 +183,7 @@ Prepend the heading namespace and a colon to each path. Section order matches `g
 
 ## Implementation audit and remaining evidence
 
-`node scripts/test_lining_splits.js` checks the complete roster, each mesh/state and every one-item roll against the yield table. It expects 186 sift recipes (92×2, one dry-only magma, one wet-only prismarine) and four Wheels additions. `--loaded <runtime-dumps-directory>` checks the same contracts and input overlaps against an actual restarted candidate. The previous roster was also checked under the pinned Rhino. These are not survival or multiplayer tests.
+`node scripts/test_lining_splits.js` checks the complete roster, each mesh/state and every one-item roll against the yield table. It expects 182 sift recipes (90×2, one dry-only magma, one wet-only prismarine) and four Wheels additions. `--loaded <runtime-dumps-directory>` checks the same contracts and input overlaps against an actual restarted candidate. The previous roster was also checked under the pinned Rhino. These are not survival or multiplayer tests.
 
 - **Prismarine cleared:** the loaded native grid `projectvibrantjourneys:prismarine_shard_from_seashells` is one shell → one shard. PVJ has enabled seashell generation, and the pinned shell loot table itself has a 12.5% shard drop. Four fish scales can make one block; Malum can transmute clay to a block. These alternate sources make this salvage, not an ocean-visit proof. One shard per wet feed costs the entire block and is below Goety's existing four-shard pulverize path. Check discovery rates in play; nothing here creates a crystal.
 - **Obsidian:** the pinned SubWild loot tables give ordinary obsidian for hot/wet, ordinary or Silk-Touch molten for molten, and mossy for mossy. The loaded molten craft costs a full obsidian plus lava, and the mossy one costs an obsidian plus a vine. No other loaded Wheels match on those four exact variants was found. Keep vanilla's existing 500-tick/25% route and match it exactly for whole variants; don't count a registered hot/wet item as a documented survival drop.

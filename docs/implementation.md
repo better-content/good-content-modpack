@@ -66,7 +66,9 @@ checkout is unchanged, changed, or based on a legacy JAR without an identity. Pr
 
 ### Canonical Active Inventory
 
-The next-source candidate manifest has **48 custom mods** in `gradle/active-custom-mods.json` (Cooking is retired; Better Buried Encounters is temporarily disabled under `disabled/buried-encounters/` while surface spawns are investigated. Back up existing saves and test a copy before loading without its registered blocks and structures.); this is a target inventory, not a built or Smoke-accepted distribution. Electrochemistry and Arena Trials were removed from the active checkout on 2026-11-17 at the user's request; their source repositories and previous distributions are preserved. Their former runtime JARs and the two Electrochemistry-specific recipes are retained under Packwiz-excluded `disabled/electrochemistry-arena/`. This is not an existing-save migration: do not load a save with reserved Electrochemistry inputs, its registered fluids/items, Arena blocks/rewards or pending match snapshots without a separate recovery review. The candidate also excludes Dynamic Trees Dimension Compat, includes Seasonal Daylight and Seasonal Trees, and retains experimental Abyssal City. Better Spaceflight is retired; the old local JAR is kept outside the export under `disabled/better-spaceflight/` and the merged source archive is private. Creating Space 1.7.21 is a pinned third-party download, not an active custom build. Abyssal City uses `verifyGeneration` and a controlled reobfuscated output. All included source-owned JARs, including unchanged providers, require a fresh isolated rebuild with source/provider/artifact provenance for this consolidation. Finite Water and Undergarden remain excluded. No gameplay qualification, world migration or source-test result follows from manifest membership.
+Maintain [Custom mod origins](custom-mod-origins.md) alongside the active manifest. It distinguishes original projects, maintained forks and unresolved source histories.
+
+The next-source candidate has **45 custom projects** in `gradle/active-custom-mods.json`. Seasonal Daylight, Nuclear Engineering and Mining Lamp have been removed. Arena Trials, Buried Encounters, Celestial Events and Exploration Load Control remain outside the runtime. The seasonal sky clock no longer adjusts the daylight fraction or extends the day; do not reset the Serene Seasons calendar. Keep the nonshipping Celestial Events API fixture for the three consumers above. This is not a save migration or a qualified distribution. Keep prior builds and full backups together. Do not load an existing world with missing reactor blocks, fluids, inventory items or encounter state without a recovery review on a copy. Electrochemistry and Arena Trials were removed from the active checkout on 2026-11-17 at the user's request; their source repositories and previous distributions are preserved. Only the Electrochemistry JAR and its two recipes are retained under Packwiz-excluded `disabled/electrochemistry-arena/`. This is not an existing-save migration: do not load a save with reserved Electrochemistry inputs, its registered fluids/items, Arena blocks/rewards or pending match snapshots without a separate recovery review. The candidate also excludes Dynamic Trees Dimension Compat, includes Seasonal Trees, and retains experimental Abyssal City. Better Spaceflight is retired; the old local JAR is kept outside the export under `disabled/better-spaceflight/` and the merged source archive is private. Creating Space 1.7.21 is a pinned third-party download, not an active custom build. Abyssal City uses `verifyGeneration` and a controlled reobfuscated output. All included source-owned JARs, including unchanged providers, require a fresh isolated rebuild with source/provider/artifact provenance for this consolidation. Finite Water and Undergarden remain excluded. No gameplay qualification, world migration or source-test result follows from manifest membership.
 
 | Repository | Mod ID | Runtime artifact | Local validation and staging |
 |---|---|---|---|
@@ -92,7 +94,6 @@ The next-source candidate manifest has **48 custom mods** in `gradle/active-cust
 | [better-malum-dynamic-trees](https://github.com/better-content/better-malum-dynamic-trees) | `better_malum_dynamic_trees` | `better-malum-dynamic-trees-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-industrial-heat](https://github.com/better-content/better-industrial-heat) | `better_industrial_heat` | `better-industrial-heat-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-weathering-offline-progress](https://github.com/better-content/better-weathering-offline-progress) | `better_weathering_offline_progress` | `better-weathering-offline-progress-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-mining-lamp](https://github.com/better-content/better-mining-lamp) | `better_mining_lamp` | `better-mining-lamp-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-oc2r-create-controls](https://github.com/better-content/better-oc2r-create-controls) | `better_oc2r_create_controls` | `better-oc2r-create-controls-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-oc2r-wireless-messaging](https://github.com/better-content/better-oc2r-wireless-messaging) | `better_oc2r_wireless_messaging` | `better-oc2r-wireless-messaging-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-pillager-campaigns](https://github.com/better-content/better-pillager-campaigns) | `better_pillager_campaigns` | `better-pillager-campaigns-0.5.4.jar` | `./gradlew verifyFull verifyWorld stageRuntimeJar` |
@@ -113,7 +114,6 @@ The next-source candidate manifest has **48 custom mods** in `gradle/active-cust
 | [better-wild-fruit-trees](https://github.com/better-content/better-wild-fruit-trees) | `better_wild_fruit_trees` | `better-wild-fruit-trees-0.1.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [scalable-tnt](https://github.com/better-content/scalable-tnt) | `scalable_tnt` | `scalable-tnt-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-abyssal-city](https://github.com/better-content/better-abyssal-city) | `better_abyssal_city` | `better-abyssal-city-0.1.0.jar` | isolated `scripts/verify_generation.sh` → reobfuscated output; gameplay unqualified |
-| [better-seasonal-daylight](https://github.com/better-content/better-seasonal-daylight) | `better_seasonal_daylight` | `better-seasonal-daylight-0.1.0.jar` | `./gradlew test stageRuntimeJar`; sole clock owner in new worlds, pending gates |
 | better-midgard | `midgard`, `dtmidgard` | `better-midgard-1.3.1.jar` | `./gradlew verifyFull stageRuntimeJar`; fresh worlds only, replaces RU and DT–RU. Keep the generated preset in sync with `minecraft:normal`. |
 | better-seasonal-flora | `better_seasonal_flora` | `better-seasonal-flora-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; the separate harvest fixture is not a runtime mod. |
 | [better-seasonal-trees](https://github.com/better-content/better-seasonal-trees) | `better_seasonal_trees` | `better-seasonal-trees-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; new-world activation pending gates |
@@ -171,9 +171,10 @@ Ambitions require separate scrutiny, while decorative Create Deco variants are
 not individual manufacturing gates. Construction-only TCon ingredients do not
 inherit ratings; the separately configured kinetic transmission cost is not
 computed from those parts. The Mixer is not gated by the name of its
-`20_powered_works.js` script. The current Millstone requires Nether brick,
-whereas the proposal to make its two-feed ore route early and permit local-wood
-water/wind roots is explicitly [deferred](design.md#create-power-and-capability-retier).
+`20_powered_works.js` script. The [approved hand mill exception](design.md#create-power-and-capability-retier)
+allows wood-and-stone small Cogwheels, Hand Crank and Millstone while retaining
+shaft costs for the Horse Crank and large-cog upgrade. Local-wood water/wind
+roots remain deferred.
 No candidate-matched loaded full-pack acceptance establishes the entire roster,
 its alternate recipes or the Horse Crank's usable output. No gameplay edits or
 runtime validation followed from this documentation audit.
@@ -554,7 +555,7 @@ a staging area inside an active root.
 | Pollution and radiation environment | Pollution of the Realms / AdPother and other retained native systems | ChemLib Hazards simulation is retired; independent emission, detection, and protection remain native to their owners |
 | Industrial heat | Heat Sync | Era placement and integrations; Heat Sync owns storage, transfer, ambient mapping, and Create boiler heat |
 | Dimension Fonts | Dimension Drink | Recipes and learning references only; Dimension Drink owns obelisks, charge, sessions, tickets, and arrival sites |
-| Vanilla vessel durability and recipes | Better Content Fixes | No boat mutation or hiding script |
+| Vanilla vessel durability and recipes | Better Content Fixes (recipes, threshold and drops) + Better Manufacturing (part ratings, chest upgrades and placement) | No boat mutation or hiding script |
 | Credited-kill spirit release, five core shard markets, vanilla village jobs and matching wandering offers | Better Spirit Commerce | No parallel KubeJS spirit source, trade catalogue, profession conversion, or kill-drop script; pack policy only retires old coin/equipment surfaces |
 | TConstruct affixes and Epic Fight mapping | Tinkers' Construct Affixes | Pack supplies no parallel material-affix catalogue |
 | World succession | Better World Management | Active provider; the pack owns the dedicated-server supervisor. Membership is not save-migration evidence. |
@@ -789,7 +790,7 @@ Better Compat Fixes snapshots Dynamic Trees' mutable Poisson bytes under the pro
 
 Before adoption, verify the guards load and stress concurrent chunk reloads, ordinary restart and a supervised successor transition in disposable fixtures. Check saved chunks and tree data for hangs, loss and cross-world leakage. Roll back `ioSystem.async` and `ioSystem.replaceImpl` together if this fails.
 
-Creating Space has range-gated Earth-orbit routes to Twilight Forest, Fallout Wastelands and Abyssal City. The Ruined Citadel encounter was retired with Cataclysm. The Flesh That Hates is retained only in `the_deep_void:deep_void`. Six pack structure overrides target the Deep Void flesh-biome tag, and `better_compat_fixes` gates the pinned native incubator and servant paths to that dimension. Its ordinary site search samples at most 4,096 positions in loaded chunks; its servant column walk is capped at 32 block-state reads per attempt. The native callers handle missing sites. Exact-artifact runtime verification still must prove mixin application, structure placement and exclusive habitat; no existing saved entities are removed.
+Creating Space has range-gated Earth-orbit routes to Twilight Forest, Fallout Wastelands and Abyssal City. The Ruined Citadel encounter was retired with Cataclysm. The Flesh That Hates is temporarily excluded pack-wide; its pin, configs, assets and both sets of structure overrides are under `disabled/tfth/`. Back up before opening older saves: removing the mod can lose registered blocks, items and entities. For the Sleeper test, In Control denies mob spawn checks in `the_deep_void:deep_void` and first joins of native Deep Void mobs there. Stalkers and falling corpses are switched off at source. This is not a purge of saved mobs. The Sleeper uses a non-mob grip and remains enabled.
 
 `datapacks/hyle_deep` owns the exhaustive Hyle/Unearthed deep-stone pass beginning at Y -64.
 `better_compat_fixes` moves Hyle and SGI terrain conforming to decoration tail, completes only

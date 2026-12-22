@@ -14180,12 +14180,18 @@
           {
             "count": 4,
             "item": "fruitsdelight:lemon_slice"
-          },
-          {
-            "item": "fruitsdelight:lemon_seeds"
           }
         ],
         "type": "kaleidoscope_cookery:chopping_board"
+      }
+    },
+    {
+      "id": "fruitsdelight:cutting/pineapple",
+      "json": {
+        "type": "farmersdelight:cutting",
+        "ingredients": [{ "item": "fruitsdelight:pineapple" }],
+        "tool": { "tag": "forge:tools/knives" },
+        "result": [{ "count": 6, "item": "fruitsdelight:pineapple_slice" }]
       }
     },
     {
@@ -210668,14 +210674,11 @@
               {
                 "count": 4,
                 "item": "fruitsdelight:lemon_slice"
-              },
-              {
-                "item": "fruitsdelight:lemon_seeds"
               }
             ],
             "type": "kaleidoscope_cookery:chopping_board"
           },
-          "preservation_review": "One source ingredient, every deterministic output count/NBT/by-product and conditions retained exactly; native KC three-cut workflow replaces the FD board. No overlapping native KC input recipe."
+          "preservation_review": "Keep the KC three-cut workflow and four slices; omit the planting-only seed."
         }
       ],
       "family": "canonical_native_cutting",
@@ -210701,14 +210704,11 @@
           {
             "count": 4,
             "item": "fruitsdelight:lemon_slice"
-          },
-          {
-            "item": "fruitsdelight:lemon_seeds"
           }
         ],
         "registered_items": "unchanged"
       },
-      "reason": "Consolidate knife preparation of fruitsdelight:lemon on the Kaleidoscope chopping board. Preserve the exact output vector (4 fruitsdelight:lemon_slice, 1 fruitsdelight:lemon_seeds), including nonfood by-products; this input has no competing native KC chopping recipe. Keep registered source/output items and cultivated acquisition unchanged.",
+      "reason": "Keep lemon slicing on the Kaleidoscope chopping board without distributing planting stock from wild lemon pairs.",
       "same_output_vector_routes": [],
       "source_output_evidence": "captured_full_native_output_vector",
       "source_output_vector": [
@@ -211013,27 +211013,22 @@
       "source_sha256": "807889c3a5d6543f3da65de81f4049e1312945ec53564ba5e9fbb228dc35720a"
     },
     "fruitsdelight:cutting/pineapple": {
-      "action": "retain",
+      "action": "redirect",
       "alternative_comparisons": [],
+      "definitions": [
+        {
+          "id": "fruitsdelight:cutting/pineapple",
+          "json": {
+            "type": "farmersdelight:cutting",
+            "ingredients": [{ "item": "fruitsdelight:pineapple" }],
+            "tool": { "tag": "forge:tools/knives" },
+            "result": [{ "count": 6, "item": "fruitsdelight:pineapple_slice" }]
+          },
+          "preservation_review": "Remove only the guaranteed and chance saplings. Keep the original board, knife tag and six slices."
+        }
+      ],
       "family": "complementary_native_cutting",
-      "reason": "Native KC chopping has no probability field; retain the exact stochastic output vector.",
-      "retention_review": {
-        "disposition": "probability_exception",
-        "outputs": [
-          {
-            "count": 6,
-            "item": "fruitsdelight:pineapple_slice"
-          },
-          {
-            "item": "fruitsdelight:pineapple_sapling"
-          },
-          {
-            "chance": 0.5,
-            "item": "fruitsdelight:pineapple_sapling"
-          }
-        ],
-        "reason": "Native KC chopping has no probability field; retain the exact stochastic output vector."
-      },
+      "reason": "Preserve pineapple processing without distributing planting stock from renewable wild rosettes.",
       "same_output_vector_routes": [],
       "serializer": "farmersdelight:cutting",
       "source_output_evidence": "captured_full_native_output_vector",

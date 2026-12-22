@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "midgard:boreal_forest",
     "midgard:pine_forest",
     "midgard:sparse_pine_forest"
   ]

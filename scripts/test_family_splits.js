@@ -24,6 +24,7 @@ with zipfile.ZipFile(jar) as z:
     base='data/better_ore_geology/recipes/'
     print(json.dumps({'better_ore_geology:'+n[len(base):-5]:json.loads(z.read(n)) for n in z.namelist() if n.startswith(base) and n.endswith('.json')}))
 `], {cwd:__dirname+'/..'}))
+Object.assign(fixtures, shipped)
 const recipes = new Map(), removedIds = new Set()
 const put = data => ({id(id) {assert(!recipes.has(id), id); recipes.set(id,data)}})
 const localTags = new Map()
@@ -85,19 +86,24 @@ for (const [family, material] of Object.entries(primary)) {
         const id = prefix+'create/'+method+'/ore_chunks/'+family, r=recipes.get(id)
         assert(removedIds.has(id)); assert.deepEqual(r.ingredients,[item(chunk)])
         assert.equal(r.processingTime,shipped[id].processingTime)
-        assert.deepEqual(r.results,[{item:feed,count:method==='milling'?1:2}])
+        assert.deepEqual(r.results,[{item:feed,count:method==='milling'?2:4}])
     }
     assert.deepEqual(shipped[prefix+'kaleidoscope_cookery/millstone/ore_chunks/'+family].result,item(feed))
     const ars = shipped[prefix+'ars_nouveau/separation/'+family].output
     assert.deepEqual(ars[0],{item:feed,count:2,chance:1,maxRange:1})
+    const millId = prefix+'kaleidoscope_cookery/millstone/ore_chunks/'+family
+    const arsId = prefix+'ars_nouveau/separation/'+family
+    assert(removedIds.has(millId) && removedIds.has(arsId))
+    assert.deepEqual(recipes.get(millId), {...shipped[millId], result:{item:feed,count:2}})
+    assert.deepEqual(recipes.get(arsId), {...shipped[arsId], output:[{...ars[0],count:4}, ...ars.slice(1)]})
     assert(ars.slice(1).every(o=>o.item.startsWith('ars_nouveau:')))
     assert(removedIds.has(prefix+'occultism/separation/'+family))
     for (const tier of [1,2,3,4]) {
         const matching = [...recipes.values()].filter(r=>r.type==='occultism:crushing' && r.ingredient.item===chunk && r.min_tier<=tier && tier<=r.max_tier)
         assert.equal(matching.length,1); assert(matching[0].ignore_crushing_multiplier)
-        assert.deepEqual(matching[0].result,{item:feed,count:tier===1?1:2}); assert.equal(matching[0].crushing_time,200)
+        assert.deepEqual(matching[0].result,{item:feed,count:tier===1?2:4}); assert.equal(matching[0].crushing_time,200)
     }
-    for (const [machine,key] of [['inscriber','result'],['mortar','output']]) assert.deepEqual(recipes.get('kubejs:geology/'+machine+'/'+family)[key],item(feed))
+    for (const [machine,key] of [['inscriber','result'],['mortar','output']]) assert.deepEqual(recipes.get('kubejs:geology/'+machine+'/'+family)[key],{item:feed,count:2})
     for (const host of ['stone','deepslate']) {
         const ore = (host==='stone'?'':'deepslate_') + family
         const join = shipped[geo+'crafting/ore_reassembly/'+ore]
@@ -105,7 +111,7 @@ for (const [family, material] of Object.entries(primary)) {
         assert.deepEqual(join.result, item(geo+ore))
         const r = recipes.get('kubejs:geology/pulverize/'+ore)
         assert.deepEqual(r.ingredient,[item(geo+ore)]);assert.equal(r.block_result,'minecraft:'+host)
-        assert.deepEqual(r.item_result,{item:feed,count:1})
+        assert.deepEqual(r.item_result,{item:feed,count:2})
     }
 }
 for (const id of Object.keys(shipped)) if (/^better_ore_geology:compat\/(create\/rinsing|pneumaticcraft\/separation|bloodmagic\/separation|hexerei\/(diamond_assay|separation))\//.test(id)) {

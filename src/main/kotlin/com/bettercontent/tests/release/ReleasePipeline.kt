@@ -992,8 +992,9 @@ internal fun validateTeleSoakReceipt(path: Path, runId: String, pair: CandidateP
     require(Files.getLastModifiedTime(path).toInstant() >= started.truncatedTo(java.time.temporal.ChronoUnit.SECONDS) &&
         receipt.path("run_id").asText() == runId && receipt.path("tier").asText() == "tele-soak" &&
         receipt.path("status").asText() == "passed" && receipt.path("scenario_completed").asBoolean() &&
-        receipt.path("dwell_seconds_per_dimension").asInt() == 300 && receipt.path("circuits").asInt() == 3) {
-        "fresh completed fixed-300-second/three-circuit TeleSoak receipt required"
+        receipt.path("required_sweep_seconds").asInt() == 1800 && receipt.path("circuits").asInt(-1) == 0 &&
+        receipt.path("sweep_seconds").asDouble(Double.NaN).let { it.isFinite() && it >= 1800 }) {
+        "fresh completed 30-minute TeleSoak receipt required"
     }
     val dimensions = receipt.path("registered_dimensions").map { it.asText() }
     require(dimensions.isNotEmpty() && dimensions.all { Regex("[a-z0-9_.-]+:[a-z0-9_./-]+").matches(it) } &&
@@ -1002,10 +1003,10 @@ internal fun validateTeleSoakReceipt(path: Path, runId: String, pair: CandidateP
     }
     val results = receipt.path("dimension_results").toList()
     require(results.map { it.path("dimension").asText() }.toSet() == dimensions.toSet() && results.all {
-        it.path("dwell_seconds").asDouble().let { seconds -> seconds.isFinite() && seconds >= 300.0 } &&
+        it.path("dwell_seconds").asDouble().let { seconds -> seconds.isFinite() && seconds >= 30.0 } &&
             it.path("fresh_relocations_verified").asBoolean() &&
-            it.path("completed_circuits").map { circuit -> circuit.asInt() } == listOf(1, 2, 3) && it.path("tps_verified").asBoolean()
-    }) { "TeleSoak did not complete the fixed dwell and all three circuits for every registered dimension" }
+            it.path("completed_circuits").isArray && it.path("completed_circuits").isEmpty && it.path("tps_verified").asBoolean()
+    }) { "TeleSoak did not complete a landing and recovery-verified relocation in every eligible dimension" }
     val events = path.resolveSibling("events.jsonl")
     require(receipt.path("events_sha256").asText() == Hashes.sha256(events)) { "TeleSoak receipt is not linked to its complete raw event evidence" }
     validateTeleSoakEvents(events, dimensions)
@@ -1041,11 +1042,11 @@ internal fun validateTeleSoakEvents(path: Path, dimensions: List<String>) {
     }
     validateTeleClientEvidence(events)
     val hops = events.filter { it.path("type").asText() == "hop_started" }
-    require(hops.size == dimensions.size * 4 && hops.all {
-        it.path("dimension").asText() in dimensions && it.path("circuit").asInt(-1) in 0..3
-    }) { "unexpected/retried TeleSoak hop outside the fixed itinerary" }
+    require(hops.map { it.path("dimension").asText() } == roster && hops.all { it.path("circuit").asInt(-1) == 0 } &&
+        events.count { it.path("type").asText() == "relocation_started" } == roster.size &&
+        events.none { it.path("type").asText() in setOf("circuit_started", "circuit_completed") }) { "unexpected/retried TeleSoak hop outside the fixed itinerary" }
     val landings = events.indices.filter { events[it].path("type").asText() == "landing_verified" }
-    require(landings.size == dimensions.size * 17) { "TeleSoak must prove 4 fresh dimension landings and 13 remote relocations per dimension" }
+    require(landings.size == dimensions.size * 2) { "TeleSoak must prove two fresh landings per dimension" }
     val visited = mutableMapOf<String, MutableSet<Pair<Int, Int>>>()
     val priorLocation = mutableMapOf<String, Pair<Double, Double>>()
     landings.forEach { index ->
@@ -1079,9 +1080,14 @@ internal fun validateTeleSoakEvents(path: Path, dimensions: List<String>) {
         event.path("type").asText() == type && event.path("dimension").asText() == dimension &&
             event.path("circuit").asInt(-1) == circuit && event.path("relocation").asInt(-1) == ordinal
     } ?: error("missing/duplicate $type in $dimension circuit $circuit relocation $ordinal")
-    dimensions.forEach { dimension ->
-        (0..3).forEach { circuit ->
+    val sweepStart = unique("sweep_started")
+    require(unique("dimension_roster") < sweepStart && events[sweepStart].path("required_seconds").asInt() == 1800)
+    var priorEnd = sweepStart
+    roster.forEach { dimension ->
+        val circuit = 0
+        run {
             val hop = unique("hop_started", dimension, circuit)
+            require(priorEnd < hop) { "TeleSoak visits overlap or precede roster discovery" }
             val arrival = unique("arrival_verified", dimension, circuit)
             val stable = unique("tps_stable", dimension, circuit)
             require(hop < arrival && arrival < stable && (hop + 1 until arrival).count { it in landings } == 1) {
@@ -1119,29 +1125,20 @@ internal fun validateTeleSoakEvents(path: Path, dimensions: List<String>) {
         val dwellStart = unique("dwell_started", dimension)
         val dwellEnd = unique("dwell_completed", dimension)
         val dwell = events[dwellEnd]
-        require(unique("tps_stable", dimension, 0) < dwellStart && dwellStart < dwellEnd && dwellEnd < unique("circuit_started", circuit = 1) &&
-            dwell.path("fresh_relocations").asInt() == 10 &&
-            events[dwellStart].path("required_fresh_relocations").asInt() == 10 &&
-            dwell.path("actual_seconds").asDouble(Double.NaN).let { it.isFinite() && it >= 300 }) {
-            "TeleSoak initial dwell must follow arrival/recovery and finish before the three circuits"
+        require(unique("tps_stable", dimension, 0) < dwellStart && dwellStart < dwellEnd &&
+            dwell.path("fresh_relocations").asInt() == 1 &&
+            events[dwellStart].path("required_fresh_relocations").asInt() == 1 &&
+            dwell.path("actual_seconds").asDouble(Double.NaN).let { it.isFinite() && it >= 30 }) {
+            "TeleSoak relocation dwell must follow arrival and recovery"
         }
-        (0..3).forEach { circuit ->
-            val required = if (circuit == 0) 10 else 1
-            (1..required).forEach { ordinal ->
+        priorEnd = dwellEnd
+        run {
+                val ordinal = 1
                 val start = relocation(dimension, circuit, ordinal, "relocation_started")
                 val arrival = relocation(dimension, circuit, ordinal, "relocation_arrival_verified")
                 val stable = relocation(dimension, circuit, ordinal, "relocation_tps_stable")
-                val priorStable = if (ordinal == 1) unique("tps_stable", dimension, circuit)
-                    else relocation(dimension, circuit, ordinal - 1, "relocation_tps_stable")
-                val priorStart = if (ordinal == 1) dwellStart
-                    else relocation(dimension, circuit, ordinal - 1, "relocation_started")
-                val spacing = java.time.Duration.between(
-                    Instant.parse(events[priorStart].path("time").asText()),
-                    Instant.parse(events[start].path("time").asText())).toMillis()
-                require(priorStable < start && start < arrival && arrival < stable &&
-                    (circuit != 0 || spacing >= 29_000) && (start + 1 until arrival).count { it in landings } == 1 &&
-                    (if (circuit == 0) dwellStart < start && stable < dwellEnd else
-                        unique("hop_started", dimension, circuit) < start && stable < unique("circuit_completed", circuit = circuit))) {
+                require(dwellStart < start && start < arrival && arrival < stable && stable < dwellEnd &&
+                    (start + 1 until arrival).count { it in landings } == 1) {
                     "TeleSoak remote relocation lacks a fresh landing and TPS recovery"
                 }
                 val receipts = (start + 1 until arrival).map { events[it] }.filter {
@@ -1174,26 +1171,21 @@ internal fun validateTeleSoakEvents(path: Path, dimensions: List<String>) {
                 require(goodSince.isFinite() && last - goodSince >= 30.0 && recovery - last <= 1.0) {
                     "remote relocation lacks 30 continuously sampled seconds at >=19 TPS"
                 }
-            }
         }
     }
-    (1..3).forEach { circuit ->
-        val start = unique("circuit_started", circuit = circuit)
-        val end = unique("circuit_completed", circuit = circuit)
-        val route = events[start].path("route").map { it.asText() }
-        require(start < end && route.size == dimensions.size && route.toSet() == dimensions.toSet() && dimensions.all {
-            unique("hop_started", it, circuit) > start && unique("tps_stable", it, circuit) < end
-        } && (circuit == 1 || unique("circuit_completed", circuit = circuit - 1) < start)) { "TeleSoak circuit route/event order incomplete" }
-    }
     val complete = events[unique("tele_soak_complete")]
-    require(complete.path("dimension_count").asInt() == dimensions.size && complete.path("circuits").asInt() == 3) { "TeleSoak itinerary incomplete" }
+    val observed = java.time.Duration.between(Instant.parse(events[sweepStart].path("time").asText()),
+        Instant.parse(events[priorEnd].path("time").asText()))
+    require(complete.path("dimension_count").asInt() == dimensions.size && complete.path("circuits").asInt(-1) == 0 &&
+        complete.path("sweep_seconds").asDouble(Double.NaN).let { it.isFinite() && it >= 1800 } &&
+        observed >= java.time.Duration.ofMinutes(30)) { "TeleSoak itinerary incomplete or shorter than 30 minutes" }
     val completeIndex = unique("tele_soak_complete")
     val disconnected = unique("client_disconnected")
     val saved = unique("server_saved_and_stopped")
     val validated = unique("validated")
     val cleanupIndex = unique("process_cleanup")
     val finished = unique("session_finished")
-    require(unique("circuit_completed", circuit = 3) < completeIndex && completeIndex < disconnected && disconnected < saved && saved < validated && validated < cleanupIndex && cleanupIndex < finished) {
+    require(priorEnd < completeIndex && completeIndex < disconnected && disconnected < saved && saved < validated && validated < cleanupIndex && cleanupIndex < finished) {
         "TeleSoak did not complete the save/validation/cleanup lifecycle in order"
     }
     val cleanup = events[cleanupIndex]

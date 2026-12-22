@@ -268,27 +268,6 @@
       ]
     },
     {
-      "repository": "better-mining-lamp",
-      "modId": "better_mining_lamp",
-      "artifact": "better-mining-lamp-0.1.0.jar",
-      "tasks": [
-        "verifyFull",
-        "stageRuntimeJar"
-      ]
-    },
-    {
-      "repository": "better-nuclear-engineering",
-      "modId": "better_nuclear_engineering",
-      "artifact": "better-nuclear-engineering-0.1.0.jar",
-      "tasks": [
-        "check",
-        "stageRuntimeJar"
-      ],
-      "dependsOn": [
-        "better-industrial-heat"
-      ]
-    },
-    {
       "repository": "better-oc2r-create-controls",
       "modId": "better_oc2r_create_controls",
       "artifact": "better-oc2r-create-controls-0.1.0.jar",
@@ -494,12 +473,16 @@
       ]
     },
     {
-      "repository": "better-seasonal-daylight",
-      "modId": "better_seasonal_daylight",
-      "artifact": "better-seasonal-daylight-0.1.0.jar",
+      "repository": "better-abyssal-horror",
+      "modId": "better_abyssal_horror",
+      "artifact": "better-abyssal-horror-0.1.0.jar",
       "tasks": [
         "test",
         "stageRuntimeJar"
+      ],
+      "dependsOn": [
+        "better-deaths-door",
+        "better-spawns"
       ]
     },
     {

@@ -23,7 +23,11 @@ const sky = 'ae2:sky_stone_block', own = 'ae2:blocks/sky_stone_block'
 const removes = (table, id) => rules.some(rule => rule.id === id && rule.matches(table))
 assert.equal(removes(own, sky), false)
 assert.equal(removes(own, 'ae2:certus_quartz_crystal'), true)
-for (const table of ['ae2:blocks/quartz_cluster', 'ae2:blocks/sky_stone_block_other', 'minecraft:chests/simple_dungeon']) {
+const cluster = 'ae2:blocks/quartz_cluster'
+assert.equal(removes(cluster, 'ae2:certus_quartz_crystal'), false)
+assert.equal(removes(cluster, 'ae2:charged_certus_quartz_crystal'), true)
+assert.equal(removes(cluster, sky), true)
+for (const table of [cluster + '_other', 'ae2:blocks/sky_stone_block_other', 'minecraft:chests/simple_dungeon']) {
   assert.equal(removes(table, sky), true, table)
   assert.equal(removes(table, 'ae2:certus_quartz_crystal'), true, table)
 }

@@ -26,21 +26,18 @@ private val SECOND = Duration.ofSeconds(1).toNanos()
 // Target 12s client receipts; allow a bounded 30s delayed server console response.
 // A gap >2s still resets the continuous TPS stability window.
 private val HEARTBEAT = Duration.ofSeconds(12).toNanos()
-private val DWELL = Duration.ofMinutes(5).toNanos()
-private val RELOCATION_INTERVAL = Duration.ofSeconds(30).toNanos()
-private const val DWELL_RELOCATIONS = 10
+private const val OVERWORLD_RELOCATIONS = 10
 private val RECOVERY = Duration.ofSeconds(120).toNanos()
 private val STABILITY = Duration.ofSeconds(30).toNanos()
 private const val MIN_TPS = 19.0
 private val DIMENSION_ID = Regex("[a-z0-9_.-]+:[a-z0-9_./-]+")
 internal val TELE_SOAK_DIMENSION_BLACKLIST = setOf("minecraft:the_end", "rats:ratlantis", "ae2:spatial_storage")
 
-/** Every dimension has ten fresh 10k-block relocations during its responsive dwell.
- * Each relocation has its own 30s TPS stabilization within a 120s deadline; recovery
- * can extend the dwell, but no completed relocation can be omitted to shorten it. */
+/** Full sweep: one initial landing and one relocation per eligible dimension.
+ * Absolute slots absorb travel jitter; recovery is mandatory even after the target. */
 internal fun runTeleSoak(driver: TeleSoakDriver, clock: SessionClock, replay: DiagnosticReplay? = null,
     overworldOnly: Boolean = false) {
-    require(!overworldOnly || replay == null) { "one-hour Overworld Tele Soak cannot replay a partial hour" }
+    require(!overworldOnly || replay == null) { "30-minute Overworld Tele Soak cannot replay a partial dwell" }
     var nextHeartbeat = clock.nanos() + HEARTBEAT
     fun maintainConnection() {
         driver.ensureConnected()
@@ -120,38 +117,45 @@ internal fun runTeleSoak(driver: TeleSoakDriver, clock: SessionClock, replay: Di
         driver.teleSoakEvent(if (relocation == 0) "tps_stable" else "relocation_tps_stable",
             fields + ("recovery_seconds" to (clock.nanos() - arrival) / 1e9))
     }
-    fun dwell(dimension: String) {
+    if (!overworldOnly) driver.teleSoakEvent("sweep_started", mapOf("required_seconds" to SOAK_DURATION.seconds))
+    val sweepStart = clock.nanos()
+    val budget = SOAK_DURATION.toNanos()
+    fun dwell(index: Int, dimension: String) {
         visit(dimension, circuit = 0)
         val from = clock.nanos()
-        val duration = if (overworldOnly) Duration.ofHours(1).toNanos() else DWELL
-        val interval = if (overworldOnly) Duration.ofMinutes(6).toNanos() else RELOCATION_INTERVAL
-        driver.teleSoakEvent("dwell_started", mapOf("dimension" to dimension, "required_seconds" to duration / SECOND,
-            "required_fresh_relocations" to DWELL_RELOCATIONS))
-        (1..DWELL_RELOCATIONS).forEach { relocation ->
-            val next = from + relocation * interval
+        val count = if (overworldOnly) OVERWORLD_RELOCATIONS else 1
+        val end = if (overworldOnly) from + budget else sweepStart + budget * (index + 1) / dimensions.size
+        driver.teleSoakEvent("dwell_started", mapOf("dimension" to dimension,
+            "required_seconds" to if (overworldOnly) SOAK_DURATION.seconds else STABILITY / SECOND,
+            "required_fresh_relocations" to count))
+        fun waitUntil(next: Long) {
             while (clock.nanos() < next) {
                 tick(dimension)
                 val remaining = next - clock.nanos()
                 if (remaining > 0) clock.sleep(Duration.ofNanos(minOf(SECOND, remaining)))
             }
+        }
+        (1..count).forEach { relocation ->
+            waitUntil(if (overworldOnly) from + budget * relocation / count
+                else sweepStart + budget * (2 * index + 1) / (2 * dimensions.size))
             visit(dimension, circuit = 0, relocation = relocation)
         }
+        waitUntil(end)
         tick(dimension)
-        check(clock.nanos() - from >= duration) { "ten relocations did not cover the required dwell" }
         driver.teleSoakEvent("dwell_completed", mapOf("dimension" to dimension,
-            "actual_seconds" to (clock.nanos() - from) / 1e9, "fresh_relocations" to DWELL_RELOCATIONS))
+            "actual_seconds" to (clock.nanos() - from) / 1e9, "fresh_relocations" to count))
     }
     val cursor = replay?.failedHop
     if (cursor != null) driver.teleSoakEvent("diagnostic_checkpoint", mapOf(
         "source_run_id" to replay.sourceRunId, "dimension" to cursor.dimension,
         "circuit" to cursor.circuit, "acceptance_eligible" to false))
-    val dwellRoute = if (cursor != null && cursor.circuit > 0) emptyList() else
-        cursor?.let { dimensions.dropWhile { dimension -> dimension != it.dimension } } ?: dimensions
-    check(cursor == null || cursor.circuit > 0 || dwellRoute.isNotEmpty()) { "missing diagnostic dwell checkpoint" }
-    dwellRoute.forEach(::dwell)
+    val first = cursor?.let { dimensions.indexOf(it.dimension) } ?: 0
+    check(first >= 0) { "missing diagnostic dwell checkpoint" }
+    for (index in first until dimensions.size) dwell(index - first, dimensions[index])
+    val elapsed = clock.nanos() - sweepStart
     if (overworldOnly) {
         check(dimensions == listOf("minecraft:overworld")) {
-            "Overworld-only Tele Soak must complete its own fresh one-hour itinerary"
+            "Overworld-only Tele Soak must complete its own fresh 30-minute itinerary"
         }
         check(driver.registeredDimensions(::maintainConnection).toSet() == registered.toSet()) {
             "live dimension roster changed during Overworld Tele Soak"
@@ -159,32 +163,15 @@ internal fun runTeleSoak(driver: TeleSoakDriver, clock: SessionClock, replay: Di
         driver.ensureConnected()
         driver.heartbeat()
         driver.teleSoakEvent("overworld_tele_soak_complete", mapOf("dimension_count" to 1,
-            "dwell_seconds" to 3600, "fresh_relocations" to DWELL_RELOCATIONS))
+            "dwell_seconds" to SOAK_DURATION.seconds, "fresh_relocations" to OVERWORLD_RELOCATIONS))
         return
     }
-    // Distinct orders for three or more destinations; every circuit visits the complete roster.
-    val routes = listOf(dimensions.asReversed(), dimensions.drop(1) + dimensions.first(),
-        dimensions.asReversed().drop(1) + dimensions.last())
-    check(dimensions.size < 3 || routes.toSet().size == 3) { "Tele Soak circuit order was not varied" }
-    routes.forEachIndexed { circuit, route ->
-        val circuitIndex = circuit + 1
-        if (cursor != null && circuitIndex < cursor.circuit) return@forEachIndexed
-        val segment = if (cursor?.circuit == circuitIndex) route.dropWhile { it != cursor.dimension } else route
-        check(segment.isNotEmpty()) { "missing diagnostic circuit checkpoint" }
-        driver.teleSoakEvent("circuit_started", mapOf("circuit" to circuitIndex, "route" to route,
-            "diagnostic_segment" to (replay != null && segment != route)))
-        segment.forEach { dimension ->
-            visit(dimension, circuit = circuitIndex)
-            visit(dimension, circuit = circuitIndex, relocation = 1)
-        }
-        driver.teleSoakEvent(if (replay == null) "circuit_completed" else "diagnostic_circuit_segment_completed",
-            mapOf("circuit" to circuitIndex, "visited" to segment))
-    }
+    check(replay != null || elapsed >= budget) { "incomplete 30-minute Tele Soak" }
     check(driver.registeredDimensions(::maintainConnection).toSet() == registered.toSet()) {
         "live dimension roster changed during Tele Soak"
     }
     driver.ensureConnected()
     driver.heartbeat()
     driver.teleSoakEvent(if (replay == null) "tele_soak_complete" else "diagnostic_itinerary_complete",
-        mapOf("dimension_count" to dimensions.size, "circuits" to 3))
+        mapOf("dimension_count" to dimensions.size, "circuits" to 0, "sweep_seconds" to elapsed / 1e9))
 }

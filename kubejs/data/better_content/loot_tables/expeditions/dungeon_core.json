@@ -95,24 +95,7 @@
       ]
     },
     {
-      "name": "better_content:mining_lamp_2",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "better_mining_lamp:better_mining_lamp",
-          "weight": 1
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.32
-        }
-      ]
-    },
-    {
-      "name": "better_content:cavern_power_3",
+      "name": "better_content:cavern_power_2",
       "rolls": 1,
       "entries": [
         {

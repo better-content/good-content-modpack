@@ -47,13 +47,23 @@ class PackSpaceCompositionTest {
         // Settlement Roads retired after World Management replaced Buried Encounters.
         // ChemLib Hazards and Celestial Events are compile-only fixtures and must not ship.
         // Compat Fixes and Runtime Diagnostics now own the former Load Control hooks.
-        assertEquals(48, mods.size())
+        val retired = mapOf(
+            "better-nuclear-engineering" to "better_nuclear_engineering",
+            "better-seasonal-daylight" to "better_seasonal_daylight",
+            "better-mining-lamp" to "better_mining_lamp"
+        )
+        assertEquals(46, mods.size())
+        assertEquals(45, mods.count { it.path("repository").asText() != "better-abyssal-horror" })
+        for (mod in mods) {
+            assertFalse(mod.path("modId").asText() in retired.values)
+            assertFalse(mod.path("dependsOn").any { it.asText() in retired })
+        }
         val rows = mods.associateBy { it.path("repository").asText() }
         assertEquals("midgard", rows.getValue("better-midgard").path("modId").asText())
         assertEquals("better_seasonal_flora", rows.getValue("better-seasonal-flora").path("modId").asText())
         assertEquals(mods.size(), rows.size, "active repository identities must be unique")
         val indexed = Files.readString(root.resolve("index.toml"))
-        for (repository in listOf("better-electrochemistry", "better-arena-trials", "better-buried-encounters", "better-celestial-events", "better-chemlib-hazards", "better-exploration-load-control", "better-settlement-roads", "better-spaceflight")) {
+        for (repository in listOf("better-electrochemistry", "better-arena-trials", "better-buried-encounters", "better-celestial-events", "better-chemlib-hazards", "better-exploration-load-control", "better-settlement-roads", "better-spaceflight") + retired.keys) {
             assertFalse(rows.containsKey(repository), "$repository must remain inactive")
             assertFalse(indexed.contains("mods/$repository-"), "$repository must not be exported")
             Files.list(root.resolve("mods")).use { files ->
@@ -61,6 +71,8 @@ class PackSpaceCompositionTest {
                     "$repository must not remain in the runtime mods directory")
             }
         }
+        assertFalse(indexed.contains("mods/the-flesh-that-hates.pw.toml"))
+        assertFalse(indexed.contains("/the_flesh_that_hates/"))
         assertFalse(indexed.contains("kubejs/data/better_celestial_events/"))
         assertFalse(mods.any { mod -> mod.path("dependsOn").any { it.asText() == "better-celestial-events" } })
         for (recipe in listOf("aqueous_copper_ii_sulfate", "copper_sheet_deposition")) {
@@ -70,17 +82,17 @@ class PackSpaceCompositionTest {
         }
         for ((repository, id) in listOf(
             "better-abyssal-city" to "better_abyssal_city",
+            "better-abyssal-horror" to "better_abyssal_horror",
             "better-bee-swarms" to "better_bee_swarms",
             "better-compat-fixes" to "better_compat_fixes",
             "better-manufacturing" to "better_manufacturing",
-            "better-nuclear-engineering" to "better_nuclear_engineering",
             "better-runtime-diagnostics" to "better_runtime_diagnostics",
-            "better-seasonal-daylight" to "better_seasonal_daylight",
             "better-seasonal-trees" to "better_seasonal_trees",
             "better-world-management" to "better_world_management"
         )) {
-            val row = rows.getValue(repository)
-            assertEquals(id, row.path("modId").asText())
+            assertEquals(id, rows.getValue(repository).path("modId").asText())
+        }
+        for ((repository, row) in rows) {
             val relative = "mods/${row.path("artifact").asText()}"
             val entry = Regex("(?m)^file = \"${Regex.escape(relative)}\"\\r?\\nhash = \"([a-f0-9]{64})\"$").find(indexed)
             assertNotNull(entry, "indexed local-cache SHA-256 is required: $repository")
@@ -108,11 +120,14 @@ class PackSpaceCompositionTest {
         }
         val policy = jacksonObjectMapper().readTree(root.resolve("kubejs/config/crafting_policy.json").toFile()).path("namespaces")
         assertEquals("world", policy.path("better_abyssal_city").path("primary_role").asText())
+        assertEquals("world", policy.path("better_abyssal_horror").path("primary_role").asText())
+        assertFalse(policy.has("the_flesh_that_hates"))
         assertEquals("gameplay_system", policy.path("creatingspace").path("primary_role").asText())
         assertFalse(policy.has("better_exploration_load_control"))
         assertFalse(policy.has("better_spaceflight"))
         assertFalse(policy.has("better_electrochemistry"))
         assertFalse(policy.has("better_arena_trials"))
+        for (id in retired.values) assertFalse(policy.has(id), id)
         val parser = jacksonObjectMapper()
         val plains = parser.readTree(root.resolve(
             "kubejs/data/creatingspace/worldgen/biome/moon_plains.json").toFile())

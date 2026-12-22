@@ -1,0 +1,16 @@
+{
+  "parent": "create:root",
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": ["tconstruct:seared_brick"]}]}
+    }
+  },
+  "display": {
+    "icon": {"item": "tconstruct:seared_brick"},
+    "title": {"translate": "advancement.create.andesite_alloy"},
+    "description": {"translate": "advancement.create.andesite_alloy.desc", "color": "#DBA213"},
+    "announce_to_chat": false
+  },
+  "sends_telemetry_event": true
+}

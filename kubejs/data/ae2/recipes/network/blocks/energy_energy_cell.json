@@ -1,6 +1,6 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
   "key": {
     "a": {
       "tag": "ae2:all_certus_quartz"
@@ -13,15 +13,18 @@
     },
     "H": {
       "item": "tconstruct:large_plate"
+    },
+    "E": {
+      "item": "ae2:energy_acceptor"
     }
   },
   "pattern": [
     "Hba",
     "bcb",
-    "aba"
+    "aba",
+    " E "
   ],
   "result": {
     "item": "ae2:energy_cell"
-  },
-  "show_notification": true
+  }
 }

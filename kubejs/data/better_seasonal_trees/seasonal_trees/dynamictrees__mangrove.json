@@ -1,0 +1,16 @@
+{
+  "speciesId": "dynamictrees:mangrove",
+  "requiredMods": [
+    "dynamictrees"
+  ],
+  "optionalMods": [],
+  "autumnColor": "#669240",
+  "habit": "EVERGREEN",
+  "leafOutStart": 0,
+  "leafOutDuration": 0,
+  "shedStart": 0,
+  "shedEnd": 0,
+  "bloomVisual": "mangrove",
+  "bloomStart": 3.1,
+  "bloomEnd": 4.15
+}

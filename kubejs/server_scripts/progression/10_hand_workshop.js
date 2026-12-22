@@ -63,41 +63,17 @@ ServerEvents.recipes(function (event) {
     event.remove({ id: 'tconstruct:compat/create/andesite_alloy_iron' })
     event.remove({ id: 'tconstruct:compat/create/andesite_alloy_zinc' })
 
-    ;[['iron', 'forge:molten_iron'], ['zinc', 'forge:molten_zinc']].forEach(function (route) {
-        event.custom({
-            type: 'tconstruct:alloy',
-            inputs: [
-                { tag: 'tconstruct:seared_stone', amount: 90 },
-                { tag: route[1], amount: 90 }
-            ],
-            result: { fluid: 'kubejs:molten_andesite_alloy', amount: 180 },
-            temperature: 800
-        }).id('kubejs:hand_workshop/alloying/andesite_alloy_' + route[0])
-    })
-
-    // Preserve upstream's efficient Melter route alongside the automated alloy path.
-    ;[['iron', 'forge:molten_iron', 20], ['zinc', 'forge:molten_zinc', 16]].forEach(function (route) {
-        event.custom({
-            type: 'tconstruct:casting_basin',
-            cast: { item: 'minecraft:andesite' },
-            cast_consumed: true,
-            fluid: { tag: route[1], amount: 10 },
-            result: 'create:andesite_alloy',
-            cooling_time: route[2]
-        }).id('kubejs:hand_workshop/casting/andesite_alloy_' + route[0] + '_melter')
-    })
-
-    event.custom({
-        type: 'tconstruct:casting_table',
-        cast: { tag: 'tconstruct:casts/multi_use/ingot' },
-        fluid: { fluid: 'kubejs:molten_andesite_alloy', amount: 90 },
-        result: 'create:andesite_alloy',
-        cooling_time: 50
-    }).id('kubejs:hand_workshop/casting/andesite_alloy_ingot')
+    event.remove({ id: 'create:crafting/materials/andesite_alloy_from_block' })
+    // Seared blocks can be melted back down. Remove clay-on-stone casting
+    // as well as clay-on-flint and mob melting, not normal recycling.
+    event.remove({ id: /^tconstruct:smeltery\/casting\/seared\/(brick_composite|bricks\/.*|cobble\/.*|chiseled|cracked|paver|stone\/(block_from_clay|slab|stairs))$/ })
+    event.remove({ id: 'tconstruct:smeltery/melting/seared/grout' })
+    event.remove({ id: 'tconstruct:smeltery/entity_melting/guardian' })
+    event.remove({ id: 'tconstruct:smeltery/entity_melting/silverfish' })
 
     event.remove({ id: 'create:crafting/kinetics/hand_crank' })
     var handCrankParts = Platform.isLoaded('better_manufacturing')
-    var handCrankKey = { P: '#minecraft:planks', A: '#forge:ingots/iron', S: 'create:shaft' }
+    var handCrankKey = { P: '#minecraft:planks', A: 'minecraft:stick', S: 'minecraft:stone' }
     if (handCrankParts) handCrankKey.H = 'tconstruct:tool_handle'
     event.shaped('create:hand_crank', handCrankParts ? ['PPP', ' A ', 'HS '] : ['PPP', ' A ', ' S '], handCrankKey)
         .id('kubejs:hand_workshop/hand_crank')

@@ -64,7 +64,11 @@ ServerEvents.recipes(event => {
         ['aluminum','aluminiumnugget','aluminum_ingot','aluminum_block']].forEach(row => {
         ;[10,90,810].forEach((amount,i) => cast('tconstruct:molten_'+row[0],fo+row[i+1],amount))
     })
-    cast('kubejs:molten_andesite_alloy','create:andesite_alloy_block',810)
+    // An empty basin already casts Seared Stone. Use one unit as the
+    // consumed core and pour the other eight, matching the 2250 mB remelt.
+    event.custom({type:'tconstruct:casting_basin',cast:{item:'tconstruct:seared_brick'},cast_consumed:true,
+        fluid:{fluid:'tconstruct:seared_stone',amount:2000},result:'create:andesite_alloy_block',cooling_time:180})
+        .id('kubejs:metal_stock/cast/create/andesite_alloy_block')
     // Alex's solid uranium is the canonical 90 mB form. It must NOT return
     // ore multiplication or a copper foundry bonus when remelted after casting.
     melt('alexscaves:uranium','tconstruct:molten_uranium',90)

@@ -25,6 +25,22 @@ ServerEvents.recipes(function (event) {
     if (partVariants) ironShaftKey.H = 'tconstruct:tool_handle'
     event.shaped('8x create:shaft', partVariants ? ['I', 'I', 'H'] : ['I', 'I'], ironShaftKey)
         .id('kubejs:powered_works/workshop/iron_shaft')
+    // One cog goes into the mill; crank a second one beside it without a shaft.
+    var handCogKey = { P: '#minecraft:planks', S: 'minecraft:smooth_stone' }
+    if (partVariants) handCogKey.H = 'tconstruct:tool_handle'
+    event.shaped('create:cogwheel', partVariants ? [' P ', 'PSP', 'HP '] : [' P ', 'PSP', ' P '], handCogKey)
+        .id('kubejs:powered_works/workshop/hand_cogwheel')
+
+    // These upgrades used to pay for a shaft through the small cog itself.
+    event.remove({ id: 'create:crafting/kinetics/large_cogwheel_from_little' })
+    event.shapeless('create:large_cogwheel', ['create:cogwheel', '#minecraft:planks', 'create:shaft'])
+        .id('create:crafting/kinetics/large_cogwheel_from_little')
+    if (Platform.isLoaded('createhorsepower')) {
+        event.remove({ id: 'createhorsepower:horse_crank' })
+        event.shaped('createhorsepower:horse_crank', [' F ', ' AC', 'SSS'], {
+            F: 'minecraft:oak_fence', A: 'create:shaft', C: 'create:cogwheel', S: 'minecraft:stone'
+        }).id('createhorsepower:horse_crank')
+    }
     var workshopCogInputs = ['create:shaft', '#minecraft:planks']
     var workshopLargeCogInputs = ['create:shaft', '#minecraft:planks', '#minecraft:planks']
     if (partVariants) {
@@ -67,12 +83,9 @@ ServerEvents.recipes(function (event) {
         }).id('kubejs:powered_works/workshop/whisk')
     }
     event.remove({ id: 'create:crafting/kinetics/millstone' })
-    // Preserve the stone and iron block gates. The native whisk already carries
-    // its configured material properties: consume and bind it directly.
-    var millstoneKey = { C: 'create:cogwheel', A: 'minecraft:andesite',
-        M: 'kubejs:andesite_machine_block', S: 'minecraft:stone', N: 'minecraft:nether_brick' }
+    var millstoneKey = { C: 'create:cogwheel', P: '#minecraft:planks', S: 'minecraft:stone' }
     if (partVariants) millstoneKey.H = 'tconstruct:large_plate'
-    variant('create:millstone', partVariants ? ['NC ', 'AMA', 'HS '] : ['NC ', 'AMA', ' S '],
+    variant('create:millstone', partVariants ? [' C ', 'SPS', 'HS '] : [' C ', 'SPS', ' S '],
         millstoneKey, 'working_surface', 6, 'milling', 'kubejs:powered_works/direct_root/millstone')
     event.remove({ id: 'create:crafting/kinetics/mechanical_press' })
     var pressKey = { S: 'create:shaft', M: 'kubejs:andesite_machine_block', I: 'minecraft:iron_block' }

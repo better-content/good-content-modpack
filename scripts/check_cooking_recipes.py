@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pure pack-owned check for the two approved fixed KC rice ports.
+"""Pure pack-owned check for the two approved fixed KC rice ports and wild fruit cutting.
 
 This is not the old exhaustive Cooking food/recipe-policy compiler, a loaded
 recipe check, or a replacement for native serializer/serving acceptance.
@@ -58,6 +58,18 @@ def validate(policy, root=ROOT):
         raise ValueError('market FD recipe still installed by food_eras')
     if 'ServerEvents.recipes' in (root / 'kubejs/server_scripts/progression/83_culinary_policy.js').read_text():
         raise ValueError('retired legacy policy is still a live recipe installer')
+    for fruit, slices, station in [('lemon', 4, 'kaleidoscope_cookery:chopping_board'),
+                                   ('pineapple', 6, 'farmersdelight:cutting')]:
+        key = 'fruitsdelight:cutting/' + fruit
+        route, original = routes[key], sources[key]
+        active = next(row['json'] for row in policy['definitions'] if row['id'] == key)
+        if (policy['source_recipe_hashes'][key] != fingerprint(original) or route['action'] != 'redirect'
+                or [(row['id'], row['json']) for row in route['definitions']] != [(key, active)]
+                or active['type'] != station or active['result'] != [{'item': f'fruitsdelight:{fruit}_slice', 'count': slices}]
+                or active['result'] != original['result'][:1]
+                or (fruit == 'pineapple' and active != dict(original, result=active['result']))
+                or (fruit == 'lemon' and (active['cut_count'] != 3 or [active['ingredient']] != original['ingredients']))):
+            raise ValueError('wild fruit processing or stock drift: ' + key)
     # Existing namespace is deliberately preserved. Every retained chopping
     # model ID must resolve to its four pre-existing display stages in the pack.
     for row in policy['definitions']:
@@ -75,4 +87,4 @@ def validate(policy, root=ROOT):
 
 if __name__ == '__main__':
     print('verified', validate(json.loads((ROOT / 'kubejs/config/cooking_recipes.json').read_text())),
-          'fixed rice ports and existing chopping models (source only)')
+          'fixed rice ports, wild fruit cutting and existing chopping models (source only)')

@@ -18,6 +18,8 @@ def verify(folder):
     palette = read(ROOT/'kubejs/data/kubejs/tags/items/grout_linings.json')['values']
     agg = ['kubejs:crushed_lining_'+i.replace(':','_') for i in palette]
     assert set(agg) <= regs['items'].keys(), 'not a fully restarted aggregate candidate'
+    for rock in ('stone', 'cobblestone'):
+        assert 'kubejs:crushed_lining_minecraft_'+rock not in regs['items'], 'still registered: crushed '+rock
     assert set(tags['item_tags']['kubejs:grout_linings']) == set(palette), 'wrong loaded grout palette'
     for source in ('minecraft:moss_block', 'natures_spirit:red_moss_block'):
         assert 'kubejs:crushed_lining_'+source.replace(':','_') in regs['items'], 'missing saved moss item'
@@ -50,6 +52,21 @@ def verify(folder):
     assert {r['id'] for r in rows.values() if ('tconstruct:grout',3) in outputs(r) or any(o['id']=='tconstruct:grout' for o in r['outputs'])}==expected, 'extra grout producer'
     for name in ('seared_brick','seared_brick_blasting'):
         r=rows['kubejs:hand_workshop/grout/'+name]; assert members(r['input_groups'][0])=={'tconstruct:grout'} and outputs(r)==[('tconstruct:seared_brick',1)]
+    legacy = 'create:andesite_alloy'
+    for id, r in rows.items():
+        assert not any(o['id'] == legacy for o in r['outputs']), ('legacy alloy output', id)
+        if id != 'kubejs:refractory/recover_item':
+            assert not any(i.get('id') == legacy for g in r['input_groups']
+                           for i in g.get('alternatives', [])), ('legacy alloy input', id)
+    assert 'kubejs:refractory/alloy' in rows
+    assert 'tconstruct:smeltery/casting/seared/brick_composite' not in rows
+    for item in agg:
+        rock = item.split(':')[1]
+        fluid = item.replace('crushed_lining_', 'molten_lining_')
+        assert fluid in regs['fluids'], fluid
+        r = rows['kubejs:refractory/melt/' + rock]
+        assert members(r['input_groups'][0]) == {item}, item
+        assert [(f['id'], f['count']) for f in r['fluids_out']] == [(fluid, 250)], item
     assert not (stale:=set(policy['removed_ids']) & rows.keys()), sorted(stale)
     for id,t in policy['heat']: assert rows[id]['requirements']['heat']==t,id
     def melt(item,fluid,size,heat):

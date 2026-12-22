@@ -43,8 +43,6 @@ var BC_VANILLA_STYLE_TOOL_EXTRAS = [
     'notreepunching:netherite_saw',
     'occultism:iesnium_pickaxe',
     'occultism:infused_pickaxe',
-    'the_flesh_that_hates:flesh_axe',
-    'the_flesh_that_hates:flesh_sword',
     'twilightforest:fiery_pickaxe',
     'twilightforest:fiery_sword',
     'twilightforest:giant_pickaxe',

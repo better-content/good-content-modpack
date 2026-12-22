@@ -213,20 +213,16 @@ class FreshSourceReleaseTest {
         event("client_joined"); heartbeat()
         event("dimension_roster", mapOf("dimensions" to dimensions,
             "registered_dimensions" to dimensions + "minecraft:the_end", "excluded_dimensions" to listOf("minecraft:the_end")))
+        event("sweep_started", mapOf("required_seconds" to 1800))
         dimensions.forEach { dimension ->
             hop(dimension, 0)
             val dwellStart = now
-            event("dwell_started", mapOf("dimension" to dimension, "required_fresh_relocations" to 10))
-            (1..10).forEach { ordinal -> advance(30); relocate(dimension, 0, ordinal) }
+            event("dwell_started", mapOf("dimension" to dimension, "required_fresh_relocations" to 1))
+            advance(450 - 31); relocate(dimension, 0, 1); advance(450 - 31)
             event("dwell_completed", mapOf("dimension" to dimension, "actual_seconds" to java.time.Duration.between(dwellStart, now).seconds.toDouble(),
-                "fresh_relocations" to 10))
+                "fresh_relocations" to 1))
         }
-        (1..3).forEach { circuit ->
-            event("circuit_started", mapOf("circuit" to circuit, "route" to dimensions))
-            dimensions.forEach { dimension -> hop(dimension, circuit); relocate(dimension, circuit, 1) }
-            event("circuit_completed", mapOf("circuit" to circuit))
-        }
-        event("tele_soak_complete", mapOf("dimension_count" to dimensions.size, "circuits" to 3))
+        event("tele_soak_complete", mapOf("dimension_count" to dimensions.size, "circuits" to 0, "sweep_seconds" to 1800.0))
         event("client_disconnected"); event("server_saved_and_stopped"); event("validated")
         event("process_cleanup", mapOf("complete" to true, "surviving_pids" to emptyList<Long>()))
         event("session_finished", mapOf("success" to true))
@@ -240,9 +236,10 @@ class FreshSourceReleaseTest {
         Files.writeString(raw, events.joinToString("\n", postfix = "\n") { mapper.writeValueAsString(it) })
         val dims = listOf("minecraft:overworld", "minecraft:the_nether")
         mapper.writeValue(path.toFile(), mapOf("run_id" to "fresh", "tier" to "tele-soak", "status" to "passed", "candidates" to pair.document(),
-            "scenario_completed" to true, "dwell_seconds_per_dimension" to 300, "circuits" to 3, "registered_dimensions" to dims,
-            "dimension_results" to dims.map { mapOf("dimension" to it, "dwell_seconds" to 300.0, "fresh_relocations_verified" to true,
-                "completed_circuits" to listOf(1, 2, 3), "tps_verified" to true) },
+            "scenario_completed" to true, "required_sweep_seconds" to 1800, "sweep_seconds" to 1800.0,
+            "circuits" to 0, "registered_dimensions" to dims,
+            "dimension_results" to dims.map { mapOf("dimension" to it, "dwell_seconds" to 869.0, "fresh_relocations_verified" to true,
+                "completed_circuits" to emptyList<Int>(), "tps_verified" to true) },
             "events_sha256" to Hashes.sha256(raw)))
     }
 
@@ -332,17 +329,25 @@ class FreshSourceReleaseTest {
         assertThrows(IllegalArgumentException::class.java) { validateTeleSoakReceipt(path, "fresh", pair, Instant.EPOCH) }
     }
 
-    @Test fun completedFlagsCannotHideAnOutOfOrderCircuit() {
+    @Test fun fullSweepCannotBorrowTimeFromCleanupOrTrustSummaryAlone() {
         val (path, pair, events) = teleFixture()
-        val completed = events.first { it["type"] == "circuit_completed" }
+        val end = events.last { it["type"] == "dwell_completed" }
+        end["time"] = Instant.parse(end["time"].toString()).minusSeconds(1).toString()
+        writeTele(path, pair, events)
+        assertThrows(IllegalArgumentException::class.java) { validateTeleSoakReceipt(path, "fresh", pair, Instant.EPOCH) }
+    }
+
+    @Test fun completedFlagsCannotHideAnOutOfOrderDwell() {
+        val (path, pair, events) = teleFixture()
+        val completed = events.first { it["type"] == "dwell_completed" }
         events.remove(completed); events.add(0, completed)
         writeTele(path, pair, events)
         assertThrows(IllegalArgumentException::class.java) { validateTeleSoakReceipt(path, "fresh", pair, Instant.EPOCH) }
     }
 
-    @Test fun missingDimensionCircuitCleanupOrChangedRawEvidenceCannotPass() {
+    @Test fun missingDimensionArrivalCleanupOrChangedRawEvidenceCannotPass() {
         val (path, pair, events) = teleFixture()
-        val incomplete = events.filterNot { it["type"] == "arrival_verified" && it["dimension"] == "minecraft:the_nether" && it["circuit"] == 3 }
+        val incomplete = events.filterNot { it["type"] == "arrival_verified" && it["dimension"] == "minecraft:the_nether" && it["circuit"] == 0 }
         writeTele(path, pair, incomplete)
         assertThrows(IllegalArgumentException::class.java) { validateTeleSoakReceipt(path, "fresh", pair, Instant.EPOCH) }
         events.first { it["type"] == "process_cleanup" }["complete"] = false

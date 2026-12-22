@@ -1,10 +1,10 @@
 {
   "source": {
-    "mod_pins": "6204fe56104c3b2ccdbf84c9b0086485e0ea613f06b39d12e1b6ee805dae7bc6",
+    "mod_pins": "068f19769908d5b2b7ff58b69acc5e1c8975d0b2be6b2eac26f5af596b3b290e",
     "other_loot_scripts": {
       "kubejs/server_scripts/compat/retained/check__10_overworld_block_drops.js": "34ea47bd461f5f5239187f4a4ac23694245130979738ac1dd49db6209ac7398a",
       "kubejs/server_scripts/compat/retained/check__12_unearthed_regolith_identity.js": "7b6f993ab92b919019dcd09b191add597ba5290f21155325e84673e48027eb6f",
-      "kubejs/server_scripts/policy/global_loot_progression.js": "75b6a2c894eb7dce473974369a2c90251a840248c1ec1bc0ed6d5d41f8d7d65b",
+      "kubejs/server_scripts/policy/global_loot_progression.js": "863534a11f1631e0e3c291353c76b9644538a1ebf17ee08925e9162732004cdb",
       "kubejs/server_scripts/policy/ore_raw_material_loot.js": "82d1eeff0a2047fd0ab3cdaf15e4d91b0f02bdec550f2bb8f85cc1000552230d"
     },
     "other_pack_data": {
@@ -65,7 +65,7 @@
       ],
       "config/lootr-common.toml": "67a6571c1a4b6a371507cca4a71dceb710b8842d9aa1318a63751b4cf042d0a2",
       "kubejs/config/quarantined_items.json": "b4337c6922dd05223539f72fac45fae89837bd65725b33ad86f89c8985425111",
-      "kubejs/config/crafting_policy.json#families": "e5d0f34d7c836c391f992925aafd50164cad0f02b35fce641d3385649383290d"
+      "kubejs/config/crafting_policy.json#families": "bc425c5b90c96db504d1690320c2edf0831000c4fcdc95918263e762bf51b66f"
     },
     "placement_rules": "836f5620c0b1dfbec64c79e2b921565263b904d747d20ba41ce038d0a7f2f080",
     "bindings": "2b486772536d7e41e567836216a4f91ed192cf8615c57b779685cf5513838dea",
@@ -129,9 +129,9 @@
       "balm.pw.toml": "b5982147b029fecc1f481d912cdc1e8a2f7fc95dff22d34bc5a59bfb72743b3a",
       "better-bumblezone-crops-0.1.0.jar": "f2d0b3c0551bf679bf1dbbc90bc344c07e17a465f2515747c70dd0568ca78e02",
       "better-compat-fixes-0.1.9.jar": "bda82a4fe8e40090650c48f0b58dae1d41dc8a750d971c639603e684711a7af7",
-      "better-industrial-heat-0.1.0.jar": "7a9b02a4c2484a1f4d5665ea3375afa3b0c347136e72c8cd53316d3b6c7a5000",
+      "better-industrial-heat-0.1.0.jar": "2a8419d7ec2538c534f607ef9520f0480ef98a6fbdc430a6a2ef3f9c025e4c5a",
       "better-tinkers-loot-affixes-1.0.0.jar": "19a8800d437b8d773558575ba23c3e8760f61925e73cc13799bebf17b4d02e85",
-      "better-wild-fruit-trees-0.1.1.jar": "d83b1ac47833af0c9c04168c8eb96f1953916d1353b884cfffaa759a2e63d3f9",
+      "better-wild-fruit-trees-0.1.1.jar": "c62dab4778a56e2da3fb9c7cadd129c57349e2dd2262c6a6a02c3a98ae2a9967",
       "blood-magic.pw.toml": "13726f0df318041af0a6928a2dd12f8dea7acd0afdf719b1cb66d8e342a8d1ec",
       "blueprint.pw.toml": "76e35e281a2e20ab7b2103f0d44275bc5c1b761bd684920087ce20cfe9e81a26",
       "born-in-chaos.pw.toml": "5088049e57c9e88acb0792e30c3def40a5a2a76132fa1f93091c173bc6279d57",

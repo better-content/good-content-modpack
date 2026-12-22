@@ -1,0 +1,18 @@
+{
+  "speciesId": "dtfruitsdelight:mangosteen",
+  "habit": "EVERGREEN",
+  "requiredMods": [
+    "dynamictrees"
+  ],
+  "optionalMods": [
+    "dtfruitsdelight"
+  ],
+  "leafOutStart": 0,
+  "leafOutDuration": 0,
+  "shedStart": 0,
+  "shedEnd": 0,
+  "bloomStart": 2.05,
+  "bloomEnd": 3.05,
+  "autumnColor": "#FFFFFF",
+  "bloomVisual": "mangosteen"
+}

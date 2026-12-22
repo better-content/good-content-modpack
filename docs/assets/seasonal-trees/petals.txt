@@ -1,0 +1,18 @@
+Falling flower petal sprite atlas
+Generator: native OpenAI image_gen
+Source: /home/dev/.codex-local/generated_images/01a29a81-fcb8-7360-8f16-7161aa8e49af/exec-5adad19c-5167-4785-b1e5-eafb67ef06e7.png
+Dimensions: 1254 × 1254 pixels
+Format: RGB PNG
+SHA-256: 7d3ab006943ca46727f42a4ca606cdbbce9db1f960a0d9f46e4546e6d49d1949
+Processing: byte-for-byte copy of the single native output.
+Verification: 16 sprites in a 4 × 4 arrangement. The native width and height are not divisible by four. The cyan background is not uniformly #00FFFF. The two most common cyan RGB values are (0, 251, 254), (0, 252, 254).
+
+Generation prompt
+
+Generate one original square game sprite atlas with a strict 4-column by 4-row arrangement of 16 isolated individual falling flower petals. The 16 equal square cells are implicit and invisible. Center one single detached petal in each cell. The petal should occupy about the middle 65 percent of the cell, with ample clear space all around. Vary tilt, silhouette, and pose as if the petals are tumbling. Use chunky 16×16-style voxel pixel art readability for each sprite with crisp stair-step edges and discrete solid pixel clusters. Use a perfectly uniform, flat, pure cyan #00FFFF background across every empty pixel, including the margins and gutters. No grid lines, labels, text, gradients, shadows, leaves, stems, whole flowers, or extra objects. Each motif is just one detached petal.
+
+Exact cell order, left to right:
+Row 1: light pink heart-notched apple petal, white rounded pear petal, rose pink peach petal, ivory hawthorn petal.
+Row 2: buttercream kiwi petal, pale lemon persimmon petal, white waxy oblong citrus petal, chartreuse mangosteen petal with a scarlet rim.
+Row 3: ivory narrow olive petal, warm cream mango petal, pale gold lychee petal, ivory durian petal.
+Row 4: white azalea petal, pink cherry petal, golden ribbon-shaped witch hazel petal, pale yellow acacia petal.

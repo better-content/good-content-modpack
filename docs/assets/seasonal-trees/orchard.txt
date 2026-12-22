@@ -1,0 +1,16 @@
+Provenance: Original image generated with the native image_gen tool on 2026-12-22.
+Original generated file: /home/dev/.codex-local/generated_images/01a29a7e-010a-7af0-bf19-24742a785965/exec-337f2381-f74c-4cca-af97-f64a464e2068.png
+Delivered copy: /home/dev/orchard.png
+Native output dimensions: 1254 x 1254 pixels (the generator did not honor the requested 1024 x 1024 dimensions).
+No resizing, retouching, or code-generated artwork was applied.
+
+Actual prompt:
+Create ONE original square 1024×1024 PNG sprite atlas for a pixel-art game. Exact composition: an invisible, perfectly regular 4-column × 4-row grid of sixteen equal 256×256 square cells, in precise row-major order. Each cell contains exactly ONE isolated little branching spray of flowers, centered, with its pixel silhouette occupying about 85% of that cell in height and/or width while retaining clear cyan space between adjacent sprites. Every sprite is a small floral twig or cluster with dark olive brown branching stems and at most a few tiny leaves. They must NOT look like foliage tiles or trees. Style: deliberately crisp, chunky, hard-edged 16×16 voxel pixel art enlarged by nearest-neighbor blocks, readable after reduction to 16×16 per cell. Flat opaque fills, limited palette, no antialiasing, no gradients, no soft shadows, no texture, no outlines around the cells. The ENTIRE background, including every gap and corner, is uniform pure cyan RGB #00FFFF (chroma key). No labels, text, numbers, border, grid lines, watermark, or scenery.
+
+Exact cells:
+Row 1: (1) pale blush-white apple flowers with pink buds; (2) pure white pear flowers with visible dark anthers; (3) rich pink peach blossoms; (4) white hawthorn flower clusters.
+Row 2: (5) creamy kiwi flowers with yellow centers; (6) pale butter persimmon bell flowers; (7) ivory orange blossoms with gold stamens; (8) greenish mangosteen flowers with red edges.
+Row 3: (9) tiny cream olive flower spray; (10) mango cream branching flower plume on rosy stems; (11) yellow-green lychee flower spray; (12) dangling feathery ivory durian flowers.
+Row 4: (13) pale pink hanging wisteria racemes; (14) upright cream Joshua yucca flower spike; (15) tiny red maple flower tufts; (16) tiny lime-yellow hanging sugar maple flower clusters.
+
+Maintain distinct flower shapes and colors so all sixteen species are distinguishable, but unify their dark olive twig style, size, and pixel scale. The source should look like an authentic hand-placed retro game sprite atlas, not a painted botanical illustration.

@@ -1,6 +1,34 @@
 [
   {
-    "mob": "minecraft:creeper",
+    "when": "position",
+    "dimension": "the_deep_void:deep_void",
+    "result": "deny"
+  },
+  {
+    "when": "finalize",
+    "dimension": "the_deep_void:deep_void",
+    "result": "deny"
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "dimension": "the_deep_void:deep_void",
+    "mod": "the_deep_void",
+    "result": "deny"
+  },
+  {
+    "mob": ["minecraft:creeper", "savage_and_ravage:creepie", "born_in_chaos_v1:phantom_creeper", "born_in_chaos_v1:phantom_creeper_copy"],
+    "result": "deny"
+  },
+  {
+    "when": "finalize",
+    "mob": ["minecraft:creeper", "savage_and_ravage:creepie", "born_in_chaos_v1:phantom_creeper", "born_in_chaos_v1:phantom_creeper_copy"],
+    "result": "deny"
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": ["minecraft:creeper", "savage_and_ravage:creepie", "born_in_chaos_v1:phantom_creeper", "born_in_chaos_v1:phantom_creeper_copy"],
     "result": "deny"
   },
   {
