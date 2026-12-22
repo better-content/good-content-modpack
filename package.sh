@@ -144,6 +144,10 @@ PY
 stage_side() {
   local side="$1" target="$2"
   copy_content "$target"
+  # This local source JAR has no Packwiz side metadata. Never install it on the server.
+  if [ "$side" = server ]; then
+    rm -f -- "$target"/mods/first-person-particle-culling-*.jar
+  fi
   if [ "$side" = server ] && [ -d "$ROOT/server-config/config-overrides" ]; then
     mkdir -p "$target/config"
     cp -a "$ROOT/server-config/config-overrides/." "$target/config/"

@@ -52,8 +52,13 @@ class PackSpaceCompositionTest {
             "better-seasonal-daylight" to "better_seasonal_daylight",
             "better-mining-lamp" to "better_mining_lamp"
         )
-        assertEquals(46, mods.size())
-        assertEquals(45, mods.count { it.path("repository").asText() != "better-abyssal-horror" })
+        val shared = mods.filterNot { it.path("repository").asText() == "first-person-particle-culling" }
+        assertEquals(46, shared.size)
+        assertEquals(45, shared.count { it.path("repository").asText() != "better-abyssal-horror" })
+        assertEquals(47, mods.size())
+        val clearance = mods.single { it.path("repository").asText() == "first-person-particle-culling" }
+        assertEquals("first_person_particle_culling", clearance.path("modId").asText())
+        assertEquals(com.bettercontent.tests.release.PARTICLE_CLIENT_JAR, clearance.path("artifact").asText())
         for (mod in mods) {
             assertFalse(mod.path("modId").asText() in retired.values)
             assertFalse(mod.path("dependsOn").any { it.asText() in retired })

@@ -344,6 +344,12 @@
       ]
     },
     {
+      "repository": "first-person-particle-culling",
+      "modId": "first_person_particle_culling",
+      "artifact": "first-person-particle-culling-1.0.0.jar",
+      "tasks": ["verifyFull", "stageRuntimeJar"]
+    },
+    {
       "repository": "better-block-placement-preview",
       "modId": "better_block_placement_preview",
       "artifact": "better-block-placement-preview-0.1.0.jar",

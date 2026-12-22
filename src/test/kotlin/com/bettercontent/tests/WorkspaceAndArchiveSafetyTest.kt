@@ -16,6 +16,16 @@ import java.util.zip.ZipOutputStream
 /** Protect user files and packaged bytes; no synthetic visual-approval certificates. */
 @Tag("fast")
 class WorkspaceAndArchiveSafetyTest {
+    @Test fun particleClearanceRequiresExactClientBytesAndNoServerCopy() {
+        val client = ArchiveMember("client", "overrides/mods/$PARTICLE_CLIENT_JAR", 1L, "expected", "custom")
+        val expected = mapOf(PARTICLE_CLIENT_JAR to client.sha256)
+        requireRawCustomMembers(listOf(client), expected)
+        for (invalid in listOf(emptyList(), listOf(client.copy(sha256 = "wrong")),
+            listOf(client, client), listOf(client, client.copy(side = "server")))) {
+            assertThrows(IllegalArgumentException::class.java) { requireRawCustomMembers(invalid, expected) }
+        }
+    }
+
     @TempDir lateinit var root: Path
     private val mapper = jacksonObjectMapper()
 

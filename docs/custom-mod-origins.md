@@ -20,6 +20,7 @@ Update this list alongside manifest additions, removals and replacements. Check 
 |---|---|
 | better-abyssal-city | `df2eebe` isolated Better Content prototype and project README |
 | better-bee-swarms | `ca00dac` colony swarm extraction |
+| first-person-particle-culling | Original client-side camera clearance and isolated Forge visual fixture |
 | better-block-placement-preview | `7b8bddc` split from Better Content Fixes |
 | better-bumblezone-crops | `b76fa27` cultivar origins |
 | better-cave-encounters | `e516be2` underground encounter director |

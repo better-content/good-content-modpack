@@ -17361,6 +17361,10 @@ hash = "3ed5a12bb390e00f10899c409ee668f755798fbd3c02ec1641500dea555a76b8"
 metafile = true
 
 [[files]]
+file = "mods/first-person-particle-culling-1.0.0.jar"
+hash = "c4839b104ec9c423c7182cea7a06fc720e31d1dd8de323a43910cd64eaa14920"
+
+[[files]]
 file = "mods/forgeendertech.pw.toml"
 hash = "2b2923aba07dcf84f0f31d78442cb95f5dd924e787e204490fa5dc8391b1b346"
 metafile = true

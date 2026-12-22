@@ -21,6 +21,8 @@ import kotlin.io.path.exists
 import kotlin.io.path.name
 import kotlin.io.path.readText
 
+internal const val PARTICLE_CLIENT_JAR = "first-person-particle-culling-1.0.0.jar"
+
 data class ActiveMod(
     val repository: String,
     val modId: String,
@@ -1347,8 +1349,15 @@ private fun runFreshSourceRelease(root: Path, jobs: Int, planPath: Path, tiers: 
         requireRetiredCookingAbsent(pair)
         require(thirdPartyPins(root) == plan.thirdPartyPins) { "third-party pins changed while packaging" }
         distributionMods.forEach { mod ->
-            require(archiveMemberHash(pair.client, "/mods/${mod.definition.artifact}") == mod.sha256 &&
-                archiveMemberHash(pair.server, "/mods/${mod.definition.artifact}") == mod.sha256) { "packaged custom artifact differs: ${mod.definition.repository}" }
+            val suffix = "/mods/${mod.definition.artifact}"
+            require(archiveMemberHash(pair.client, suffix) == mod.sha256) { "packaged client artifact differs: ${mod.definition.repository}" }
+            if (mod.definition.artifact == PARTICLE_CLIENT_JAR) {
+                java.util.zip.ZipFile(pair.server.toFile()).use { zip ->
+                    require(zip.entries().asSequence().none { it.name.endsWith(suffix) }) { "client particle mod on server" }
+                }
+            } else {
+                require(archiveMemberHash(pair.server, suffix) == mod.sha256) { "packaged server artifact differs: ${mod.definition.repository}" }
+            }
         }
         require(archiveMemberHash(pair.server, "/better-world-management-server.sh") == supervisor.sha256 &&
             frozenLaunchers.all { (name, hash) -> archiveMemberHash(pair.server, "/$name") == hash }) { "packaged qualified WLM supervisor/launcher changed" }
@@ -1577,7 +1586,11 @@ internal fun requireUnchangedThirdParty(baseline: List<ArchiveMember>, candidate
 internal fun requireRawCustomMembers(members: List<ArchiveMember>, expected: Map<String, String>) {
     listOf("client", "server").forEach { side -> expected.forEach { (artifact, sha) ->
         val matches = members.filter { it.side == side && it.path.endsWith("/mods/$artifact") }
-        require(matches.size == 1 && matches.single().sha256 == sha && matches.single().category == "custom") { "packaged JAR is not the qualified RAW artifact: $side/$artifact" }
+        if (side == "server" && artifact == PARTICLE_CLIENT_JAR) {
+            require(matches.isEmpty()) { "client particle mod on server" }
+        } else {
+            require(matches.size == 1 && matches.single().sha256 == sha && matches.single().category == "custom") { "packaged JAR is not the qualified RAW artifact: $side/$artifact" }
+        }
     } }
 }
 private fun embeddedLock(archive: Path): com.fasterxml.jackson.databind.JsonNode = java.util.zip.ZipFile(archive.toFile()).use { zip ->
