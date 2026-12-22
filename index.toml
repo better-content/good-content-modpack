@@ -2542,7 +2542,7 @@ hash = "f1d7bd782ae6603b429b3e5b7ce958deea5d2876fc03fc5e9d71feb7d7e152cb"
 
 [[files]]
 file = "config/globalgamerules-common.toml"
-hash = "663bd468e45f81eedba190bf9e1ffc58d0ed31e4d287de8be1863650611024c9"
+hash = "3517b1003ec495a17a17044ea20d1987ef79432143fdc4e123185f2380304a5e"
 
 [[files]]
 file = "config/goety/goety-attributes.toml"
@@ -8946,43 +8946,43 @@ hash = "b6755e5e0d2fd0ffd96a980183cd8a3c953bb5823f8fda79c3df95f5d29e4f61"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/banded_sentinels.json"
-hash = "a85f3946e581ab1da790b9d19e86a22f42771072ffe7b7489b7a149bd5778164"
+hash = "92d5dab174d27d2bcf3beb4d0e24d86061a7279b9d0d25652e9334fc6be8f776"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/black_stalking_caves.json"
-hash = "96f641434af0cbf5d29c2a44efd0b5f043a5e7aad9f4eb4daaeccd0c4b86e9d6"
+hash = "1f31bc33b6606a036ce74ef997868c874a376c53260088fb89763ea8977f8b64"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/ivory_ossuary.json"
-hash = "96e77f2ef61818742c223c3d7626937c0cb4198c06fdae25e39d60764e25cd42"
+hash = "0d89a22c9a479bbe44bfdaa2d3002753cc6f21963cf6bf47615c56e385109115"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/karst_nests.json"
-hash = "2f38451a02cb649b841d6788447a4d7887959760839a5a44f0083e3a799bb280"
+hash = "61be8e124aa148dd2dc6ccd3194a16affe2f51d0b3195581c4abe65dbc5ccc31"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/mineral_rifts.json"
-hash = "e3fcd61db59c48677e587f6ae9fa89fee34b397c3be0d3a7f7c23edddf359ef5"
+hash = "abec55c23a3c277a6a0cc5058befdb8afeab87749a0a0158cd0ae00ae3f12bff"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/ochre_tombs.json"
-hash = "4fa310cd2f7867968e8d39744f3dda58f007e8807d46ebe816fff9d205edf578"
+hash = "15c51b2f758b5a6c6c730f2c0cb387c884a5f1c322f8d9e003d7c0cd9b48a40b"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/red_hunting_grounds.json"
-hash = "897466dfb83d478d161ce24a22b7f7db8caa1cd5f941c3542db0eb0a5c8ccda7"
+hash = "3a445cd1b9c45fa07c01656d408ca597bd66a7f47afc2bd704456b4869dfe116"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/rubble_burrows.json"
-hash = "7e5e50872ea2f648cd5206d94f2e4310bc877e70ce309927ebe85bb2b19aafcf"
+hash = "af984d122ce61d48abc5877d0a34cc92b8b37abaad985f6f7b1c58f3cf1ed221"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/silt_carrion.json"
-hash = "d5213a746f8d4415876aed8aeda4d6b049e0642af84240c8e2f9cb1fadf99970"
+hash = "19271cd42f138981e46c46012d33d5a47c4c385ec3d86c819a9793b980a88447"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/geological_ecologies/silver_haunt.json"
-hash = "488c6630aa194c0699d134a13ad780616400c0a1baebfcef27f6d8bf14a24056"
+hash = "f5351f4810970d07807a274fcf2fe0221e6c65cfe5e2920555f545464e8d3a58"
 
 [[files]]
 file = "kubejs/data/better_cave_encounters/tags/blocks/geology/banded_sentinels.json"
@@ -15740,7 +15740,7 @@ hash = "27e19fa0848515c27845ae9ff664a8ea94407fc44589bfe88b886458d87d7cbf"
 
 [[files]]
 file = "mods/better-cave-encounters-0.2.1.jar"
-hash = "088a7ea4f09c4f904f0e1139d8c7be315f7ff1fe55b75ad74803eb9b8199ab86"
+hash = "3e1344747b81e2d40dca5f9a099728c46f678c8a5d66808111e9ea49543b33fe"
 
 [[files]]
 file = "mods/better-compat-fixes-0.1.9.jar"

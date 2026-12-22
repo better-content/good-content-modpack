@@ -125,10 +125,10 @@
 			restlessSpiritSpawn = true
 			bloodyGadflySpawn = true
 			corpseFlySpawn = true
-			lifestealerSpawn = true
+			lifestealerSpawn = false
 			motherSpiderSpawn = true
 			skeletonBombSpawn = true
-			missionarySpawn = true
+			missionarySpawn = false
 			serPumpkinheadSpawn = true
 			spiritGuideSpawn = true
 			enableAlphaReaverfishSpawning = true
@@ -146,7 +146,7 @@
 			theappearanceoftheNightmareStalker = false
 			phantomCreeperSpawn = true
 			bonescallerSpawn = true
-			krampusSpawn = true
+			krampusSpawn = false
 			corpseFishSpawn = true
 			darkVortexSpawn = true
 			fallenChaosKnightSpawn = true

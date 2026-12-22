@@ -387,6 +387,22 @@ EMI Loot excludes only Untamed's baleen whale preview. Its client worker otherwi
 
 `./test.main.kts smoke` checks startup, a real client join, save and shutdown on the selected packaged pair. Nonfatal log messages remain diagnostics, not automatic failures. It does not measure wildlife population, underwater placement, biome selection, or the live clam interaction; those still need a dedicated runtime check. If replenishment needs tuning, edit `config/incontrol/spawner.json` and the matching `kubejs/data/kubejs/tags/worldgen/biome/untamed_spawn/` filter; keep the JAR's species biome data and the disabled native fauna features as the authority for habitat and duplicate control.
 
+## Depth Director cave encounters
+
+The ten [geological habitats](../kubejs/data/better_cave_encounters/geological_ecologies/) pair rock tags and local monster lists with encounter settings. For new Overworld encounters, the Director samples rock around the group's center, not a separate noise map. At least eight matching samples are required. Mixed rock weights the timing, warning sounds and reinforcement settings. The encounter keeps that profile through movement, while each spawn still checks its own surroundings. Crossing a boundary does not refill the budget or restart a warning.
+
+Unmapped underground uses general pacing and a limited spider/decrepit-skeleton roster at unmapped spawn sites. `/depthdirector inspect` distinguishes the encounter profile from the player's current rock and the last spawn habitat. The older `director_ecologies` data remains for saved encounters and the dedicated Deep Void route, not fresh Overworld territory selection. Ordinary natural spawns are separate.
+
+A **heavy** is an elite reinforcement. A **boss** replaces an entire surge, with a distinct 15–25 second audio warning and no announcement naming the actor. The group must have completed a paid ordinary surge, reached at least 0.50 normalized depth, and cleared nearby Director enemies. One roll per eligible escalation interpolates from 0.5% at 0.50 to 3.5% at 0.75 and 20% at 1.00. There is no world-age requirement. Leaving the depths permits escape. Successful admission consumes the opportunity for the whole group; the 30-minute cooldown follows each participant between habitats. Recovery lasts five minutes after the boss is no longer nearby. Native summons share a finite allowance; attributes and loot are not multiplied for parties.
+
+| Boss | Habitats |
+|---|---|
+| Nightmare Stalker | Black Stalking Caves, Karst Nests, Mineral Rifts, Silver Haunt |
+| Lifestealer | Red Hunting Grounds, Rubble Burrows, Silt Carrion |
+| Missionary | Banded Sentinels, Ivory Ossuary, Ochre Tombs |
+
+Neither Krampus nor his henchmen are Director actors. Random cold-biome spawns are off. BiC retains naughtiness triggers and thresholds; punishment spawns earned underground are saved for surface return. Other deliberate summons and structure encounters are separate from natural spawning.
+
 ## Cataclysm and Depth Director placement
 
 **Historical — through Build 152 only.** Fresh candidates retire Cataclysm and Lionfish API because the Burning Arena wrote outside the generation region during parallel feature placement. None of the arenas, minibosses, drops or expedition overrides below are available in the new pack. Other Depth Director entries remain. Keep existing worlds on their original distribution.

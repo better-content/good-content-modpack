@@ -1,7 +1,26 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "encounter": {
+    "cadence_seconds": {"minimum": 210, "maximum": 390},
+    "warning_seconds": {"minimum": 8, "maximum": 18},
+    "surge_seconds": 75,
+    "recovery_seconds": 90,
+    "deep_budget_per_player": 60,
+    "deep_active_target_per_player": 40,
+    "packet_interval_ticks": 80,
+    "maximize_directions": true,
+    "warning_sounds": ["minecraft:entity.spider.ambient", "minecraft:entity.silverfish.ambient"]
+  },
   "raw_rock_tag": "better_cave_encounters:geology/karst_nests",
   "director": [
+    {
+      "entity": "born_in_chaos_v1:nightmare_stalker", "role": "boss", "minimum_depth": 0.5,
+      "cost": 12, "maximum_per_packet": 1, "maximum_per_encounter": 1
+    },
+    {
+      "entity": "iceandfire:troll", "role": "heavy", "minimum_depth": 0.68,
+      "cost": 10, "maximum_per_packet": 1, "maximum_per_encounter": 1
+    },
     {
       "entity": "minecraft:silverfish",
       "role": "line",

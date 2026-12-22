@@ -1,7 +1,22 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "encounter": {
+    "cadence_seconds": {"minimum": 270, "maximum": 480},
+    "warning_seconds": {"minimum": 10, "maximum": 22},
+    "surge_seconds": 75,
+    "recovery_seconds": 120,
+    "deep_budget_per_player": 84,
+    "deep_active_target_per_player": 34,
+    "packet_interval_ticks": 100,
+    "maximize_directions": true,
+    "warning_sounds": ["born_in_chaos_v1:restless_spirit_idle", "born_in_chaos_v1:vortex_idle1"]
+  },
   "raw_rock_tag": "better_cave_encounters:geology/silver_haunt",
   "director": [
+    {
+      "entity": "born_in_chaos_v1:nightmare_stalker", "role": "boss", "minimum_depth": 0.5,
+      "cost": 12, "maximum_per_packet": 1, "maximum_per_encounter": 1
+    },
     {
       "entity": "goety:wraith",
       "role": "common",

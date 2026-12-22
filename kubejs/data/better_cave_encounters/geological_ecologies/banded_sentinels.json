@@ -1,7 +1,33 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "encounter": {
+    "cadence_seconds": {"minimum": 180, "maximum": 300},
+    "warning_seconds": {"minimum": 10, "maximum": 24},
+    "surge_seconds": 90,
+    "recovery_seconds": 75,
+    "deep_budget_per_player": 72,
+    "deep_active_target_per_player": 36,
+    "packet_interval_ticks": 100,
+    "maximize_directions": false,
+    "warning_sounds": ["born_in_chaos_v1:skeleton_trasher_step", "minecraft:entity.skeleton.step"]
+  },
   "raw_rock_tag": "better_cave_encounters:geology/banded_sentinels",
   "director": [
+    {
+      "entity": "born_in_chaos_v1:missioner", "role": "boss", "minimum_depth": 0.5,
+      "cost": 14, "maximum_per_packet": 1, "maximum_per_encounter": 1,
+      "offspring": {
+        "credits": 8,
+        "children": {
+          "born_in_chaos_v1:door_knight": 1, "born_in_chaos_v1:zombie_bruiser": 1,
+          "born_in_chaos_v1:decrepit_skeleton": 4, "born_in_chaos_v1:baby_skeleton": 4,
+          "born_in_chaos_v1:siamese_skeletons": 2, "born_in_chaos_v1:decaying_zombie": 3,
+          "born_in_chaos_v1:zombie_lumberjack": 2, "born_in_chaos_v1:zombie_fisherman": 2,
+          "minecraft:zombie_villager": 2, "born_in_chaos_v1:maggot": 4,
+          "born_in_chaos_v1:siamese_skeletonsleft": 2, "born_in_chaos_v1:siamese_skeletonsright": 2
+        }
+      }
+    },
     {
       "entity": "goety:frayed",
       "role": "common",
