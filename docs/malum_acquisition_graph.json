@@ -449,7 +449,7 @@
       "evidence": [
         "mods/malum.pw.toml"
       ],
-      "boundary": "The pinned native Crude Scythe route is retired by Better Content Economy. Credited player kills release physical economy spirits without a Soul Hunter weapon.",
+      "boundary": "Malum: Spirit Shard Trading retires the pinned native Crude Scythe route. Credited player kills release physical economy spirits without a Soul Hunter weapon.",
       "pinnedProviderResources": [
         "data/malum/recipes/crude_scythe.json",
         "data/malum/tags/items/soul_hunter_weapon.json",
@@ -479,7 +479,7 @@
         "../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/spirit/SpiritAcquisition.java",
         "../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/spirit/SpiritCreditAllocation.java"
       ],
-      "boundary": "Better Content Economy uses Malum's pinned skeleton spirit vector but releases physical economy spirits immediately from a credited player kill. Region allocation changes the aspect mix while conserving unit count; Work and Control are possible outputs, not guaranteed for each skeleton. Spawner-origin and soulless victims release none. In-world pickup remains a runtime gate.",
+      "boundary": "Malum: Spirit Shard Trading uses Malum's pinned skeleton spirit vector but releases physical economy spirits immediately from a credited player kill. Region allocation changes the aspect mix while conserving unit count; Work and Control are possible outputs, not guaranteed for each skeleton. Spawner-origin and soulless victims release none. In-world pickup remains a runtime gate.",
       "pinnedProviderResources": [
         "data/malum/spirit_data/entity/skeleton.json",
         "com/sammy/malum/core/handlers/SpiritHarvestHandler.class",
@@ -547,7 +547,7 @@
       "evidence": [
         "mods/malum.pw.toml"
       ],
-      "boundary": "Pinned Spirit Infusion consumes ordinary gunpowder and an Arcane-aspect spirit. Better Content's Work Spirit replaces the ordinary Malum item in the loaded recipe, with player-credited kills as its source. Spirit Infusion execution remains runtime-dependent.",
+      "boundary": "Pinned Spirit Infusion consumes ordinary gunpowder and an Arcane-aspect spirit. Good Content's Work Spirit replaces the ordinary Malum item in the loaded recipe, with player-credited kills as its source. Spirit Infusion execution remains runtime-dependent.",
       "pinnedProviderResources": [
         "data/malum/recipes/spirit_infusion/hex_ash.json"
       ]

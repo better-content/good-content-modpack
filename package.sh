@@ -156,7 +156,7 @@ stage_side() {
 }
 
 # Native ParCool and stock VS must resolve on BOTH sides, without Epic ParCool.
-# Better Compat Fixes owns the VS Mixin cancellation, never a third-party JAR edit.
+# Cross-Mod Fixes & Tweaks owns the VS Mixin cancellation, never a third-party JAR edit.
 verify_upstream_interfaces() {
   python3 -B - "$ROOT" "$1" "$2" <<'PY'
 import hashlib, json, pathlib, sys, tomllib, zipfile
@@ -240,7 +240,7 @@ install_server() {
   else
     printf '%s\n' '-Xms2G' '-Xmx8G' '-XX:+UseG1GC' '-Dfile.encoding=UTF-8' > "$server/user_jvm_args.txt"
   fi
-  [ -f "$server/mods/better-world-management-0.1.0.jar" ] || fail 'missing staged Better World Management runtime JAR'
+  [ -f "$server/mods/better-world-management-0.1.0.jar" ] || fail 'missing staged Lineage: World Succession & Inheritance runtime JAR'
   [ -f "$ROOT/world-axioms.py" ] && [ ! -L "$ROOT/world-axioms.py" ] || fail 'missing regular World Axiom projector'
   cp "$ROOT/run.sh" "$ROOT/run-forge.sh" "$ROOT/better-world-management-server.sh" "$ROOT/world-axioms.py" "$server/"
   chmod 0755 "$server/run.sh" "$server/run-forge.sh" "$server/better-world-management-server.sh"
