@@ -28,7 +28,7 @@ globalExecutorParallelism = "default"
 
 [ioSystem]
 	# Always switch these together. Requires the DT and pending-read guards
-	# in Better Compat Fixes and native shutdown before successor staging.
+	# in Cross-Mod Fixes & Tweaks and native shutdown before successor staging.
 	replaceImpl = true
 	async = true
 	# Keep the vanilla serializer for Architectury.

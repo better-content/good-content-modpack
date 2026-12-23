@@ -4,7 +4,7 @@
 # For example, to set the maximum to 3GB: -Xmx3G
 # To set the minimum to 2.5GB: -Xms2500M
 
-# Better Content's packaged dedicated-server baseline.
+# Good Content's packaged dedicated-server baseline.
 -Xms4G
 -Xmx16G
 -XX:+UseG1GC

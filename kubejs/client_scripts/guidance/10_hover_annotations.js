@@ -1,4 +1,4 @@
-// Better Content's single item-local annotation surface. EMI uses the normal
+// Good Content's single item-local annotation surface. EMI uses the normal
 // tooltip pipeline, so the same concise facts appear there and in inventories.
 
 // Static rows: follow each hover_annotations.json `owner` path relative to the pack root.

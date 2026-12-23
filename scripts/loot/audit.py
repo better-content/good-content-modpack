@@ -12,7 +12,7 @@ import structure_loot_inputs as inputs
 
 def verify_drinks(root, general):
     jars = list((root / 'mods').glob('better-drinking-water-*.jar'))
-    require(len(jars) == 1, 'expected one staged Better Drinking Water JAR')
+    require(len(jars) == 1, 'expected one staged Water Collection & Purification JAR')
     with zipfile.ZipFile(jars[0]) as jar:
         plants = json.loads(jar.read('plant_drinks.json'))['drinks']
     expected = {row['item'] for row in plants if row['item'].startswith('better_drinking_water:')}

@@ -639,7 +639,7 @@ especially for solo and multiplayer travel, distant deaths, and repeated deaths.
 
 1. **Damage and danger.** Vanilla admission rules, armor, absorption, and the
    installed combat and survival mods affect whether damage reaches the player.
-   [Downed Player Revival](https://github.com/better-content/deaths-door-injuries-and-treatment)
+   [Downed Player Revival](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment)
    owns bodily injuries. A hit that exhausts positive HP enters Death's Door and
    adds one maim. The player retains ordinary movement, combat, and inventory
    controls. There is no bleed-out timer or required helper. Once at semantic zero,
@@ -648,7 +648,7 @@ especially for solo and multiplayer travel, distant deaths, and repeated deaths.
    after the zero-crossing healing lock, while injuries require treatment.
    Explicit special-kill sources, command kill, and the void bypass the Door.
    Revival's current rules say totems do not prevent player death. Its
-   [source README](https://github.com/better-content/deaths-door-injuries-and-treatment)
+   [source README](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment)
    owns exact probabilities, treatment, and exceptions.
 2. **Death attempt.** A further lethal hit can reach Forge's `LivingDeathEvent`.
    Another handler may cancel that attempt. Revival redirects the
@@ -657,14 +657,14 @@ especially for solo and multiplayer travel, distant deaths, and repeated deaths.
    return calls `canceledDeath` and leaves the player alive. `FinalDeath` means
    Forge accepted this death path. It fires before the rest of vanilla death and
    later respawn processing finish; it is not a receipt for every consequence.
-   Source: Revival's [server-death redirect](https://github.com/better-content/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/mixin/ServerDeathMixin.java)
-   and [final-death publisher](https://github.com/better-content/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/RevivalManager.java).
+   Source: Revival's [server-death redirect](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/mixin/ServerDeathMixin.java)
+   and [final-death publisher](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/RevivalManager.java).
 3. **Final death.** Revival clears active bodily state while retaining a death
-   recap until respawn. [RPG Stats](https://github.com/better-content/per-life-rpg-stats)
+   recap until respawn. [RPG Stats](https://github.com/good-content-modpack/per-life-rpg-stats)
    clears the current life's committed allocations and grants its XP-level-based
    Heart Fragment entitlement on a confirmed final death. Other owners react to
    death using their own Forge hooks; their effects are listed below.
-4. **Respawn.** [Class Selector](https://github.com/better-content/scout-your-spawn)
+4. **Respawn.** [Class Selector](https://github.com/good-content-modpack/scout-your-spawn)
    returns an onboarded player to the separately locked personal starting
    location, with scripted sound and particle effects. Its personal spawn takes
    priority over ordinary non-forced bed and anchor changes. The native death
@@ -689,9 +689,9 @@ completed respawn are different lifecycle moments.
 | Curios slots | Curios has `keepCurios="DEFAULT"`, which follows the false vanilla gamerule. KeepCuriosInventory's bundled mixin forces the Curios drop decision to keep unless an item is blacklisted; the pack blacklist is empty. The combined runtime outcome still needs an observed final death before promising every slot survives | [Curios](../defaultconfigs/curios-server.toml), [KeepCuriosInventory](../config/keepcuriosinventory-common.toml) |
 | Food and hunger | Configurable Death does not retain food level or saturation. Diet's installed `2.1.1` JAR defaults to a 100-percentage-point loss of each nutrient group on death, floored at zero (`deathPenaltyMethod=AMOUNT`); the pack does not pin a Diet server override | [Configurable Death](../defaultconfigs/configurabledeath-server.toml), [Diet manifest](../mods/diet.pw.toml) |
 | Health progression | Spice of Life: Carrot Edition starts at four hearts. Each distinct food item Carrot recognizes counts once, with no allowlist or minimum hunger requirement. Milestones add one heart every seven or eight new foods, reaching 25 hearts at 150 foods before other modifiers. The eaten-food list survives death (`resetOnDeath=false`). | [Sol Carrot server defaults](../defaultconfigs/solcarrot-server.toml) |
-| Per-life development | RPG Stats allocations clear on death; its separately stored Auto plan persists so later earned points can follow the plan | [RPG Stats source](https://github.com/better-content/per-life-rpg-stats) |
-| Bodily injury | Current-life injuries and treatment history clear on confirmed final death; a recap remains while dead and clears on respawn | [Revival source](https://github.com/better-content/deaths-door-injuries-and-treatment) |
-| Lineage and discoveries | Ordinary death does not reset Threads discovery generations or the World Lifecycle Manager lineage | [Threads](world-and-player.md#threads), [World Lifecycle Manager source](https://github.com/better-content/lineage-world-succession-and-inheritance) |
+| Per-life development | RPG Stats allocations clear on death; its separately stored Auto plan persists so later earned points can follow the plan | [RPG Stats source](https://github.com/good-content-modpack/per-life-rpg-stats) |
+| Bodily injury | Current-life injuries and treatment history clear on confirmed final death; a recap remains while dead and clears on respawn | [Revival source](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment) |
+| Lineage and discoveries | Ordinary death does not reset Threads discovery generations or the World Lifecycle Manager lineage | [Threads](world-and-player.md#threads), [World Lifecycle Manager source](https://github.com/good-content-modpack/lineage-world-succession-and-inheritance) |
 
 `defaultconfigs/` supplies defaults for new worlds. Existing saves can retain
 their own server configuration. These rows describe the tracked pack's target,
@@ -705,20 +705,20 @@ state. Each name links to its owning source repository.
 
 | Owner | Death-system contribution |
 | --- | --- |
-| [Downed Player Revival](https://github.com/better-content/deaths-door-injuries-and-treatment) | Damage-to-Death's-Door transition, maim roll, treatment, pressure presentation, final-death acceptance signal, and recap |
-| [Class Selector](https://github.com/better-content/scout-your-spawn) | Locked personal return point and the sound/particle reinvigoration after respawn |
-| [RPG Stats](https://github.com/better-content/per-life-rpg-stats) | Per-life allocation loss, persistent Auto plan, and XP-level-derived final-death Heart Fragments |
-| [Depth Director](https://github.com/better-content/depth-scaled-cave-encounters) | Underground pressure, warnings, bounded surges, semantic low-health response, and injury-aware pacing; injuries slow buildup without retiring the encounter |
-| [Pillager Campaigns](https://github.com/better-content/pillager-scouts-and-hunting-parties) | Surface scouts and warned multi-wave assaults; Death's Door players remain targets, and the death observer retires a target and starts death grace |
-| [Dimension Drink](https://github.com/better-content/timed-dimensional-expeditions) | Font run ends on final death; actual transport back to the origin is a separate successful-return event |
-| [Player Traces](https://github.com/better-content/player-footprints-and-death-echoes) | Records recent pose as a final-death echo and marks respawn in the world; ongoing Door play still generates traces |
-| [Learning Surfaces](https://github.com/better-content/threads-discovery-cards-and-lessons) | Injury discoveries and a lineage memory that survives ordinary death |
-| [Dynamic Survival HUD](https://github.com/better-content/auto-fading-survival-hud) | Shows semantic-zero danger and changed injury risk without owning the health or injury calculation |
-| [Systemic Salience](https://github.com/better-content/nutrition-and-metabolism) | Diet, temperature, thirst, and stamina interactions that change survival margins; resets its temporary metabolic state on death clone |
-| [Realistic Ores](https://github.com/better-content/ore-deposits-and-surface-samples) | Geographically distinct finite deposits, including deep Ghostpitch and shallow Embercrown; makes travel and return matter |
-| [Water Survival](https://github.com/better-content/water-collection-and-purification) | Water collection and portable drinking choices supporting survival away from base |
-| [Cross-Mod Fixes & Tweaks](https://github.com/better-content/cross-mod-fixes-and-tweaks) | Survival and compatibility rules, including interrupting sleep when danger commits; it is not the owner of final death |
-| [World Lifecycle Manager](https://github.com/better-content/lineage-world-succession-and-inheritance) | Persists lineage across ordinary player lives; world succession is a distinct, larger lifecycle |
+| [Downed Player Revival](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment) | Damage-to-Death's-Door transition, maim roll, treatment, pressure presentation, final-death acceptance signal, and recap |
+| [Class Selector](https://github.com/good-content-modpack/scout-your-spawn) | Locked personal return point and the sound/particle reinvigoration after respawn |
+| [RPG Stats](https://github.com/good-content-modpack/per-life-rpg-stats) | Per-life allocation loss, persistent Auto plan, and XP-level-derived final-death Heart Fragments |
+| [Depth Director](https://github.com/good-content-modpack/depth-scaled-cave-encounters) | Underground pressure, warnings, bounded surges, semantic low-health response, and injury-aware pacing; injuries slow buildup without retiring the encounter |
+| [Pillager Campaigns](https://github.com/good-content-modpack/pillager-scouts-and-hunting-parties) | Surface scouts and warned multi-wave assaults; Death's Door players remain targets, and the death observer retires a target and starts death grace |
+| [Dimension Drink](https://github.com/good-content-modpack/timed-dimensional-expeditions) | Font run ends on final death; actual transport back to the origin is a separate successful-return event |
+| [Player Traces](https://github.com/good-content-modpack/player-footprints-and-death-echoes) | Records recent pose as a final-death echo and marks respawn in the world; ongoing Door play still generates traces |
+| [Learning Surfaces](https://github.com/good-content-modpack/threads-discovery-cards-and-lessons) | Injury discoveries and a lineage memory that survives ordinary death |
+| [Dynamic Survival HUD](https://github.com/good-content-modpack/auto-fading-survival-hud) | Shows semantic-zero danger and changed injury risk without owning the health or injury calculation |
+| [Systemic Salience](https://github.com/good-content-modpack/nutrition-and-metabolism) | Diet, temperature, thirst, and stamina interactions that change survival margins; resets its temporary metabolic state on death clone |
+| [Realistic Ores](https://github.com/good-content-modpack/ore-deposits-and-surface-samples) | Geographically distinct finite deposits, including deep Ghostpitch and shallow Embercrown; makes travel and return matter |
+| [Water Survival](https://github.com/good-content-modpack/water-collection-and-purification) | Water collection and portable drinking choices supporting survival away from base |
+| [Cross-Mod Fixes & Tweaks](https://github.com/good-content-modpack/cross-mod-fixes-and-tweaks) | Survival and compatibility rules, including interrupting sleep when danger commits; it is not the owner of final death |
+| [World Lifecycle Manager](https://github.com/good-content-modpack/lineage-world-succession-and-inheritance) | Persists lineage across ordinary player lives; world succession is a distinct, larger lifecycle |
 
 See [Systemic Salience](world-and-player.md#pulse-pacing) for director and
 campaign pacing, [Realistic Ore Processing](progression.md#realistic-ore-processing) for the

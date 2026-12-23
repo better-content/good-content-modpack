@@ -1,4 +1,4 @@
-Status,Current Forge display name,Proposed display name,Mod ID,Reason,Reference relative to /home/dev
+Status,Original Forge display name,Target display name,Mod ID,Reason,Reference relative to /home/dev
 Active,Dynamic Item Load Management,Dynamic Item Load Management,staaaaaaaaaaaack,Maintained fork; preserve its upstream mod ID.,mod_source/dynamic-item-load-management/README.md
 Active,First-Person Particle Culling,First-Person Particle Culling,first_person_particle_culling,Client-only particle visibility.,mod_source/first-person-particle-culling/README.md
 Active,Better Abyssal Horror,The Sleeper,better_abyssal_horror,A configurable Deep Void encounter.,mod_source/better-abyssal-horror/README.md

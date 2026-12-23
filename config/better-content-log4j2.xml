@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Better Content's production log policy. The regex denies only fixed-version, enumerated
+  Good Content's production log policy. The regex denies only fixed-version, enumerated
   compatibility chatter that has been reviewed under the full pack smoke. New warning/error
   families remain visible. Runtime suites independently audit unfiltered native failures;
   advisory warning counts alone are not correctness verdicts.
