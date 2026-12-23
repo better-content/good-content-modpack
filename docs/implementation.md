@@ -32,14 +32,17 @@ it never silently falls back to another directory. With the variable unset, ordi
 retain the canonical sibling `build/libs/` convention. Release builds pass their own staging
 directory, which contains both reused and rebuilt providers in dependency order.
 
-Repository CI checks out the modpack at the immutable commit in its workflow and runs
-`.github/scripts/prepare-provider-jars.py --pack-root PATH --repository NAME --output DIRECTORY`.
-Revival instead stages the HUD provider from an immutable source checkout pinned in its CI
-workflow because the bundled provider baseline predates the injury presentation API.
-The standard-library Python 3.11+ helper validates the provider closure, Packwiz SHA-256 entries,
-and bundled source identities before staging anything. It does not build providers, warm the pack
-cache, deploy JARs, or package the modpack. Update the workflow's pinned baseline deliberately when
-a consumer requires a newer provider API; never substitute a floating branch.
+Repository CI uses `good-content-modpack/good-content-modpack` for the remote pack, not the
+local `better-content-modpack` directory name. Use the **local checkout** column below for
+`--repository`, provider dependency keys and artifact identities. In the Threads provider pins,
+`github` is the remote owner/repository and `repository` is the stable checkout key.
+
+The Python 3.11+ helper `.github/scripts/prepare-provider-jars.py --pack-root PATH --repository NAME --output DIRECTORY`
+validates the provider closure, Packwiz SHA-256 entries and bundled source identities. It does
+not build or download missing JARs. A checkout of current `main` alone cannot supply them.
+Workflows need a reviewed immutable baseline (a pinned commit or `BC_CI_PACK_REF`) with the
+required helper, matching inventory and provider artifacts. Updating the remote URL does not
+qualify an old baseline for a newer API. Do not replace pins with a floating branch.
 
 Plugin selectors are pinned to the versions resolved during hygiene remediation. RPG Stats and
 Systemic Salience retain their previously resolved `1.2.0.7-dev-SNAPSHOT` Parchment plugin to avoid
