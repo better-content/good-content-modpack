@@ -1,4 +1,7 @@
 Status,Current Forge display name,Proposed display name,Mod ID,Reason,Reference relative to /home/dev
+Active,Dynamic Item Load Management,Dynamic Item Load Management,staaaaaaaaaaaack,Maintained fork; preserve its upstream mod ID.,mod_source/dynamic-item-load-management/README.md
+Active,First-Person Particle Culling,First-Person Particle Culling,first_person_particle_culling,Client-only particle visibility.,mod_source/first-person-particle-culling/README.md
+Active,Better Abyssal Horror,The Sleeper,better_abyssal_horror,A configurable Deep Void encounter.,mod_source/better-abyssal-horror/README.md
 Active,Better Abyssal City — Prototype,Underwater City Dimension (Prototype),better_abyssal_city,Generates a submerged metropolis in its own dimension. The prototype does not provide survival travel.,mod_source/better-abyssal-city/METROPOLIS-PROMOTION.md
 Active,Better Bee Swarms,Complicated Bees: Visible Foraging,better_bee_swarms,Shows bees circling nests and flying to forage without changing production or pollination.,mod_source/better-bee-swarms/README.md
 Active,Better Block Placement Preview,RotaVision: Block Support Preview,better_block_placement_preview,Colors the placement preview to show support or a likely fall or collapse.,mod_source/better-block-placement-preview/docs/playtest-qualification.md
@@ -21,7 +24,7 @@ Active,Dynamic Trees for Malum,Dynamic Trees for Malum,better_malum_dynamic_tree
 Active,Better Manufacturing,Machine Parts & Performance,better_manufacturing,The materials used in fitted parts determine the finished machine's operating stats.,better-content-modpack/docs/implementation.md
 Active,Better Midgard,Midgard: Overworld Biomes,midgard,The Midgard fork adds new Overworld biomes and blends them with vanilla terrain.,mod_source/better-midgard/README.md
 Active,Better Midgard • Dynamic Trees,Dynamic Trees for Midgard,dtmidgard,The second Forge entry in the Midgard JAR supplies living tree species and forest generation.,mod_source/better-midgard/README.md
-Active,Better Mining Lamp,Copper Mining Headlamp,better_mining_lamp,A wearable copper lamp provides hands-free light with dynamic lighting installed.,mod_source/better-mining-lamp/docs/playtest-qualification.md
+Retired,Better Mining Lamp,Copper Mining Headlamp,better_mining_lamp,A wearable copper lamp provides hands-free light with dynamic lighting installed.,mod_source/better-mining-lamp/docs/playtest-qualification.md
 Active,Better Nuclear Engineering,Create: Fission Reactors & Turbines,better_nuclear_engineering,Reactor heat drives turbines that turn Create shafts rather than generating electricity directly.,mod_source/better-nuclear-engineering/README.md
 Active,Better OC2R Create Controls,OC2R: Create Machine Controls,better_oc2r_create_controls,OpenComputers II: Reimagined computers read Create gauges and operate machines.,mod_source/better-oc2r-create-controls/docs/playtest-qualification.md
 Active,Better OC2R Wireless Messaging,OC2R: Wireless Cards & Relays,better_oc2r_wireless_messaging,Computer cards and powered relays exchange messages over named channels.,mod_source/better-oc2r-wireless-messaging/docs/playtest-qualification.md
@@ -33,7 +36,7 @@ Active,Better Regolith Farming,Unearthed: Tillable Regolith,better_regolith_farm
 Active,Better Rehooked Grappling,ReHooked: Starter Hooks & Mob Grappling,better_rehooked_grappling,Adds six early grappling hooks and the ability to pull mobs.,mod_source/better-rehooked-grappling/docs/playtest-qualification.md
 Active,Better RPG Progression,Per-Life RPG Stats,better_rpg_progression,XP levels earn stat points. Allocations reset on final death while the player's plan persists.,mod_source/better-rpg-progression/docs/playtest-qualification.md
 Active,Better Runtime Diagnostics,Recipe Exports & Server Tick Monitor,better_runtime_diagnostics,Operators can export live recipe and registry data and inspect tick performance.,mod_source/better-runtime-diagnostics/docs/playtest-qualification.md
-Active,Better Seasonal Daylight,Seasonal Sunrise & Sunset,better_seasonal_daylight,Daylight and darkness trade time across seasons while the full cycle stays fixed.,mod_source/better-seasonal-daylight/README.md
+Retired,Better Seasonal Daylight,Seasonal Sunrise & Sunset,better_seasonal_daylight,Daylight and darkness trade time across seasons while the full cycle stays fixed.,mod_source/better-seasonal-daylight/README.md
 Active,Better Seasonal Flora,Seasonal Blooms & Cut Flowers,better_seasonal_flora,Perennials bloom in different seasons and players can pick cut flowers.,mod_source/better-seasonal-flora/README.md
 Active,Better Seasonal Trees,Dynamic Trees: Seasonal Foliage,better_seasonal_trees,Living trees shed and regrow leaves according to species and season.,mod_source/better-seasonal-trees/README.md
 Active,Better Spawns,Scout Your Spawn,better_spawns,Players scout in spectator mode and choose a permanent personal respawn point.,mod_source/better-spawns/docs/playtest-qualification.md

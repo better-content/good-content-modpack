@@ -14,7 +14,7 @@ There are three interacting progression axes:
 - **Power infrastructure:** how energy is generated, buffered, distributed, and
   converted into rotation at the machine.
 - **Fitted components:** native Tinkers' Construct parts give selected machines
-  and conversion hardware their Better Manufacturing properties.
+  and conversion hardware their Machine Parts & Performance properties.
 - **Capability access:** recipes and apparatus still determine which processes
   are available. A stronger power source or better material does not bypass them.
 
@@ -49,7 +49,7 @@ Heat Sync heat storage are not a tank of stored SU or a new steam-fluid network.
 
 ### Fitted parts: what the workshop is made from
 
-Better Manufacturing's candidate recipes consume native TCon parts and calculate
+Machine Parts & Performance's candidate recipes consume native TCon parts and calculate
 machine-specific settings at crafting time. A configured Whisk carries its rating
 into a Mixer; a configured Propeller carries its rating into a Fan. The resulting
 settings persist with supported machines, independently of the chosen power source.
@@ -81,12 +81,12 @@ energy: compressor output pays matching kinetic stress, and the air engine retai
 its native RPM ceiling and running air accounting.
 
 These are source-authored candidate recipes/hooks, not a full-pack gameplay
-acceptance claim. Better Manufacturing remains in progress; see
+acceptance claim. Machine Parts & Performance remains in progress; see
 [implementation status and source references](implementation.md#manufacturing-ownership-and-implementation-status).
 
 ### Delivering power costs capacity
 
-Better Create Kinetic Loss adds component- and RPM-dependent transmission demand
+Create: Transmission Losses adds component- and RPM-dependent transmission demand
 to the native network's stress total. Shafts, gears, belts and chains consume part
 of the available capacity; this is not gradual RPM decay along a shaft. Its rates
 come from [pack configuration](../config/better_create_kinetic_loss-common.toml),
@@ -128,7 +128,7 @@ sources; `unverified` means its effective current-pack route or runtime behavior
 has not been established by candidate-matched loaded evidence. No family here is
 claimed `loaded-verified`. Earlier isolated Create/Sifter checks in
 [implementation status](implementation.md#manufacturing-ownership-and-implementation-status)
-do not establish the whole current roster. Both conditional Better Manufacturing
+do not establish the whole current roster. Both conditional Machine Parts & Performance
 and no-Manufacturing recipe branches, native alternatives and later KubeJS removal
 passes must be checked before a release claim.
 
@@ -510,7 +510,7 @@ acquisition edge.
 
 In the historical partial Cooking Smoke cohort (not today's manifest; Better Cooking is retired), the policy classified `better_cooking` as a dormant integration and the newly loaded `kaleidoscope_cookery` and `createhorsepower` namespaces as content, all with `not_applicable` support state. This only closes the loaded-namespace inventory; it does not certify their recipe graphs or promote Cooking's incomplete catalogue. Unknown future namespaces still block startup.
 
-The live pack also classifies Better Content Notifications as presentation,
+The live pack also classifies HUD Notification Library as presentation,
 Create: Aquatic Ambitions as content, and Upgrade Aquatic as world content.
 Their support state is not yet a claim that their acquisition graphs are fully integrated.
 
@@ -585,7 +585,7 @@ visual acceptance require separately authorized, candidate-matched evidence.
 | Technology eras | Parallel roots | Hand Workshop → Powered Workshop → Steam Power → Compressed-Air Power → Electrical Power; cumulative supply options for enduring machinery, with fitted parts and distinct capability gates; Electrical-era aerospace | pack progression | Explain power infrastructure without implying replacement machines or changed acquisition | recipes, guides | recipe/config source inspection; Manufacturing acceptance remains separate |
 | Primitive workshop | Generic rustic utilities inherit crop and machine-mod defaults | Straw, rope, canvas, fired goods, and simple metal fittings supply pre-Font local handling, homesteading, clothing, lighting, construction, and transport; plates, redstone, alloys, casings, and scalable automation remain later | pack progression | Useful handmade play before dimensional industry | recipes, guides | recipe source inspection |
 | Ore separation | Create Bulk Washing and source-specific output ladders | Mill or crush a chunk, then sift by hand or machine. Mesh and water select the secondary product. Spouting is not an ore-assay step. | Realistic Ores / Create Sifting | One resource economy with early access and meaningful recovery depth | recipes, items, guides | generated processing-contract tests and recipe inspection |
-| Create steam | Native low-cost engine | Precision Mechanism root; Manufacturing recipe consumes a Tough Handle piston rod, not a Brass Machine Block | Create / Better Manufacturing | Precision access and fitted conversion hardware | recipe, native capacity hook | `30_precision_factory.js`; Manufacturing source inspection, not full-pack acceptance |
+| Create steam | Native low-cost engine | Precision Mechanism root; Manufacturing recipe consumes a Tough Handle piston rod, not a Brass Machine Block | Create / Machine Parts & Performance | Precision access and fitted conversion hardware | recipe, native capacity hook | `30_precision_factory.js`; Manufacturing source inspection, not full-pack acceptance |
 | Electrical generation | Dynamo, bee, weather, AE2, and Ars conversion peers | PowerGrid alone owns stationary electrical generation; OC2R remains a consumer/peer and Clockwork's steam generator is gas-network machinery | PowerGrid | One electrical authority | recipes, loot, guides | recipe/config source inspection |
 | Conventional tools | Many fixed tools | Ordinary fixed tools close; unique weapons and gear remain | Tinkers' Construct | Material-system coherence | recipes, loot, trades | crafting-policy selectors and source inspection |
 | Mahogany | Hexerei plus Dynamic Trees | Hexerei owns the mahogany wood set and progression; Dynamic Trees Hexerei supplies dynamic Hexerei tree structures | Hexerei | One material authority | recipes, worldgen, loot | crafting-policy selectors and source inspection |
@@ -596,7 +596,7 @@ visual acceptance require separately authorized, candidate-matched evidence.
 | AE2 | Independent start and generators | Energy Acceptor requires PowerGrid, OC2R, meteor Certus, Sky Stone, Enchanted Gravitite, an Impossible Support Matrix and a Large Plate; AE generators close | AE2 with PowerGrid supply | Conjunctive late root without inaccessible materials | recipes | registry/meteor source inspection |
 | Occultism parenting | Independent/End-oriented | Hexerei cauldron preparations require Aether, Nether and Bumblezone trophies plus finite amethyst; spirit-attuned crystal uses amethyst | Hexerei | Three live Font parent | cauldron, rituals, guides | recipe registry inspection |
 | Magical backbone | Parallel entry | Blood Magic supplies Blank Slates for Malum and Demon Slates for Goety; Ars accepts alternative proofs | Blood Magic | Meaningful staged access | recipes, docs | config/recipe source inspection |
-| Vanilla potions | Brewing Stand, alternate brewers, loot, trades, and structures supply drinkable, splash, lingering, and tipped-arrow variants | Brewing and alternate delivery close; effect-bearing vanilla potion stacks are hidden and removed from normal acquisition while plain water bottles, food effects, status effects, and mod-owned flasks remain | pack potion policy / Better Content Fixes | Remove a redundant delivery family without breaking survival water or independent magic systems | recipes, brewing registry, loot, trades, structures, viewers | KubeJS policy inspection + Better Content Fixes unit and GameTests |
+| Vanilla potions | Brewing Stand, alternate brewers, loot, trades, and structures supply drinkable, splash, lingering, and tipped-arrow variants | Brewing and alternate delivery close; effect-bearing vanilla potion stacks are hidden and removed from normal acquisition while plain water bottles, food effects, status effects, and mod-owned flasks remain | pack potion policy / Cross-Mod Fixes & Tweaks | Remove a redundant delivery family without breaking survival water or independent magic systems | recipes, brewing registry, loot, trades, structures, viewers | KubeJS policy inspection + Cross-Mod Fixes & Tweaks unit and GameTests |
 | Finite matter | Water/lava and familiar generators | Ars generation glyphs/rituals, Blood sigils and their sigil-only consumers, Drygmy, and Whirlisprig generation close; finite bucket transformations remain | matter policy | No inputless nonliving matter | recipes, rituals | recipe/config source inspection |
 | Finite space | Occultism remote/infinite storage and mining | Storage controllers, remotes, stabilizers, satchel, wormholes, mineshaft, and miners close; dimensional matrix remains finite | space policy | Bounded storage | recipes, rituals, guides | recipe/config source inspection |
 | Flight tiers | Creative hooks, top jet/omega, ritual flight | Red Hook creative flight is off; jet boots 4–5 and omega close; listed finite/local alternatives remain | mobility policy | Bounded mobility | config, recipes | config/recipe source inspection |
@@ -630,7 +630,7 @@ snapshots are not evidence of exact current counts.
 
 ## Food progression
 
-The Journal shows Diet's five groups. Better Survival Physiology applies their effects. Prepared food credits the groups supplied by its ingredients; the finished dish's tag does not award extra credit. Alcohol is optional. See [nutrition and survival](world-and-player.md) for the full rules.
+The Journal shows Diet's five groups. Nutrition & Metabolism applies their effects. Prepared food credits the groups supplied by its ingredients; the finished dish's tag does not award extra credit. Alcohol is optional. See [nutrition and survival](world-and-player.md) for the full rules.
 
 | Group | First dependable source | Later food and role |
 | --- | --- | --- |
@@ -678,7 +678,7 @@ worldgen families merely to preserve chemical taxonomy.
 Twilight Forest has rare Coal Measures, Copper Bloom and Tin Quartz in ordinary stone. The pack removes
 Twilight's legacy coal, iron, and copper placed features only in its own biomes;
 the matching Realistic Ores deposits provide their ordinary material routes in
-new chunks. Better Ore Geology also authors `add_twilight_gold_home` and `add_twilight_gold_echo`; their placement is not by itself evidence that all native gold features are disabled. Create zinc and Occultism silver add modifiers are already scoped to
+new chunks. Ore Deposits & Surface Samples also authors `add_twilight_gold_home` and `add_twilight_gold_echo`; their placement is not by itself evidence that all native gold features are disabled. Create zinc and Occultism silver add modifiers are already scoped to
 the deliberately empty `#kubejs:no_biomes` tag; their processing outputs remain.
 
 Each family has a host-independent `core_<family>` and separate margins in stone,
@@ -770,7 +770,7 @@ native recipes.
 
 ## Weapon Balance Philosophy
 
-This is the living design authority for weapon balance in Better Content. It records the reasoning that survives individual tuning passes: what a weapon owes the player, which advantages may alter its damage budget, and which exceptions must be explicit.
+This is the living design authority for weapon balance in Good Content. It records the reasoning that survives individual tuning passes: what a weapon owes the player, which advantages may alter its damage budget, and which exceptions must be explicit.
 
 The document currently contains only the Tinkers' Construct family philosophy. Other weapon systems need their own named pass; they do not inherit TCon values automatically.
 
@@ -851,7 +851,7 @@ Shovel and Battle Spade remain separate: the Shovel is a conventional work tool 
 
 #### Dodge, camera, and alternate modes
 
-Combat Roll and Better Content Fixes' directional double-tap integration are removed. Epic Fight's native Roll and Step progression is the only dodge system and uses Epic Fight's dedicated input. The Epic Fight combat camera is active in third-person only; it never changes perspective automatically.
+Combat Roll and Cross-Mod Fixes & Tweaks' directional double-tap integration are removed. Epic Fight's native Roll and Step progression is the only dodge system and uses Epic Fight's dedicated input. The Epic Fight combat camera is active in third-person only; it never changes perspective automatically.
 
 Returning Blockram, Buckler, and Fuma Shuriken throws use the separate 100-tier throw target. Javelin throws stay at 105 per hit. Battlesign's charged Bonk and War Pick's charge projectile target 100. The Minotaur Axe sprint charge remains the one explicit signature exception.
 

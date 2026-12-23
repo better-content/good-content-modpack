@@ -312,7 +312,7 @@ PY
   verify_upstream_interfaces "$client_dir/better-content.zip" "$stage" || fail 'native ParCool / VS compatibility contract failed'
   install_server "$stage" false production 25565
   cat > "$stage/SERVER_README.txt" <<'TXT'
-Better Content server distribution
+Good Content server distribution
 
 This archive ships the production server profile: authenticated online mode, normal
 terrain for new worlds, the standard port on all network interfaces, a 20-player cap,

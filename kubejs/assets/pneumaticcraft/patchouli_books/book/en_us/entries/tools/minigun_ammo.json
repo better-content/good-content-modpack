@@ -11,7 +11,7 @@
     {
       "type": "spotlight",
       "item": "pneumaticcraft:gun_ammo",
-      "text": "Plain $(item)Gun Ammo/$ has a large cartridge of 1000 rounds. Potion-tipped ammunition is disabled in Better Content."
+      "text": "Plain $(item)Gun Ammo/$ has a large cartridge of 1000 rounds. Potion-tipped ammunition is disabled in Good Content."
     },
     {
       "type": "crafting",
@@ -31,7 +31,7 @@
     {
       "type": "text",
       "title": "Potion-Tipped Ammo",
-      "text": "This recipe is disabled in Better Content."
+      "text": "This recipe is disabled in Good Content."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 One row per repository in the [active source manifest](../gradle/active-custom-mods.json). This tracks where the **mod implementation** came from, not ownership of every asset, library or snippet. See the [license notice](../LICENSE-NOTICE.md) for separate obligations.
 
-- **Original** is a working classification based on local project history and metadata. It includes our add-ons, mixins and splits from other Better Content projects. Commit IDs below are evidence in the named repository, not release pins.
+- **Original** is a working classification based on local project history and metadata. It includes our add-ons, mixins and splits from other Good Content projects. Commit IDs below are evidence in the named repository, not release pins.
 - **Fork** means we maintain a modified upstream implementation. Record the upstream URL, exact base revision, license/notice location and reason for divergence. Update the base when incorporating upstream changes.
 - **Review** means the available history starts with an import or checkpoint whose earlier origin needs confirmation. Do not assume original authorship.
 
@@ -21,6 +21,7 @@ Update this list alongside manifest additions, removals and replacements. Check 
 | Repository | Local history evidence |
 |---|---|
 | better-abyssal-city | `df2eebe` isolated Better Content prototype and project README |
+| better-abyssal-horror | `43b95d4` The Sleeper encounter, client presentation and fixtures |
 | better-bee-swarms | `ca00dac` colony swarm extraction |
 | first-person-particle-culling | Original client-side camera clearance and isolated Forge visual fixture |
 | better-block-placement-preview | `7b8bddc` split from Better Content Fixes |

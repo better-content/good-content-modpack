@@ -73,10 +73,10 @@ The next-source candidate has **49 custom projects** (48 shared and one client-o
 | Local checkout | Mod ID | Runtime artifact | Local validation and staging |
 |---|---|---|---|
 | [dynamic-item-load-management](https://github.com/better-content/dynamic-item-load-management) | `staaaaaaaaaaaack` | `dynamic-item-load-management-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; replaces upstream on both sides. ItemPhysic Lite is a separate client-only download. |
-| first-person-particle-culling | `first_person_particle_culling` | `first-person-particle-culling-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar`; client only. Never ship the separate `-Pfixture` test driver. |
+| [first-person-particle-culling](https://github.com/better-content/first-person-particle-culling) | `first_person_particle_culling` | `first-person-particle-culling-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar`; client only. Never ship the separate `-Pfixture` test driver. |
 | [better-manufacturing](https://github.com/better-content/machine-parts-and-performance) | `better_manufacturing` | `better-manufacturing-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; local staged JAR identifies `4c4c3722`; staging does not qualify gameplay |
 | [better-magic-chunk-anchors](https://github.com/better-content/powered-chunk-loaders) | `better_magic_chunk_anchors` | `better-magic-chunk-anchors-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-spirit-commerce](https://github.com/better-content/malum-spirit-shard-trading) | `better_spirit_commerce` | `better-spirit-commerce-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar`; resident/settlement simulation and Player Stalls removed from the source candidate; private [better-villager-society](https://github.com/better-content/better-villager-society) is a non-compiling, non-packaged preservation snapshot, not an active dependency |
+| [better-spirit-commerce](https://github.com/better-content/malum-spirit-shard-trading) | `better_spirit_commerce` | `better-spirit-commerce-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar`; resident/settlement simulation and Player Stalls removed from the source candidate; private [better-villager-society](https://github.com/geraldsummers/better-villager-society) is a non-compiling, non-packaged preservation snapshot, not an active dependency |
 | [better-bee-swarms](https://github.com/better-content/complicated-bees-visible-foraging) | `better_bee_swarms` | `better-bee-swarms-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; deploy with the BC Fixes build that no longer registers colony particles. Roll back both JARs together. |
 | [better-compat-fixes](https://github.com/better-content/cross-mod-fixes-and-tweaks) | `better_compat_fixes` | `better-compat-fixes-0.1.9.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-gameplay-notices](https://github.com/better-content/hud-notification-library) | `better_gameplay_notices` | `better-gameplay-notices-1.0.1.jar` | `./gradlew verifyFast stageRuntimeJar` |
@@ -96,7 +96,7 @@ The next-source candidate has **49 custom projects** (48 shared and one client-o
 | [better-malum-dynamic-trees](https://github.com/better-content/dynamic-trees-for-malum) | `better_malum_dynamic_trees` | `better-malum-dynamic-trees-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-industrial-heat](https://github.com/better-content/heat-pipes-and-coolant-loops) | `better_industrial_heat` | `better-industrial-heat-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-weathering-offline-progress](https://github.com/better-content/immersive-weathering-chunk-catch-up) | `better_weathering_offline_progress` | `better-weathering-offline-progress-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-nuclear-engineering](https://github.com/geraldsummers/create-fission-reactors-and-turbines) (private) | `better_nuclear_engineering` | `better-nuclear-engineering-0.1.0.jar` | `./gradlew check stageRuntimeJar` after Industrial Heat; use the same provider JAR as the pack |
+| [better-nuclear-engineering](https://github.com/better-content/create-fission-reactors-and-turbines) (private) | `better_nuclear_engineering` | `better-nuclear-engineering-0.1.0.jar` | `./gradlew check stageRuntimeJar` after Industrial Heat; use the same provider JAR as the pack |
 | [better-oc2r-create-controls](https://github.com/better-content/oc2r-create-machine-controls) | `better_oc2r_create_controls` | `better-oc2r-create-controls-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-oc2r-wireless-messaging](https://github.com/better-content/oc2r-wireless-cards-and-relays) | `better_oc2r_wireless_messaging` | `better-oc2r-wireless-messaging-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-pillager-campaigns](https://github.com/better-content/pillager-scouts-and-hunting-parties) | `better_pillager_campaigns` | `better-pillager-campaigns-0.5.4.jar` | `./gradlew verifyFull verifyWorld stageRuntimeJar` |
@@ -116,6 +116,7 @@ The next-source candidate has **49 custom projects** (48 shared and one client-o
 | [better-drinking-water](https://github.com/better-content/water-collection-and-purification) | `better_drinking_water` | `better-drinking-water-1.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [better-wild-fruit-trees](https://github.com/better-content/wild-fruit-trees-and-berry-bushes) | `better_wild_fruit_trees` | `better-wild-fruit-trees-0.1.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
 | [scalable-tnt](https://github.com/better-content/low-and-high-yield-tnt) | `scalable_tnt` | `scalable-tnt-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-abyssal-horror](https://github.com/better-content/the-sleeper) | `better_abyssal_horror` | `better-abyssal-horror-0.1.0.jar` | `./gradlew test stageRuntimeJar`; review destructive encounter settings before deployment |
 | [better-abyssal-city](https://github.com/better-content/underwater-city-dimension) | `better_abyssal_city` | `better-abyssal-city-0.1.0.jar` | isolated `scripts/verify_generation.sh` → reobfuscated output; gameplay unqualified |
 | [better-midgard](https://github.com/better-content/midgard-overworld-biomes) | `midgard`, `dtmidgard` | `better-midgard-1.3.1.jar` | `./gradlew verifyFull stageRuntimeJar`; fresh worlds only, replaces RU and DT–RU. Keep the generated preset in sync with `minecraft:normal`. |
 | [better-seasonal-flora](https://github.com/better-content/seasonal-blooms-and-cut-flowers) | `better_seasonal_flora` | `better-seasonal-flora-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; the separate harvest fixture is not a runtime mod. |
@@ -551,17 +552,17 @@ a staging area inside an active root.
 | Surface | Runtime authority | Pack-owned boundary |
 | --- | --- | --- |
 | Five power-centered technology eras and Machine Blocks | Pack KubeJS | Cumulative workshop supply options; exact cross-mod capability roots, transition items and optional transport gates remain unchanged; aerospace deferred |
-| Fitted working parts and conversion hardware | Better Manufacturing + native TCon parts | Pack supplies recipes/roles; selected settings affect native machines, construction-only ingredients do not imply ratings; acceptance remains family-specific |
+| Fitted working parts and conversion hardware | Machine Parts & Performance + native TCon parts | Pack supplies recipes/roles; selected settings affect native machines, construction-only ingredients do not imply ratings; acceptance remains family-specific |
 | Pressure/electrical supply to Create | PneumaticCraft + Compressed Creativity / PowerGrid | Pack gates access; native storage, networks and conversion supply existing kinetic machines rather than replacement processing blocks |
-| Kinetic transmission demand | Better Create Kinetic Loss | Pack config sets component/RPM costs; no material-dependent shaft loss |
+| Kinetic transmission demand | Create: Transmission Losses | Pack config sets component/RPM costs; no material-dependent shaft loss |
 | Geological deposits and processing | Realistic Ores | Era inputs only; see [`progression.md#realistic-ore-processing`](progression.md#realistic-ore-processing) |
 | Pollution and radiation environment | Pollution of the Realms / AdPother and other retained native systems | ChemLib Hazards simulation is retired; independent emission, detection, and protection remain native to their owners |
 | Industrial heat | Heat Sync | Era placement and integrations; Heat Sync owns storage, transfer, ambient mapping, and Create boiler heat |
 | Dimension Fonts | Dimension Drink | Recipes and learning references only; Dimension Drink owns obelisks, charge, sessions, tickets, and arrival sites |
-| Vanilla vessel durability and recipes | Better Content Fixes (recipes, threshold and drops) + Better Manufacturing (part ratings, chest upgrades and placement) | No boat mutation or hiding script |
-| Credited-kill spirit release, five core shard markets, vanilla village jobs and matching wandering offers | Better Spirit Commerce | No parallel KubeJS spirit source, trade catalogue, profession conversion, or kill-drop script; pack policy only retires old coin/equipment surfaces |
+| Vanilla vessel durability and recipes | Cross-Mod Fixes & Tweaks (recipes, threshold and drops) + Machine Parts & Performance (part ratings, chest upgrades and placement) | No boat mutation or hiding script |
+| Credited-kill spirit release, five core shard markets, vanilla village jobs and matching wandering offers | Malum: Spirit Shard Trading | No parallel KubeJS spirit source, trade catalogue, profession conversion, or kill-drop script; pack policy only retires old coin/equipment surfaces |
 | TConstruct affixes and Epic Fight mapping | Tinkers' Construct Affixes | Pack supplies no parallel material-affix catalogue |
-| World succession | Better World Management | Active provider; the pack owns the dedicated-server supervisor. Membership is not save-migration evidence. |
+| World succession | Lineage: World Succession & Inheritance | Active provider; the pack owns the dedicated-server supervisor. Membership is not save-migration evidence. |
 | Persistent footprints and notes | Player Traces | Pack supplies runtime configuration and deploys its independent JAR |
 
 The five active Machine Block IDs are:
@@ -613,7 +614,7 @@ Generated runtimes and old profiling directories are not authorities for active 
 Bumblezone 7.20.1 remains an active Font expedition realm; Rats 8.1.3 remains installed but
 normal Ratlantis player access is retired. `better_bumblezone_crops` owns Bumblezone food flora and
 propagation. Ordinary Rats resources and creatures remain; Ratlantis rehoming into Overworld coastal or cave biomes is removed.
-Better Ratlantis Logistics, its custom components, bait restriction, abyss and vaults are removed. With Better Midgard, Hexerei owns mahogany
+Better Ratlantis Logistics, its custom components, bait restriction, abyss and vaults are removed. With Midgard: Overworld Biomes, Hexerei owns mahogany
 wood and progression; `better_hexerei_dynamic_trees` restores dynamic Hexerei mahogany, willow,
 and witch hazel trees. The CurseForge Dynamic Trees addons for Aether and Twilight Forest remain
 active, along with `better_malum_dynamic_trees`.
@@ -639,7 +640,7 @@ The pinned Valkyrien Skies transport family is active on both sides:
 - VS: Clockwork `clockwork-0.5.7.2.jar` with standalone `kelvin-1.20.1-0.5.2.jar`; the shaped gas engine inherits the mean transfer rating of its two configured ducts;
 - Trackwork `trackwork-1.20.1-1.2.4.jar`.
 
-ParCool 4 and Valkyrien Skies resolve their original JARs on both sides. Epic Fight remains in battle mode; `camera_mode = "ALWAYS_BACK"` removes its detached shoulder rotation so third-person Dodge follows movement input. There is no Epic ParCool bridge, gesture override or bridge-specific Mixin cancellation. Better Compat Fixes retains the narrowly bound VS MixinSquared cancellations and its vibration bridge. Earlier locally modified JARs remain only in historical builds/commits and recovery, not the active Packwiz index.
+ParCool 4 and Valkyrien Skies resolve their original JARs on both sides. Epic Fight remains in battle mode; `camera_mode = "ALWAYS_BACK"` removes its detached shoulder rotation so third-person Dodge follows movement input. There is no Epic ParCool bridge, gesture override or bridge-specific Mixin cancellation. Cross-Mod Fixes & Tweaks retains the narrowly bound VS MixinSquared cancellations and its vibration bridge. Earlier locally modified JARs remain only in historical builds/commits and recovery, not the active Packwiz index.
 
 Eureka owns primitive post-Part-Builder wooden watercraft, Trackwork is a peer of Create trains,
 and powered Eureka/Clockwork flight progresses through Aether, Airtight lift, PneumaticCraft gas
@@ -710,7 +711,7 @@ particle pass described below are not present in stock Mellow.
 without the Distant Horizons terrain-distance discard, since DH does not replace Weather2 cloud
 particles with LODs.
 
-The patched ZIP was paired with the Better Compat Fixes build containing `MellowLodProgramMixin`.
+The patched ZIP was paired with the Cross-Mod Fixes & Tweaks build containing `MellowLodProgramMixin`.
 On Oculus 1.8.0 / DH 3.4.1 / Embeddium 0.3.31, DH draws first. Before the DH passes the
 client supplies `bcVanillaSections`: a camera-relative 16³-block section map from Embeddium's
 main-view geometry lists and visible mesh faces. Solid/cutout and translucent availability
@@ -734,7 +735,7 @@ Keep rigid host blocks and assemblies out of plant-motion mappings. Ordinary ore
 SubWild-hosted deposits, should not glow; Mellow maps only lit redstone ore states to a light class
 (`scripts/test_shader_ore_glow_disabled.py`).
 
-Better Ore Geology's optional EV substrate data covers SubWild's full terrain lining blocks and
+The optional EV substrate data in Ore Deposits & Surface Samples covers SubWild's full terrain lining blocks and
 its vanilla surface palettes except snow blocks and regular, packed and blue ice. These four exclusions
 retire 36 EV IDs relative to Build 132; check a backup copy of existing saves before updating.
 The private lining type matches only the nine geological deposits.
@@ -742,7 +743,7 @@ Gravel, blackstone and basalt reuse their existing EV IDs and retain their other
 placement frequencies or height bands change. See the owning mod's `tools/check_subwild_chunks.py`
 for the distinction between block registration and naturally exposed matching ore in saved chunks.
 
-Better Ore Geology’s client integration with BetterGrassify 1.4.4 treats vanilla grass, `config/bettergrass.json5`
+The Ore Deposits & Surface Samples client integration with BetterGrassify 1.4.4 treats vanilla grass, `config/bettergrass.json5`
 `moreBlocks` and their grassy ore margins as connected turf in FANCY mode. Keep that list limited to grassy
 terrain, not plants or the EV margins themselves: the ore model uses BetterGrassify’s slope test but draws its
 own tinted grass beneath an untinted mineral layer. Registering ore IDs directly would repaint the minerals.
@@ -755,7 +756,7 @@ After Build 152 the fresh-world candidate enables paired async I/O and replaceme
 
 **Restart continuity is a separate check.** On modified Build 155 with optimization enabled, the first quick restart (`lineage-aquifer-continuity-pwch9q1k`) added six water and four lava blocks, all flowing, with 13 fluid ticks still scheduled in the sample after shutdown. `lineage-aquifer-continuity-kzn5p7bb` allowed a fixed minute of simulation before taking the baseline. At 1,205 additional ticks no fluid updates were pending in the sampled sections; all 1,105,920 mask cells matched after reboot. This is a one-seed observation, not an underground gameplay assessment.
 
-**Parked Create couplings (after Build 155).** Create 6.0.8 still iterates parked minecart controllers after entity ticking ends. Its rail read can renew FULL chunk tickets, including around Rail Beetle sidings. Better Compat Fixes skips a coupling physics step only on the server when both carts exist and neither position is entity-ticking. Checking simulation status does not read blocks or request chunks. Leave active pairs, boundary pairs with a ticking end, client simulation, controller persistence and ticket expiry to their owners. See [Lineage diagnostics](testing.md#follow-up-lineage-diagnostics-modified-build-155-fixtures).
+**Parked Create couplings (after Build 155).** Create 6.0.8 still iterates parked minecart controllers after entity ticking ends. Its rail read can renew FULL chunk tickets, including around Rail Beetle sidings. Cross-Mod Fixes & Tweaks skips a coupling physics step only on the server when both carts exist and neither position is entity-ticking. Checking simulation status does not read blocks or request chunks. Leave active pairs, boundary pairs with a ticking end, client simulation, controller persistence and ticket expiry to their owners. See [Lineage diagnostics](testing.md#follow-up-lineage-diagnostics-modified-build-155-fixtures).
 
 `config/DistantHorizons.toml` sets the client LOD render radius to 256 chunks
 (`client.advanced.graphics.quality.lodChunkRenderDistanceRadius`). This is not a server
@@ -789,7 +790,7 @@ commands, or the pre-event-driven Heat Sync profile as a gameplay baseline.
 
 #### Guarded C2ME async I/O
 
-Better Compat Fixes snapshots Dynamic Trees' mutable Poisson bytes under the provider monitor and detaches C2ME alpha.13 cached NBT before completing a pending read. The supervisor waits for native shutdown instead of forcing a second flush or killing a live successor writer. A failed Forge exit with a pending reset leaves `control/failed-reset-exit`; verify the stopped source world before manually clearing that veto.
+Cross-Mod Fixes & Tweaks snapshots Dynamic Trees' mutable Poisson bytes under the provider monitor and detaches C2ME alpha.13 cached NBT before completing a pending read. The supervisor waits for native shutdown instead of forcing a second flush or killing a live successor writer. A failed Forge exit with a pending reset leaves `control/failed-reset-exit`; verify the stopped source world before manually clearing that veto.
 
 Before adoption, verify the guards load and stress concurrent chunk reloads, ordinary restart and a supervised successor transition in disposable fixtures. Check saved chunks and tree data for hangs, loss and cross-world leakage. Roll back `ioSystem.async` and `ioSystem.replaceImpl` together if this fails.
 
@@ -801,7 +802,7 @@ leftover replaceable bottom-section host blocks during generation. Do not add a 
 replacement sweep: it could rewrite player-placed stone.
 
 `better_compat_fixes` owns Dynamic Trees soil aliases for Immersive Weathering (including farmland
-and mulch), Unearthed (plain and grassy regolith and overgrown stone), and Better Regolith Farming
+and mulch), Unearthed (plain and grassy regolith and overgrown stone), and Unearthed: Tillable Regolith
 (tilled regolith). They reuse registered Dynamic Trees rooty dirt, grass, or mud; removing a tree
 may leave the substitute rather than restore the original soil. Ordinary species restrictions still
 apply. Dirt-like aliases may admit trees in newly generated chunks as well as player planting;
@@ -820,7 +821,7 @@ for granular blocks rather than pickaxe-mined masonry; full blocks, slabs, stair
 material-appropriate construction or wood profiles with shape-scaled mass and support.
 
 RotaVision 1.0.2 shows a translucent context-oriented ghost for every held BlockItem, even before a
-manual rotation is selected. Better Content Fixes asks the server for a rate-limited, read-only RBP
+manual rotation is selected. Cross-Mod Fixes & Tweaks asks the server for a rate-limited, read-only RBP
 evaluation of the proposed states: teal is supported in the current server snapshot, pulsing amber
 predicts a fall or crushing failure, red remains vanilla-invalid placement, and white means the result
 is unmanaged, unavailable, pending, or stale. This is an advisory snapshot rather than a future
@@ -835,7 +836,7 @@ systems are intentionally outside the v1 preview scope.
 does not composite the viewport or import server-root legacy data across generations.
 
 `better_compat_fixes` owns the active compatibility repairs for Dynamic Trees/Aether, Hyle,
-Unearthed soil and farmland, Better Content Fire ground, C2ME safe-random noise, Weather2 fog under Oculus,
+Unearthed soil and farmland, Smoldering & Charred Blocks ground, C2ME safe-random noise, Weather2 fog under Oculus,
 PVJ Nether groundcover, TFTH proximity audio, and Dimension Font bounded placement. Dynamic Trees
 falling trees remain item-drop only. Dimension Font layout version 3 is new-world data and does not
 deserialize old pieces.

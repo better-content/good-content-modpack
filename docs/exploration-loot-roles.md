@@ -18,12 +18,12 @@ This is a design review of the [central definitions](../scripts/loot/README.md),
 
 **Proposal, not a loot change.** A category answers *why would I take this?* A theme answers *why is it here?* The container’s job (normal, unique or special-purpose) decides whether the find is ordinary stock, the reason for the trip or something the player needs for an interaction. These are design choices, not eight mandatory rolls per chest.
 
-| Category | What the player gets in Better Content |
+| Category | What the player gets in Good Content |
 | --- | --- |
-| Provisions | A meal now or food for the trip home. Kaleidoscope Cookery’s Egg Fried Rice and Better Industrial Heat’s Dried Cod serve different needs: [dried food spoils 90% slower](../kubejs/config/hover_annotations.json#L113). |
+| Provisions | A meal now or food for the trip home. Kaleidoscope Cookery’s Egg Fried Rice and Heat Pipes & Coolant Loops’s Dried Cod serve different needs: [dried food spoils 90% slower](../kubejs/config/hover_annotations.json#L113). |
 | Field equipment | A way to keep going: Better ReHooked’s Grapnel Bundle, a Better Mining Lamp or a [cold-insulating Wool Cap](../config/coldsweat/item.toml#L124). |
 | Workshop salvage | A useful part rather than a completed machine. PneumaticCraft’s Pressure Tube and Pneumatic Cylinder both go into the [Rail Beetle’s Pneumatic Expansion Motor](../kubejs/data/kubejs/recipes/transport/thermal_pressure/better_rail_beetle/pneumatic_expansion_motor.json#L28); the player still needs the cradle, fitted parts and Airtight Machine Block. |
-| Local ingredients | A reason to bring back unfamiliar materials. Hexerei’s Yellow Dock Leaves steep into Better Drinking Water’s Dockside Bitter. The Bumblezone’s Pollen Puff goes into both a Honey Compass and the pack’s [Create Mechanical Harvester](../kubejs/server_scripts/progression/85_dimension_font_ecology.js#L67). |
+| Local ingredients | A reason to bring back unfamiliar materials. Hexerei’s Yellow Dock Leaves steep into Water Collection & Purification’s Dockside Bitter. The Bumblezone’s Pollen Puff goes into both a Honey Compass and the pack’s [Create Mechanical Harvester](../kubejs/server_scripts/progression/85_dimension_font_ecology.js#L67). |
 | Knowledge and navigation | A lead on the next expedition: a biome-labelled Cave Tablet, the shipwreck’s buried-treasure map or a Twilight Forest Maze Map Focus. Preserve the functions and data, not just the item ID. |
 | Trade and valuables | Wares’ Sealed Delivery Agreement gives a specific trading opportunity. A Heart of the Sea has a choice of uses, including Cold Sweat’s Soulspring Lamp and Cataclysm’s Abyssal Sacrifice. No generic coin pool or free [credited-kill spirits](../kubejs/config/hover_annotations.json#L109). |
 | Collectibles and minor finds | A souvenir or situational advantage. Bastille Blues and the Tasty disc fragments tell you where the player has been; Snowshoes help with a particular journey. |

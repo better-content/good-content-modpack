@@ -16,8 +16,8 @@ runtime logic.
 | Blood Altar bootstrap and tier reference | Blood Magic | The altar uses a cauldron (seven brass if crafted). Still Beating Hearts bootstrap LP; ordinary self-sacrifice and mob sacrifice tools open at tiers III and IV respectively. Craft four final-death fragments around rotten flesh and insert the Still Beating Heart for 1 LP/t per fragment. Combine hearts or add fragments in a crafting grid. Remove the heart to use the altar for crafting. Blood Magic's in-game guide remains the authoritative Tier 1-5 multiblock reference. |
 | Occult physical components | Hexerei | The mixing cauldron uses six brass ingots and a vanilla cauldron (13 brass from scratch); impure chalk requires the three live Font trophies plus finite amethyst. Occultism retains rituals, spirit fire, bindings, servants, and the finite dimensional matrix |
 | Occult storage | None | Controllers, stabilizers, remotes, satchel, wormholes, mineshaft, and miners are closed; finite AE2 storage and meteor-certus-rooted logistics remain |
-| Vanilla boat durability, vessel-drop suppression, reinforced recipes | Better Content Fixes owns recipes and damage policy; Better Manufacturing rates handles and transfers vessel settings | No boat mutation or hiding scripts |
-| Player-kill spirit release, spirit commerce, and wandering-trader lifecycle | Better Spirit Commerce | The mod owns credited-kill release through Malum's animated spirit entities, authored spirit-priced villager and wandering offers, and Local Market. Village jobs and workstations are vanilla; coins, emerald commerce, and eldritch/umbral trade are closed. Resident needs, gathering, settlements, resident barter and Player Stalls were extracted to a private source-only repository and are not active pack content. |
+| Vanilla boat durability, vessel-drop suppression, reinforced recipes | Cross-Mod Fixes & Tweaks owns recipes and damage policy; Machine Parts & Performance rates handles and transfers vessel settings | No boat mutation or hiding scripts |
+| Player-kill spirit release, spirit commerce, and wandering-trader lifecycle | Malum: Spirit Shard Trading | The mod owns credited-kill release through Malum's animated spirit entities, authored spirit-priced villager and wandering offers, and Local Market. Village jobs and workstations are vanilla; coins, emerald commerce, and eldritch/umbral trade are closed. Resident needs, gathering, settlements, resident barter and Player Stalls were extracted to a private source-only repository and are not active pack content. |
 | TCon alloy composition and casting | Tinkers' Construct | Removes bypasses and authors exact cross-mod alloy recipes |
 | Kinetic assembly | Create | Uses Machine Blocks only at listed direct roots |
 | Pressure, plastic, and PCB processing | PneumaticCraft | Native compressed-air, petroleum/plastic, and PCB etching routes remain; ChemLib acids and gas-containment upgrades are absent |
@@ -53,7 +53,7 @@ authorize a general audit framework; see [Crafting graph policy](progression.md#
 
 ### Item-hover annotations
 
-Better Content owns one pack-authored item-hover annotation surface. Concise,
+Good Content owns one pack-authored item-hover annotation surface. Concise,
 item-local pack facts appear through the normal tooltip pipeline, so EMI hover
 and ordinary inventory hover show the same annotation. Static records live in
 `kubejs/config/hover_annotations.json`; large stable families may instead be
@@ -79,7 +79,7 @@ item anchor remain on their event, HUD, loading-lesson, Thread, or world surface
 
 ### Learning surface hierarchy
 
-Better Content uses several cooperating learning surfaces rather than a single
+Good Content uses several cooperating learning surfaces rather than a single
 progression guide:
 
 | Surface | Authority |
@@ -345,7 +345,7 @@ The [1.3 placement rewrite](https://github.com/SbeevYT/Midgard-Forge-1.20.1/comm
 - [ ] **Cold Sweat — ambient habitability.** Check all 22 [Midgard baselines](../config/coldsweat/world.toml) against the unmodified [habitable limits](../config/coldsweat/main.toml) (10–37.78 °C), including seasonal offsets and shade. Convert `mc` to °C before comparing. Build 151's dry single-biome calculation gives a winter minimum of **7.5 °C** for Autumnal Maple, Boreal, Pine and Sparse Pine forests and a summer maximum of **38.1 °C** for Monsoon Forest, Steppe, Subtropical Pine Forest, Eroded Steppe and Westlands. That's nine of 22 definitions, six of 17 selected. Source now uses 19–21.5 °C and 30–32.5 °C respectively, giving 11–36.5 °C across all 22 with seasonal offsets and shade, without activating unused biomes or widening global player limits. Verify actual ambient and body response in fresh chunks; record elevation, wetness, immersion and nearby heat separately. This is a configuration calculation, not a gameplay result. Track non-Midgard coverage separately: 31 configured vanilla biomes also cross a limit, including deliberately extreme climates in the [existing five-band design](design.md#five-band-biome-temperature-baselines). Don't claim pack-wide habitability from a Midgard pass.
 - [ ] **Serene Seasons, Weather2 and water.** Source changes native `2.0` to `0.6` for four aspen variants and `0.25` for regular and sparse pine forests, matching birch and taiga respectively. Check snow, ice, storms, crop fertility and rain collection there. The new tropical tag adds `midgard:monsoon_forest`; verify seasonal behavior against jungle. Check drinking-water access and refill behavior in dry starts. Don't change world climate noise to fix body temperature.
 - [ ] **Forage and farming.** The pack disables seven Farmer's Delight wild-crop modifiers in favor of [pack patches](../kubejs/data/kubejs/forge/biome_modifier/forage). Check six land crops on real soils and rice at water level: `#kubejs:forage_rice` now includes `midgard:riverbank` alongside river/swamp selectors. Verify Farmer's Respite tea in swamps and the four new Monsoon Forest placements for Ube's Delight garlic, ginger, lemongrass and ube alongside the original vanilla jungle sites. Preserve finite Overworld forage versus renewable Bumblezone stock.
-- [ ] **Spawn and navigation.** Check ordinary generation-zero spawn and Better Spawns scouting separately from [successor preferences](../config/better_world_management-successor-biomes.txt). Test safe ground, water, food, wood and shelter without creative travel. Check that offered successor choices and Nature's Compass searches lead to real sites, not just registered IDs.
+- [ ] **Spawn and navigation.** Check ordinary generation-zero spawn and Scout Your Spawn scouting separately from [successor preferences](../config/better_world_management-successor-biomes.txt). Test safe ground, water, food, wood and shelter without creative travel. Check that offered successor choices and Nature's Compass searches lead to real sites, not just registered IDs.
 
 ### Other biome-dependent systems
 
@@ -457,7 +457,7 @@ The recipe is authored at `kubejs/data/kubejs/recipes/malum/soulwood_growth_from
 
 ## Systemic Salience
 
-Systemic Salience connects separate authorities: RPG Stats owns per-life development, Diet owns temporary nourishment, Better Survival Physiology owns nourishment-driven effects, Realistic Ores owns deposits, and Spirit Commerce owns its currencies/reagents. Matching identities do not share balances. TConstruct remains outside this matrix; its materials keep their native behavior.
+Systemic Salience connects separate authorities: RPG Stats owns per-life development, Diet owns temporary nourishment, Nutrition & Metabolism owns nourishment-driven effects, Realistic Ores owns deposits, and Spirit Commerce owns its currencies/reagents. Matching identities do not share balances. TConstruct remains outside this matrix; its materials keep their native behavior.
 
 ### Canonical identity matrix
 
@@ -527,7 +527,7 @@ For systems whose salience fades under constant trickle, use **accumulate → di
 | --- | --- | --- |
 | Depth Director | Eligible underground time builds encounter pressure. Each ecology has a warning, bounded surge and packet budget. | Ecology profiles specify a recovery phase; pressure also decays while on the surface. New injury relief is a separate one-time signal, not an encounter reset. |
 | Pillager Campaigns | Eligible play schedules scouts or three-wave assaults; assault arrival receives a two-minute surface warning and spawn work is capped per tick and second. | Resolving a campaign schedules the next eligible window. A stalled wave has a finite progress timeout. Do not add a second encounter in the same track while an invasion remains active. |
-| Spirit economy | Credited kills release physical Better Content spirits at the dying mob immediately. | The spirits home to their credited player through Malum's ordinary collection behavior; there is no release cadence or reward ledger. |
+| Spirit economy | Credited kills release physical Good Content spirits at the dying mob immediately. | The spirits home to their credited player through Malum's ordinary collection behavior; there is no release cadence or reward ledger. |
 | Injury-pressure relief | A newly observed maim creates a temporary director-relief signal. | The saved signal decays each second on the configured curve (180 seconds by default), whether the injury remains or is treated; encounter budget and target state remain intact. |
 
 These owners already implement meaningful pauses at their own scopes. Keep ordinary hunger, hydration, temperature, machine throughput and other continuous simulations continuous; report discrete threshold changes or milestones without turning every tick into a pulse. Do not add periodic drops, automatic reset, or an all-systems wave scheduler merely to make the doctrine look uniform.
@@ -639,7 +639,7 @@ especially for solo and multiplayer travel, distant deaths, and repeated deaths.
 
 1. **Damage and danger.** Vanilla admission rules, armor, absorption, and the
    installed combat and survival mods affect whether damage reaches the player.
-   [Downed Player Revival](https://github.com/better-content/better-deaths-door)
+   [Downed Player Revival](https://github.com/better-content/deaths-door-injuries-and-treatment)
    owns bodily injuries. A hit that exhausts positive HP enters Death's Door and
    adds one maim. The player retains ordinary movement, combat, and inventory
    controls. There is no bleed-out timer or required helper. Once at semantic zero,
@@ -648,7 +648,7 @@ especially for solo and multiplayer travel, distant deaths, and repeated deaths.
    after the zero-crossing healing lock, while injuries require treatment.
    Explicit special-kill sources, command kill, and the void bypass the Door.
    Revival's current rules say totems do not prevent player death. Its
-   [source README](https://github.com/better-content/better-deaths-door)
+   [source README](https://github.com/better-content/deaths-door-injuries-and-treatment)
    owns exact probabilities, treatment, and exceptions.
 2. **Death attempt.** A further lethal hit can reach Forge's `LivingDeathEvent`.
    Another handler may cancel that attempt. Revival redirects the
@@ -657,19 +657,19 @@ especially for solo and multiplayer travel, distant deaths, and repeated deaths.
    return calls `canceledDeath` and leaves the player alive. `FinalDeath` means
    Forge accepted this death path. It fires before the rest of vanilla death and
    later respawn processing finish; it is not a receipt for every consequence.
-   Source: Revival's [server-death redirect](https://github.com/better-content/better-deaths-door/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/mixin/ServerDeathMixin.java)
-   and [final-death publisher](https://github.com/better-content/better-deaths-door/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/RevivalManager.java).
+   Source: Revival's [server-death redirect](https://github.com/better-content/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/mixin/ServerDeathMixin.java)
+   and [final-death publisher](https://github.com/better-content/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/RevivalManager.java).
 3. **Final death.** Revival clears active bodily state while retaining a death
-   recap until respawn. [RPG Stats](https://github.com/better-content/better-rpg-progression)
+   recap until respawn. [RPG Stats](https://github.com/better-content/per-life-rpg-stats)
    clears the current life's committed allocations and grants its XP-level-based
    Heart Fragment entitlement on a confirmed final death. Other owners react to
    death using their own Forge hooks; their effects are listed below.
-4. **Respawn.** [Class Selector](https://github.com/better-content/better-spawns)
+4. **Respawn.** [Class Selector](https://github.com/better-content/scout-your-spawn)
    returns an onboarded player to the separately locked personal starting
    location, with scripted sound and particle effects. Its personal spawn takes
    priority over ordinary non-forced bed and anchor changes. The native death
    screen remains visible because `do_immediate_respawn=false` in
-   [Global Game Rules](../config/globalgamerules-common.toml). Generation zero uses normal Minecraft/Forge shared-spawn selection, not a staged Cold Sweat biome search. Better Spawns' first-join scouting and permanent personal respawn are separate from the shared spawn and from World Management's successor-world landing. The player's permanent personal respawn can
+   [Global Game Rules](../config/globalgamerules-common.toml). Generation zero uses normal Minecraft/Forge shared-spawn selection, not a staged Cold Sweat biome search. Scout Your Spawn' first-join scouting and permanent personal respawn are separate from the shared spawn and from World Management's successor-world landing. The player's permanent personal respawn can
    be selected in any biome. The shared-spawn fallback now uses Minecraft's
    `spawn_radius=10`: the former 256-block radius could require fresh chunk
    generation during login, before the client finished connecting. This
@@ -689,15 +689,15 @@ completed respawn are different lifecycle moments.
 | Curios slots | Curios has `keepCurios="DEFAULT"`, which follows the false vanilla gamerule. KeepCuriosInventory's bundled mixin forces the Curios drop decision to keep unless an item is blacklisted; the pack blacklist is empty. The combined runtime outcome still needs an observed final death before promising every slot survives | [Curios](../defaultconfigs/curios-server.toml), [KeepCuriosInventory](../config/keepcuriosinventory-common.toml) |
 | Food and hunger | Configurable Death does not retain food level or saturation. Diet's installed `2.1.1` JAR defaults to a 100-percentage-point loss of each nutrient group on death, floored at zero (`deathPenaltyMethod=AMOUNT`); the pack does not pin a Diet server override | [Configurable Death](../defaultconfigs/configurabledeath-server.toml), [Diet manifest](../mods/diet.pw.toml) |
 | Health progression | Spice of Life: Carrot Edition starts at four hearts. Each distinct food item Carrot recognizes counts once, with no allowlist or minimum hunger requirement. Milestones add one heart every seven or eight new foods, reaching 25 hearts at 150 foods before other modifiers. The eaten-food list survives death (`resetOnDeath=false`). | [Sol Carrot server defaults](../defaultconfigs/solcarrot-server.toml) |
-| Per-life development | RPG Stats allocations clear on death; its separately stored Auto plan persists so later earned points can follow the plan | [RPG Stats source](https://github.com/better-content/better-rpg-progression) |
-| Bodily injury | Current-life injuries and treatment history clear on confirmed final death; a recap remains while dead and clears on respawn | [Revival source](https://github.com/better-content/better-deaths-door) |
-| Lineage and discoveries | Ordinary death does not reset Threads discovery generations or the World Lifecycle Manager lineage | [Threads](world-and-player.md#threads), [World Lifecycle Manager source](https://github.com/better-content/better-world-management) |
+| Per-life development | RPG Stats allocations clear on death; its separately stored Auto plan persists so later earned points can follow the plan | [RPG Stats source](https://github.com/better-content/per-life-rpg-stats) |
+| Bodily injury | Current-life injuries and treatment history clear on confirmed final death; a recap remains while dead and clears on respawn | [Revival source](https://github.com/better-content/deaths-door-injuries-and-treatment) |
+| Lineage and discoveries | Ordinary death does not reset Threads discovery generations or the World Lifecycle Manager lineage | [Threads](world-and-player.md#threads), [World Lifecycle Manager source](https://github.com/better-content/lineage-world-succession-and-inheritance) |
 
 `defaultconfigs/` supplies defaults for new worlds. Existing saves can retain
 their own server configuration. These rows describe the tracked pack's target,
 not a claim about every previously created world.
 
-### Better Content ownership
+### Good Content ownership
 
 The following custom mods have a direct or supporting role. Their repositories
 remain separate; this document owns the cross-pack explanation, not their runtime
@@ -705,20 +705,20 @@ state. Each name links to its owning source repository.
 
 | Owner | Death-system contribution |
 | --- | --- |
-| [Downed Player Revival](https://github.com/better-content/better-deaths-door) | Damage-to-Death's-Door transition, maim roll, treatment, pressure presentation, final-death acceptance signal, and recap |
-| [Class Selector](https://github.com/better-content/better-spawns) | Locked personal return point and the sound/particle reinvigoration after respawn |
-| [RPG Stats](https://github.com/better-content/better-rpg-progression) | Per-life allocation loss, persistent Auto plan, and XP-level-derived final-death Heart Fragments |
-| [Depth Director](https://github.com/better-content/better-cave-encounters) | Underground pressure, warnings, bounded surges, semantic low-health response, and injury-aware pacing; injuries slow buildup without retiring the encounter |
-| [Pillager Campaigns](https://github.com/better-content/better-pillager-campaigns) | Surface scouts and warned multi-wave assaults; Death's Door players remain targets, and the death observer retires a target and starts death grace |
-| [Dimension Drink](https://github.com/better-content/better-dimension-fonts) | Font run ends on final death; actual transport back to the origin is a separate successful-return event |
-| [Player Traces](https://github.com/better-content/better-player-traces) | Records recent pose as a final-death echo and marks respawn in the world; ongoing Door play still generates traces |
-| [Learning Surfaces](https://github.com/better-content/better-discovery-guides) | Injury discoveries and a lineage memory that survives ordinary death |
-| [Dynamic Survival HUD](https://github.com/better-content/better-survival-hud) | Shows semantic-zero danger and changed injury risk without owning the health or injury calculation |
-| [Systemic Salience](https://github.com/better-content/better-survival-physiology) | Diet, temperature, thirst, and stamina interactions that change survival margins; resets its temporary metabolic state on death clone |
-| [Realistic Ores](https://github.com/better-content/better-ore-geology) | Geographically distinct finite deposits, including deep Ghostpitch and shallow Embercrown; makes travel and return matter |
-| [Water Survival](https://github.com/better-content/better-drinking-water) | Water collection and portable drinking choices supporting survival away from base |
-| [Better Content Fixes](https://github.com/better-content/better-compat-fixes) | Survival and compatibility rules, including interrupting sleep when danger commits; it is not the owner of final death |
-| [World Lifecycle Manager](https://github.com/better-content/better-world-management) | Persists lineage across ordinary player lives; world succession is a distinct, larger lifecycle |
+| [Downed Player Revival](https://github.com/better-content/deaths-door-injuries-and-treatment) | Damage-to-Death's-Door transition, maim roll, treatment, pressure presentation, final-death acceptance signal, and recap |
+| [Class Selector](https://github.com/better-content/scout-your-spawn) | Locked personal return point and the sound/particle reinvigoration after respawn |
+| [RPG Stats](https://github.com/better-content/per-life-rpg-stats) | Per-life allocation loss, persistent Auto plan, and XP-level-derived final-death Heart Fragments |
+| [Depth Director](https://github.com/better-content/depth-scaled-cave-encounters) | Underground pressure, warnings, bounded surges, semantic low-health response, and injury-aware pacing; injuries slow buildup without retiring the encounter |
+| [Pillager Campaigns](https://github.com/better-content/pillager-scouts-and-hunting-parties) | Surface scouts and warned multi-wave assaults; Death's Door players remain targets, and the death observer retires a target and starts death grace |
+| [Dimension Drink](https://github.com/better-content/timed-dimensional-expeditions) | Font run ends on final death; actual transport back to the origin is a separate successful-return event |
+| [Player Traces](https://github.com/better-content/player-footprints-and-death-echoes) | Records recent pose as a final-death echo and marks respawn in the world; ongoing Door play still generates traces |
+| [Learning Surfaces](https://github.com/better-content/threads-discovery-cards-and-lessons) | Injury discoveries and a lineage memory that survives ordinary death |
+| [Dynamic Survival HUD](https://github.com/better-content/auto-fading-survival-hud) | Shows semantic-zero danger and changed injury risk without owning the health or injury calculation |
+| [Systemic Salience](https://github.com/better-content/nutrition-and-metabolism) | Diet, temperature, thirst, and stamina interactions that change survival margins; resets its temporary metabolic state on death clone |
+| [Realistic Ores](https://github.com/better-content/ore-deposits-and-surface-samples) | Geographically distinct finite deposits, including deep Ghostpitch and shallow Embercrown; makes travel and return matter |
+| [Water Survival](https://github.com/better-content/water-collection-and-purification) | Water collection and portable drinking choices supporting survival away from base |
+| [Cross-Mod Fixes & Tweaks](https://github.com/better-content/cross-mod-fixes-and-tweaks) | Survival and compatibility rules, including interrupting sleep when danger commits; it is not the owner of final death |
+| [World Lifecycle Manager](https://github.com/better-content/lineage-world-succession-and-inheritance) | Persists lineage across ordinary player lives; world succession is a distinct, larger lifecycle |
 
 See [Systemic Salience](world-and-player.md#pulse-pacing) for director and
 campaign pacing, [Realistic Ore Processing](progression.md#realistic-ore-processing) for the
@@ -791,7 +791,7 @@ confirmation signal is useful only for consequences that truly require an
 accepted death. A central consequence registry or numerical death-tension meter
 is not part of the current design.
 
-Creature deaths form a separate economy boundary: Better Content Economy and
+Creature deaths form a separate economy boundary: Malum: Spirit Shard Trading and
 Malum handle credited mob-kill spirit release, and the economy explicitly excludes
 players as spirit victims. They do not own the player's death/return lifecycle.
 
@@ -868,7 +868,7 @@ verify their own outcomes. These checks do not imply pack deployment or full-pac
 
 ## Learning surfaces
 
-Better Content teaches through the systems the player encounters, not an achievement
+Good Content teaches through the systems the player encounters, not an achievement
 ledger or objective graph. FTB Quests and its custom integration are not active pack
 content. Their tasks and rewards are not transferred into Learning Surfaces or another system. The `better_discovery_guides` mod owns cards, lessons, and contextual tips; Threads remains the card reader and card vocabulary.
 
@@ -923,7 +923,7 @@ in [Content ownership](world-and-player.md#content-ownership).
 
 ### Writing tone
 
-Use clear, direct language on every Better Content-owned learning surface. Name the
+Use clear, direct language on every Good Content-owned learning surface. Name the
 mechanic, explain the rule, then give a useful action. Titles describe their subject;
 proper names such as Threads, Source, and Dimensional Fonts remain unchanged.
 

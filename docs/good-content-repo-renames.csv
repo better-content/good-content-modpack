@@ -1,5 +1,8 @@
 Status,Current repository,Proposed repository,Current origin owner,Display name proposal,Mod IDs (unchanged),Notes
-Pack,better-content-modpack,good-content-modpack,better-content,Good Content,,Rename the GitHub organization from better-content to good-content for all repositories it owns. Target: good-content/good-content-modpack. Verify availability before migration. Packwiz still lists Better Content Modpack.
+Pack,better-content-modpack,good-content-modpack,better-content,Good Content,,Pack repository renamed. Organization handle target: good-content-modpack/good-content-modpack. Verify the current owner before updating URLs.
+Active,dynamic-item-load-management,dynamic-item-load-management,better-content,Dynamic Item Load Management,staaaaaaaaaaaack,Maintained fork; preserve its upstream mod ID.
+Active,first-person-particle-culling,first-person-particle-culling,better-content,First-Person Particle Culling,first_person_particle_culling,Client-only particle visibility.
+Active,better-abyssal-horror,the-sleeper,better-content,The Sleeper,better_abyssal_horror,A configurable Deep Void encounter.
 Active,better-abyssal-city,underwater-city-dimension,better-content,Underwater City Dimension (Prototype),better_abyssal_city,Keep prototype status out of the repository name.
 Active,better-bee-swarms,complicated-bees-visible-foraging,better-content,Complicated Bees: Visible Foraging,better_bee_swarms,
 Active,better-block-placement-preview,rotavision-block-support-preview,better-content,RotaVision: Block Support Preview,better_block_placement_preview,
@@ -21,8 +24,8 @@ Active,better-magic-chunk-anchors,powered-chunk-loaders,better-content,Powered C
 Active,better-malum-dynamic-trees,dynamic-trees-for-malum,better-content,Dynamic Trees for Malum,better_malum_dynamic_trees,Existing display name retained.
 Active,better-manufacturing,machine-parts-and-performance,better-content,Machine Parts & Performance,better_manufacturing,
 Active,midgard-dynamic-trees,midgard-overworld-biomes,better-content,Midgard: Overworld Biomes; Dynamic Trees for Midgard,midgard; dtmidgard,Local checkout and manifest use better-midgard for both entries. Do not rename the SbeevYT upstream.
-Active,better-mining-lamp,copper-mining-headlamp,better-content,Copper Mining Headlamp,better_mining_lamp,
-Active,better-nuclear-engineering,create-fission-reactors-and-turbines,geraldsummers,Create: Fission Reactors & Turbines,better_nuclear_engineering,
+Retired,better-mining-lamp,copper-mining-headlamp,geraldsummers,Copper Mining Headlamp,better_mining_lamp,
+Active,better-nuclear-engineering,create-fission-reactors-and-turbines,better-content,Create: Fission Reactors & Turbines,better_nuclear_engineering,
 Active,better-oc2r-create-controls,oc2r-create-machine-controls,better-content,OC2R: Create Machine Controls,better_oc2r_create_controls,
 Active,better-oc2r-wireless-messaging,oc2r-wireless-cards-and-relays,better-content,OC2R: Wireless Cards & Relays,better_oc2r_wireless_messaging,
 Active,better-ore-geology,ore-deposits-and-surface-samples,better-content,Ore Deposits & Surface Samples,better_ore_geology,
@@ -33,7 +36,7 @@ Active,better-regolith-farming,unearthed-tillable-regolith,better-content,Uneart
 Active,better-rehooked-grappling,rehooked-starter-hooks-and-mob-grappling,better-content,ReHooked: Starter Hooks & Mob Grappling,better_rehooked_grappling,
 Active,better-rpg-progression,per-life-rpg-stats,better-content,Per-Life RPG Stats,better_rpg_progression,
 Active,better-runtime-diagnostics,recipe-exports-and-server-tick-monitor,better-content,Recipe Exports & Server Tick Monitor,better_runtime_diagnostics,
-Active,better-seasonal-daylight,seasonal-sunrise-and-sunset,better-content,Seasonal Sunrise & Sunset,better_seasonal_daylight,
+Retired,better-seasonal-daylight,seasonal-sunrise-and-sunset,geraldsummers,Seasonal Sunrise & Sunset,better_seasonal_daylight,
 Active,better-seasonal-flora,seasonal-blooms-and-cut-flowers,better-content,Seasonal Blooms & Cut Flowers,better_seasonal_flora,
 Active,better-seasonal-trees,dynamic-trees-seasonal-foliage,better-content,Dynamic Trees: Seasonal Foliage,better_seasonal_trees,
 Active,better-spawns,scout-your-spawn,better-content,Scout Your Spawn,better_spawns,
@@ -48,9 +51,9 @@ Active,better-wild-fruit-trees,wild-fruit-trees-and-berry-bushes,better-content,
 Active,better-wildfire,smoldering-and-charred-blocks,better-content,Smoldering & Charred Blocks,better_wildfire,
 Active,better-world-management,lineage-world-succession-and-inheritance,better-content,Lineage: World Succession & Inheritance,better_world_management,
 Active,scalable-tnt,low-and-high-yield-tnt,better-content,Low- and High-Yield TNT,scalable_tnt,
-Disabled,better-arena-trials,arena-totems-duels-and-mob-trials,better-content,Arena Totems: Duels & Mob Trials,better_arena_trials,
-Disabled,better-buried-encounters,buried-monster-traps,better-content,Buried Monster Traps,better_buried_encounters,
+Disabled,better-arena-trials,arena-totems-duels-and-mob-trials,geraldsummers,Arena Totems: Duels & Mob Trials,better_arena_trials,
+Disabled,better-buried-encounters,buried-monster-traps,geraldsummers,Buried Monster Traps,better_buried_encounters,
 Disabled,better-celestial-events,rare-moonlit-events,geraldsummers,Rare Moonlit Events,better_celestial_events,Origin is under a different owner. No transfer assumed.
-Disabled,better-electrochemistry,create-basin-electrochemistry,,Create: Basin Electrochemistry,better_electrochemistry,Repository name from disabled JAR metadata. No local checkout to verify the owner.
-Retired,better-exploration-load-control,server-tick-monitor-and-incubator-fixes,better-content,Server Tick Monitor & Incubator Fixes,better_exploration_load_control,
-Retired,better-spaceflight,valkyrien-skies-spaceflight,better-content,Valkyrien Skies: Spaceflight Prototype,better_spaceflight,Origin from the publication export. No change to the private archive assumed.
+Disabled,better-electrochemistry,create-basin-electrochemistry,geraldsummers,Create: Basin Electrochemistry,better_electrochemistry,Personal repository retains its original name.
+Retired,better-exploration-load-control,server-tick-monitor-and-incubator-fixes,geraldsummers,Server Tick Monitor & Incubator Fixes,better_exploration_load_control,
+Retired,better-spaceflight,valkyrien-skies-spaceflight,geraldsummers,Valkyrien Skies: Spaceflight Prototype,better_spaceflight,Organization export preserved as geraldsummers/better-spaceflight-org-archive.

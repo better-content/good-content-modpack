@@ -187,7 +187,7 @@ friends' gameplay. See [backup precautions](world-and-player.md#new-worlds-and-b
 On Serene Seasons 9.1.0.3 the weather handler reads the season before checking
 which dimensions have seasons. `lineage-force-trace-omms3_y4` traced 17 empty
 calendars to that read. The first save forced 18 files and 18 directories.
-For the native provider and fixed early-spring start, Better Compat Fixes now
+For the native provider and fixed early-spring start, Cross-Mod Fixes & Tweaks now
 uses the initial season for weather in excluded dimensions **only if** no
 calendar exists. The persistence diagnostic expects only `data/seasons.dat`
 after the first no-player cycle; don't apply that invariant to visited worlds
@@ -280,7 +280,7 @@ original ZIPs are unchanged. Each fixture records its own substitutions.
 ### Combined candidate and remaining watchdog risk
 
 All seven operational checks have passing runs on the same two substituted
-runtime JARs (SHA-256 prefixes: Better Compat Fixes `64763f9acd3f`, Better
+runtime JARs (SHA-256 prefixes: Cross-Mod Fixes & Tweaks `64763f9acd3f`, Better
 Seasonal Trees `36f1fc06fa3c`), radius 10 at setup and aquifer optimization
 ON. Prestige still sets the successor radius to zero as designed. In addition
 to the seasons, workshop and continuity results above, the combined reruns were:
@@ -320,11 +320,11 @@ After the playable server logs `Done`, the runner sends `list` on the dedicated 
 
 ## Fresh distributions: explicit, optional runtime tiers
 
-New candidate descriptors require **original pinned ParCool and Valkyrien Skies JARs on both sides**. Native ParCool 4 replaces the Epic ParCool bridge, which must be absent. Valkyrien Skies registers a Chain Conveyor renderer in common and an unsupported vibration interface injector. Better Compat Fixes owns the two exact VS Mixin cancellations (via its packaged MixinSquared dependency) and the bounded VS vibration replacement. Packaging rejects any `bc-interface` derivative and requires the provider's cancellation service and JarJar dependency. MixinSquared cancels at target pre-apply, so packaging alone cannot rule out an earlier config-parse or server entrypoint failure. Build 109's `ready.json` records Smoke and both Tele Soaks passed on its exact ZIP pair (visual not run). That result does not qualify a later candidate or verify every integration.
+New candidate descriptors require **original pinned ParCool and Valkyrien Skies JARs on both sides**. Native ParCool 4 replaces the Epic ParCool bridge, which must be absent. Valkyrien Skies registers a Chain Conveyor renderer in common and an unsupported vibration interface injector. Cross-Mod Fixes & Tweaks owns the two exact VS Mixin cancellations (via its packaged MixinSquared dependency) and the bounded VS vibration replacement. Packaging rejects any `bc-interface` derivative and requires the provider's cancellation service and JarJar dependency. MixinSquared cancels at target pre-apply, so packaging alone cannot rule out an earlier config-parse or server entrypoint failure. Build 109's `ready.json` records Smoke and both Tele Soaks passed on its exact ZIP pair (visual not run). That result does not qualify a later candidate or verify every integration.
 
 **Earlier generated pairs containing a derivative are immutable local evidence**, and neither a package-ready nor Smoke-ready marker authorizes uploading them. Historical recipes and scripts remain in recovery and under `docs/historical/`; old Git history is retained, not the active pack index. No binary publication or redistribution authorization is granted by this change; review bundled dependency terms and produce fresh exact-pair runtime evidence before any release claim.
 
-Better World Management is an active runtime provider for Better Spawns and Better Discovery Guides. Its custom initial-spawn search remains removed. For the ordinary source-aware build, supply reviewed ChemLib Hazards and Celestial Events JARs as **nonshipping** API fixtures. Only those two JARs belong in the fixture directory; neither belongs in `mods/`. Celestial Events remains a compile input for Fonts, Spirit Commerce and World Management, not an active source repository.
+Lineage: World Succession & Inheritance is an active runtime provider for Scout Your Spawn and Threads: Discovery Cards & Lessons. Its custom initial-spawn search remains removed. For the ordinary source-aware build, supply reviewed ChemLib Hazards and Celestial Events JARs as **nonshipping** API fixtures. Only those two JARs belong in the fixture directory; neither belongs in `mods/`. Celestial Events remains a compile input for Fonts, Spirit Commerce and World Management, not an active source repository.
 
 ```sh
 fixtures=$(mktemp -d "${TMPDIR:-/tmp}/bc-release-fixtures.XXXXXX")
