@@ -410,11 +410,18 @@ internal fun localSourceIdentity(repository: Path): String {
         listOf("build.gradle", "build.gradle.kts").any { Files.isRegularFile(repository.resolve(it)) })) {
         "missing or incomplete source repository: $repository"
     }
-    return if (repository.resolve(".git").exists()) {
-        capture(repository, listOf("git", "rev-parse", "HEAD")).trim()
-    } else {
-        "source-snapshot-sha256:${productionFingerprint(repository)}"
+    if (repository.resolve(".git").exists()) {
+        val branch = capture(repository, listOf("git", "--no-optional-locks", "status", "--porcelain=v2", "--branch", "-uno"))
+        if ("# branch.oid (initial)" !in branch.lines()) {
+            return capture(repository, listOf("git", "rev-parse", "HEAD")).trim()
+        }
+        // A newly initialized repository has no commit yet. Bind the actual production inputs.
+        require(Files.isDirectory(repository.resolve("src/main")) &&
+            listOf("build.gradle", "build.gradle.kts").any { Files.isRegularFile(repository.resolve(it)) }) {
+            "incomplete uncommitted source repository: $repository"
+        }
     }
+    return "source-snapshot-sha256:${productionFingerprint(repository)}"
 }
 
 internal fun inspectSourceUpdate(root: Path, workspace: Path, mod: ActiveMod): SourceUpdate {

@@ -246,6 +246,15 @@
       ]
     },
     {
+      "repository": "dynamic-trees-for-goety",
+      "modId": "dtgoety",
+      "artifact": "dynamic-trees-for-goety-1.0.0.jar",
+      "tasks": [
+        "verifyFull",
+        "stageRuntimeJar"
+      ]
+    },
+    {
       "repository": "better-malum-dynamic-trees",
       "modId": "better_malum_dynamic_trees",
       "artifact": "better-malum-dynamic-trees-1.0.1.jar",

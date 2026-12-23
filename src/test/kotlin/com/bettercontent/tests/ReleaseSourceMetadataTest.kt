@@ -122,6 +122,18 @@ class ReleaseSourceMetadataTest {
         assertNotEquals(update.localCommit, localSourceIdentity(repository))
     }
 
+    @Test fun initializedSourceWithoutFirstCommitUsesChangingSnapshotIdentity() {
+        val repository = Files.createDirectories(root.resolve("mod_source/fixture"))
+        git(repository, "init", "-q")
+        assertThrows(IllegalArgumentException::class.java) { localSourceIdentity(repository) }
+        Files.createDirectories(repository.resolve("src/main"))
+        Files.writeString(repository.resolve("build.gradle"), "// build")
+        val before = localSourceIdentity(repository)
+        assertEquals("source-snapshot-sha256:${productionFingerprint(repository)}", before)
+        Files.writeString(repository.resolve("src/main/Runtime.java"), "class Runtime {}")
+        assertNotEquals(before, localSourceIdentity(repository))
+    }
+
     @Test fun missingOrIncompleteSourceIsNotAnExportedSnapshot() {
         assertThrows(IllegalArgumentException::class.java) { localSourceIdentity(root.resolve("absent")) }
         val empty = Files.createDirectories(root.resolve("empty"))

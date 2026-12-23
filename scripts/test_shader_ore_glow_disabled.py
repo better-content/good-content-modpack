@@ -43,6 +43,18 @@ class OreGlowDisabledTests(unittest.TestCase):
                         self.assertEqual(code.count(f'if ({condition})'), 1)
         self.assertNotRegex((ROOT / SETTINGS).read_text(), r'(?m)^\s*DH_CUTOFF\s*=')
 
+    def test_overworld_particles_use_dh_depth_not_terrain_cutoff(self):
+        with ZipFile(ROOT / SHADER) as archive:
+            base = 'shaders/world0/gbuffers_particles.'
+            self.assertEqual(archive.read(base + 'vsh'),
+                             archive.read('shaders/world0/gbuffers_textured_lit.vsh'))
+            self.assertIn(b'#include "/program/gbuffers_particles.fsh"', archive.read(base + 'fsh'))
+            main = archive.read('shaders/program/gbuffers_particles.fsh').decode().split('void main() {')[1]
+            self.assertNotIn('transition_to_dh(', main)
+            self.assertIn('texelFetch(dhDepthTex1,', main)
+            self.assertIn('terrainDepth < 1.0 && screen_view(vec3(ScreenPos.xy, terrainDepth), true).z > ViewPos.z', main)
+            self.assertIn('Color.a < alphaTestRef', main)
+
     def test_mellow_is_only_shader_and_enabled(self):
         self.assertEqual({path.name for path in (ROOT / 'shaderpacks').iterdir()},
                          {Path(SHADER).name, Path(SETTINGS).name})
