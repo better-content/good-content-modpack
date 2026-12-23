@@ -42,9 +42,10 @@ global.ServerEvents = {tags(type, fn) {
 require('../kubejs/server_scripts/processing/family_splits.js')
 require('../kubejs/server_scripts/processing/ore_crushing.js')
 const sifts = [...recipes.values()].filter(r => r.type === 'createsifter:sifting')
-assert.equal(sifts.length, 72)
-assert.equal(new Set(sifts.map(r => JSON.stringify([r.ingredients, !!r.waterlogged]))).size, 72)
-const primary = {coal_measures:'coal',ironstone:'iron',copper_bloom:'copper',tin_quartz:'tin',brassroot:'zinc',highland_skarn:'tungsten',ghostpitch:'uranium',embercrown:'thorium',black_shale:'redstone'}
+assert.equal(sifts.length, 64)
+assert.equal(new Set(sifts.map(r => JSON.stringify([r.ingredients, !!r.waterlogged]))).size, 64)
+assert(!Object.keys(shipped).some(id=>id.includes('ironstone')))
+const primary = {coal_measures:'coal',copper_bloom:'copper',tin_quartz:'tin',brassroot:'zinc',highland_skarn:'tungsten',ghostpitch:'uranium',embercrown:'thorium',black_shale:'redstone'}
 const product = key => products.nuggets[key] || products.minerals[key]
 const prefix = geo + 'compat/'
 const sift = (family, select) => recipes.get(prefix+'createsifter/sifting/'+family+'/'+select).results
@@ -74,6 +75,10 @@ for (const [family, material] of Object.entries(primary)) {
         assert.equal(new Set(r.results.map(o=>o.item)).size,4)
         assert.deepEqual(r.results[0], item(product(material)))
         secondary.add(r.results[1].item)
+        for (const o of r.results.slice(1)) {
+            assert.notEqual(o.item,product('zinc'),id)
+            if (['gold','cobalt','copper','tin'].map(product).includes(o.item)) assert.equal(o.chance,0.05,id)
+        }
         for (const o of r.results) {
             assert.equal(o.count ?? 1,1)
             assert(!/(_block|_concentrate|:gravel|:sand|:calcite|:soul_sand)$/.test(o.item),o.item)
@@ -125,7 +130,9 @@ for (const [metal,nugget] of Object.entries(products.nuggets)) {
     assert.deepEqual(recipes.get('kubejs:geology/recover/'+metal),{output:count+'x '+nugget,ingredients:[geo+metal+'_concentrate']})
 }
 for(const m of ['uranium','thorium']) assert.deepEqual(localTags.get(geo+'radioactive_forms/'+m+'/final_forms'),[product(m)])
-for (const [family,variant,key] of [['copper_bloom','andesite_wet','gold'],['brassroot','andesite_wet','silver'],['highland_skarn','andesite_wet','molybdenum'],['ironstone','brass_dry','nickel'],['embercrown','andesite_wet','cobalt'],['black_shale','andesite_wet','sand']]) assert.deepEqual(sift(family,variant)[1],item(product(key)))
+for (const [family,variant,key] of [['copper_bloom','andesite_wet','nickel'],['brassroot','andesite_wet','silver'],['highland_skarn','andesite_wet','molybdenum'],['brassroot','andesite_dry','nickel'],['embercrown','andesite_wet','calcite'],['black_shale','andesite_wet','sand'],['brassroot','zinc_dry','lead'],['tin_quartz','zinc_dry','aluminum'],['copper_bloom','zinc_dry','aluminum']]) assert.deepEqual(sift(family,variant)[1],item(product(key)))
+assert.deepEqual(sift('embercrown','string_wet')[3],{item:product('cobalt'),chance:0.05})
+assert.deepEqual(sift('copper_bloom','brass_wet')[3],{item:product('gold'),chance:0.05})
 assert.deepEqual(sift('tin_quartz','brass_wet')[3],{item:geo+'diamond_chip',chance:0.05})
 const [embercrownNative, embercrownHosted] = localTags.get('kubejs:geology_payment/embercrown')
 assert.deepEqual(embercrownNative, [geo+'embercrown', geo+'deepslate_embercrown'])
@@ -134,18 +141,18 @@ assert(!embercrownHosted.test('excavated_variants:sandstone_ghostpitch'))
 for (const [id,key] of [['prettypipes:tag_filter_modifier','H'],['twilightforest:carminite_reactor','%']]) assert(localTags.has(recipes.get(id).key[key][1].tag))
 const slots = recipes.get(ritual).ingredients
 const raw = fixtures[ritual].ingredients
-assert.deepEqual(slots, [[raw[0],item(geo+'ore_chunk_ironstone')],raw[1],[raw[2],item(geo+'ore_chunk_copper_bloom')],raw[3]])
+assert.deepEqual(slots, [[raw[0],item(geo+'ore_chunk_tin_quartz')],raw[1],[raw[2],item(geo+'ore_chunk_copper_bloom')],raw[3]])
 assert.deepEqual(recipes.get('kubejs:geology/foliot_crusher_nuggets'), {pentacle_id:'test:keep',ingredients:[slots[0],...Array(4).fill(item(product('gold'))),slots[2],slots[3]]})
 assert.deepEqual(recipes.get('kubejs:geology/raw_silver_assay'), {output:'occultism:raw_silver', ingredients:['#forge:ingots/silver',...Array(7).fill(product('silver'))]})
 assert.equal(sift('brassroot','brass_dry')[1].item,'occultism:silver_dust')
 assert.equal(recipes.get(ritual).pentacle_id,'test:keep');assert.deepEqual(recipes.get('goety:empty_focus_craft2').key.x,item('bloodmagic:demonslate'))
 // The mixers mirror only active Tinkers recipes, even if the existing
 // alloy is ingotless. Never turn a missing or retired source into a recipe.
-const alloys = {brass:['copper',1,'zinc'],rose_gold:['copper',1,'gold'],constantan:['copper',1,'nickel'],electrum:['gold',1,'silver'],invar:['iron',2,'nickel']}
+const alloys = {brass:['copper',1,'zinc'],rose_gold:['copper',1,'gold'],constantan:['copper',1,'nickel'],electrum:['gold',1,'silver'],invar:['bronze',2,'nickel'],bronze:['copper',3,'tin']}
 global.ServerEvents = {recipes:fn => fn({custom:put, forEachRecipe({id},cb) {
     const metal = id.split('/molten_')[1]
     if (metal in alloys) cb({removed:false})
-    else if (metal==='bronze') cb({removed:true})
+    else if (metal==='duralumin') cb({removed:true})
 }})}
 require('../kubejs/server_scripts/processing/ore_alloys.js')
 const fluid = (name,amount) => ({fluid:'tconstruct:molten_'+name,amount})
@@ -157,5 +164,5 @@ for (const [metal,[first,n,second]] of Object.entries(alloys)) {
     assert.deepEqual([pneumatic.input1,pneumatic.input2],charge.map(f=>({type:'pneumaticcraft:fluid',...f})))
     assert.deepEqual(pneumatic.fluid_output,result)
 }
-assert(![...recipes.keys()].some(id=>id.endsWith('/bronze') || id.endsWith('/duralumin')))
-console.log('PASS 72 shared sifts, nine crushing chains, host returns, fuel isolation, recovery, ritual payments and molten alloy charges')
+assert(![...recipes.keys()].some(id=>id.endsWith('/duralumin')))
+console.log('PASS 64 shared sifts, eight crushing chains, host returns, fuel isolation, recovery, ritual payments and molten alloy charges')

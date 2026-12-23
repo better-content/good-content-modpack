@@ -32,4 +32,31 @@ for (const table of [cluster + '_other', 'ae2:blocks/sky_stone_block_other', 'mi
   assert.equal(removes(table, 'ae2:certus_quartz_crystal'), true, table)
 }
 assert.equal(removes('minecraft:empty', sky), false)
-console.log('Sky Stone table exception and Certus/chest controls passed')
+for (const id of ['ae2:energy_acceptor', 'ae2:controller', 'ae2:cell_workbench', 'ae2:quartz_glass',
+  'minecraft:netherite_block', 'create:netherite_backtank', 'sophisticatedbackpacks:netherite_backpack',
+  ...['chest', 'barrel', 'shulker_box'].map(k => 'sophisticatedstorage:netherite_' + k),
+  ...[1,2,3,4].map(n => 'sophisticatedstorage:limited_netherite_barrel_' + n)]) {
+  const table = id.replace(':', ':blocks/')
+  assert.equal(removes(table, id), false, id)
+  assert.equal(removes(table + '_other', id), true, id)
+  assert.equal(removes(table, 'minecraft:netherite_ingot'), true)
+  assert.equal(removes('minecraft:chests/simple_dungeon', id), true, id)
+}
+const template = 'minecraft:netherite_upgrade_smithing_template'
+for (const table of ['occultism:entities/possessed_hoglin',
+  ...['bridge','hoglin_stable','other','treasure'].map(k => 'minecraft:chests/bastion_' + k)]) {
+  assert.equal(removes(table, template), false, table)
+  assert.equal(removes(table + '_other', template), true, table)
+  assert.equal(removes(table, 'minecraft:netherite_ingot'), true)
+}
+// A key opens an internal seal, not a portal. Travel items stay filtered
+// even in the same chest. Call moves the servant; Recall moves the caster.
+for (const [chest, key] of [['simple_dungeon/entrance_chest', 'simplekey'],
+  ['standard_dungeon/mines_key', 'mineentrancekey'], ['mines/mine_key_loot', 'minekey']]) {
+  const table = 'bloodmagic:chests/' + chest
+  assert.equal(removes(table, 'bloodmagic:' + key), false, key)
+  assert.equal(removes(table, 'bloodmagic:teleposer'), true)
+  assert.equal(removes(table, 'goety:call_focus'), false)
+  assert.equal(removes(table, 'goety:recall_focus'), true)
+}
+console.log('Sky Stone, Certus, chest controls and dungeon key policy passed')

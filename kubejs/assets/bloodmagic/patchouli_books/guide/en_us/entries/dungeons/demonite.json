@@ -9,7 +9,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The usual key route to the Mines is unavailable. If you already have Demonite, check its uses in EMI. Furnace smelting and crafting nine ingots into a block are disabled."
+      "text": "Look for Demonite in the Endless Realm and the Mines. Search dungeon chests for keys to explore further. Check Demonite uses in EMI. Furnace smelting and crafting nine ingots into a block are disabled."
     },
     {
       "type": "bloodmagic:3x_crafting_arc",

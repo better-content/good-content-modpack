@@ -1,11 +1,11 @@
 {
   "source": {
-    "mod_pins": "068f19769908d5b2b7ff58b69acc5e1c8975d0b2be6b2eac26f5af596b3b290e",
+    "mod_pins": "ee481ede25d4b3632eb77e88666b090c9d18f2508935bd3e6016e502506c50b4",
     "other_loot_scripts": {
       "kubejs/server_scripts/compat/retained/check__10_overworld_block_drops.js": "34ea47bd461f5f5239187f4a4ac23694245130979738ac1dd49db6209ac7398a",
       "kubejs/server_scripts/compat/retained/check__12_unearthed_regolith_identity.js": "7b6f993ab92b919019dcd09b191add597ba5290f21155325e84673e48027eb6f",
-      "kubejs/server_scripts/policy/global_loot_progression.js": "863534a11f1631e0e3c291353c76b9644538a1ebf17ee08925e9162732004cdb",
-      "kubejs/server_scripts/policy/ore_raw_material_loot.js": "82d1eeff0a2047fd0ab3cdaf15e4d91b0f02bdec550f2bb8f85cc1000552230d"
+      "kubejs/server_scripts/policy/global_loot_progression.js": "38f66c8e3f763d0d9e666303ce9991e2899636e9da5dc6f26ad69be358f8ef66",
+      "kubejs/server_scripts/policy/ore_raw_material_loot.js": "a3cf6975ba591aad1c67235aee9c3e28ad85607e1e24c976f2e3047ed5168a8c"
     },
     "other_pack_data": {
       "kubejs/data/artifacts/loot_tables/inject/archaeology/desert_pyramid.json": "434e51c42e172dd3af88288574aad4d6bb0a13eb734dee735da526a43bb6708f",
@@ -64,8 +64,8 @@
         "\"Loot Tables\" = [\"minecraft:chests/stronghold_library,20\", \"minecraft:chests/simple_dungeon,20\", \"minecraft:chests/bastion_treasure,25\", \"minecraft:chests/woodland_mansion,15\", \"minecraft:chests/nether_bridge,0\", \"minecraft:chests/underwater_ruin_big,0\", \"minecraft:chests/underwater_ruin_small,0\", \"minecraft:chests/ancient_city,4\", \"quark:misc/monster_box,5\"]"
       ],
       "config/lootr-common.toml": "67a6571c1a4b6a371507cca4a71dceb710b8842d9aa1318a63751b4cf042d0a2",
-      "kubejs/config/quarantined_items.json": "b4337c6922dd05223539f72fac45fae89837bd65725b33ad86f89c8985425111",
-      "kubejs/config/crafting_policy.json#families": "bc425c5b90c96db504d1690320c2edf0831000c4fcdc95918263e762bf51b66f"
+      "kubejs/config/quarantined_items.json": "606d300aa31cd86877200573ac5df6ffd1f673bdc21d2a44cc28b30bd18dff51",
+      "kubejs/config/crafting_policy.json#families": "3dd2cde6068822d3ae3799e745b0a1ac2cf238cd596f135d8975101742830111"
     },
     "placement_rules": "836f5620c0b1dfbec64c79e2b921565263b904d747d20ba41ce038d0a7f2f080",
     "bindings": "2b486772536d7e41e567836216a4f91ed192cf8615c57b779685cf5513838dea",

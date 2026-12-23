@@ -79,6 +79,13 @@ def verify(folder):
             r=rows[base+suf];assert outputs(r)==[(item,1)] and [(f['id'],f['count']) for f in r['fluids_in']]==[(fluid,size)],base+suf
     for item,fluid,size in policy['stock_melts']+policy['former_furnace_feeds']:
         heat={'tconstruct:molten_iron':800,'tconstruct:molten_copper':500,'tconstruct:molten_netherite':1250}.get(fluid,950)
+        if item in {'aether:iron_ring','aether:iron_pendant','fallout_wastelands_:steel_composite'}:
+            assert 'kubejs:metal_stock/melt/'+item.replace(':','/') not in rows
+            continue
+        if fluid in ('tconstruct:molten_iron','tconstruct:molten_steel'):
+            ore = item in ('create:crushed_raw_iron','quark:raw_iron_bricks') or item.endswith('iron_ore')
+            fluid = 'tconstruct:molten_tin' if ore else 'tconstruct:molten_bronze'
+        if fluid == 'tconstruct:molten_uranium': fluid = 'better_nuclear_engineering:molten_uranium'
         melt(item,fluid,size,heat)
     for item,m,size,t,castable in policy['specialty']:
         fluid='kubejs:molten_stock_'+m;assert fluid in regs['fluids'],fluid
@@ -86,15 +93,30 @@ def verify(folder):
         if castable: cast(item,fluid,size)
     for m,names in [('tin',['tinnugget','tiningot','tin_block']),('lead',['lead_nugget','lead_ingot','lead_block']),('aluminum',['aluminiumnugget','aluminum_ingot','aluminum_block'])]:
         for name,size in zip(names,[10,90,810]): cast('fallout_wastelands_:'+name,'tconstruct:molten_'+m,size)
-    melt('alexscaves:uranium','tconstruct:molten_uranium',90,950); cast('alexscaves:uranium','tconstruct:molten_uranium',90)
+    reactor = 'better_nuclear_engineering:'
+    for form,size in [('block',810),('ingot',90),('nugget',10),('dust',90)]:
+        melt(reactor+'thorium_'+form, reactor+'molten_thorium', size, 950)
+        if form != 'dust': cast(reactor+'thorium_'+form, reactor+'molten_thorium', size)
+        r = rows['tconstruct:smeltery/melting/metal/uranium/'+form]
+        assert [(f['id'],f['count']) for f in r['fluids_out']] == [(reactor+'molten_uranium',size)],form
+        assert members(r['input_groups'][0]) == {reactor+'uranium_'+form},form
+        if form == 'dust': continue
+        for suffix in ([''] if form=='block' else ['_gold_cast','_sand_cast']):
+            c = rows['tconstruct:smeltery/casting/metal/uranium/'+form+suffix]
+            assert outputs(c) == [(reactor+'uranium_'+form,1)]
+            assert [(f['id'],f['count']) for f in c['fluids_in']] == [(reactor+'molten_uranium',size)]
+    assert 'kubejs:metal_stock/melt/alexscaves/uranium' not in rows
     products = read(ROOT/'kubejs/config/ore_products.json')
     geo = 'better_ore_geology:'
     assert set(products['nuggets'].values()) <= regs['items'].keys()
-    for metal, nugget in products['nuggets'].items():
+    nuclear = products['nuclear_nuggets'] if 'better_nuclear_engineering:uranium_nugget' in regs['items'] else {}
+    assert set(nuclear.values()) <= regs['items'].keys()
+    for metal, legacy_nugget in products['nuggets'].items():
+        nugget = nuclear.get(metal, legacy_nugget)
         provider = 'better_ore_geology' if metal in ('molybdenum','titanium','thorium') else 'tconstruct'
         fluid = f'{provider}:molten_{metal}'
-        if provider == 'better_ore_geology':
-            melt(nugget,fluid,10,950)
+        if provider == 'better_ore_geology' and metal not in nuclear:
+            melt(legacy_nugget,fluid,10,950)
             cast(nugget,fluid,10)
         legacy = geo+metal+'_concentrate'
         assert legacy in regs['items'] and geo+'compat/tconstruct/melting/concentrate_'+metal not in rows
@@ -102,14 +124,19 @@ def verify(folder):
         assert members(recovery['input_groups'][0]) == {legacy}
         assert outputs(recovery) == [(nugget, 1 if metal=='tungsten' else 4)]
         if metal in ('uranium','thorium'):
-            assert nugget in tags['item_tags'][geo+'radioactive_forms/'+metal+'/final_forms']
+            assert {legacy_nugget, nugget} <= set(tags['item_tags'][geo+'radioactive_forms/'+metal+'/final_forms'])
     for family, split in products['families'].items():
         assert outputs(rows['kubejs:geology/recover/'+family]) == [(geo+'crushed_'+family,1)]
         if split['primary'] not in products['nuggets']: continue
         path = 'kubejs:geology/melting/' if family=='highland_skarn' else geo+'compat/tconstruct/melting/'
         direct = rows[path+family+'_chunk']
         assert direct['serializer']=='tconstruct:melting' and members(direct['input_groups'][0])=={geo+'ore_chunk_'+family}
-        assert [f['count'] for f in direct['fluids_out']]==[5],family
+        small = rows['kubejs:geology/melting/'+family+'_small_chunk']
+        assert members(small['input_groups'][0]) == {geo+'small_ore_chunk_'+family}
+        metal = split['primary']
+        fluid = (reactor if metal in nuclear else 'tconstruct:')+'molten_'+metal
+        for recipe, amount in [(direct,10),(small,1)]:
+            assert [(f['id'],f['count']) for f in recipe['fluids_out']] == [(fluid,amount)],family
     for r in rows.values():
         assert not any(i.startswith(geo) and (i.endswith('_concentrate') or i.startswith(geo+'rinsed_')) for i,_ in outputs(r)), r['id']
     print('Loaded grout and metal contracts passed:',regs['snapshot_id'])

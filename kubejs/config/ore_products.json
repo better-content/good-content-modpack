@@ -1,6 +1,6 @@
 {
   "nuggets": {
-    "iron": "minecraft:iron_nugget",
+    "iron": "fallout_wastelands_:tinnugget",
     "nickel": "creatingspace:nickel_nugget",
     "copper": "tconstruct:copper_nugget",
     "gold": "minecraft:gold_nugget",
@@ -37,23 +37,16 @@
   "families": {
     "coal_measures": {
       "primary": "coal",
-      "string":   {"dry": ["gravel", "flint", "iron"],     "wet": ["clay", "gravel", "sulfur"]},
-      "andesite": {"dry": ["flint", "gravel", "redstone"], "wet": ["sulfur", "clay", "iron"]},
-      "zinc":     {"dry": ["iron", "flint", "quartz"],     "wet": ["redstone", "sulfur", "gold"]},
-      "brass":    {"dry": ["quartz", "iron", "sulfur"],    "wet": ["gold", "redstone", "iron"]}
-    },
-    "ironstone": {
-      "primary": "iron",
-      "string":   {"dry": ["gravel", "flint", "copper"],   "wet": ["flint", "clay", "quartz"]},
-      "andesite": {"dry": ["redstone", "flint", "copper"], "wet": ["clay", "gravel", "nickel"]},
-      "zinc":     {"dry": ["copper", "redstone", "nickel"],"wet": ["quartz", "clay", "gold"]},
-      "brass":    {"dry": ["nickel", "copper", "quartz"],  "wet": ["gold", "quartz", "nickel"]}
+      "string":   {"dry": ["gravel", "flint", "tin"],      "wet": ["clay", "gravel", "sulfur"]},
+      "andesite": {"dry": ["flint", "gravel", "redstone"], "wet": ["sulfur", "clay", "tin"]},
+      "zinc":     {"dry": ["calcite", "flint", "quartz"],     "wet": ["redstone", "sulfur", "gold"]},
+      "brass":    {"dry": ["quartz", "clay", "sulfur"],    "wet": ["sand", "redstone", "tin"]}
     },
     "copper_bloom": {
       "primary": "copper",
-      "string":   {"dry": ["gravel", "iron", "sulfur"],    "wet": ["clay", "aluminum", "sulfur"]},
-      "andesite": {"dry": ["iron", "gravel", "quartz"],    "wet": ["gold", "sulfur", "silver"]},
-      "zinc":     {"dry": ["aluminum", "iron", "sulfur"],  "wet": ["sulfur", "aluminum", "gold"]},
+      "string":   {"dry": ["gravel", "sulfur", "tin"],    "wet": ["clay", "aluminum", "sulfur"]},
+      "andesite": {"dry": ["calcite", "gravel", "quartz"],"wet": ["nickel", "sulfur", "silver"]},
+      "zinc":     {"dry": ["aluminum", "sulfur", "tin"],  "wet": ["sulfur", "aluminum", "gold"]},
       "brass":    {"dry": ["quartz", "aluminum", "gold"],  "wet": ["silver", "sulfur", "gold"]}
     },
     "tin_quartz": {
@@ -65,38 +58,38 @@
     },
     "brassroot": {
       "primary": "zinc",
-      "string":   {"dry": ["gravel", "nickel", "iron"],    "wet": ["clay", "lead", "nickel"]},
+      "string":   {"dry": ["gravel", "nickel", "tin"],    "wet": ["clay", "lead", "nickel"]},
       "andesite": {"dry": ["nickel", "gravel", "lead"],    "wet": ["silver", "clay", "lead"]},
-      "zinc":     {"dry": ["lead", "nickel", "cadmium"],   "wet": ["iron", "lead", "silver"]},
-      "brass":    {"dry": ["silver_dust", "lead", "cadmium"], "wet": ["cadmium", "iron", "silver_dust"]}
+      "zinc":     {"dry": ["lead", "nickel", "cadmium"],   "wet": ["sulfur", "lead", "silver"]},
+      "brass":    {"dry": ["silver_dust", "lead", "cadmium"], "wet": ["cadmium", "silver_dust", "tin"]}
     },
     "highland_skarn": {
       "primary": "tungsten",
-      "string":   {"dry": ["gravel", "calcite", "iron"],     "wet": ["calcite", "gravel", "quartz"]},
-      "andesite": {"dry": ["iron", "calcite", "copper"],     "wet": ["molybdenum", "calcite", "quartz"]},
-      "zinc":     {"dry": ["copper", "iron", "flint"],       "wet": ["quartz", "calcite", "molybdenum"]},
-      "brass":    {"dry": ["flint", "copper", "molybdenum"], "wet": ["sulfur", "quartz", "molybdenum"]}
+      "string":   {"dry": ["gravel", "calcite", "nickel"],     "wet": ["calcite", "gravel", "quartz"]},
+      "andesite": {"dry": ["nickel", "calcite", "copper"],     "wet": ["molybdenum", "calcite", "quartz"]},
+      "zinc":     {"dry": ["lead", "nickel", "flint"],       "wet": ["quartz", "calcite", "molybdenum"]},
+      "brass":    {"dry": ["flint", "molybdenum", "copper"], "wet": ["sulfur", "quartz", "molybdenum"]}
     },
     "ghostpitch": {
       "primary": "uranium",
-      "string":   {"dry": ["gravel", "flint", "iron"],    "wet": ["clay", "gravel", "quartz"]},
-      "andesite": {"dry": ["flint", "iron", "redstone"],  "wet": ["quartz", "clay", "lead"]},
-      "zinc":     {"dry": ["iron", "flint", "copper"],    "wet": ["redstone", "quartz", "lead"]},
-      "brass":    {"dry": ["copper", "iron", "redstone"], "wet": ["lead", "copper", "quartz"]}
+      "string":   {"dry": ["gravel", "flint", "tin"],     "wet": ["clay", "gravel", "quartz"]},
+      "andesite": {"dry": ["flint", "redstone", "tin"],  "wet": ["quartz", "clay", "lead"]},
+      "zinc":     {"dry": ["calcite", "flint", "copper"],    "wet": ["redstone", "quartz", "lead"]},
+      "brass":    {"dry": ["sulfur", "redstone", "tin"], "wet": ["lead", "quartz", "copper"]}
     },
     "embercrown": {
       "primary": "thorium",
-      "string":   {"dry": ["sand", "iron", "sulfur"],        "wet": ["lead", "sulfur", "cobalt"]},
-      "andesite": {"dry": ["iron", "sand", "titanium"],      "wet": ["cobalt", "lead", "nickel"]},
-      "zinc":     {"dry": ["titanium", "iron", "osmium"],    "wet": ["sulfur", "lead", "nickel"]},
+      "string":   {"dry": ["sand", "sulfur", "tin"],        "wet": ["lead", "sulfur", "cobalt"]},
+      "andesite": {"dry": ["quartz", "sand", "titanium"],      "wet": ["calcite", "lead", "nickel"]},
+      "zinc":     {"dry": ["titanium", "osmium", "tin"],    "wet": ["sulfur", "lead", "nickel"]},
       "brass":    {"dry": ["nickel", "titanium", "cobalt"],  "wet": ["osmium", "nickel", "titanium"]}
     },
     "black_shale": {
       "primary": "redstone",
       "string":   {"dry": ["flint", "gravel", "coal"],   "wet": ["clay", "gravel", "sulfur"]},
-      "andesite": {"dry": ["coal", "flint", "iron"],     "wet": ["sand", "clay", "copper"]},
-      "zinc":     {"dry": ["copper", "coal", "iron"],    "wet": ["sulfur", "clay", "gold"]},
-      "brass":    {"dry": ["iron", "copper", "gold"],    "wet": ["gold", "sulfur", "iron"]}
+      "andesite": {"dry": ["coal", "flint", "tin"],     "wet": ["sand", "clay", "copper"]},
+      "zinc":     {"dry": ["nickel", "coal", "tin"],    "wet": ["sulfur", "clay", "gold"]},
+      "brass":    {"dry": ["quartz", "sulfur", "gold"],  "wet": ["lead", "sulfur", "tin"]}
     }
   }
 }

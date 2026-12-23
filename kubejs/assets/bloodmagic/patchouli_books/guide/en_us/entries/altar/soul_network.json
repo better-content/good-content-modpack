@@ -13,7 +13,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "In order to fill your $(thing)Soul Network$(), you will need to construct a $(item)Blood Orb$(). $(br2)Blood Orbs can be charged with $(blood)LP$() in one of two ways. $(li)A player can sacrifice 1 heart of health by pressing [$(k:use)] with the $(item)Blood Orb$(), providing the bound $(thing)Soul Network$() with $(blood)200 LP$(). $(li)The $(item)Blood Orb$() can be placed inside a $(l:bloodmagic:altar/blood_altar)Blood Altar$(/l) with some $(blood)Life Essence$() in it. The Orb will absorb it as fast as it can, limited by your Altar's $(item)Speed Runes$()."
+      "text": "In order to fill your $(thing)Soul Network$(), you will need to construct a $(item)Blood Orb$(). $(br2)Bind the orb first. Weak and Apprentice Orbs charge only in the altar. Insert a Still Beating Heart to generate Life Essence, then swap it for your orb. $(li)Starting with the Magician Orb, pressing [$(k:use)] with a bound orb can sacrifice 1 heart of health for $(blood)200 LP$(). $(li)The $(item)Blood Orb$() can be placed inside a $(l:bloodmagic:altar/blood_altar)Blood Altar$(/l) with some $(blood)Life Essence$() in it. The Orb will absorb it as fast as it can, limited by your Altar's $(item)Speed Runes$()."
     },
     {
       "type": "patchouli:text",

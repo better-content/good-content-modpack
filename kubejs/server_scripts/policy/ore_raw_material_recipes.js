@@ -4,8 +4,8 @@
 var BC_RAW_METAL_RECIPE_ROUTES = [
     {
         source: 'quark:building/crafting/raw_iron_bricks_revert',
-        id: 'kubejs:ore_policy/raw_iron_bricks_to_ironstone',
-        output: '9x better_ore_geology:small_ore_chunk_ironstone',
+        id: 'kubejs:ore_policy/raw_iron_bricks_to_tin_quartz',
+        output: '9x better_ore_geology:small_ore_chunk_tin_quartz',
         ingredients: ['quark:raw_iron_bricks']
     },
     {

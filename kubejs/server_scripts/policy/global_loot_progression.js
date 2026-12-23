@@ -36,6 +36,8 @@ var BC_LOOT_REMOVE_ITEMS = [
     'createmoredrillheads:quartz_dusts_tipped_netherite_drill',
     'createmoredrillheads:redstone_dusts_tipped_netherite_drill',
     'farmersdelight:netherite_knife',
+    // Sorcerer, vault and archaeology loot must not skip the slate gate.
+    'goety:empty_focus',
     'goety:netherite_ravager_armor',
     'goety:netherite_trampler_armor',
     'hexerei:broom_netherite_tip',
@@ -168,14 +170,27 @@ function bcLootItemExists(id) {
 LootJS.modifiers(function (event) {
     // minecraft:empty is a protected built-in table and cannot be redefined.
     var allLoot = event.addLootTableModifier(/^(?!minecraft:empty$).*$/)
-    // Keep only each material's own native harvest, including the cluster's Fortune/Silk Touch rules.
-    var outsideSkyStone = event.addLootTableModifier(/^(?!minecraft:empty$|ae2:blocks\/sky_stone_block$).*$/)
+    // Permit only the matching item's own harvest, never the rest of its table.
+    // Keep the native drop (including inventory NBT); do not add a second stack.
+    var recoverable = [
+        'ae2:sky_stone_block', 'ae2:energy_acceptor', 'ae2:controller', 'ae2:cell_workbench', 'ae2:quartz_glass',
+        'minecraft:netherite_block', 'create:netherite_backtank', 'sophisticatedbackpacks:netherite_backpack',
+        'sophisticatedstorage:netherite_chest', 'sophisticatedstorage:netherite_barrel',
+        'sophisticatedstorage:netherite_shulker_box', 'sophisticatedstorage:limited_netherite_barrel_1',
+        'sophisticatedstorage:limited_netherite_barrel_2', 'sophisticatedstorage:limited_netherite_barrel_3',
+        'sophisticatedstorage:limited_netherite_barrel_4'
+    ]
     var outsideCertus = event.addLootTableModifier(/^(?!minecraft:empty$|ae2:blocks\/quartz_cluster$).*$/)
+    var outsideTemplates = event.addLootTableModifier(/^(?!minecraft:empty$|minecraft:chests\/bastion_(bridge|hoglin_stable|other|treasure)$|occultism:entities\/possessed_hoglin$).*$/)
     for (var i = 0; i < BC_LOOT_REMOVE_ITEMS.length; i++) {
         var id = BC_LOOT_REMOVE_ITEMS[i]
         if (bcLootItemExists(id)) {
-            var target = id === 'ae2:sky_stone_block' ? outsideSkyStone
-                : id === 'ae2:certus_quartz_crystal' ? outsideCertus : allLoot
+            var target = allLoot
+            if (recoverable.indexOf(id) >= 0) {
+                var own = String(id).replace(':', ':blocks/')
+                target = event.addLootTableModifier(new RegExp('^(?!minecraft:empty$|' + own + '$).*$'))
+            } else if (id === 'ae2:certus_quartz_crystal') target = outsideCertus
+            else if (id === 'minecraft:netherite_upgrade_smithing_template') target = outsideTemplates
             target.removeLoot(id)
         }
     }

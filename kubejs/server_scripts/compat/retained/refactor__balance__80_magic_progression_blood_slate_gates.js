@@ -22,9 +22,7 @@ ServerEvents.recipes(function (event) {
     // Tome of Blood moved to the post-AE2 hybrid branch in
     // 166_tome_of_blood_post_ae2_gates.js.
 
-    // Formal depth I: Source begins after any magic discipline supplies real proof.
-    gate(event, { output: 'ars_nouveau:source_gem' }, 'minecraft:amethyst_shard', '#kubejs:formal_magic/proof/common')
-    gate(event, { output: 'ars_nouveau:source_gem_block' }, 'minecraft:amethyst_block', '#kubejs:formal_magic/proof/common')
+    // Proof buys the chamber, not each gem. Native amethyst recipes spend 500/2000 Source.
     gate(event, { id: 'ars_nouveau:imbuement_chamber' }, '#forge:ingots/gold', '#kubejs:formal_magic/proof/uncommon')
 
     // Formal depth II: apparatus and Elemental foci use rare proof on native surfaces.
@@ -44,5 +42,5 @@ ServerEvents.recipes(function (event) {
     // Formal depth V: Énergistique is the post-AE2 Source-network capstone.
     gate(event, { id: 'arseng:me_source_jar' }, 'ars_nouveau:manipulation_essence', '#kubejs:formal_magic/proof/legendary')
     gate(event, { id: 'arseng:source_acceptor' }, 'ars_nouveau:source_gem_block', '#kubejs:formal_magic/proof/legendary')
-    gate(event, { id: 'arseng:source_cell_housing' }, 'ars_nouveau:manipulation_essence', '#kubejs:formal_magic/proof/legendary')
+    // Source Cell Housing has an explicit apparatus bill in kubejs/data/arseng.
 })

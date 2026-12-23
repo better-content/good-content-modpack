@@ -1,4 +1,4 @@
-# Ore sifting: all 72 choices
+# Ore sifting: all 64 choices
 
 Use one crushed feed by hand or in either Sifter. Each row gives one of each guaranteed item.
 The two supplementary rolls are independent: you can get neither, either or both. Water changes the selection, not the odds.
@@ -10,37 +10,24 @@ Generated from [ore products](../kubejs/config/ore_products.json) by `node scrip
 
 | Mesh | State | Primary (100%) | Secondary (100%) | Supplementary A (10%) | Supplementary B (5%) |
 |---|---|---|---|---|---|
-| String | Dry | Coal | Gravel pile | Flint | Iron nugget |
+| String | Dry | Coal | Gravel pile | Flint | Tin nugget |
 | String | Wet | Coal | Clay ball | Gravel pile | Sulfur |
 | Andesite | Dry | Coal | Flint | Gravel pile | Redstone dust |
-| Andesite | Wet | Coal | Sulfur | Clay ball | Iron nugget |
-| Zinc | Dry | Coal | Iron nugget | Flint | Quartz |
+| Andesite | Wet | Coal | Sulfur | Clay ball | Tin nugget |
+| Zinc | Dry | Coal | Calcite shard | Flint | Quartz |
 | Zinc | Wet | Coal | Redstone dust | Sulfur | Gold nugget |
-| Brass | Dry | Coal | Quartz | Iron nugget | Sulfur |
-| Brass | Wet | Coal | Gold nugget | Redstone dust | Iron nugget |
-
-## Ironstone
-
-| Mesh | State | Primary (100%) | Secondary (100%) | Supplementary A (10%) | Supplementary B (5%) |
-|---|---|---|---|---|---|
-| String | Dry | Iron nugget | Gravel pile | Flint | Copper nugget |
-| String | Wet | Iron nugget | Flint | Clay ball | Quartz |
-| Andesite | Dry | Iron nugget | Redstone dust | Flint | Copper nugget |
-| Andesite | Wet | Iron nugget | Clay ball | Gravel pile | Nickel nugget |
-| Zinc | Dry | Iron nugget | Copper nugget | Redstone dust | Nickel nugget |
-| Zinc | Wet | Iron nugget | Quartz | Clay ball | Gold nugget |
-| Brass | Dry | Iron nugget | Nickel nugget | Copper nugget | Quartz |
-| Brass | Wet | Iron nugget | Gold nugget | Quartz | Nickel nugget |
+| Brass | Dry | Coal | Quartz | Clay ball | Sulfur |
+| Brass | Wet | Coal | Sand pile | Redstone dust | Tin nugget |
 
 ## Copper Bloom
 
 | Mesh | State | Primary (100%) | Secondary (100%) | Supplementary A (10%) | Supplementary B (5%) |
 |---|---|---|---|---|---|
-| String | Dry | Copper nugget | Gravel pile | Iron nugget | Sulfur |
+| String | Dry | Copper nugget | Gravel pile | Sulfur | Tin nugget |
 | String | Wet | Copper nugget | Clay ball | Aluminum nugget | Sulfur |
-| Andesite | Dry | Copper nugget | Iron nugget | Gravel pile | Quartz |
-| Andesite | Wet | Copper nugget | Gold nugget | Sulfur | Silver nugget |
-| Zinc | Dry | Copper nugget | Aluminum nugget | Iron nugget | Sulfur |
+| Andesite | Dry | Copper nugget | Calcite shard | Gravel pile | Quartz |
+| Andesite | Wet | Copper nugget | Nickel nugget | Sulfur | Silver nugget |
+| Zinc | Dry | Copper nugget | Aluminum nugget | Sulfur | Tin nugget |
 | Zinc | Wet | Copper nugget | Sulfur | Aluminum nugget | Gold nugget |
 | Brass | Dry | Copper nugget | Quartz | Aluminum nugget | Gold nugget |
 | Brass | Wet | Copper nugget | Silver nugget | Sulfur | Gold nugget |
@@ -62,50 +49,50 @@ Generated from [ore products](../kubejs/config/ore_products.json) by `node scrip
 
 | Mesh | State | Primary (100%) | Secondary (100%) | Supplementary A (10%) | Supplementary B (5%) |
 |---|---|---|---|---|---|
-| String | Dry | Zinc nugget | Gravel pile | Nickel nugget | Iron nugget |
+| String | Dry | Zinc nugget | Gravel pile | Nickel nugget | Tin nugget |
 | String | Wet | Zinc nugget | Clay ball | Lead nugget | Nickel nugget |
 | Andesite | Dry | Zinc nugget | Nickel nugget | Gravel pile | Lead nugget |
 | Andesite | Wet | Zinc nugget | Silver nugget | Clay ball | Lead nugget |
 | Zinc | Dry | Zinc nugget | Lead nugget | Nickel nugget | Cadmium nugget |
-| Zinc | Wet | Zinc nugget | Iron nugget | Lead nugget | Silver nugget |
+| Zinc | Wet | Zinc nugget | Sulfur | Lead nugget | Silver nugget |
 | Brass | Dry | Zinc nugget | Silver Dust | Lead nugget | Cadmium nugget |
-| Brass | Wet | Zinc nugget | Cadmium nugget | Iron nugget | Silver Dust |
+| Brass | Wet | Zinc nugget | Cadmium nugget | Silver Dust | Tin nugget |
 
 ## Highland Skarn
 
 | Mesh | State | Primary (100%) | Secondary (100%) | Supplementary A (10%) | Supplementary B (5%) |
 |---|---|---|---|---|---|
-| String | Dry | Tungsten nugget | Gravel pile | Calcite shard | Iron nugget |
+| String | Dry | Tungsten nugget | Gravel pile | Calcite shard | Nickel nugget |
 | String | Wet | Tungsten nugget | Calcite shard | Gravel pile | Quartz |
-| Andesite | Dry | Tungsten nugget | Iron nugget | Calcite shard | Copper nugget |
+| Andesite | Dry | Tungsten nugget | Nickel nugget | Calcite shard | Copper nugget |
 | Andesite | Wet | Tungsten nugget | Molybdenum nugget | Calcite shard | Quartz |
-| Zinc | Dry | Tungsten nugget | Copper nugget | Iron nugget | Flint |
+| Zinc | Dry | Tungsten nugget | Lead nugget | Nickel nugget | Flint |
 | Zinc | Wet | Tungsten nugget | Quartz | Calcite shard | Molybdenum nugget |
-| Brass | Dry | Tungsten nugget | Flint | Copper nugget | Molybdenum nugget |
+| Brass | Dry | Tungsten nugget | Flint | Molybdenum nugget | Copper nugget |
 | Brass | Wet | Tungsten nugget | Sulfur | Quartz | Molybdenum nugget |
 
 ## Ghostpitch
 
 | Mesh | State | Primary (100%) | Secondary (100%) | Supplementary A (10%) | Supplementary B (5%) |
 |---|---|---|---|---|---|
-| String | Dry | Uranium nugget | Gravel pile | Flint | Iron nugget |
+| String | Dry | Uranium nugget | Gravel pile | Flint | Tin nugget |
 | String | Wet | Uranium nugget | Clay ball | Gravel pile | Quartz |
-| Andesite | Dry | Uranium nugget | Flint | Iron nugget | Redstone dust |
+| Andesite | Dry | Uranium nugget | Flint | Redstone dust | Tin nugget |
 | Andesite | Wet | Uranium nugget | Quartz | Clay ball | Lead nugget |
-| Zinc | Dry | Uranium nugget | Iron nugget | Flint | Copper nugget |
+| Zinc | Dry | Uranium nugget | Calcite shard | Flint | Copper nugget |
 | Zinc | Wet | Uranium nugget | Redstone dust | Quartz | Lead nugget |
-| Brass | Dry | Uranium nugget | Copper nugget | Iron nugget | Redstone dust |
-| Brass | Wet | Uranium nugget | Lead nugget | Copper nugget | Quartz |
+| Brass | Dry | Uranium nugget | Sulfur | Redstone dust | Tin nugget |
+| Brass | Wet | Uranium nugget | Lead nugget | Quartz | Copper nugget |
 
 ## Embercrown
 
 | Mesh | State | Primary (100%) | Secondary (100%) | Supplementary A (10%) | Supplementary B (5%) |
 |---|---|---|---|---|---|
-| String | Dry | Thorium nugget | Sand pile | Iron nugget | Sulfur |
+| String | Dry | Thorium nugget | Sand pile | Sulfur | Tin nugget |
 | String | Wet | Thorium nugget | Lead nugget | Sulfur | Cobalt nugget |
-| Andesite | Dry | Thorium nugget | Iron nugget | Sand pile | Titanium nugget |
-| Andesite | Wet | Thorium nugget | Cobalt nugget | Lead nugget | Nickel nugget |
-| Zinc | Dry | Thorium nugget | Titanium nugget | Iron nugget | Osmium nugget |
+| Andesite | Dry | Thorium nugget | Quartz | Sand pile | Titanium nugget |
+| Andesite | Wet | Thorium nugget | Calcite shard | Lead nugget | Nickel nugget |
+| Zinc | Dry | Thorium nugget | Titanium nugget | Osmium nugget | Tin nugget |
 | Zinc | Wet | Thorium nugget | Sulfur | Lead nugget | Nickel nugget |
 | Brass | Dry | Thorium nugget | Nickel nugget | Titanium nugget | Cobalt nugget |
 | Brass | Wet | Thorium nugget | Osmium nugget | Nickel nugget | Titanium nugget |
@@ -116,9 +103,9 @@ Generated from [ore products](../kubejs/config/ore_products.json) by `node scrip
 |---|---|---|---|---|---|
 | String | Dry | Redstone dust | Flint | Gravel pile | Coal |
 | String | Wet | Redstone dust | Clay ball | Gravel pile | Sulfur |
-| Andesite | Dry | Redstone dust | Coal | Flint | Iron nugget |
+| Andesite | Dry | Redstone dust | Coal | Flint | Tin nugget |
 | Andesite | Wet | Redstone dust | Sand pile | Clay ball | Copper nugget |
-| Zinc | Dry | Redstone dust | Copper nugget | Coal | Iron nugget |
+| Zinc | Dry | Redstone dust | Nickel nugget | Coal | Tin nugget |
 | Zinc | Wet | Redstone dust | Sulfur | Clay ball | Gold nugget |
-| Brass | Dry | Redstone dust | Iron nugget | Copper nugget | Gold nugget |
-| Brass | Wet | Redstone dust | Gold nugget | Sulfur | Iron nugget |
+| Brass | Dry | Redstone dust | Quartz | Sulfur | Gold nugget |
+| Brass | Wet | Redstone dust | Lead nugget | Sulfur | Tin nugget |

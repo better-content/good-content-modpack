@@ -2,6 +2,14 @@
 
 The incomplete automated gameplay progression suite was removed without qualification. Existing release gates are unchanged. Smoke does not verify onboarding, early progression, two-player interaction or save continuity across restart. Check those separately on an exact candidate before drawing conclusions about them.
 
+## What progression checks can establish
+
+Automated tests protect specific contracts; exhaustive survival progression verification is neither realistic nor a prerequisite for starting Lineage. Startup, soak and Font round trips do not prove that players can acquire every input. A registered recipe can have an empty tag, require its own output somewhere upstream, or rely on loot removed after table generation. Inspect the final recipes, tags and serializer data, not only registration callbacks.
+
+For progression repairs, check the affected routes on an isolated candidate. Harvest and relocate valuable blocks with identifiable contents, check first-template drops before duplication, try a glyph and the aerospace press chain, and check altar tier transitions. Exercise variant recipes and confirm quarantined outputs are absent. Record what was actually attempted, including failures and untested paths. These checks complement, not replace, the required release tiers. Player observations are needed for pacing, discovery and whether newcomers can supply work that established players want. Local preparation is not friends' playtest evidence.
+
+For a fresh server `/runtimedata dump`, run `python3 scripts/check_progression_dump.py /path/to/generated/runtime-dumps` alongside `python3 scripts/check_bronze_workshop_dump.py /path/to/generated/runtime-dumps`. These check loaded material cycles, selectors and recipe inputs, not actual machine execution. `node scripts/test_sky_stone_loot.js` exercises the LootJS removal rules separately. Check the actual entrance chest, both mine key tables, seals, first Tau and continued key supply in an isolated world. For Malum check the plain and inlaid tablet for each pair, including after a restart; check the colored glass with brass on the pedestal, and verify four Power still selects blazing quartz.
+
 ## Existing runtime tiers and releases
 
 There are three release-selectable pack-level runtime tiers; the focused Dimension Fonts and EMI index suites below are standalone. Ordinary configurable-duration Soak is retired; historical Soak receipts remain unchanged, but new commands reject it. They share one lifecycle and consume existing packaged inputs; they do not build mods, deploy JARs, refresh Packwiz, package a release, or run repository-local verification. Current authorization comes from workspace `AGENTS.md` and the user's requested operation, not historical consolidation instructions. A disposable fixture requires the selected command and exact candidate pair, and the run receipt must still prove its lifecycle.

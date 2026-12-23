@@ -2,7 +2,7 @@
 // Override the standalone geology recipes only in the pack. Keep the item IDs
 // for saved stacks, and never retag whole deposits as conventional metal ores.
 ServerEvents.tags('item', event => {
-    ;['ironstone','black_shale','embercrown'].forEach(family => {
+    ;['tin_quartz','black_shale','embercrown'].forEach(family => {
         const tag = 'kubejs:geology_payment/' + family
         event.add(tag, ['better_ore_geology:' + family, 'better_ore_geology:deepslate_' + family])
         event.add(tag, new RegExp('^excavated_variants:.+_' + family + '$'))
@@ -77,13 +77,13 @@ ServerEvents.recipes(event => {
     function plus(original, items) {
         return [].concat(original).concat(items.map(item => item.charAt(0) === '#' ? {tag: item.slice(1)} : {item: item}))
     }
-    const iron = geo + 'ore_chunk_ironstone'
+    const tin = geo + 'ore_chunk_tin_quartz'
     // Keep the old 160 mB raw-silver payment within the crafting grid: 90 +
     // 7 x 10. The raw melt returns at most 120 mB, not a stock multiplier.
     event.shapeless('occultism:raw_silver', ['#forge:ingots/silver'].concat(Array(7).fill(nugget.silver)))
         .id('kubejs:geology/raw_silver_assay')
     adapt('occultism:ritual/summon_foliot_crusher', d => {
-        const payment = {iron: iron, copper: geo + 'ore_chunk_copper_bloom'}
+        const payment = {iron: tin, copper: geo + 'ore_chunk_copper_bloom'}
         d.ingredients = d.ingredients.map(i => {
             const alt = payment[String(i.tag).replace('forge:raw_materials/', '')]
             return alt ? plus(i, [alt]) : i
@@ -103,11 +103,11 @@ ServerEvents.recipes(event => {
             d.key[keys[0]] = plus(d.key[keys[0]], items)
         })
     }
-    adaptKey('goety:empty_focus_craft2', ['forge:raw_materials/iron', 'minecraft:raw_iron'], [iron])
+    adaptKey('goety:empty_focus_craft2', ['forge:raw_materials/iron', 'minecraft:raw_iron'], [tin])
     adapt('twilightforest:material/raw_ironwood', d => {
-        d.ingredients = d.ingredients.map(i => i.item === 'minecraft:raw_iron' || i.tag === 'forge:raw_materials/iron' ? plus(i, [iron]) : i)
+        d.ingredients = d.ingredients.map(i => i.item === 'minecraft:raw_iron' || i.tag === 'forge:raw_materials/iron' ? plus(i, [tin]) : i)
     })
-    adaptKey('prettypipes:tag_filter_modifier', ['minecraft:iron_ore','forge:ores/iron'], ['#kubejs:geology_payment/ironstone'])
+    adaptKey('prettypipes:tag_filter_modifier', ['minecraft:iron_ore','forge:ores/iron'], ['#kubejs:geology_payment/tin_quartz'])
     adaptKey('twilightforest:carminite_reactor', ['minecraft:redstone_ore','forge:ores/redstone'], ['#kubejs:geology_payment/black_shale'])
     adaptKey('rats:upgrades/idol_upgrade', ['minecraft:raw_gold_block','forge:storage_blocks/raw_gold'], ['minecraft:gold_block'])
 })

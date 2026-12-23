@@ -23,15 +23,17 @@ ServerEvents.recipes(function (event) {
         // One altar entry: the craftable two-diamond longsword or a legacy vanilla sword.
         event.recipes.bloodmagic
             .altar('bloodmagic:daggerofsacrifice', Ingredient.of(['epicfight:diamond_longsword', 'minecraft:diamond_sword']))
-            .upgradeLevel(4)
+            .upgradeLevel(3) // Blood Magic indexes altar tiers from zero: Tier IV.
             .altarSyphon(120000)
             .consumptionRate(80)
             .drainRate(80)
             .id('kubejs:bloodmagic/deep_dagger_of_sacrifice')
     }
 
-    event.replaceInput({ id: 'bloodmagic:blood_rune_sacrifice' }, 'bloodmagic:blankslate', 'bloodmagic:demonslate')
+    // Keep the brass conversion; the former iron slot requires a Tier III slate.
+    event.replaceInput({ id: 'bloodmagic:sacrificial_dagger' }, '#forge:ingots/iron', 'bloodmagic:infusedslate')
+    event.replaceInput({ id: 'bloodmagic:blood_rune_sacrifice' }, 'bloodmagic:reinforcedslate', 'bloodmagic:demonslate')
     event.replaceInput({ id: 'bloodmagic:blood_rune_sac_2' }, 'bloodmagic:reinforcedslate', 'bloodmagic:etherealslate')
-    event.replaceInput({ id: 'bloodmagic:blood_rune_self_sacrifice' }, 'bloodmagic:blankslate', 'bloodmagic:infusedslate')
-    event.replaceInput({ id: 'bloodmagic:blood_rune_self_sac_2' }, 'bloodmagic:reinforcedslate', 'bloodmagic:demonslate')
+    event.replaceInput({ id: 'bloodmagic:blood_rune_self_sacrifice' }, 'bloodmagic:reinforcedslate', 'bloodmagic:infusedslate')
+    event.replaceInput({ id: 'bloodmagic:blood_rune_self_sac_2' }, 'bloodmagic:etherealslate', 'bloodmagic:demonslate')
 })

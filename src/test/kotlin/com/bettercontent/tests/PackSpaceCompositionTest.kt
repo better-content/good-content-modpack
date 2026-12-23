@@ -48,14 +48,21 @@ class PackSpaceCompositionTest {
         // ChemLib Hazards and Celestial Events are compile-only fixtures and must not ship.
         // Compat Fixes and Runtime Diagnostics now own the former Load Control hooks.
         val retired = mapOf(
-            "better-nuclear-engineering" to "better_nuclear_engineering",
             "better-seasonal-daylight" to "better_seasonal_daylight",
             "better-mining-lamp" to "better_mining_lamp"
         )
         val shared = mods.filterNot { it.path("repository").asText() == "first-person-particle-culling" }
-        assertEquals(46, shared.size)
-        assertEquals(45, shared.count { it.path("repository").asText() != "better-abyssal-horror" })
-        assertEquals(47, mods.size())
+        assertEquals(48, shared.size)
+        assertEquals(47, shared.count { it.path("repository").asText() != "better-abyssal-horror" })
+        assertEquals(49, mods.size())
+        val nuclear = shared.single { it.path("repository").asText() == "better-nuclear-engineering" }
+        assertEquals("better_nuclear_engineering", nuclear.path("modId").asText())
+        assertEquals("better-nuclear-engineering-0.1.0.jar", nuclear.path("artifact").asText())
+        assertEquals(listOf("better-industrial-heat"), nuclear.path("dependsOn").map { it.asText() })
+        assertEquals(listOf("check", "stageRuntimeJar"), nuclear.path("tasks").map { it.asText() })
+        val drops = shared.single { it.path("modId").asText() == "staaaaaaaaaaaack" }
+        assertEquals("dynamic-item-load-management", drops.path("repository").asText())
+        assertEquals("dynamic-item-load-management-0.1.0.jar", drops.path("artifact").asText())
         val clearance = mods.single { it.path("repository").asText() == "first-person-particle-culling" }
         assertEquals("first_person_particle_culling", clearance.path("modId").asText())
         assertEquals(com.bettercontent.tests.release.PARTICLE_CLIENT_JAR, clearance.path("artifact").asText())
@@ -68,6 +75,12 @@ class PackSpaceCompositionTest {
         assertEquals("better_seasonal_flora", rows.getValue("better-seasonal-flora").path("modId").asText())
         assertEquals(mods.size(), rows.size, "active repository identities must be unique")
         val indexed = Files.readString(root.resolve("index.toml"))
+        assertTrue(indexed.contains("mods/zerocore.pw.toml"))
+        assertTrue(indexed.contains("mods/${drops.path("artifact").asText()}"))
+        assertFalse(indexed.contains("mods/staaaaaaaaaaaack.pw.toml"))
+        assertFalse(Files.exists(root.resolve("mods/staaaaaaaaaaaack.pw.toml")))
+        assertTrue(indexed.contains("mods/itemphysic-lite.pw.toml"))
+        assertTrue(Files.readString(root.resolve("mods/itemphysic-lite.pw.toml")).contains("side = \"client\""))
         for (repository in listOf("better-electrochemistry", "better-arena-trials", "better-buried-encounters", "better-celestial-events", "better-chemlib-hazards", "better-exploration-load-control", "better-settlement-roads", "better-spaceflight") + retired.keys) {
             assertFalse(rows.containsKey(repository), "$repository must remain inactive")
             assertFalse(indexed.contains("mods/$repository-"), "$repository must not be exported")

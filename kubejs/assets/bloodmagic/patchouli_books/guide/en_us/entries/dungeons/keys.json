@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Dungeon keys are not craftable here. Do not plan a route through locked doors around finding or making an Iron Key, Miner’s Key or Foreman’s Key."
+      "text": "Start with the entrance chest. Use an Iron Key on a dungeon seal to open another room. Search the Endless Realm for a Foreman’s Key to enter the Mines, and the Mines for Miner’s Keys. Keys are loot, not craftable items."
     }
   ]
 }

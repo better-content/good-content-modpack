@@ -4,6 +4,9 @@
 // it uses a nugget or produces a metal component.
 ServerEvents.recipes(event => {
     const policy = JsonIO.read('kubejs/config/metal_stock.json')
+    const products = JSON.parse(String(JsonIO.readString('kubejs/config/ore_products.json')))
+    const nuclear = Platform.isLoaded('better_nuclear_engineering') ? products.nuclear_nuggets : {}
+    const reactor = 'better_nuclear_engineering:'
     const retired = new Set()
     policy.removed_ids.forEach(id => { retired.add(String(id)); event.remove({id: String(id)}) })
     // Exact-ID lookups only see originalRecipes in the pinned KubeJS build.
@@ -24,7 +27,8 @@ ServerEvents.recipes(event => {
         recipe.removed = true
         event.custom(d).id(id)
     }
-    // Preserve native timing and yields except for the six direct chunk melts.
+    // Preserve native timing and metal identity. Nine small pieces make one
+    // chunk: melting them separately forfeits 1 mB, never creates extra stock.
     function setHeat(d,target) {
         if (d.type === 'forge:conditional') { d.recipes.forEach(branch => setHeat(branch.recipe,target)); return }
         if (typeof d.temperature !== 'number') throw new Error('Expected numeric melting temperature in '+d.type)
@@ -33,7 +37,12 @@ ServerEvents.recipes(event => {
     const geo = 'better_ore_geology:compat/tconstruct/melting/'
     policy.heat.forEach(row => rewrite(String(row[0]), d => {
         setHeat(d, Number(row[1]))
-        if (String(row[0]).startsWith(geo)) d.result.amount = 5
+        if (String(row[0]).startsWith(geo)) {
+            const family = String(row[0]).slice(geo.length, -6)
+            const split = products.families[family]
+            if (split && nuclear[split.primary]) d.result = {fluid:reactor+'molten_'+split.primary}
+            d.result.amount = 10
+        }
     }))
     const path = id => String(id).replace(':','/')
     function melt(item, fluid, amount, minHeat) {
@@ -69,15 +78,22 @@ ServerEvents.recipes(event => {
     event.custom({type:'tconstruct:casting_basin',cast:{item:'tconstruct:seared_brick'},cast_consumed:true,
         fluid:{fluid:'tconstruct:seared_stone',amount:2000},result:'create:andesite_alloy_block',cooling_time:180})
         .id('kubejs:metal_stock/cast/create/andesite_alloy_block')
-    // Alex's solid uranium is the canonical 90 mB form. It must NOT return
-    // ore multiplication or a copper foundry bonus when remelted after casting.
-    melt('alexscaves:uranium','tconstruct:molten_uranium',90)
-    cast('tconstruct:molten_uranium','alexscaves:uranium',90)
+    if (!nuclear.uranium) {
+        melt('alexscaves:uranium','tconstruct:molten_uranium',90)
+        cast('tconstruct:molten_uranium','alexscaves:uranium',90)
+    }
     event.replaceInput({mod:'fallout_wastelands_'},fo+'steelnugget','#forge:nuggets/steel')
 
-    // Full chunks melt for half a separated nugget. Nine small chunks must
-    // first be assembled: 5 mB cannot be split into nine integral portions.
-    const products = JSON.parse(String(JsonIO.readString('kubejs/config/ore_products.json')))
+    // Surface samples drop these same small chunks. Non-metal families have no melt.
+    Object.keys(products.families).forEach(family => {
+        const metal = products.families[family].primary
+        if (!products.nuggets[metal]) return
+        const provider = nuclear[metal] ? reactor : metal === 'thorium' ? 'better_ore_geology:' : 'tconstruct:'
+        const result = metal === 'tungsten' ? {tag:'forge:molten_tungsten',amount:1} : {fluid:provider+'molten_'+metal,amount:1}
+        event.custom({type:'tconstruct:melting', ingredient:{item:'better_ore_geology:small_ore_chunk_'+family},
+            result:result, temperature:metal === 'copper' ? 500 : 950, time:20})
+            .id('kubejs:geology/melting/'+family+'_small_chunk')
+    })
     Object.keys(products.nuggets).forEach(metal => {
         if (metal !== 'tungsten') event.remove({id:geo+'concentrate_'+metal})
     })
@@ -85,28 +101,25 @@ ServerEvents.recipes(event => {
     // and casts. Skarn has no native chunk recipe; use the same 120 ticks as
     // the other full chunks. The carbide insert still uses a solid nugget.
     event.custom({type:'tconstruct:melting', ingredient:{item:'better_ore_geology:ore_chunk_highland_skarn'},
-        result:{tag:'forge:molten_tungsten',amount:5}, temperature:950, time:120})
+        result:{tag:'forge:molten_tungsten',amount:10}, temperature:950, time:120})
         .id('kubejs:geology/melting/highland_skarn_chunk')
-    // Cadmium and osmium also use native tag-based nugget casts and melts;
-    // the three geology fluids have no upstream stock recipes.
-    const nuclear = Platform.isLoaded('better_nuclear_engineering') ? products.nuclear_nuggets : {}
-    // Keep legacy melts. Tinkers melts the uranium tag; pin only the two casting
-    // outputs so registry ordering cannot select a different nugget after a reload.
+    // Nuclear stock uses 10/90/810 mB, not the 144 mB process batch.
+    // Uranium uses TCon's native tag recipes. Thorium has no native casts.
     if (nuclear.uranium) {
+        ;['uranium','thorium'].forEach(metal => {
+            ;['ingot','dust'].forEach(form => event.remove({id:reactor+'compacting/'+metal+'_'+form}))
+        })
         ;['gold', 'sand'].forEach(c => rewrite('tconstruct:smeltery/casting/metal/uranium/nugget_' + c + '_cast', d => {
             d.result = nuclear.uranium
         }))
-        var thorium = 'better_ore_geology:molten_thorium'
-        var target = 'better_nuclear_engineering:thorium_ingot'
-        // The irradiation target is ingot-sized. Never cold-pack stock in a Basin.
-        event.remove({id:'better_nuclear_engineering:compacting/thorium_ingot'})
-        event.remove({id:'better_nuclear_engineering:compacting/thorium_dust'})
-        melt(nuclear.thorium, thorium, 10)
-        melt('better_nuclear_engineering:thorium_dust', thorium, 90)
-        melt(target, thorium, 90)
-        cast(thorium, target, 90)
+        ;[['nugget',10],['ingot',90],['dust',90],['block',810]].forEach(row => {
+            const item = reactor+'thorium_'+row[0], fluid = reactor+'molten_thorium'
+            melt(item,fluid,row[1])
+            if (row[0] !== 'dust') cast(fluid,item,row[1])
+        })
     }
     ;['titanium','thorium','molybdenum'].forEach(metal => {
+        if (nuclear[metal]) return
         const fluid = 'better_ore_geology:molten_' + metal
         melt(products.nuggets[metal], fluid, 10)
         cast(fluid, nuclear[metal] || products.nuggets[metal], 10)

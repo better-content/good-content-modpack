@@ -40,6 +40,7 @@ var BC_HIDDEN_VS_TECHNICAL_ITEMS = [
 
 var BC_HIDDEN_ITEMS = (BC_QUARANTINE_POLICY.items || [])
     .concat(BC_HIDDEN_VS_TECHNICAL_ITEMS)
+    .concat(JSON.parse(String(JsonIO.readString('kubejs/config/retired_workshop_items.json'))))
     .concat([
         'pneumaticcraft:chunkloader_upgrade',
         'ae2:debug_chunk_loader',

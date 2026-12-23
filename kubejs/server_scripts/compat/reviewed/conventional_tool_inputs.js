@@ -27,7 +27,7 @@ ServerEvents.recipes(function (event) {
 
     var shapes = { pickaxe: 'pick_head', axe: 'small_axe_head', sword: 'small_blade',
         shovel: 'adze_head', hoe: 'broad_blade' } // distinguish the Soul Forge scythe from the shovel
-    var materials = { wooden: 'wood', stone: 'rock#stone', iron: 'iron', golden: 'rose_gold' }
+    var materials = { wooden: 'wood', stone: 'rock#stone', iron: 'bronze', golden: 'rose_gold' }
     function part(shape, material) {
         return { type: 'forge:partial_nbt', item: 'tconstruct:' + shape, nbt: { Material: 'tconstruct:' + material } }
     }
@@ -38,9 +38,9 @@ ServerEvents.recipes(function (event) {
         // Use those finished weapons wherever a single premium slot is available.
         switch (item) {
             case 'minecraft:diamond_sword':
-                if (id === 'epicfight:diamond_longsword' || id === 'epicfight:diamond_tachi') return part('small_blade', 'iron')
+                if (id === 'epicfight:diamond_longsword' || id === 'epicfight:diamond_tachi') return part('small_blade', 'bronze')
                 return { item: 'epicfight:diamond_longsword' }
-            case 'minecraft:diamond_axe': return part('small_axe_head', 'iron')
+            case 'minecraft:diamond_axe': return part('small_axe_head', 'bronze')
             case 'minecraft:diamond_pickaxe': return { item: 'wom:diamond_greataxe' }
             case 'minecraft:diamond_shovel': return { item: 'minecraft:diamond' }
             case 'minecraft:netherite_sword':

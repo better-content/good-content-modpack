@@ -4,7 +4,7 @@ const title = key => key.split('_').map(s => s[0].toUpperCase()+s.slice(1)).join
 const names = {gravel:'Gravel pile', sand:'Sand pile', clay:'Clay ball', redstone:'Redstone dust',
     lapis:'Lapis lazuli', calcite:'Calcite shard', amethyst:'Amethyst chip', emerald:'Emerald chip', diamond:'Diamond chip'}
 const name = key => names[key] || title(key) + (products.nuggets[key] ? ' nugget' : '')
-const lines = ['# Ore sifting: all 72 choices', '',
+const lines = ['# Ore sifting: all '+(Object.keys(products.families).length * 8)+' choices', '',
     'Use one crushed feed by hand or in either Sifter. Each row gives one of each guaranteed item.',
     'The two supplementary rolls are independent: you can get neither, either or both. Water changes the selection, not the odds.',
     '', 'See [processing depth](progression.md#processing-depth) for machines, costs and recovery of old stock.',

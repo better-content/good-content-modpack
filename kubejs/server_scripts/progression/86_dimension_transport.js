@@ -54,7 +54,7 @@ ServerEvents.recipes(function (event) {
         S: 'minecraft:string', W: 'minecraft:white_wool'
     }).id('kubejs:fonts/companions/canvas_collar')
     event.shaped('better_dimension_fonts:iron_collar', [' I ', 'ICI', ' I '], {
-        I: 'minecraft:iron_ingot', C: 'better_dimension_fonts:canvas_collar'
+        I: 'create:brass_ingot', C: 'better_dimension_fonts:canvas_collar'
     }).id('kubejs:fonts/companions/iron_collar')
     event.shaped('better_dimension_fonts:diamond_collar', [' D ', 'DID', ' D '], {
         D: 'minecraft:diamond', I: 'better_dimension_fonts:iron_collar'

@@ -1,0 +1,6 @@
+{
+  "parent": "adpother:base/respirator",
+  "textures": {
+    "1": "adpother:block/brass_block"
+  }
+}

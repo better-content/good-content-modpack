@@ -55,13 +55,15 @@ Current inventory: **124 scripts** — 9 client, 99 server, and 16 startup. Comp
 - `kubejs/server_scripts/compat/reviewed/conventional_tool_inputs.js` — Replaces unavailable fixed tools in reviewed production recipes with material-specific Tinkers’ parts, weapons or component costs. Leaves salvage and repair alone.
 - `kubejs/server_scripts/compat/reviewed/ingot_rewrites.js` — Rewrites exact ingot recipes to the pack's canonical material forms.
 - `kubejs/server_scripts/compat/reviewed/kettle_rune_swap.js` — Replaces kettle bucket requirements with Blood Magic altar-capacity runes.
-- `kubejs/server_scripts/compat/reviewed/occultism_crushing_outputs.js` — Corrects twelve exact Occultism crushing outputs whose tag fallbacks resolve to unusable placeholders, retaining recipe IDs.
+- `kubejs/server_scripts/compat/reviewed/malum_selection.js` — Disambiguates five-spirit crucible, glass and rune recipes using native selectors and inlaid tablets.
+- `kubejs/server_scripts/compat/reviewed/occultism_crushing_outputs.js` — Pins eleven exact crushing outputs and retires two without providers.
+- `kubejs/server_scripts/compat/reviewed/recycling.js` — Bounds wire, molded bronze, weapon, wood-chip and siltstone salvage against production costs.
 - `kubejs/server_scripts/compat/reviewed/replaceable_deepslate.js` — Maintains the exact replaceable-deepslate compatibility tags used by worldgen.
 - `kubejs/server_scripts/compat/reviewed/untamed_thalassophobia_pearls.js` — Adds Thalassophobia clam pearls as a natural input for Untamed pearl recipes.
 - `kubejs/server_scripts/policy/better_ore_geology_tag_policy.js` — Removes generated Excavated Variants item forms from generic ore tags so geological feedstocks keep their identity.
 - `kubejs/server_scripts/policy/closed_end_dragon_replacements.js` — Replaces vanilla dragon-boss inputs with finite Ice and Fire families and authors the closed-End Elytra and netherite-sheet routes.
 - `kubejs/server_scripts/policy/conventional_tool_authority.js` — Removes conventional native tool-family recipes so Tinkers' Construct owns pickaxe, axe, shovel, hoe, and sword progression.
-- `kubejs/server_scripts/policy/dimension_access.js` — Removes direct portal and key recipes for retired or Font-only destinations and blocks vanilla End portal activation.
+- `kubejs/server_scripts/policy/dimension_access.js` — Removes direct portal recipes, keeps Blood Magic dungeon keys loot-only and blocks vanilla End portal activation.
 - `kubejs/server_scripts/policy/disable_jumbo_furnace.js` — Removes unsupported Jumbo Furnace processing and restores More Red red-alloy acquisition.
 - `kubejs/server_scripts/policy/disable_sophisticatedbackpack_jukebox.js` — Removes recipes for disabled Sophisticated Backpacks jukebox upgrades.
 - `kubejs/server_scripts/policy/enderman_armor.js` — Filters joins by type before invoking JavaScript and sets Enderman base armor without stacking repeated modifiers.

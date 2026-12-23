@@ -21,6 +21,6 @@ ServerEvents.recipes(event => {
     alloy('copper', 1, 'gold', 'rose_gold')
     alloy('copper', 1, 'nickel', 'constantan')
     alloy('copper', 3, 'tin', 'bronze')
-    alloy('iron', 2, 'nickel', 'invar')
+    alloy('bronze', 2, 'nickel', 'invar')
     alloy('aluminum', 3, 'copper', 'duralumin')
 })

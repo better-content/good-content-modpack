@@ -13,8 +13,8 @@ runtime logic.
 | Radiation and pollution | Retained native mods, including AdPother for its pollutants | Emission, detection and protection stay with their respective systems; the pack does not supply a shared radiation simulation |
 | Heat storage/transport and Create Boiler Heater | Heat Sync | Provides era placement; native UI and hover own operating facts |
 | Dimension Font obelisks, travel sessions, charge, and arrival sites | Dimension Drink | Pack recipes and learning surfaces may point to Fonts; the mod owns neutral charge generation/drain, session lifecycle, chunk tickets, and destination placement |
-| Blood Altar bootstrap and tier reference | Blood Magic | Ordinary materials open the altar; craft four final-death fragments around rotten flesh and insert the Still Beating Heart for 1 LP/t per fragment. Combine hearts or add fragments in a crafting grid. Remove the heart to use the altar for crafting. Blood Magic's in-game guide remains the authoritative Tier 1-5 multiblock reference. |
-| Occult physical components | Hexerei | The mixing cauldron uses iron and a vanilla cauldron; impure chalk requires the three live Font trophies plus finite amethyst. Occultism retains rituals, spirit fire, bindings, servants, and the finite dimensional matrix |
+| Blood Altar bootstrap and tier reference | Blood Magic | The altar uses a cauldron (seven brass if crafted). Still Beating Hearts bootstrap LP; ordinary self-sacrifice and mob sacrifice tools open at tiers III and IV respectively. Craft four final-death fragments around rotten flesh and insert the Still Beating Heart for 1 LP/t per fragment. Combine hearts or add fragments in a crafting grid. Remove the heart to use the altar for crafting. Blood Magic's in-game guide remains the authoritative Tier 1-5 multiblock reference. |
+| Occult physical components | Hexerei | The mixing cauldron uses six brass ingots and a vanilla cauldron (13 brass from scratch); impure chalk requires the three live Font trophies plus finite amethyst. Occultism retains rituals, spirit fire, bindings, servants, and the finite dimensional matrix |
 | Occult storage | None | Controllers, stabilizers, remotes, satchel, wormholes, mineshaft, and miners are closed; finite AE2 storage and meteor-certus-rooted logistics remain |
 | Vanilla boat durability, vessel-drop suppression, reinforced recipes | Better Content Fixes owns recipes and damage policy; Better Manufacturing rates handles and transfers vessel settings | No boat mutation or hiding scripts |
 | Player-kill spirit release, spirit commerce, and wandering-trader lifecycle | Better Spirit Commerce | The mod owns credited-kill release through Malum's animated spirit entities, authored spirit-priced villager and wandering offers, and Local Market. Village jobs and workstations are vanilla; coins, emerald commerce, and eldritch/umbral trade are closed. Resident needs, gathering, settlements, resident barter and Player Stalls were extracted to a private source-only repository and are not active pack content. |
@@ -180,9 +180,9 @@ Electrochemistry and Arena Trials are excluded from the active pack as of 2026-1
 Existing saves containing their fluids/items, arena sites or pending machine/match
 state require a separate recovery review; no migration or world reset is supplied.
 Seasonal Trees remains in the candidate for fresh worlds. Seasonal Daylight
-and its extended sky clock are no longer included. Nuclear Engineering and
-Mining Lamp are also removed. Do not open a valued save containing their
-blocks, fluids or items without a recovery review on a separate copy.
+and its extended sky clock are no longer included. Mining Lamp remains removed.
+Nuclear Engineering is restored with its original registry IDs. The separate
+Ironstone retirement still makes this a new-world candidate, not a save migration.
 Seasonal Trees' new-world spring initialization does not reset old
 saved calendars or reconstruct damaged old trees. None of these candidate
 behaviors has exact-pack runtime acceptance or an established-world migration.
@@ -201,7 +201,7 @@ Map offers use the saved index of already discovered natural Fonts. The five-mar
 
 ### Libation and Pourer
 
-A Create basin mixes one bucket of water with three native ingredients into one bucket of the matching Font Libation. An overhead Font Pourer accepts fluid through Forge fluid capability or a bucket, but the Font itself does not accept pipes. Place the Pourer exactly two blocks above the Font with one air block between them. During an active run, a matching libation pours down visibly and restores 48 charge per millibucket at a bounded rate of one millibucket every 12 ticks. A bucket therefore holds 48,000 charge, about ten extra minutes at the current 80 charge per second drain. The nominal 15,000 charge before entry costs is about three minutes. The Pourer is idle when there is no active run, its fluid does not match the Font, or the air gap is obstructed. It never loads chunks.
+A Create basin mixes one bucket of water with three native ingredients into one bucket of the matching Font Libation. An overhead Font Pourer accepts fluid through Forge fluid capability or a bucket, but the Font itself does not accept pipes. Place the Pourer exactly two blocks above the Font with one air block between them. During an active run, the updated Pourer checks each tick and spends as many whole millibuckets of matching libation as the missing charge can accommodate, at 48 charge per millibucket. A bucket supplies 48,000 charge. With enough fluid, the Pourer can offset the full default drain of 80 charge per second plus 40 per player. The Pourer is idle when there is no active run, its fluid does not match the Font, or the air gap is obstructed. It never loads chunks.
 
 ### Recipe audit
 

@@ -77,10 +77,18 @@ function run(manufacturing) {
   assert.ok(components.includes('pneumaticcraft:reinforced_pressure_tube'))
   assert.ok(!components.includes('pneumaticcraft:advanced_pressure_tube'))
   assert.equal(components.includes('tconstruct:large_plate'), manufacturing)
-  assert.ok(output.get('kubejs:tech/pneumatic/advanced/jet_boots_upgrade_5').inputs.some(i => i.tag === 'forge:bloods/dragon'))
+  assert.equal(output.get('kubejs:tech/pneumatic/advanced/jet_boots_upgrade_3').pressure, 4)
+  for (const tier of [4, 5]) {
+    assert.ok(!output.has('kubejs:tech/pneumatic/advanced/jet_boots_upgrade_' + tier))
+    assert.ok(json('kubejs/config/quarantined_items.json').items.includes('pneumaticcraft:jet_boots_upgrade_' + tier))
+  }
   execute('compat/retained/refactor__balance__127_ars_manuscript_progression')
   const catalyst = glyph => output.get('kubejs:formal_magic/ars/glyph/' + glyph).inputItems[3].item
-  assert.equal(catalyst('break').nbt.Material, 'tconstruct:iron')
+  for (const [id] of json('kubejs/config/formal_magic_domains.json').addon_glyphs) {
+    const recipe = output.get('kubejs:formal_magic/ars/glyph/' + id.replace(':', '/'))
+    assert.equal(recipe.inputItems[2].item.tag, 'kubejs:formal_magic/glyph_origin/' + id.split(':glyph_')[1])
+  }
+  assert.equal(catalyst('break').nbt.Material, 'tconstruct:bronze')
   assert.equal(catalyst('amplify').item, 'wom:diamond_greataxe')
 
   // One altar entry preserves the Axiom's tier override for both legacy and new swords.
@@ -95,9 +103,45 @@ function run(manufacturing) {
     altars.push(recipe)
     return builder
   } } }
+  const replacements = [], removed = new Set(), uses = new Map()
+  event.replaceInput = (filter, from, to) => replacements.push([filter.id || filter.output, from, to])
+  event.remove = filter => removed.add(filter.id || filter.output)
+  context.Java = { loadClass: () => ({}) }
+  context.ItemEvents = { rightClicked: (id, handler) => uses.set(id, handler) }
+  context.BlockEvents = { rightClicked() {} }
+  context.MoreJSEvents = { villagerTrades() {}, wandererTrades() {} }
+  execute('policy/removed_items')
+  for (const id of ['bloodmagic:weakbloodorb', 'bloodmagic:apprenticebloodorb']) {
+    for (const bound of [false, true]) {
+      let cancelled = false
+      uses.get(id)({item: {item: {getBinding: () => bound ? {} : null}}, cancel() { cancelled = true }})
+      assert.equal(cancelled, bound)
+    }
+  }
+  assert.ok(!uses.has('bloodmagic:magicianbloodorb'))
+  for (const id of ['ars_nouveau:imbuement_lapis', 'goety:empty_focus_burner', 'arseng:source_acceptor',
+    'arseng:cable_source_acceptor', 'pneumaticcraft:jet_boots_upgrade_4', 'pneumaticcraft:jet_boots_upgrade_5']) assert.ok(removed.has(id), id)
+  assert.ok(!removed.has('arseng:source_cell_housing'))
+  for (const size of [1,4,16,64,256]) assert.ok(!removed.has('arseng:source_storage_cell_' + size + 'k'))
+  const housing = data('arseng/recipes/source_cell_housing')
+  assert.ok(housing.pedestalItems.some(i => i.item === 'ae2:energy_cell'))
+  assert.ok(housing.pedestalItems.some(i => i.tag === 'kubejs:formal_magic/proof/legendary'))
+  const ritual = data('goety/recipes/esoteric_tesseract')
+  assert.ok(ritual.ingredients.some(i => i.item === 'goety:command_focus'))
+  assert.ok(!ritual.ingredients.some(i => i.item === 'goety:recall_focus'))
+  execute('compat/retained/refactor__balance__125_magic_power_spike_gates')
+  for (const finish of ['marble', 'nether_brick', 'crypt_stone']) {
+    assert.ok(replacements.some(([id, from, to]) => id === 'goety:dark_altar_' + finish && from === 'goety:magic_emerald' && to === 'bloodmagic:demonslate'))
+  }
   execute('compat/retained/refactor__balance__82_blood_magic_lifeforce_rework')
+  for (const [recipe, oldInput, slate] of [
+    ['sacrificial_dagger', '#forge:ingots/iron', 'infusedslate'],
+    ['blood_rune_sacrifice', 'bloodmagic:reinforcedslate', 'demonslate'],
+    ['blood_rune_self_sacrifice', 'bloodmagic:reinforcedslate', 'infusedslate'],
+    ['blood_rune_self_sac_2', 'bloodmagic:etherealslate', 'demonslate']
+  ]) assert.ok(replacements.some(([id, from, to]) => id === 'bloodmagic:' + recipe && from === oldInput && to === 'bloodmagic:' + slate), recipe)
   assert.deepEqual(altars, [{ result: 'bloodmagic:daggerofsacrifice', input: ['epicfight:diamond_longsword', 'minecraft:diamond_sword'],
-    upgradeLevel: 4, altarSyphon: 120000, consumptionRate: 80, drainRate: 80, id: 'kubejs:bloodmagic/deep_dagger_of_sacrifice' }])
+    upgradeLevel: 3, altarSyphon: 120000, consumptionRate: 80, drainRate: 80, id: 'kubejs:bloodmagic/deep_dagger_of_sacrifice' }])
 
   function fixture(id, data, queued = false) {
     const row = { getId: () => id, serialize() {}, json: JSON.stringify(data) }
@@ -127,7 +171,7 @@ function run(manufacturing) {
   assert.equal(output.get(moduleId).key.P.item, 'wom:diamond_greataxe')
   assert.equal(output.get('epicfight:diamond_longsword').key.S.item, 'tconstruct:small_blade')
   assert.equal(output.get('wom:diamond_greataxe').key.A.item, 'tconstruct:small_axe_head')
-  assert.equal(output.get('ars_nouveau:efficiency_1').pedestalItems[0].item.nbt.Material, 'tconstruct:iron')
+  assert.equal(output.get('ars_nouveau:efficiency_1').pedestalItems[0].item.nbt.Material, 'tconstruct:bronze')
   assert.notDeepEqual(output.get('bloodmagic:soulforge/sentientscythe'), output.get('bloodmagic:soulforge/sentientshovel'))
   assert.deepEqual(output.get('iceandfire:ghost_sword').ingredients.map(i => i.item || i.tag),
     ['iceandfire:dragonbone', 'iceandfire:dragonbone', 'forge:bones/wither', 'iceandfire:ghost_ingot'])

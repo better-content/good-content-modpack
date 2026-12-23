@@ -10,8 +10,8 @@ StartupEvents.registry('fluid', function (event) {
 
 StartupEvents.registry('item', function (event) {
     ;[
-        ['sky_steel_ingot', 'Sky Steel Ingot'],
-        ['sky_steel_sheet', 'Sky Steel Sheet'],
+        ['sky_steel_ingot', 'Sky Bronze Ingot'],
+        ['sky_steel_sheet', 'Sky Bronze Sheet'],
         ['pressure_seal', 'Pressure Seal'],
         ['brass_utility_assembly', 'Brass Utility Assembly'],
         ['electrical_control_module', 'Electrical Control Module'],

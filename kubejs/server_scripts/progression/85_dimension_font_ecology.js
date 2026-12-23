@@ -23,12 +23,12 @@ ServerEvents.recipes(function (event) {
     })
 
     var partVariants = Platform.isLoaded('better_manufacturing')
-    // The pack supplies steel ingots but no forge:plates/steel. Keep both steel payments.
+    // Both heater payments use real bronze stock.
     event.remove({ output: 'better_industrial_heat:boiler_heater' })
     if (partVariants) {
         event.custom({ type: 'better_manufacturing:mechanical_part_variant',
             pattern: ['SCS', 'FHF', 'MTB', 'P  '], acceptMirrored: false,
-            key: { P: { item: 'tconstruct:large_plate' }, S: { tag: 'forge:ingots/steel' },
+            key: { P: { item: 'tconstruct:large_plate' }, S: { item: 'kubejs:bronze_ingot' },
                 C: { tag: 'forge:plates/copper' }, F: { item: 'create:fluid_pipe' },
                 H: { item: 'better_industrial_heat:heat_pipe' }, M: { item: 'minecraft:magma_cream' },
                 T: { item: 'create:fluid_tank' }, B: { item: 'minecraft:blaze_rod' } },
@@ -37,7 +37,7 @@ ServerEvents.recipes(function (event) {
         }).id('kubejs:fonts/nether/boiler_heater')
     } else {
         event.shaped('better_industrial_heat:boiler_heater', ['SCS', 'FHF', 'MTB'], {
-            S: '#forge:ingots/steel', C: '#forge:plates/copper',
+            S: 'kubejs:bronze_ingot', C: '#forge:plates/copper',
             F: 'create:fluid_pipe', H: 'better_industrial_heat:heat_pipe',
             M: 'minecraft:magma_cream', T: 'create:fluid_tank', B: 'minecraft:blaze_rod'
         }).id('kubejs:fonts/nether/boiler_heater')

@@ -107,7 +107,7 @@
     {"category": "minecraft:tag_recipes/item", "id": "jei:/goety//full_stone_craft"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/kubejs//furnace_materials"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/kubejs//geology_payment/black_shale"},
-    {"category": "minecraft:tag_recipes/item", "id": "jei:/kubejs//geology_payment/ironstone"},
+    {"category": "minecraft:tag_recipes/item", "id": "jei:/kubejs//geology_payment/tin_quartz"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/kubejs//grout_linings"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/kubejs//primitive_tcon_bones"},
     {"category": "minecraft:tag_recipes/item", "id": "jei:/kubejs//primitive_tcon_tool_materials"},

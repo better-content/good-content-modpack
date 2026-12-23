@@ -20,7 +20,7 @@ SNAPSHOT = Path('data/better_world_management/world-axioms-v1.json')
 STATE = Path('.better_world_management')
 RUNTIME = Path('kubejs/config/world_axioms_runtime.json')
 PACK = Path('datapacks/world_axioms_v1')
-FAMILIES = ('ironstone', 'copper_bloom', 'tin_quartz', 'brassroot')
+FAMILIES = ('copper_bloom', 'tin_quartz', 'brassroot')
 CHOICES = {
     'shaped_horizon': {'preset': ('ordinary', 'large_biomes')},
     'turning_year': {'season': ('early_spring', 'early_summer', 'early_autumn', 'early_winter')},

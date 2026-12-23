@@ -117,7 +117,7 @@ ServerEvents.recipes(function (event) {
     // Keep old stacks valid without broadening payments to every mod's nugget tag.
     function radioactivePayment(metal, legacy) {
         if (!Platform.isLoaded('better_nuclear_engineering')) return {item: legacy}
-        return [{item: legacy}, {item: 'better_nuclear_engineering:' + metal + '_nugget'}]
+        return {item: 'better_nuclear_engineering:' + metal + '_nugget'}
     }
     event.remove({ output: 'protection_pixel:heatresistantceramicsheet' })
     event.custom({

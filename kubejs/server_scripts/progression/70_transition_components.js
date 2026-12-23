@@ -3,13 +3,6 @@
 // ladder or retired ChemLib plate forms.
 
 ServerEvents.recipes(function (event) {
-    // Fallout's composite is craftable from ordinary iron and coal, but its
-    // steel output is quarantined. Smelt it into the canonical TCon form so
-    // Electrical Control and the later transition components stay reachable.
-    event.smelting('tconstruct:steel_ingot', 'fallout_wastelands_:steel_composite')
-        .xp(1.0)
-        .cookingTime(600)
-        .id('kubejs:transition/metallurgy/steel_ingot')
 
     // Precision Factory support for TaCZ. Keep the cost and two-unit yield.
     global.bcPncrPressure(event, 'kubejs:transition/precision_factory/brass_utility_assembly',
@@ -47,7 +40,7 @@ ServerEvents.recipes(function (event) {
         type: 'create:mixing',
         heatRequirement: 'heated',
         ingredients: [
-            { tag: 'forge:ingots/steel' },
+            { item: 'kubejs:bronze_ingot' },
             { item: 'ae2:sky_dust' },
             { item: 'ae2:fluix_crystal' }
         ],
@@ -102,7 +95,7 @@ ServerEvents.recipes(function (event) {
     global.bcCreateCompacting(event,
         'kubejs:transition/geology/tungsten_carbide_insert',
         'kubejs:tungsten_carbide_insert', 1, [
-            '#forge:ingots/steel',
+            'kubejs:bronze_ingot',
             'kubejs:tungsten_nugget',
             'minecraft:coal',
             'minecraft:coal'
@@ -138,7 +131,7 @@ ServerEvents.recipes(function (event) {
         type: 'create:compacting',
         heatRequirement: 'heated',
         ingredients: [
-            { item: 'tconstruct:steel_ingot' },
+            { item: 'kubejs:bronze_ingot' },
             { item: 'tconstruct:scorched_brick' }
         ],
         results: [{ item: 'kubejs:titanium_thermal_plate' }]

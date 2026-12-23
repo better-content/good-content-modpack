@@ -13,7 +13,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Dungeon keys are not craftable here. Do not plan a route through locked doors around finding or making an Iron Key, Miner’s Key or Foreman’s Key."
+      "text": "Search dungeon chests for keys and use them on matching seals. Look for the Foreman’s Key to enter the Mines. Dungeon keys cannot be crafted."
     }
   ]
 }

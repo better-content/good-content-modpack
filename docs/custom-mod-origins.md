@@ -6,13 +6,15 @@ One row per repository in the [active source manifest](../gradle/active-custom-m
 - **Fork** means we maintain a modified upstream implementation. Record the upstream URL, exact base revision, license/notice location and reason for divergence. Update the base when incorporating upstream changes.
 - **Review** means the available history starts with an import or checkpoint whose earlier origin needs confirmation. Do not assume original authorship.
 
-Update this list alongside manifest additions, removals and replacements. Check the first implementation commit and notices, not just the repository name or remote. Third-party downloads stay in `mods/*.pw.toml` even if their publisher calls them forks. For example, [Staaaaaaaaaaaack](../mods/staaaaaaaaaaaack.pw.toml) is an upstream download with pack configuration, not a Better Content fork.
+Update this list alongside manifest additions, removals and replacements. Check the first implementation commit and notices, not just the repository name or remote. Third-party downloads stay in `mods/*.pw.toml` even if their publisher calls them forks.
 
 ## Forks
 
 | Repository | Upstream and base | License and local changes |
 |---|---|---|
+| dynamic-item-load-management | [frank89722/Staaaaaaaaaaaack](https://github.com/frank89722/Staaaaaaaaaaaack/tree/04bf4f52185012f5d87e2b21d52953de6074499c) at `04bf4f52185012f5d87e2b21d52953de6074499c` | MIT; preserve `LICENSE` in source and JAR. [Fork](https://github.com/better-content/dynamic-item-load-management) removes spawn merging and gates consolidation and expiry on measured item load. Replaces upstream under the same ID and overflow tag; never install both. |
 | better-midgard | [SbeevYT/Midgard-Forge-1.20.1](https://github.com/SbeevYT/Midgard-Forge-1.20.1/tree/c1971e6ebb3d8436d8e2b5195c96acf2744fd7e4) at `c1971e6ebb3d8436d8e2b5195c96acf2744fd7e4` | MIT; retain the fork's `LICENSE` and [pack notice](../datapacks/worldgen_compat_fixes/MIDGARD-LICENSE.txt). `0908011` integrates Dynamic Trees, native tree anatomy and climate placement. |
+| better-nuclear-engineering | [NuclearCraft Neohaul](https://github.com/nathanrreed/Nuclearcraft-Neohaul/tree/a2b4bb75bd1ce0d5c60ad5a92508bc0d1e758009) at `a2b4bb75bd1ce0d5c60ad5a92508bc0d1e758009`; [Overhauled reference](https://github.com/tomdodd4598/NuclearCraft/tree/ef28c65e7e47f21ec9b23793f2ded639a54828ab) | `947edaa` adapts reactor and fuel logic to Create processing, Industrial Heat and shaft output. Retain MIT and multiblock notices in `META-INF/licenses`; review the upstream metadata discrepancy before redistribution. |
 
 ## Originals
 

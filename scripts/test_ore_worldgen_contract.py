@@ -36,7 +36,7 @@ REMOVAL = (
 
 # Calibrated against saved blocks, not a quota of successful writes per chunk.
 HOME_ATTEMPTS = {'black_shale': 9, 'brassroot': 14, 'coal_measures': 29, 'copper_bloom': 25,
-                 'ironstone': 25, 'tin_quartz': 14}
+                 'tin_quartz': 14}
 PLACED = Path('kubejs/data/better_ore_geology/worldgen/placed_feature')
 SKARN_HOME = 'highland_skarn_home.json'
 DEPOSITS = Path('config/adlods/Deposits')
@@ -45,6 +45,20 @@ EMBERCROWN_HOME = 'embercrown_home.json'
 
 
 class OreWorldgenContractTests(unittest.TestCase):
+    def test_industrial_bodies_and_native_cobalt(self):
+        for rock, rarity in [('copper_bloom', 560), ('brassroot', 680), ('tin_quartz', 760)]:
+            cfg = (ROOT / DEPOSITS / (rock + '.cfg')).read_text()
+            self.assertIn('B:enabled=true', cfg)
+            self.assertIn(f'I:rarity={rarity}', cfg)
+            self.assertRegex(cfg, r'Size\s*\{\s*I:max=120000\s+I:min=60000\s*\}')
+            self.assertIn('better_ore_geology:surface_sample_' + rock + ', 6', cfg)
+        for profile in ('home', 'echo'):
+            self.assertFalse((ROOT / PLACED / f'ironstone_{profile}.json').exists())
+        path = 'datapacks/better_dimension_fonts_ore_relocation/data/tconstruct/forge/biome_modifier/cobalt_ore.json'
+        cobalt = json.loads((ROOT / path).read_text())
+        self.assertEqual(cobalt['biomes'], '#minecraft:is_nether')
+        self.assertEqual(cobalt['features'], ['tconstruct:cobalt_ore_small', 'tconstruct:cobalt_ore_large'])
+
     def test_ghostpitch_is_the_only_split_adlods_deposit(self):
         cfg = (ROOT / GHOSTPITCH_CFG).read_text()
         fields = {

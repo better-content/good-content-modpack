@@ -105,9 +105,9 @@ parts and processing recipes still govern useful work.
 | --- | --- |
 | Basic hand-powered Create workshop | Iron workshop transmission, first Press and Hand Crank; Mixer consumes its fitted Whisk. |
 | Renewable water/wind power | Skyroot-log acquisition; this is not a shared gate on all workshop utilities. |
-| Milling, Sifting and Crushing Wheels | Their Nether-brick roots remain; powered separation is not moved into the primitive workshop. |
+| Milling, Sifting and Crushing Wheels | Either Millstone and hand sifting are early; the powered Sifter and Crushing Wheels require Nether brick. |
 | Precision automation and steam | Brass composition through TCon; Brass Casing for Deployer/Crafter, Precision Mechanism for Steam Engine. |
-| Pressure processes | Compressed iron, seals and pressure apparatus; recipe-specific pressure and other inputs still apply. |
+| Pressure processes | Compressed bronze, seals and pressure apparatus; recipe-specific pressure and other inputs still apply. |
 | Electrical generation/control | Conductive casing, pressure-made generator fittings and the authored electrical roots; PCB starts the circuit-design station. |
 
 The detailed sections below retain acquisition and processing facts. Older script
@@ -159,9 +159,9 @@ recipe produces the same output in the loaded pack.
 
 | Functional family | Current source route and alternative | Capability; provisional placement and impact | Evidence |
 | --- | --- | --- | --- |
-| Hand workshop, gearing and local transfer | [`10_hand_workshop.js`](../kubejs/server_scripts/progression/10_hand_workshop.js) authors a Hand Crank; [`20_powered_works.js`](../kubejs/server_scripts/progression/20_powered_works.js) also supplies iron-based shaft/cogwheel alternatives without an Andesite Alloy prerequisite; primitive chute and depot have separate roots. Parts in shafts/gears are construction costs, not material-dependent loss ratings. | Keep basic local work and transmission early. A source-script name does not lock the output to its named era. | source-authored; full-pack unverified |
-| Ordinary Create transformation | The same `20_powered_works.js` authors the first iron Press, Whisk/Mixer and Basin; [conditional Create recipe overrides](../kubejs/data/create/recipes/) offer Saw, Drill, Fan, Pump, Spout and Item Drain with ordinary iron/copper/andesite and, with Manufacturing, native TCon parts. No Nether/Skyroot ingredient is intrinsic to the Mixer recipe. | Keep ordinary pressing, mixing, cutting, airflow and local fluids as a common workshop; machine rating and available SU/RPM govern performance, not invented new processing tiers. | source-authored; full-pack unverified |
-| Early versus enhanced ore work | Either Millstone gives two feeds per full chunk; Wheels give four. Hand and mechanical sifting share [all 72 choices](ore-sifting.md). `20_powered_works.js` requires Nether brick for the powered Sifter and mechanical-crafted Wheels. | Both mills are wood-and-stone tier. The Create route needs no animal. | source-authored; survival unverified |
+| Hand workshop, gearing and local transfer | [`10_hand_workshop.js`](../kubejs/server_scripts/progression/10_hand_workshop.js) authors a Hand Crank; [`20_powered_works.js`](../kubejs/server_scripts/progression/20_powered_works.js) also supplies bronze-based shaft/cogwheel alternatives without an Andesite Alloy prerequisite; primitive chute and depot have separate roots. Parts in shafts/gears are construction costs, not material-dependent loss ratings. | Keep basic local work and transmission early. A source-script name does not lock the output to its named era. | source-authored; full-pack unverified |
+| Ordinary Create transformation | The same `20_powered_works.js` authors the first bronze Press, Whisk/Mixer and Basin; [conditional Create recipe overrides](../kubejs/data/create/recipes/) offer Saw, Drill, Fan, Pump, Spout and Item Drain with ordinary bronze/copper/andesite and, with Manufacturing, native TCon parts. No Nether/Skyroot ingredient is intrinsic to the Mixer recipe. | Keep ordinary pressing, mixing, cutting, airflow and local fluids as a common workshop; machine rating and available SU/RPM govern performance, not invented new processing tiers. | source-authored; full-pack unverified |
+| Early versus enhanced ore work | Either Millstone gives two feeds per full chunk; Wheels give four. Hand and mechanical sifting share [all 64 choices](ore-sifting.md). `20_powered_works.js` requires Nether brick for the powered Sifter and mechanical-crafted Wheels. | Both mills are wood-and-stone tier. The Create route needs no animal. | source-authored; survival unverified |
 | First continuous SU and animal work | `20_powered_works.js` removes native wheel/windmill outputs and rebuilds all three with Skyroot logs, including conditional Manufacturing costs. The Horse Crank now pays a shaft directly alongside the native oak fence, cogwheel and stone. | **Deferred proposal only:** local obtainable wood for the basic/large water wheels and windmill, preserving existing material/part bills and optional Skyroot compatibility. Horse Crank is an unverified possible earlier sustained-power alternative; audit output/upkeep rather than call it a bypass. | wheel/wind source-authored; horse behavior unverified |
 | Steam, diesel and process heat | [`30_precision_factory.js`](../kubejs/server_scripts/progression/30_precision_factory.js) roots the Steam Engine in a Precision Mechanism and optional TCon piston rod. The native Blaze Burner still needs its distinct Blaze fuel/heat route; native Diesel bulk fermentation and brass/fuel engines are separate. [`crafting_policy.json`](../kubejs/config/crafting_policy.json) and [`removed_items.js`](../kubejs/server_scripts/policy/removed_items.js) close Diesel crude extraction/distillation and inputless lava fermentation. Heat Sync heats Create boilers. | Keep later fuel/boiler management and retained finite-fuel engines distinct; inspect actual alternative fuels before treating Diesel as a steam or pressure shortcut. Neither heat nor fuel is stored SU. | source-authored; full-pack unverified |
 | Pressure and electrical conversion | [`40_thermal_pressure.js`](../kubejs/server_scripts/progression/40_thermal_pressure.js) roots the Rotational Compressor in pressure parts; Compressed Creativity's configured Air Engine converts pressure back to SU. [`50_electrical_control.js`](../kubejs/server_scripts/progression/50_electrical_control.js) roots PowerGrid generation in pressure-made wiring/casings; its motor converts circuit power to SU. | Keep air/electrical buffering and specialist chemistry/electronics later; local drives still pay kinetic transmission stress. Compressed Creativity's Heater remains unresolved for survival acquisition, not a proven new power tier. | source-authored; full-pack and Heater acquisition unverified |
@@ -169,7 +169,7 @@ recipe produces the same output in the loaded pack.
 | Instruments, redstone and displays | Native Create Speedometer/Stressometer, Redstone Link, threshold switches and display parts use their own material recipes; some smart controls also consume Brass Casing or Precision Mechanism. No single Manufacturing selection covers all these controls. | Keep measurement and local logic distinct from autonomous routing, precision crafting and stored power; check control recipes and alternate signals before treating the whole family as a later machine gate. | source-authored; full-pack unverified |
 | Local versus intelligent logistics | Primitive chute, early funnels/tunnels, belts and vaults are local transfer. [Stock Link](../kubejs/data/create/recipes/crafting/logistics/stock_link.json) uses vault plus native copper/redstone Transmitter; packaging and stock displays have separate ordinary recipes. [`20_meteor_logistics.js`](../kubejs/server_scripts/progression/20_meteor_logistics.js) gives the Redstone Requester meteor-derived Certus rather than requiring an ME network. | Keep basic transport distinct from requests/routing. Audit early Stock Link/packaging behavior and alternative requester outputs; do not equate a cheap observation link with unrestricted inventory networking. | source-authored; full-pack unverified |
 | Stationary versus moving world work | A stationary Drill/Saw can have early workshop ingredients. [Bearings, pistons and gantries](../kubejs/data/create/recipes/crafting/kinetics/) have comparatively ordinary casing/shaft recipes, whereas Roller inherits Crushing Wheels. [`85_dimension_font_ecology.js`](../kubejs/server_scripts/progression/85_dimension_font_ecology.js) ties Harvester/Plough to Bumblezone materials. | Keep basic heads useful; review assembled mobile quarry/farm reach before changing any bearing or motion recipe. Existing Bumblezone and wheel gates stay intact; source cheapness alone is not evidence of an exploit. | source-authored; full-pack/mobile impact unverified |
-| Schematics and construction at scale | [Schematicannon](../kubejs/data/create/recipes/crafting/schematics/schematicannon.json) uses iron blocks, logs and dispenser (plus a plate with Manufacturing); Schematic Table has a simpler native/conditional route. | Potentially powerful bulk building but still consumes actual material. Audit in-world reach and legitimate construction benefit before choosing a deeper gate; do not reclassify stored schematics as free inventory. | source-authored; full-pack/impact unverified |
+| Schematics and construction at scale | [Schematicannon](../kubejs/data/create/recipes/crafting/schematics/schematicannon.json) uses bronze blocks, logs and dispenser (plus a plate with Manufacturing); Schematic Table has a simpler native/conditional route. | Potentially powerful bulk building but still consumes actual material. Audit in-world reach and legitimate construction benefit before choosing a deeper gate; do not reclassify stored schematics as free inventory. | source-authored; full-pack/impact unverified |
 | Bulk fluids and item/contraption interfaces | [Hose Pulley](../kubejs/data/create/recipes/crafting/kinetics/hose_pulley.json) uses copper casing, dried kelp and copper (plus fitted plate conditionally); portable interfaces and tanks have separate recipes. [`create-server.toml`](../defaultconfigs/create-server.toml) sets `bottomlessFluidMode = "DENY_ALL"`. | Ordinary pumping/spouting stays useful early. Audit range, transport and world effects of Hose Pulley before retiering; the infinite-source safeguard does not by itself settle those impacts. | source-authored; full-pack/impact unverified |
 | Rail and optional vehicles | `30_precision_factory.js` roots Train Station in Precision Mechanism/Railway Casing; native track assembly uses Deployer and Press. [`10_optional_engineering_roots.js`](../kubejs/server_scripts/transport/10_optional_engineering_roots.js) separates rough Clockwork/Trackwork from brass precision, pressure and electrical controls; the Rail Beetle has its own staged modules. | Preserve usable primitive ships/basic wheels and later precision trains, stable high-performance flight and powered vehicle modules. Clockwork Copter Bearing is registered but lacks confirmed survival acquisition. | source-authored; full-pack/Copter acquisition unverified |
 | Marine processing and other addon recipes | [`22_underwater_works.js`](../kubejs/server_scripts/progression/22_underwater_works.js) removes selected Aquatic Ambitions geology/heart-of-sea recipes and makes the Mechanical Conduit from a native Conduit, prismarine parts, fluid pipe and Blaze Rod. Create Sifting's graded meshes remain distinct from the ordinary workshop. Create Deco contributes construction finishes rather than a machine era. | Keep marine channeling, controlled material sources and themed processing distinct. Do not infer Certus is consumed by the conduit from an outdated source comment; verify any other surviving output route before claiming closure. | source-authored; full-pack unverified |
@@ -234,13 +234,13 @@ JAR staging, deployment or test execution is authorized by this source-work task
 Before the first Dimension Font, crafting follows three material steps. Handworked
 goods begin with wood and twigs, rock, flint, bone, hides, wool, straw, string,
 Farmer's Delight rope, canvas, paper, and dyes. Hearth work adds charcoal or coal,
-clay, brick, glass, and cooked stone. Simple copper and iron ingots, nuggets,
+clay, brick, glass, and cooked stone. Simple copper and bronze ingots, nuggets,
 chains, and buckets then provide fittings. Redstone, plates, alloys, gears,
 casings, and Machine Blocks are not primitive-workshop reagents.
 
 Local handling is useful at this stage without becoming a logistics network.
 Quark's wooden chute ejects items into the world, Farmer's Delight's basket
-catches them, and Create's canvas-and-iron chute moves items vertically between
+catches them, and Create's canvas-and-bronze chute moves items vertically between
 inventories without power. Local does not necessarily mean primitive: the vanilla
 hopper costs five brass ingots and a wooden chest. Copper hoppers, the Little Logistics
 fluid hopper, Quark pipes and Supplementaries faucets and pulleys are also local transport. Rain collection, cooking, temperature preparation,
@@ -262,7 +262,7 @@ point does not receive a guaranteed cache.
 ### Era 1 — Hand Workshop
 
 Ore separation starts here rather than at the furnace. Use a String Mesh by hand
-on crushed family feed from the Kaleidoscope mill to recover its primary product. Sifted nuggets can pay nugget ingredients immediately. To change metal stock size, melt and cast it: the solid-fuel Seared Heater handles copper and iron, and most other metals need lava. Nonmetals still emerge directly from separation.
+on crushed family feed from the Kaleidoscope mill to recover its primary product. Sifted nuggets can pay nugget ingredients immediately. To change metal stock size, melt and cast it: the solid-fuel Seared Heater handles copper. To get lava before bronze, add a string handle above the three copper ingots in the copper-can pattern. Nonmetals still emerge directly from separation.
 
 Build native Tinkers' Construct tools and gather three different block types from
 the [filtered cave-lining palette](../kubejs/data/kubejs/tags/items/grout_linings.json).
@@ -270,7 +270,7 @@ Mill each rock in the Kaleidoscope mill for one matching crushed aggregate. The 
 **Refractory Alloy** (`tconstruct:seared_brick`), shared by Tinkers and Create.
 In a smeltery, melt three **different** crushed linings and a clay ball (250 mB each)
 for 750 mB of Molten Refractory Alloy. Cast three units with ingot casts. Neither
-route needs iron or zinc. The optional Iron Law axiom still fires its own mix directly.
+route needs bronze or zinc. The optional Iron Law axiom still fires its own mix directly.
 For a Refractory Alloy Block, pour 2,000 mB over one unit in a basin; remelting
 returns 2,250 mB. Old Andesite Alloy remelts 1:1; saved molten Andesite Alloy
 casts at its old 90 mB per unit with a reusable ingot cast. The new tank-only
@@ -284,8 +284,8 @@ no metal casting is needed for those first consumed parts.
 
 Font obelisks are powered only by internal charge. An unmodified Font stores
 15,000 charge, costs 600 charge to start, regenerates 1.25 each inactive tick,
-and refills from empty in ten in-game minutes. It has no join fee. An active run drains 80 charge plus 40 per participant each
-second, giving a solo player 120 active seconds from a full unmodified Font.
+and refills from empty in ten in-game minutes. It has no join fee. An active run drains 80 charge per second regardless of party size,
+giving 180 active seconds from a full unmodified Font.
 Generated capacity and efficiency modifiers may extend or shorten that baseline.
 Exhausting charge ends the run and returns its participants.
 
@@ -333,8 +333,8 @@ Every Controller block and ordinary Energy Cell consumes its own Acceptor.
 These are crafting costs, not a per-player unlock or a check for running computers. Ratlantis remains inaccessible and does not gate
 electronics; ordinary Rats retain obtainable local materials.
 
-Craft `kubejs:andesite_machine_block` from common iron, stone and stripped
-wood. Cast 810 mB of molten iron in a basin for the first Mechanical Press;
+Craft `kubejs:andesite_machine_block` from bronze, stone and stripped
+wood. Cast 810 mB of molten bronze in a basin for the first Mechanical Press;
 nine ingots cannot be packed into the block on a crafting table. The workshop's
 Whisk carries configured Manufacturing parts into the Mixer. Powered Sifters
 and Crushing Wheels still require Nether brick, including for non-ore processing.
@@ -345,7 +345,7 @@ on top of the cogwheel. The complete setup takes 12 planks, one stick, four
 stone and two smooth stone, plus three Tool Handles and one Large Plate with
 Manufacturing. Wood works for all four parts. No separate shaft is needed.
 
-Compact the Andesite block, Copper Casing, copper and iron plates into four
+Compact the Andesite block, Copper Casing, copper and bronze plates into four
 `kubejs:copper_machine_block`. Renewable water and wind generation instead
 uses Skyroot logs. The Mechanical Pump, funnels and tunnels remain local
 workshop utilities without a dimensional gate. Native part-bearing shaft,
@@ -358,13 +358,15 @@ cleaning, stripping and rusting, not ore separation.
 
 Alloy equal parts molten copper and molten zinc in Tinkers’ alloying equipment,
 a heated Create Mixer or a PneumaticCraft Fluid Mixer. Cast the brass. Hexerei's
-Mixing Cauldron takes six brass ingots around a cauldron. Compact the Copper block,
+Mixing Cauldron takes six brass ingots around a cauldron (seven more brass if crafted).
+The same seven-brass cauldron feeds the Blood Altar and Cursed Infuser. Brass is the
+required metal, not proof of a running steam factory. Compact the Copper block,
 Brass Casing, four brass plates, two electron tubes, and polished rose quartz
 into `kubejs:brass_machine_block`. The Deployer and Mechanical Crafter use Brass Casing and retain consumed
 native parts when Manufacturing is installed. Precision Mechanisms, native
 parts, and the existing batch yield carry the Steam Engine and transport
 controls without a second full-block casing. Quark's automatic Crafter is downstream of
-the Create Mechanical Crafter rather than an independent iron-and-redstone bypass.
+the Create Mechanical Crafter rather than an independent bronze-and-redstone bypass.
 For the PowerGrid Integrated Circuit, OC2R Computer and other [converted recipes](../kubejs/server_scripts/progression/assembly_lines.js),
 stonecut the first ingredient into a blank and deploy the remaining parts in sequence.
 
@@ -372,10 +374,11 @@ stonecut the first ingredient into a blank and deploy the remaining parts in seq
 
 Native Nether grout is disabled; this does not affect ordinary Seared grout.
 For two Scorched Bricks, use a heated Create Mixer with one crushed Embercrown,
-one crushed Black Shale, one basalt and 500 mB of water. Primitive compressed iron and dried-kelp/iron-plate pressure
-seals keep the pressure entry reachable. Mechanically craft
-`kubejs:airtight_machine_block` from the Brass block, four compressed iron
-ingots, two pressure tubes, and two seals. The open Rotational Compressor and
+one crushed Black Shale, one basalt and 500 mB of water. Primitive compressed bronze and dried-kelp/bronze-plate pressure
+seals keep the pressure entry reachable. Stonecut one compressed bronze ingot
+into an unfinished Airtight block. Eight Deployer steps add three more compressed
+bronze ingots, two pressure tubes, two seals and one Brass Machine Block to
+produce two `kubejs:airtight_machine_block`. The open Rotational Compressor and
 Pressure Chamber Interface consume pressure seals and configured native parts
 rather than an intact block. The Thermopneumatic Plant has one Nether-magma
 root with a configured liner part.
@@ -398,17 +401,35 @@ wires, and an electron tube. Pressure-made wiring and fittings root PowerGrid's 
 housing. A printed PCB starts the circuit-design station, which also consumes
 configured native parts when Manufacturing is present. PowerGrid is the sole
 stationary electrical-generation authority; PneumaticCraft remains the pressure
-and petroleum authority. Iron-and-coal steel composite smelts into canonical
-TCon steel for that machinery and later transition parts. PowerGrid parts, sensors, motors,
+and petroleum authority. Combine 270 mB molten copper and 90 mB molten tin at 700 °C for
+360 mB bronze. Cast four ingots for machinery and later transition parts. PowerGrid parts, sensors, motors,
 and circuits carry later recipes.
+
+### Magical manufacturing and late convergence (source candidate)
+
+Blood Magic is the magical backbone. In ordinary progression, insert a reusable Still Beating Heart for altar LP at tiers I–II; remove it to process items. The Sacrificial Knife needs a tier III Infused Slate. The mob dagger takes a diamond longsword (or legacy diamond sword), tier IV and 120,000 LP. Sacrificial Tradition is a separate world-axiom override. Blank Slates open Malum's Spirit Altar; Demon Slates gate Goety's Cursed Cage, all Dark Altar finishes and ordinary Empty Focus production. A spawner is not a substitute for the slate. The Esoteric Tesseract stores servants and uses Command Focus instead of the retired Recall Focus. Call Focus retrieves your servant, not the player. For Sensing Focus use a pristine Cursed Cage plus a Demon Slate; Burrowing Focus takes a full grid of nine slates.
+
+Blood Magic dungeon keys are chest loot, not craftable travel devices. Start with the entrance chest, open matching seals, then look for Tau for Bloodstone caps. Previously opened chests do not refill.
+
+At the Spirit Crucible, use Renewal for glowstone, Control for redstone, and two Endurance plus two Motion for prismarine (Power instead of Motion for quartz). For spirited glass, use blue for Aqueous, brown for Earthen, purple for Arcane and red for Infernal. At the Runic Workbench, inlay a tablet in the crafting grid to select the second rune in each [pair](design.md#five-spirit-recipe-follow-up-release-hold). The original tablets and spirit quantities still apply.
+
+Occultism deliberately joins Hexerei with three Font materials: Ambrosium, Blaze Powder and Honey Crystal Shards, plus finite amethyst. These are item requirements, not per-player visit flags. In the inspected recipes, Ars Crush can prepare Copper Bloom, Tin Quartz and Brassroot, and Blood Magic's ARC can process copper and iron gravels to dust. Neither replaces brass alloying, Tinkers casting or Create sheet pressing. No equivalent magical brass-to-cauldron route was found.
+
+Uncommon proof buys the Imbuement Chamber. Spend 500 Source per amethyst shard or 2,000 per block for one gem or four gems' worth. The chamber accumulates Source slowly without a supply, so the first two gems can precede a Sourcelink. Lapis is not a feedstock. Ars Crush on Tin Quartz retains its separate 6.25% gem roll.
+
+The Energy Acceptor's Impossible Support Matrix takes four Source Gem Blocks, four Netherite Ingots, a Nether Star and 100,000 Source at the Enchanting Apparatus. A pre-network Source Chunk Anchor holds 144,000 and registers with Ars. Engineering Processors and Controllers feed selected equipment and Tome of Blood upgrades. Ars Énergistique housing requires an ME Energy Cell and legendary proof; Source storage does not reopen Source-to-electricity conversion.
+
+Netherite Upgrade Templates are intended to come from Bastions or possessed hoglins, not duplication without an original. The loot filter preserves listed blocks' own recovery tables without allowing those items in generic treasure. Verify harvesting and stored contents on a disposable candidate before relying on recovery.
 
 ### Electrical workshop → Creating Space expeditions (source candidate)
 
+Cast reinforced copper, Monel, Inconel and Hastelloy ingots, then press each ingot into one sheet with Create. Sheets remelt for 90 mB; they are not cast directly. Reinforced copper nuggets feed the rib and blisk.
+
 First flight uses the native 1.7.21 engineer table, personalized engine designs, controls and propellant. Make the controls at 4.5 bar from electrical control and instrumentation modules, a precision mechanism, link, Create controls and an aerospace casing. Mechanically craft the casing from aluminum sheet, cobalt and Inconel; both propellant plants use it as well. Pressure-fit each cryogenic tank from a Create tank, insulation, nickel jacket, seal and reinforced copper sheet. No space machine block or fixed total ship bill. Retain lunar crashed-rocket blueprints, native material-level assembly and engine NBT.
 
-Preflight feedstock: Copper Bloom → dry Zinc Mesh → Fallout aluminum; Embercrown → wet Andesite Mesh → TCon cobalt; Brassroot → dry Andesite Mesh or Ironstone or Embercrown → dry Brass Mesh for nickel nuggets. Melt the nuggets for molten nickel. TCon casts stock at 90 mB/ingot or 10 mB/nugget. Alloy in the smeltery: copper + steel → reinforced copper; copper + nickel → native constantan (cast as copronickel); constantan + nickel → Monel; nickel + steel → Inconel; Inconel + cobalt + molybdenum → Hastelloy. One 1,000 °C batch takes 180 mB Inconel, 90 mB cobalt and 40 mB molybdenum (four nuggets from wet Andesite Skarn) for 310 mB of alloy; neither casing nor controls takes Hastelloy. Create forms flight hardware; its five stock aerospace mixer recipes are retired. The intended starter route uses terrestrial inputs; a complete survival build still needs verification.
+Preflight feedstock: Copper Bloom → dry Zinc Mesh → Fallout aluminum; Nether Font → native TCon cobalt veins or Ichor Geodes; Brassroot or Highland Skarn → dry Andesite Mesh or Embercrown → dry Brass Mesh for nickel nuggets. Melt the nuggets for molten nickel. TCon casts stock at 90 mB/ingot or 10 mB/nugget. Alloy in the smeltery: copper + bronze → reinforced copper; copper + nickel → native constantan (cast as copronickel); constantan + nickel → Monel; nickel + reinforced copper → Inconel; Inconel + cobalt + molybdenum → Hastelloy. One 1,000 °C batch takes 180 mB Inconel, 90 mB cobalt and 40 mB molybdenum (four nuggets from wet Andesite Skarn) for 310 mB of alloy; neither casing nor controls takes Hastelloy. Create forms flight hardware; its five stock aerospace mixer recipes are retired. The intended starter route uses terrestrial inputs; a complete survival build still needs verification.
 
-**What the individual parts cost:** four aluminum sheets on a casing take 36 dry Zinc Mesh Copper Bloom feeds, and four cobalt ingots take 36 wet Andesite Mesh Embercrown feeds, before its Inconel center. The four nickel sheets on a cryogenic tank take 360 mB: 36 nickel nuggets from 36 dry Andesite Brassroot feeds or 36 dry Brass Ironstone or Embercrown feeds, alongside the seal and insulation. These are recipe inputs, not ore-block counts. Copper Bloom and Ironstone have large ADLODS bodies. Look for cobalt in scattered Embercrown bands at Y 48–68; neither casing nor tank requires a Ghostpitch mine. Actual first-build session count is unmeasured.
+**What the individual parts cost:** four aluminum sheets on a casing take 36 dry Zinc Mesh Copper Bloom feeds, and four cobalt ingots take 360 mB of Nether cobalt, before its Inconel center. The four nickel sheets on a cryogenic tank take 360 mB: 36 nickel nuggets from 36 dry Andesite Brassroot feeds or 36 dry Brass Embercrown feeds, alongside the seal and insulation. These are recipe inputs, not ore-block counts. Copper Bloom has large ADLODS bodies. Look for cobalt in scattered Embercrown bands at Y 48–68; neither casing nor tank requires a Ghostpitch mine. Actual first-build session count is unmeasured.
 
 Moon, Mars and Venus retain their native routes. From Earth orbit the three peer routes are Twilight Forest, Fallout Wastelands and Abyssal City: 3,000 Δv outbound, 2,000 to return to orbit (4,500 outbound from the Overworld). Fuel, thrust and mass gate the trip; no named engine, previous planet visit, new orbit or Font. Arrival Y is 208/240/264 respectively, not a guaranteed safe landing site. Keep a return fuel reserve. Ruined Citadel and Ender Guardian are not restored by these routes.
 
@@ -508,11 +529,11 @@ low-priority, retrieval and speed modules each add one certus crystal to their n
 medium-tier prerequisites. Ordinary rat work and watercraft keep their native recipes.
 
 [Conventional tool consumers](../kubejs/server_scripts/compat/reviewed/conventional_tool_inputs.js) use
-material-specific Tinkers’ parts, not interchangeable heads. Cast iron parts, or alloy copper
+material-specific Tinkers’ parts, not interchangeable heads. Cast bronze parts, or alloy copper
 and gold for rose gold in place of unsupported gold heads. Make wood and stone parts in the
-Part Builder. An iron Small Blade plus two diamonds makes the Epic Fight Diamond Longsword
-(also accepted by the sacrifice altar); an iron Small Axe Head, two sticks and three diamonds
-make the Weapons of Miracles Diamond Greataxe used for Amplify. Break uses an iron Pick Head.
+Part Builder. A bronze Small Blade plus two diamonds makes the Epic Fight Diamond Longsword
+(also accepted by the sacrifice altar); a bronze Small Axe Head, two sticks and three diamonds
+make the Weapons of Miracles Diamond Greataxe used for Amplify. Break uses a bronze Pick Head.
 Malum infusions pay a diamond weapon and a Netherite ingot directly, without a smithing template.
 Do not substitute cheap parts in recycling or repair recipes for legacy gear.
 
@@ -574,7 +595,7 @@ visual acceptance require separately authorized, candidate-matched evidence.
 | Logistics | Ratlantis component ladder | Chutes, hoppers and ordinary rat work stay local; one meteor certus crystal makes eight Pretty Pipes pipes, five craft a blank module, and one adds to each high module, request network, Sophisticated automation and Rapid Hopper; native Little Logistics watercraft return | meteor Certus / pack recipes | Meteor discovery without an ME bootstrap loop | recipes, guides | recipe registry + meteor acquisition tests |
 | AE2 | Independent start and generators | Energy Acceptor requires PowerGrid, OC2R, meteor Certus, Sky Stone, Enchanted Gravitite, an Impossible Support Matrix and a Large Plate; AE generators close | AE2 with PowerGrid supply | Conjunctive late root without inaccessible materials | recipes | registry/meteor source inspection |
 | Occultism parenting | Independent/End-oriented | Hexerei cauldron preparations require Aether, Nether and Bumblezone trophies plus finite amethyst; spirit-attuned crystal uses amethyst | Hexerei | Three live Font parent | cauldron, rituals, guides | recipe registry inspection |
-| Blood siblings | Mixed hierarchy | Blood Magic, Malum, and Goety are siblings under Blood; Ars is concurrent | Blood domain | Clear magic ownership | recipes, docs | config/recipe source inspection |
+| Magical backbone | Parallel entry | Blood Magic supplies Blank Slates for Malum and Demon Slates for Goety; Ars accepts alternative proofs | Blood Magic | Meaningful staged access | recipes, docs | config/recipe source inspection |
 | Vanilla potions | Brewing Stand, alternate brewers, loot, trades, and structures supply drinkable, splash, lingering, and tipped-arrow variants | Brewing and alternate delivery close; effect-bearing vanilla potion stacks are hidden and removed from normal acquisition while plain water bottles, food effects, status effects, and mod-owned flasks remain | pack potion policy / Better Content Fixes | Remove a redundant delivery family without breaking survival water or independent magic systems | recipes, brewing registry, loot, trades, structures, viewers | KubeJS policy inspection + Better Content Fixes unit and GameTests |
 | Finite matter | Water/lava and familiar generators | Ars generation glyphs/rituals, Blood sigils and their sigil-only consumers, Drygmy, and Whirlisprig generation close; finite bucket transformations remain | matter policy | No inputless nonliving matter | recipes, rituals | recipe/config source inspection |
 | Finite space | Occultism remote/infinite storage and mining | Storage controllers, remotes, stabilizers, satchel, wormholes, mineshaft, and miners close; dimensional matrix remains finite | space policy | Bounded storage | recipes, rituals, guides | recipe/config source inspection |
@@ -583,7 +604,7 @@ visual acceptance require separately authorized, candidate-matched evidence.
 | Fluids | PneumaticCraft may respect infinite sources | Exception off; hose-pulley safeguards remain; strict vanilla sources are deferred | PneumaticCraft | Avoid new fluid migration | config | config source inspection |
 | Dragon ecology | Vanilla dragon boss products | Vanilla head, egg, and breath close; legitimate custom-serializer consumers use generic Ice and Fire tags | Ice and Fire | Closed-End replacement | worldgen, drops, recipes, loot | recipe/tag consumer inspection |
 | Ice and Fire world | Common defaults | Complete Overworld ecology at least-frequent nonzero settings; wild griefing full, tamed griefing off | Ice and Fire | Rare but complete ecology | config, worldgen | config/spec and material-data inspection |
-| Dragonsteel | Native fixed equipment | Native config sets base armor 8, toughness 3, base armor durability 2500, tool durability 2500, and sword base attack 9; actual armor durability is slot-derived; equal TCon materials use 1500, 8.0, 3.0, netherite tier | Tinkers' Construct | Controlled top material | config, recipes, TCon data | config/spec and material-data inspection |
+| Dragonbronze | Native fixed equipment | Native config sets base armor 8, toughness 3, base armor durability 2500, tool durability 2500, and sword base attack 9; actual armor durability is slot-derived; equal TCon materials use 1500, 8.0, 3.0, netherite tier | Tinkers' Construct | Controlled top material | config, recipes, TCon data | config/spec and material-data inspection |
 | Closed End | Vanilla portal and city ecosystem | End remains inaccessible; rocket-only encounters and destinations are deferred | pack progression | Avoid inaccessible active routes | dimensions, recipes, worldgen | source and recipe inspection |
 | The Flesh That Hates ecology | Mod entities available for general encounter design | Deep Void only; pack structures use flesh biomes and source gates independent incubator/servant paths with loaded-chunk, 4,096-probe and 32-read bounds | pack integration | Keep its ecology in one retained habitat | spawns, dimensions | source and exact-artifact runtime inspection |
 | End resources | End-only catches, bees, trims, and Elytra | Catches move to warm/lukewarm Overworld ocean; bee lineage uses Overworld chorus; trims use rituals; Elytra uses mechanical Ice and Fire inputs | Ice and Fire / magic owners | Finite replacements | fishing, mutations, rituals, recipes | recipe/config source inspection |
@@ -597,7 +618,7 @@ its registered Forge COMMON spec, not `defaultconfigs/iceandfire-server.toml`. D
 cave and roost chance denominators are both 10,000. These are configured target values;
 activation and item stats need a new authorized runtime observation, not an older snapshot.
 
-Elemental Dragonsteel modifiers are used only when an existing compatible modifier is present. The
+Elemental Dragonbronze modifiers are used only when an existing compatible modifier is present. The
 tracked material definitions assign none rather than inventing modifiers. The most recent complete
 candidate evidence also observed no compatible modifier, but it is historical evidence unless its
 candidate hashes match the tracked pack.
@@ -637,26 +658,24 @@ chunks, crushed feeds, concentrates, tailings, or molten exits.
 
 ### First-contact geology
 
-The nine deposits offer distinct reasons to explore:
+The eight deposits offer distinct reasons to explore:
 
 | Deposit | Immediate promise | Visual identity |
 | --- | --- | --- |
 | Coal Measures | fuel | broken uneven carbon seams; home Y 40..144, echo Y 160..320 |
-| Ironstone | iron and tools | rusty lenticular/oolitic beds; home Y -16..80, echo Y 112..288 |
 | Copper Bloom | copper | branching stockwork and oxidation halos; home Y 16..112, echo Y -112..-56 |
 | Tin Quartz | bronze and quartz | steep quartz lodes and cassiterite splays; home Y -72..16, echo Y 160..384 |
 | Brassroot | zinc and brass | asymmetric dendritic fracture veins; home Y -48..40, echo Y 96..192 |
 | Highland Skarn | tungsten carbide tooling and molybdenum for high-grade engines | pale scheelite wedges and steel-grey molybdenite flakes in dark calc-silicate rock; rare Overworld mountain deposit above Y 120, no low echo |
 | Ghostpitch | uranium from a long-lived deep mine | black breccia pipes with green fractures; ADLODS only, centers Y -120..-72, ore at or below -64 |
-| Embercrown | thorium, cobalt and foundry access | amber-tipped rust-red bands near sea level; scatter only, centers Y 52..64, ore bounded to Y 48..68 |
+| Embercrown | thorium, trace cobalt and foundry access | amber-tipped rust-red bands near sea level; scatter only, centers Y 52..64, ore bounded to Y 48..68 |
 | Black Shale | redstone and supernatural material | short plum-black flakes with dusty red edges and soul-sand pockets; home Y -104..-24, echo Y 0..64 |
 
 Oil Seep remains a separate fluid surface feature. Technical materials survive
 as assay depth where they have an audited pack use; they do not create additional
 worldgen families merely to preserve chemical taxonomy.
 
-The Aether has rare ironstone in Holystone. Twilight Forest has rare Coal Measures,
-Ironstone, Copper Bloom, and Tin Quartz in ordinary stone. The pack removes
+Twilight Forest has rare Coal Measures, Copper Bloom and Tin Quartz in ordinary stone. The pack removes
 Twilight's legacy coal, iron, and copper placed features only in its own biomes;
 the matching Realistic Ores deposits provide their ordinary material routes in
 new chunks. Better Ore Geology also authors `add_twilight_gold_home` and `add_twilight_gold_echo`; their placement is not by itself evidence that all native gold features are disabled. Create zinc and Occultism silver add modifiers are already scoped to
@@ -665,10 +684,9 @@ the deliberately empty `#kubejs:no_biomes` tag; their processing outputs remain.
 Each family has a host-independent `core_<family>` and separate margins in stone,
 deepslate and supported Excavated Variants substrates, a surface sample whose
 item identity is `small_ore_chunk_<family>`, a full `ore_chunk_<family>`, and a
-`crushed_<family>` processing feed. Only margins separate and reassemble with a host. All families except Ghostpitch have scattered generation. Only Ironstone, Coal Measures and Copper Bloom also have ADLODS bodies in their home and echo bands. Neither Ghostpitch nor Embercrown has an echo.
-In newly generated terrain these bodies target one tenth the former frequency and
-100 times the former block count, with surface indicator continuity raised from
-25% to 75%. These are generation settings, not measured yields or sample counts.
+`crushed_<family>` processing feed. Only margins separate and reassemble with a host. All families except Ghostpitch have scattered generation. Coal Measures and Copper Bloom have ADLODS bodies in their home and echo bands. Tin Quartz and Brassroot add industrial bodies in their home bands only. Copper Bloom, Brassroot and Tin Quartz home configurations target 60,000–120,000 blocks with 75% indicator continuity and respective rarity settings 560, 680 and 760. These are settings, not measured yields. Neither Ghostpitch nor Embercrown has an echo.
+
+Mine Copper Bloom for copper, Tin Quartz for tin and Brassroot for zinc. On other ore sifts copper and tin appear only as selected 5% traces; zinc is exclusive. For equal-yield coproducts try dry Zinc on Copper Bloom or Tin Quartz for aluminum; Brassroot gives nickel on dry Andesite, silver on wet Andesite or lead on dry Zinc. Use Nether Font trips for bulk gold and cobalt. Selected Overworld family sifts have independent 5% traces only. Native Nether cobalt veins complement Ichor Geodes.
 
 ADLODS deposit `Indicator` circles place matching Realistic Ores surface samples near
 the corresponding underground body. A sample is a useful local clue to prospect
@@ -680,15 +698,17 @@ from that particular body. The sample can also be collected for a small chunk.
 1. **Mining.** A player mining a margin gets one full family chunk and its actual host. A core gives 2, 3 or 4 full chunks with equal odds and no host. Fortune changes neither drop. Silk Touch keeps either block intact. Nine small chunks combine into one full chunk.
 2. **Crushing.** An intact core gives exactly three chunks in Kaleidoscope Cookery’s Millstone or Create Crushing Wheels. An intact native margin gives one chunk and its host in either machine; separate an Excavated Variants margin in the crafting grid. One chunk plus the matching host rebuilds only a margin. Mill the chunk for two feeds or use a Tier II crusher for four. [Machine list](#machines-and-payments).
 3. **Separation.** Each crushed feed gives one primary and one guaranteed secondary, plus independent chances at two other items (10% and 5%). Choose from [eight secondaries per family](ore-sifting.md) with String, Andesite, Zinc or Brass, dry or wet. The same recipes work by hand, in the Sifter and in the Brass Sifter. A better mesh is a different selection, not a better roll.
-4. **Melting.** Each meltable nugget gives 10 mB. For Ironstone, Copper Bloom, Tin Quartz, Brassroot, Highland Skarn, Ghostpitch and Embercrown you can skip crushing and separation: a full chunk gives only **5 mB** and no coproducts, versus **10 or 20 mB** of primary after separation. Assemble small chunks first. Tungsten can go straight to carbide or use Tinkers’ existing molten tungsten.
+4. **Melting.** Each meltable nugget gives 10 mB. For Copper Bloom, Tin Quartz, Brassroot, Highland Skarn, Ghostpitch and Embercrown you can skip crushing and separation: a surface return or small chunk gives **1 mB**, a full chunk gives **10 mB**, both without coproducts, versus **20 or 40 mB** of primary after separation. Combining nine small chunks before melting saves 1 mB. Tungsten can go straight to carbide or use Tinkers’ existing molten tungsten.
 5. **Alloying.** Combine molten metals, not loose nuggets. Smeltery and Scorched Alloyer handle the full recipes. Supported two-metal charges also work in the heated Mixer and Fluid Mixer; use EMI for exact amounts. This does not reinstate solid-ingot shortcuts.
-6. **Forming.** A nugget represents 10 mB, an ingot 90 mB and a storage block 810 mB. No cold packing/unpacking between these sizes. Cast on a table with an ingot or nugget cast (sand is consumed); pour blocks into the basin. A solid-fuel Seared Heater (800 °C) handles copper and iron, including enough iron for the first bucket. Most other metal melts require 950 °C: use a lava fuel tank (1,000 °C). Already hotter recipes keep their native requirement. Ordinary grout still fires in a furnace. A native nugget remains valid as a component without remelting.
+6. **Forming.** A nugget represents 10 mB, an ingot 90 mB and a storage block 810 mB. No cold packing/unpacking between these sizes. Cast on a table with an ingot or nugget cast (sand is consumed); pour blocks into the basin. A solid-fuel Seared Heater (800 °C) handles copper. Use three copper ingots and a string handle for the first bucket. Buckets recycle to copper, not bronze. Most other metal melts require 950 °C: use a lava fuel tank (1,000 °C). Already hotter recipes keep their native requirement. Ordinary grout still fires in a furnace. A native nugget remains valid as a component without remelting.
 
-   The [stock policy](../kubejs/server_scripts/processing/metal_stock.js) preserves exact Fallout tin, lead and aluminum casting products. For old saves, craft one rinsed feed alone for one crushed feed. Craft a legacy concentrate alone for four nuggets (one for non-melting tungsten). This is one-way recovery; no registry deletion or world reset. Raw ore storage, gems, component assembly and native acquisition of specialty metals are not stock resizing. Specialty metals without a native recast use dedicated tank-only fluids, with no bucket, world block or cheap new source. Ironwood and Fiery stock remelt to their own metal instead of decomposing into iron and a byproduct. Raw ironwood now melts into castable ironwood instead of firing in a furnace; existing equipment salvage remains separate. These fluid IDs must remain registered for saved tanks. Changes to the stock policy need a full restart, not just `/reload`. To check the loaded grout and stock recipes, run `python scripts/check_loaded_grout_and_metals.py <runtime-dumps-directory>` on the restarted candidate’s matching registry, recipe and tag dumps. This is separate from an in-world mill, burner, casting and saved-tank check.
+   The [stock policy](../kubejs/server_scripts/processing/metal_stock.js) preserves exact Fallout tin, lead and aluminum casting products. This candidate targets fresh worlds only. Use original builds and backups for existing saves. Bronze ingots, nuggets and blocks are real KubeJS bronze; Tinkers supplies the molten metal and tools. Workshop guidance: heavy structural bronze (3 copper : 1 tin), precision brass (1 copper : 1 zinc), precious gold for electronics and magic. Raw ore storage, gems, component assembly and native acquisition of specialty metals are not stock resizing. Specialty metals without a native recast use dedicated tank-only fluids, with no bucket, world block or cheap new source. Ironwood and Fiery stock remelt to their own metal instead of decomposing into iron and a byproduct. Raw ironwood now melts into castable ironwood instead of firing in a furnace; existing equipment salvage remains separate. These fluid IDs must remain registered for saved tanks. Changes to the stock policy need a full restart, not just `/reload`. To check the loaded grout and stock recipes, run `python scripts/check_loaded_grout_and_metals.py <runtime-dumps-directory>` on the restarted candidate’s matching registry, recipe and tag dumps. This is separate from an in-world mill, burner, casting and saved-tank check.
 
-Both deposits can form in any Overworld biome. Follow Ghostpitch samples down for uranium. Search at Y 48–68 for Embercrown, which gives thorium plus cobalt on wet Andesite. Neither pays the other fuel. The ceramic sheet batch needs four nuggets of each fuel. Existing Alex’s Caves uranium shards remain usable as stock.
+Follow Ghostpitch samples down for uranium. Search at Y 48–68 for Embercrown, which gives thorium with 5% cobalt on wet String or dry Brass. Neither pays the other fuel. The ceramic sheet batch needs four nuggets of each fuel. Nuclear Engineering supplies both metals’ nuggets, dusts, ingots, blocks and molten fluids. Keep 90 mB stock distinct from 144 mB process batches. For graphite and cooling minerals see [Brass recovery](crushed-lining-split-plan.md#brass-recovery).
 
-Highland Skarn gives tungsten for a heated carbide insert with steel and coal. Wet Andesite also gives one molybdenum nugget; melt four for a Hastelloy batch. Blood Magic plant oil still supplies saltpeter.
+With Nuclear Engineering restored, these sifts give its uranium and thorium nuggets. Cast the 90 mB thorium irradiation target rather than cold-packing nuggets. Reactor, exchanger and turbine casings use bronze ingots and sheets; controllers retain brass sheets. The first rotor blades, lead-bronze reflector and thermoconducting alloy also use bronze. Cast Fallout lead and aluminum for the corresponding components and coolants. The original iron/steel registry names are retained.
+
+Highland Skarn gives tungsten for a heated carbide insert with bronze and coal. Wet Andesite also gives one molybdenum nugget; melt four for a Hastelloy batch. Blood Magic plant oil still supplies saltpeter.
 
 The ChemLib acid chain is retired; ore separation does not use an acid matrix. There are no acid permutations, grinding media,
 or hidden "best ball" ladder to memorize.
@@ -709,7 +729,7 @@ Four full Embercrown chunks make a magma block. For soul sand, take sand piles f
 
 Ars essence and Source Gem rolls are independent of ore recovery. Rinsing, pressure, magnetic and reagent separation no longer return family products.
 
-For the Foliot Crusher, reserve full Ironstone and Copper Bloom chunks. Use the original raw gold or put four gold nuggets in separate bowls with the nugget variant. For the silver slot, craft one silver ingot and seven silver nuggets into raw silver (160 mB total). Wet Andesite on Copper Bloom and Brassroot gives gold and silver respectively; dry Brass on Brassroot gives silver dust for the Djinni.
+For the Foliot Crusher, reserve full Tin Quartz and Copper Bloom chunks. Use the original raw gold or put four gold nuggets in separate bowls with the nugget variant. For the silver slot, craft one silver ingot and seven silver nuggets into raw silver (160 mB total). Wet Andesite on Copper Bloom and Brassroot gives gold and silver respectively; dry Brass on Brassroot gives silver dust for the Djinni.
 
 Create Bulk Washing is disabled. Granular legacy washing recipes use waterlogged
 Sifting, while direct hydration, cleaning, stripping, and rusting operations use a
@@ -728,7 +748,7 @@ Systemic Salience does not turn ores into neon aspect tokens.
 
 | Constituent | Why it survives |
 | --- | --- |
-| Coal, iron, copper, tin, zinc | immediate fuel, tools, bronze, brass, and progression roots |
+| Coal, copper, tin, zinc | immediate fuel, tools, bronze, brass, and progression roots |
 | Gold, redstone, quartz, lapis | familiar technical and magical crafting economies |
 | Diamond, emerald, amethyst | Tin Quartz chips and ordinary gem uses; wet Brass has a 5% diamond chip roll in addition to native diamond ore |
 | Tungsten and molybdenum | carbide cutting tips and Hastelloy respectively; saltpeter is a separate Blood Magic reagent |
@@ -851,7 +871,7 @@ This source map records the authored and pinned routes used by the early technol
 | Polished Rose Quartz | Pinned Create 6.0.8 `data/create/recipes/sandpaper_polishing/rose_quartz.json`: sandpaper polish one Rose Quartz. | Intermediate for the Electron Tube. |
 | Electron Tube | Pinned Create 6.0.8 `data/create/recipes/crafting/materials/electron_tube.json`: one Polished Rose Quartz and one `forge:plates/iron`. | Used by the Brass Machine Block, Deployer, Mechanical Crafter, and the authored AE2 controller recipe. Its native recipe remains; the crafted Rose Quartz prerequisite now requires Certus. |
 | Power Grid Integrated Circuit | Start with a Large Plate blank and deploy lapis, redstone, Rose Quartz and gold nuggets in the order shown in EMI. | Requires Certus indirectly through Rose Quartz; does not consume Sky Stone. |
-| Electrical Machine Block / Generator Housing | Pack source builds Conductive Casing from Create Copper Casing plus More Red Alloy Wire; the Electrical Machine Block then requires the Airtight Machine Block, casing, copper plates, wire, and one Electron Tube. The separate 2-bar Generator Housing recipe takes four iron plates, two copper plates, two Conductive Casings, two Red Alloy Wires, one Electron Tube and, with Manufacturing, a Tinkers Large Plate. The printed PCB opens the Soldering Table. | Power Grid's stationary electrical root is available through the authored electrical machine chain, without an AE2 Energy Acceptor. |
+| Electrical Machine Block / Generator Housing | Pack source builds Conductive Casing from Create Copper Casing plus More Red Alloy Wire; the Electrical Machine Block then requires the Airtight Machine Block, casing, copper plates, wire, and one Electron Tube. The separate 2-bar Generator Housing recipe takes four bronze plates, two copper plates, two Conductive Casings, two Red Alloy Wires, one Electron Tube and, with Manufacturing, a Tinkers Large Plate. The printed PCB opens the Soldering Table. | Power Grid's stationary electrical root is available through the authored electrical machine chain, without an AE2 Energy Acceptor. |
 | AE2 Controller | `80_tech_palette.js` replaces the output recipe with a PneumaticCraft Pressure Chamber recipe at 4 bar using one Energy Acceptor, Sky Stone, charged Certus, Engineering Processor, Integrated Circuit, two Electron Tubes and a Large Plate. | Each Controller can accept FE directly and pays the full cost, including multiblock expansion. |
 | AE2 Energy Cell | [Mechanical crafting](../kubejs/data/ae2/recipes/network/blocks/energy_energy_cell.json) consumes an Energy Acceptor in addition to the cell materials. A dense cell takes eight ordinary cells. | A charged cell can power a controllerless network; a standalone Charger or Inscriber needs no Acceptor. |
 | AE2 Energy Acceptor | `20_meteor_logistics.js` requires a PowerGrid Generator Housing, Certus Quartz Crystal, Enchanted Gravitite, OC2R Computer, Sky Stone Block, Impossible Support Matrix and, with Manufacturing, a Tinkers Large Plate. | Later conjunctive gate without an inaccessible Ratlantis component or operating ME-network prerequisite. |
@@ -868,15 +888,15 @@ The matrix separates PneumaticCraft's native mechanics from the pack's recipe ov
 
 | Capability | Relevant PneumaticCraft identities | Current source route | Open source or acceptance edge |
 |---|---|---|---|
-| Basic compressed air | Air Compressor, pressure tubes, air canisters, pressure regulator/storage | Pack replaces the compressor recipe with iron plates, pressure tube, compressed iron, pressure seal and Create cogwheel. Tube, regulator and canister recipes remain native. | Exact earliest acquisition and pressure safety acceptance require candidate recipe loading and route verification. |
+| Basic compressed air | Air Compressor, pressure tubes, air canisters, pressure regulator/storage | Pack replaces the compressor recipe with bronze plates, pressure tube, compressed bronze, pressure seal and Create cogwheel. Tube, regulator and canister recipes remain native. | Exact earliest acquisition and pressure safety acceptance require candidate recipe loading and route verification. |
 | Pressure chamber | Pressure Chamber, glass, valve, pressure tube | Native pressure chamber route remains a basic pressure-era processing surface; the ChemLib acid catalyst route is retired. | Native recipe inputs and unlock root have not been closed as a complete acquisition graph. |
 | Thermal and fluid processing | Thermopneumatic Processing Plant, Refinery, Fluid Mixer, Etching Tank, Thermal Compressor | The Nether recipe uses a basic pressure tube, reinforced stone slab, small tank, magma cream and a Large Plate. Process one basic tube with 50 mB liquid plastic at 1.5 bar for the reinforced tube. ChemLib acid reactions are retired; native thermo-plant/fluid-mixer behavior remains. | Native refinery/fuel routes and all output consumers need an exhaustive graph audit; no recipe-load/runtime result is claimed. |
 | Plastic and heat chemistry | Oil, LPG, plastic, heat sources and plant fuels | Plastic is explicitly left on PneumaticCraft's native petroleum and heat route. ChemLib acid chemistry is retired; native petroleum and heat routes remain. | No separate plastic bypass is authored here. Complete source/acquisition closure for oil, fuel and heat remains open. |
 | PCB manufacture | PCB Blueprint, Empty PCB, Unassembled PCB, Printed Circuit Board; laser assembly program | Native Empty PCB pressure-chamber recipe is retained. Native laser assembly produces Unassembled PCB; PneumaticCraft's native etching acid and Etching Tank behavior remain. The pack's current script uses printed boards as electronic-control inputs. | `82_pneumaticcraft_acquisition.js` removes the three Amadron program recipes and reprices the blueprint at four basic tubes and filters mechanic/villager sales of those four items plus printed PCBs. It authors a Laser Program (1.5 bar: Create precision mechanism/electron tube/brass plus pressure tube), Drill Program (2.5 bar: diamond/cylinder/compressed-iron gear/precision mechanism), and PCB Blueprint (1.5 bar: pressure tube/electron tube/brass/paper). The Blueprint recipe has no PCB or instrumentation prerequisite. PneumaticCraft’s native UV Light Box recipe consumes the Blueprint and pressure-era components; this is intended to support the first printed PCB. Native Empty PCB pressure-chamber recipe, UV exposure behavior and complete output reachability still need acceptance. |
 | Assembly system and programs | Assembly Controller, Drill, Laser, Platform, Import/Export IO; Drill, Laser, Drill+Laser programs | Controller takes a reinforced tube, printed PCB, Integrated Circuit, Electrical Machine Block and Large Plate at 5 bar. Check the weakest component: at a 75% rating the basic danger threshold falls from 5 to 3.75 bar. Advanced tubes come later from laser processing of valves. The Drill uses a tungsten carbide insert. Laser Program is authored at 1.5 bar; Drill Program at 2.5 bar. The native Drill+Laser combination recipe remains. Platform and IO recipes remain native. | Exact Amadron recipe rows for the three programs are removed and mechanic/villager sales are filtered. This closes the source-level purchase bypass; recipe loading, complete program output acquisition, and requirements for Platform/IO remain open. |
 | Sensors and logistics | Universal Sensor, Inventory Upgrade, Coordinate Tracker Upgrade | Pack replaces Universal Sensor with a seismometer, plastic, electrical instrumentation and pressure tube. Inventory Upgrade requires PCB, plastic, instrumentation and a wooden chest; Coordinate Tracker requires GPS tool, PCB, AE logic and redstone. | Sensor/upgrade outputs, alternate trades and all prerequisite roots remain unverified as a complete graph. |
-| Drones and armor | Drone, Drone Interface, Armor Upgrade and upgrade family | Drone recipe is pressure-gated at 5 bar and requires PCB, plastic, PowerGrid motor and Create precision mechanism. Armor Upgrade is authored from plastic, PCB, integrated circuit and compressed-iron gear. Script 82 filters the mechanic profession's direct base-Drone sale. | The exact mechanic trade bytecode includes a base Drone offer, now filtered. Specialized logistics/harvesting/collector/guard drones and the native Drone Interface/armor upgrade alternatives remain to be reconciled against their consumers; recipe loading and progression reachability remain open. |
-| Advanced upgrades | Jet Boots tiers 3–5, Minigun, Entity Tracker, Charging, Magnet and Range upgrades | The pack removes each listed output recipe and adds `pneumaticcraft:pressure_chamber` routes at authored 3.0–5.0 bar, retaining the named prior tier, material and control inputs in `81_pneumaticcraft_progression.js`. | Inputs and native alternate sources need complete route audit; no broad `advanced` status is inferred from air access. |
+| Drones and armor | Drone, Drone Interface, Armor Upgrade and upgrade family | Drone recipe is pressure-gated at 5 bar and requires PCB, plastic, PowerGrid motor and Create precision mechanism. Armor Upgrade is authored from plastic, PCB, integrated circuit and compressed-bronze gear. Script 82 filters the mechanic profession's direct base-Drone sale. | The exact mechanic trade bytecode includes a base Drone offer, now filtered. Specialized logistics/harvesting/collector/guard drones and the native Drone Interface/armor upgrade alternatives remain to be reconciled against their consumers; recipe loading and progression reachability remain open. |
+| Advanced upgrades | Jet Boots III, Minigun, Entity Tracker, Charging, Magnet and Range upgrades | Jet Boots IV–V are quarantined. The pack replaces the listed upgrades with `pneumaticcraft:pressure_chamber` routes at 3.0–4.0 bar, retaining the named prior tier, material and control inputs in `81_pneumaticcraft_progression.js`. | Inputs and native alternate sources need complete route audit; no broad `advanced` status is inferred from air access. |
 | Exceptional services | `pneumaticcraft:programmer`, `pneumaticcraft:programmable_controller`, `pneumaticcraft:amadron_tablet` | Programmer is authored from turbine rotor, PCB and instrumentation; Programmable Controller from remote, PCB, drone, advanced tube and AE logic; Amadron Tablet from plastic, GPS tool and air canister. Native programmed behavior and unrelated Amadron services are preserved. The known direct Amadron Tablet entry in mechanic-house loot is removed by script 82. | The direct Amadron Tablet and advanced-pressure-tube entries in the PneumaticCraft mechanic-house chest are removed by script 82; the latter protects laser assembly. The mechanic trades for PCB Blueprint and printed PCB are filtered; the Amadron blueprint costs pressure tubes. Other loot/trade channels and candidate application remain unverified. |
 
 ### Exact native acquisition evidence

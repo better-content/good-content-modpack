@@ -1,0 +1,13 @@
+name = "ItemPhysic Lite"
+filename = "ItemPhysicLite_FORGE_v1.6.13_mc1.20.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "cd2e5d5f7406dc4a6bfa28873308a9f9d6a7e5a1"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8974961
+project-id = 270441

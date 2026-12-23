@@ -125,7 +125,7 @@ function bcTaczSimplePressure(event, id, pressure, materials, result) {
 // from the previous integration (both muzzles and special melee ammunition).
 function bcTaczCostOverrides() {
     return {
-        'tacz:gun/deagle': ['kubejs:electrical_instrumentation_module', ['kubejs:brass_utility_assembly', 2], ['#forge:ingots/steel', 6], 'ae2:engineering_processor'],
+        'tacz:gun/deagle': ['kubejs:electrical_instrumentation_module', ['kubejs:brass_utility_assembly', 2], ['minecraft:iron_ingot', 6], 'ae2:engineering_processor'],
         'tacz:ammo/338': ['kubejs:brass_utility_assembly', ['#forge:plates/copper', 8], ['#forge:gunpowder', 8], 'powergrid:integrated_circuit'],
         'tacz:attachments/scope_vudu': ['kubejs:ae_logic_package', 'kubejs:mountain_beryl_lens', 'powergrid:integrated_circuit', ['#forge:dusts/glowstone', 4]],
         'create_armorer:ammo/40mmhe': ['kubejs:electrical_instrumentation_module', ['#forge:ingots/copper', 8], ['#forge:gunpowder', 12], 'powergrid:integrated_circuit'],

@@ -23,19 +23,29 @@ const event = {
     replaceOutput() {}
 }
 global.Platform = {isLoaded: id => ['creatingspace', 'better_manufacturing'].includes(id)}
-global.ServerEvents = {recipes: registerRecipes => registerRecipes(event), tags() {}}
+const tags = new Map()
+global.ServerEvents = {recipes: registerRecipes => registerRecipes(event), tags(type, apply) {
+    if (type === 'item') apply({add: (tag, item) => tags.set(tag, item), remove() {}})
+}}
 require('../kubejs/server_scripts/utility/10_recipe_surface_helpers.js')
 require('../kubejs/server_scripts/progression/60_aerospace.js')
 require('../kubejs/server_scripts/progression/70_transition_components.js')
 require('../kubejs/server_scripts/progression/81_pneumaticcraft_progression.js')
 
 const item = item => ({item})
+assert.equal(tags.get('forge:nuggets/reinforced_copper'), 'creatingspace:reinforced_copper_nugget')
+for (const metal of ['inconel', 'monel', 'reinforced_copper', 'hastelloy']) {
+    assert.deepEqual(recipes.get('kubejs:aerospace/press/' + metal), {
+        type: 'create:pressing', ingredients: [{item: 'creatingspace:' + metal + '_ingot'}],
+        results: [{item: 'creatingspace:' + metal + '_sheet'}]
+    })
+}
 const carbide = 'kubejs:tungsten_carbide_insert'
 const carbideRecipe = recipes.get('kubejs:transition/geology/tungsten_carbide_insert')
 assert.equal(carbideRecipe.type, 'create:compacting')
 assert.equal(carbideRecipe.heatRequirement, 'heated')
 assert.deepEqual(carbideRecipe.ingredients, [
-    {tag:'forge:ingots/steel'}, item('kubejs:tungsten_nugget'),
+    item('kubejs:bronze_ingot'), item('kubejs:tungsten_nugget'),
     item('minecraft:coal'), item('minecraft:coal')
 ])
 assert.deepEqual(carbideRecipe.results, [item(carbide)])

@@ -2,7 +2,7 @@
 // Excavated Variants mirrors its generated block attachments into item tags,
 // so remove those generated item forms after the data-pack tags are assembled.
 ServerEvents.tags('item', function (event) {
-    var hostedFamily = /^excavated_variants:.*_(black_shale|brassroot|coal_measures|copper_bloom|highland_skarn|ghostpitch|embercrown|ironstone|tin_quartz)$/
+    var hostedFamily = /^excavated_variants:.*_(black_shale|brassroot|coal_measures|copper_bloom|highland_skarn|ghostpitch|embercrown|tin_quartz)$/
     event.remove('forge:ores', hostedFamily)
     event.remove('c:ores', hostedFamily)
 })
@@ -38,7 +38,7 @@ ServerEvents.tags('block', function (event) {
     })
     // Not every dimension or generated variant supplies Forge ore tags.
     var ordinary = new RegExp('(?:[:_])(' + metals + ')_ore$')
-    var deposit = /^(better_ore_geology:(core_|deepslate_)?|excavated_variants:.*_)(ironstone|brassroot|tin_quartz|highland_skarn|ghostpitch|embercrown)$/
+    var deposit = /^(better_ore_geology:(core_|deepslate_)?|excavated_variants:.*_)(brassroot|tin_quartz|highland_skarn|ghostpitch|embercrown)$/
     pickaxe.getObjectIds().forEach(function (key) {
         var id = String(key)
         if (!hosts.has(id) && (tagged.has(id) || ordinary.test(id) || deposit.test(id))) {

@@ -1,2 +1,4 @@
 # Deep Void test setting. The Sleeper can permanently destroy terrain, builds and inventories.
 enabled = true
+# Trailer recording: seconds until the rise begins. Restore 0 for random 60-90 seconds.
+wakeDelaySeconds = 20

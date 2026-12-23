@@ -197,6 +197,8 @@
     "malum:soul_stained_steel_from_block",
     "malum:soul_stained_steel_from_nuggets",
     "malum:soul_stained_steel_nugget",
+    "malum:tin_from_node_blasting",
+    "malum:tin_from_node_smelting",
     "malum:uranium_from_node_blasting",
     "malum:uranium_from_node_smelting",
     "malum:zinc_from_node_blasting",
@@ -323,11 +325,19 @@
     "tconstruct:common/materials/steel_nugget_blasting",
     "tconstruct:common/materials/steel_nugget_from_ingot",
     "tconstruct:common/materials/steel_nugget_smelting",
+    "tconstruct:smeltery/casting/metal/tin/block",
+    "tconstruct:smeltery/casting/metal/tin/ingot_gold_cast",
+    "tconstruct:smeltery/casting/metal/tin/ingot_sand_cast",
+    "tconstruct:smeltery/casting/metal/tin/nugget_gold_cast",
+    "tconstruct:smeltery/casting/metal/tin/nugget_sand_cast",
     "tconstruct:smeltery/melting/fiery/block",
     "tconstruct:smeltery/melting/fiery/ingot",
     "tconstruct:smeltery/melting/ironwood/block",
     "tconstruct:smeltery/melting/ironwood/ingot",
     "tconstruct:smeltery/melting/ironwood/raw",
+    "tconstruct:smeltery/melting/metal/tin/block",
+    "tconstruct:smeltery/melting/metal/tin/ingot",
+    "tconstruct:smeltery/melting/metal/tin/nugget",
     "tconstruct:smeltery/melting/metal/uranium/raw",
     "the_deep_void:block_of_dark_steel",
     "the_deep_void:block_of_dark_steel_to_scrap",
@@ -1236,20 +1246,6 @@
       true
     ],
     [
-      "createdeco:industrial_iron_ingot",
-      "industrial_iron",
-      90,
-      950,
-      true
-    ],
-    [
-      "createdeco:industrial_iron_nugget",
-      "industrial_iron",
-      10,
-      950,
-      true
-    ],
-    [
       "twilightforest:ironwood_block",
       "ironwood",
       810,
@@ -1508,11 +1504,6 @@
       "fallout_wastelands_:raw_uranium",
       "tconstruct:molten_uranium",
       40
-    ],
-    [
-      "fallout_wastelands_:steel_composite",
-      "tconstruct:molten_steel",
-      90
     ],
     [
       "immersive_weathering:cut_iron",

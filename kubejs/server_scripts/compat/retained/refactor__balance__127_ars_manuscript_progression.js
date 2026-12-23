@@ -18,7 +18,8 @@ function bcFormalGlyphInput(input) {
 }
 
 function bcFormalGlyph(event, spec) {
-    var name = spec[0]
+    // JsonIO supplies Java strings; use JS regex semantics like the tag builder.
+    var name = String(spec[0])
     var tier = spec[1]
     // A fifth field constrains a part catalyst to its actual Tinkers material.
     var catalyst = bcFormalGlyphInput(spec[3])

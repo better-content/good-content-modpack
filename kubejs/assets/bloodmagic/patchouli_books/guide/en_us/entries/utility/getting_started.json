@@ -12,7 +12,7 @@
       "type": "patchouli:spotlight",
       "item": "bloodmagic:altar",
       "title": "Blood Altar (Tier-1)",
-      "text": "The first step of $(blood)Blood Magic$() is to build a $(l:bloodmagic:altar/blood_altar)Blood Altar$() and $(l:bloodmagic:altar/blood_altar#knife)Sacrificial Knife$(). Use these to generate $(blood)LP$() from Self-Sacrificing.$(br2)Use this $(blood)LP$() to craft a $(l:bloodmagic:altar/soul_network)Weak Blood Orb$(), several $(l:bloodmagic:altar/slates)Blank Slates$(), and a few $(l:bloodmagic:demon_will/will_manipulation/soul_snare)Soul Snares$()."
+      "text": "Build a $(l:bloodmagic:altar/blood_altar)Blood Altar$(). Normally, combine four Heart Fragments and rotten flesh for a Still Beating Heart. Insert it to generate LP, then remove it to craft. Save the reusable heart. The Sacrificial Knife needs a Tier III Infused Slate.$(br2)Use this $(blood)LP$() to craft a $(l:bloodmagic:altar/soul_network)Weak Blood Orb$(), several $(l:bloodmagic:altar/slates)Blank Slates$(), and a few $(l:bloodmagic:demon_will/will_manipulation/soul_snare)Soul Snares$()."
     },
     {
       "type": "patchouli:spotlight",
@@ -36,7 +36,7 @@
       "type": "patchouli:spotlight",
       "item": "bloodmagic:daggerofsacrifice",
       "title": "Tier Two",
-      "text": "At this point, you will be able to craft a $(l:bloodmagic:altar/blood_altar#dagger_of_sacrifice)Dagger of Sacrifice$() in order to slaughter mobs for more $(blood)LP$(). Various $(item)Upgrade Runes$() should be available for your $(item)Blood Altar$(), and some more $(item)Sigils$() will be available. As before, you should focus on further upgrading your $(l:bloodmagic:altar/blood_altar)Altar$()."
+      "text": "Keep charging with your heart at Tier II. The $(l:bloodmagic:altar/blood_altar#dagger_of_sacrifice)Dagger of Sacrifice$() requires Tier IV and 120,000 LP. Various $(item)Upgrade Runes$() should be available for your $(item)Blood Altar$(), and some more $(item)Sigils$() will be available. As before, you should focus on further upgrading your $(l:bloodmagic:altar/blood_altar)Altar$()."
     },
     {
       "type": "patchouli:spotlight",
@@ -90,7 +90,7 @@
       "type": "patchouli:spotlight",
       "item": "bloodmagic:mineentrancekey",
       "title": "The Demon Realm (Tier-4)",
-      "text": "For a Tier 5 altar, cast Hellforged Blocks from molten metal. Check $(l:bloodmagic:dungeons/demonite)Demonite$() for processing details. The old dungeon key route is disabled."
+      "text": "For a Tier 5 altar, cast Hellforged Blocks from molten metal. Check $(l:bloodmagic:dungeons/demonite)Demonite$() for processing details. Search dungeon chests for keys to open more rooms."
     },
     {
       "type": "patchouli:spotlight",

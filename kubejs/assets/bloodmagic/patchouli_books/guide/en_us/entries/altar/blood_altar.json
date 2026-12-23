@@ -32,7 +32,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Insert a $(item)Still Beating Heart$() for 1 LP per tick per fragment. Remove it to craft. The heart is reusable. The $(item)Sacrificial Knife$() is another source. By pressing [$(k:use)] while aiming at air with the knife, you can \"extract\" $(blood)200 LP$() for the cost of one heart, placing it into a nearby Altar. The Altar starts with a maximum capacity of 10,000LP, and the blood level in the basin indicates the percentage filled. The $(l:bloodmagic:alchemy_array/sigil/divination)Divination Sigil$(/l) allows more detailed information about the Altar."
+      "text": "Insert a $(item)Still Beating Heart$() for 1 LP per tick per fragment. Remove it to craft. The heart is reusable. At Tier 3, make an Infused Slate to unlock the $(item)Sacrificial Knife$(). By pressing [$(k:use)] while aiming at air with the knife, you can \"extract\" $(blood)200 LP$() for the cost of one heart, placing it into a nearby Altar. The Altar starts with a maximum capacity of 10,000LP, and the blood level in the basin indicates the percentage filled. The $(l:bloodmagic:alchemy_array/sigil/divination)Divination Sigil$(/l) allows more detailed information about the Altar."
     },
     {
       "type": "patchouli:crafting",
@@ -70,7 +70,7 @@
     {
       "type": "patchouli:text",
       "anchor": "dagger_of_sacrifice",
-      "text": "The Tier 2 upgrade does not unlock the Dagger of Sacrifice. Check the dagger’s altar recipe in EMI for its higher tier and LP cost. The $(item)Dagger of Sacrifice$() will allow you to sacrifice any mob (monster or passive) that stands within 2 blocks of your Altar, instantly killing them and granting you a decent sum of $(blood)LP$(). You can increase the amount you get per kill with $(l:bloodmagic:altar/blood_rune/sacrifice_rune)Runes of Sacrifice$(). Different entities give different amounts of $(blood)LP$(). Check your configs for more info."
+      "text": "The Dagger of Sacrifice normally requires Tier 4 and 120,000 LP. Check EMI for your world's recipe. The $(item)Dagger of Sacrifice$() will allow you to sacrifice any mob (monster or passive) that stands within 2 blocks of your Altar, instantly killing them and granting you a decent sum of $(blood)LP$(). You can increase the amount you get per kill with $(l:bloodmagic:altar/blood_rune/sacrifice_rune)Runes of Sacrifice$(). Different entities give different amounts of $(blood)LP$(). Check your configs for more info."
     },
     {
       "type": "bloodmagic:crafting_altar",

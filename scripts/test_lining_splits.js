@@ -57,6 +57,56 @@ for (const rock of ['stone','cobblestone']) {
 assert.deepEqual(recipes,expected)
 console.log('PASS source: 101 sources accounted for, 182 exact sift recipes, four whole-obsidian Wheels recipes and calcite assembly')
 
+// Inspect both recipe owners. The optional integration ships inside the
+// reobfuscated reactor JAR, not in a generated source-tree staging folder.
+const nuclear = 'better_nuclear_engineering:'
+const specialist = new Map(), blocked = new Set()
+const capture = r => ({id:id=>{
+    if (id==='goety:pulverize/diorite_pulverize') return
+    assert(!specialist.has(id),id)
+    specialist.set(id,JSON.parse(JSON.stringify(r)))
+}})
+vm.runInNewContext(read('kubejs/server_scripts/processing/specialist_linings.js'),{
+    JsonIO:{readString:read},ServerEvents:{recipes:fn=>fn({remove:({id})=>blocked.add(id),custom:capture})}
+})
+const shipped = JSON.parse(require('node:child_process').execFileSync('python3',['-c',`
+import glob,json,zipfile
+jar,=glob.glob('mods/better-nuclear-engineering-*.jar')
+with zipfile.ZipFile(jar) as z:
+    base='data/better_nuclear_engineering/recipes/'
+    assert 'mineral_sample' not in json.loads(z.read('nuclear_catalog.json'))['items']
+    assert base+'mixing/graphite_dust.json' not in z.namelist()
+    print(json.dumps({n[len(base):-5]:json.loads(z.read(n)) for n in z.namelist() if n.startswith(base+'geology/') and n.endswith('.json')}))
+`],{cwd:root}))
+for(const [name,r] of Object.entries(shipped)) {
+    assert.deepEqual(r.conditions,[{type:'forge:mod_loaded',modid:'createsifter'},{type:'forge:item_exists',item:r.ingredients[0].item}])
+    capture(r).id(nuclear+name)
+}
+for (const host of ['granodiorite','rhyolite','siltstone','mudstone','beige_limestone','conglomerate']) assert(blocked.has('unearthed:'+host))
+for (const host of ['terracotta','sandstone','red_sandstone']) assert(!blocked.has('minecraft:'+host))
+const byInput = new Map()
+for (const [id,r] of specialist) {
+    assert.equal(r.type,'createsifter:sifting');assert.equal(r.processingTime,500)
+    assert.equal(r.ingredients.length,2);assert.deepEqual(r.ingredients[1],{item:'createsifter:brass_mesh'})
+    assert.deepEqual(r.results,[{item:r.results[0].item}]);assert(r.results[0].item)
+    const key=r.ingredients[0].item+'/'+r.waterlogged
+    assert(!byInput.has(key),key);byInput.set(key,r.results[0].item)
+    expected.set(id,r)
+}
+assert.equal(byInput.size,182)
+for (const [host,code] of group) {
+    const dry=byInput.get(feed(host)+'/false'), wet=byInput.get(feed(host)+'/true')
+    assert.equal(dry,wet,host)
+    assert.equal(!!dry,!['O','H','V'].includes(code),host)
+    const parent=host.replace(/^subwild:(hot|molten|wet|mossy)_/,'minecraft:')
+    if(group.has(parent))assert.equal(dry,byInput.get(feed(parent)+'/false'),host)
+}
+for (const [rock,product] of Object.entries({dark_slate:'graphite_dust',white_granite:'beryllium_dust',limestone:'fluorite_dust',
+    mudstone:'boron_dust',rhyolite:'lithium_blend',gabbro:'magnesium_blend',phyllite:'arsenopyrite_dust',siltstone:'manganese_blend',granodiorite:'zirconium_dust'})) {
+    assert.equal(byInput.get(feed('unearthed:'+rock)+'/false'),nuclear+product)
+}
+console.log('PASS deterministic Brass coverage, 91 paired feeds plus existing dry magma; no manufactured sample or graphite')
+
 if (process.argv.length>2) {
     assert(process.argv.length===4 && ['--reference','--loaded'].includes(process.argv[2]),'expected --reference or --loaded and a dumps directory')
     const dump = name=>JSON.parse(fs.readFileSync(path.join(process.argv[3],name+'.json'),'utf8'))
@@ -82,7 +132,7 @@ if (process.argv.length>2) {
     grid('minecraft:prismarine','minecraft:prismarine_shard',4,'minecraft:prismarine',1)
     console.log('PASS effective consumer slots and material sizes in reference snapshot:',rr.snapshot_id)
     if (process.argv[2]==='--reference') process.exit(0)
-    const native=[...rows.values()].filter(r=>r.id.startsWith(prefix))
+    const native=[...rows.values()].filter(r=>r.id.startsWith(prefix)||specialist.has(r.id))
     assert.equal(native.length,expected.size,'not the implemented lining candidate')
     for (const r of native) {
         const e=expected.get(r.id)
@@ -99,7 +149,7 @@ if (process.argv.length>2) {
     const inputs=new Set(palette.map(feed).concat([feed('minecraft:stone'),feed('minecraft:cobblestone'),'kubejs:crushed_lining_minecraft_moss_block','kubejs:crushed_lining_natures_spirit_red_moss_block']))
     const obsidian=new Set(palette.filter(i=>group.get(i)==='O'))
     for (const r of rows.values()) {
-        if (r.id.startsWith(prefix) || !['createsifter:sifting','create:crushing'].includes(r.type)) continue
+        if (r.id.startsWith(prefix) || specialist.has(r.id) || !['createsifter:sifting','create:crushing'].includes(r.type)) continue
         for (const g of r.input_groups) for (const i of members(g)) {
             if (r.type==='createsifter:sifting') assert(!inputs.has(i),'competing or unintended sifter: '+r.id+' / '+i)
             if (r.type==='create:crushing' && obsidian.has(i)) assert(i==='minecraft:obsidian' && r.id==='kubejs:terrain_recovery/crushing/minecraft/obsidian','competing wheel: '+r.id+' / '+i)

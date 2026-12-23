@@ -1,0 +1,7 @@
+{
+  "parent": "adpother:base/filter_frame",
+  "textures": {
+    "1": "adpother:block/brass_block",
+    "2": "minecraft:block/gray_stained_glass"
+  }
+}

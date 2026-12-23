@@ -34,12 +34,11 @@ ServerEvents.recipes(function (event) {
         'ars_nouveau:warp_scroll_copy',
         'ars_nouveau:whirlisprig_charm',
         'arseng:source_acceptor',
-        'arseng:source_cell_housing',
-        'arseng:source_storage_cell_1k',
-        'arseng:source_storage_cell_4k',
-        'arseng:source_storage_cell_16k',
-        'arseng:source_storage_cell_64k',
-        'arseng:source_storage_cell_256k',
+        'arseng:cable_source_acceptor',
+        'goety:empty_focus_burner',
+        'ars_nouveau:imbuement_lapis',
+        'pneumaticcraft:jet_boots_upgrade_4',
+        'pneumaticcraft:jet_boots_upgrade_5',
         'pneumaticcraft:pressure_chamber/pressure_chamber_disenchanting',
         'pneumaticcraft:pressure_chamber/pressure_chamber_enchanting',
         'tconstruct:tools/severing/ender_dragon_head',
@@ -212,6 +211,17 @@ ServerEvents.recipes(function (event) {
         'bloodmagic:teleposer', 'minecraft:sponge')
     BC_DISABLED_ITEMS.forEach(function (item) { event.remove({ output: item }) })
 })
+
+// A bound orb normally converts health straight into network LP. Leave initial
+// binding and altar charging alone; direct payment starts with the Magician orb.
+if (Platform.isLoaded('bloodmagic')) {
+    ;['bloodmagic:weakbloodorb', 'bloodmagic:apprenticebloodorb'].forEach(function (id) {
+        ItemEvents.rightClicked(id, function (event) {
+            var stack = event.item
+            if (stack.item.getBinding(stack) != null) event.cancel()
+        })
+    })
+}
 
 // Existing or externally granted Deep Void return items must not bypass the
 // one-way policy. Cover both item use in air and use-on-block interactions.

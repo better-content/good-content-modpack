@@ -45,10 +45,10 @@ for (const m of ['electrum','bendalloy','duralumin','pewter']) for(const form of
 for (const id of ['minecraft:bucket','fallout_wastelands_:motherboardcraft','minecraft:coal_block','minecraft:raw_iron_block','kubejs:hand_workshop/grout/seared_brick']) assert(!deleted.has(id),id)
 assert.equal(added.get('better_ore_geology:compat/tconstruct/melting/ironstone_chunk').temperature,800)
 const geology='better_ore_geology:compat/tconstruct/melting/'
-for (const [id,t] of policy.heat) {const d=added.get(id); assert.equal(d.temperature,t);assert.equal(d.result.amount,id.startsWith(geology)?5:40);assert.equal(d.time,90)}
+for (const [id,t] of policy.heat) {const d=added.get(id); assert.equal(d.temperature,t);assert.equal(d.result.amount,id.startsWith(geology)?10:40);assert.equal(d.time,90)}
 for (const family of ['brassroot','copper_bloom','embercrown','ghostpitch','ironstone','tin_quartz']) {
     const melt = added.get(geology+family+'_chunk')
-    assert.equal(melt.type,'tconstruct:melting');assert.equal(melt.result.amount,5);assert(!melt.byproducts)
+    assert.equal(melt.type,'tconstruct:melting');assert.equal(melt.result.amount,10);assert(!melt.byproducts)
     assert(deleted.has(geology+family+'_small_chunk'));assert(!added.has(geology+family+'_small_chunk'))
 }
 for (const m of ['titanium','thorium','molybdenum']) {
@@ -62,8 +62,14 @@ for (const m of ['titanium','thorium','molybdenum']) {
 assert(!added.has('kubejs:metal_stock/melt/kubejs/tungsten_nugget'), 'native tungsten nugget melt must not be duplicated')
 assert.deepEqual(added.get('kubejs:geology/melting/highland_skarn_chunk'), {
     type:'tconstruct:melting', ingredient:{item:'better_ore_geology:ore_chunk_highland_skarn'},
-    result:{tag:'forge:molten_tungsten',amount:5}, temperature:950, time:120
+    result:{tag:'forge:molten_tungsten',amount:10}, temperature:950, time:120
 })
+for(const [family,split] of Object.entries(products.families)) {
+    const small=added.get('kubejs:geology/melting/'+family+'_small_chunk')
+    if (!products.nuggets[split.primary]) {assert(!small);continue}
+    assert.equal(small.ingredient.item,'better_ore_geology:small_ore_chunk_'+family)
+    assert.equal(small.result.amount,1); assert(!small.byproducts)
+}
 for(const [i,m,amount] of [['tinnugget','tin',10],['tiningot','tin',90],['tin_block','tin',810],['lead_ingot','lead',90],['aluminiumnugget','aluminum',10]]) {
     const path='fallout_wastelands_/'+i, melt=added.get('kubejs:metal_stock/melt/'+path)
     assert.equal(melt.temperature,950); assert.deepEqual(melt.result,{fluid:'tconstruct:molten_'+m,amount})
@@ -72,6 +78,19 @@ for(const [i,m,amount] of [['tinnugget','tin',10],['tiningot','tin',90],['tin_bl
         if(mode)assert.equal(d.cast_consumed,mode==='/single_use')
     }
 }
+// Expose existing tin stock to alloy conditions without a second, colder stock route.
+for (const [path, id] of [['items/ingots','tiningot'], ['items/nuggets','tinnugget'],
+    ['items/storage_blocks','tin_block'], ['blocks/storage_blocks','tin_block']]) {
+    const tag = require(`../kubejs/data/forge/tags/${path}/tin.json`)
+    assert.deepEqual(tag.values, ['fallout_wastelands_:'+id]); assert(!tag.replace)
+}
+for (const form of ['block','ingot','nugget']) {
+    assert(deleted.has('tconstruct:smeltery/melting/metal/tin/'+form))
+    for (const cast of form==='block' ? ['block'] : [form+'_gold_cast',form+'_sand_cast'])
+        assert(deleted.has('tconstruct:smeltery/casting/metal/tin/'+cast))
+}
+for (const method of ['blasting','smelting']) assert(deleted.has('malum:tin_from_node_'+method))
+assert(!deleted.has('tconstruct:smeltery/alloys/molten_bronze'))
 assert.equal(added.get('kubejs:metal_stock/melt/alexscaves/uranium').type,'tconstruct:melting')
 assert(!added.get('kubejs:metal_stock/melt/alexscaves/uranium').byproducts)
 // family_splits owns retirement. Late stock edits must not bring these back.

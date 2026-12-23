@@ -11,7 +11,7 @@
       "recipe": {
         "type": "better_manufacturing:pneu_drill_bit_source",
         "output": "pneumaticcraft:drill_bit_iron",
-        "material_tag": "forge:ingots/iron"
+        "material_tag": "forge:ingots/bronze"
       }
     }
   ]

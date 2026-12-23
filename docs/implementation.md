@@ -2,9 +2,9 @@
 
 ## Custom Mod Workspace
 
-Custom mod sources are independent repositories under a dedicated source directory in the common workspace. Worklane uses `/home/dev`, so the modpack is checked out at `/home/dev/better-content-modpack` and each custom mod is checked out at `/home/dev/mod_source/<repository>`. Other environments may use a different workspace root, but must preserve the `mod_source/<repository>` layout beside the modpack. Never recreate custom-mod source trees inside the modpack or at the workspace top level.
+**Good Content** uses descriptive standalone mod names, not a default “Better” or “Good” prefix. Use matching lowercase kebab-case repositories, e.g. **First-Person Particle Culling** → `first-person-particle-culling`. See [display name mappings](custom-mod-name-proposals.csv) and [repository mappings](good-content-repo-renames.csv). Check `git remote get-url origin` for the actual owner and repository; proposed targets may differ.
 
-Every canonical repository is hosted at `https://github.com/better-content/<repository>.git`. Runtime IDs are a clean break from earlier development identifiers. No automatic legacy world or config migration is supplied; preserve existing worlds and backups.
+Worklane checks out [Good Content](https://github.com/better-content/good-content-modpack) at `/home/dev/better-content-modpack` and independent custom mods at `/home/dev/mod_source/<checkout>`. Keep `mod_source/` beside the pack, never inside it. Existing local checkout names can differ from remote names. Preserve build paths, artifact names, mod IDs, registry namespaces and save identifiers when changing branding. No automatic legacy world or config migration is supplied; preserve existing worlds and backups.
 
 ### Build And Deploy
 
@@ -68,56 +68,58 @@ checkout is unchanged, changed, or based on a legacy JAR without an identity. Pr
 
 Maintain [Custom mod origins](custom-mod-origins.md) alongside the active manifest. It distinguishes original projects, maintained forks and unresolved source histories.
 
-The next-source candidate has **47 custom projects** (46 shared and one client-only) in `gradle/active-custom-mods.json`. Seasonal Daylight, Nuclear Engineering and Mining Lamp have been removed. Arena Trials, Buried Encounters, Celestial Events and Exploration Load Control remain outside the runtime. The seasonal sky clock no longer adjusts the daylight fraction or extends the day; do not reset the Serene Seasons calendar. Keep the nonshipping Celestial Events API fixture for the three consumers above. This is not a save migration or a qualified distribution. Keep prior builds and full backups together. Do not load an existing world with missing reactor blocks, fluids, inventory items or encounter state without a recovery review on a copy. Electrochemistry and Arena Trials were removed from the active checkout on 2026-11-17 at the user's request; their source repositories and previous distributions are preserved. Only the Electrochemistry JAR and its two recipes are retained under Packwiz-excluded `disabled/electrochemistry-arena/`. This is not an existing-save migration: do not load a save with reserved Electrochemistry inputs, its registered fluids/items, Arena blocks/rewards or pending match snapshots without a separate recovery review. The candidate also excludes Dynamic Trees Dimension Compat, includes Seasonal Trees, and retains experimental Abyssal City. Better Spaceflight is retired; the old local JAR is kept outside the export under `disabled/better-spaceflight/` and the merged source archive is private. Creating Space 1.7.21 is a pinned third-party download, not an active custom build. Abyssal City uses `verifyGeneration` and a controlled reobfuscated output. All included source-owned JARs, including unchanged providers, require a fresh isolated rebuild with source/provider/artifact provenance for this consolidation. Finite Water and Undergarden remain excluded. No gameplay qualification, world migration or source-test result follows from manifest membership.
+The next-source candidate has **49 custom projects** (48 shared and one client-only) in `gradle/active-custom-mods.json`. Nuclear Engineering is restored with Industrial Heat and ZeroCore. Seasonal Daylight and Mining Lamp remain removed. Arena Trials, Buried Encounters, Celestial Events and Exploration Load Control remain outside the runtime. The seasonal sky clock no longer adjusts the daylight fraction or extends the day; do not reset the Serene Seasons calendar. Keep the nonshipping Celestial Events API fixture for the three consumers above. This is not a save migration or a qualified distribution. Keep prior builds and full backups together. Do not load an existing world with missing reactor blocks, fluids, inventory items or encounter state without a recovery review on a copy. Electrochemistry and Arena Trials were removed from the active checkout on 2026-11-17 at the user's request; their source repositories and previous distributions are preserved. Only the Electrochemistry JAR and its two recipes are retained under Packwiz-excluded `disabled/electrochemistry-arena/`. This is not an existing-save migration: do not load a save with reserved Electrochemistry inputs, its registered fluids/items, Arena blocks/rewards or pending match snapshots without a separate recovery review. The candidate also excludes Dynamic Trees Dimension Compat, includes Seasonal Trees, and retains experimental Abyssal City. Better Spaceflight is retired; the old local JAR is kept outside the export under `disabled/better-spaceflight/` and the merged source archive is private. Creating Space 1.7.21 is a pinned third-party download, not an active custom build. Abyssal City uses `verifyGeneration` and a controlled reobfuscated output. All included source-owned JARs, including unchanged providers, require a fresh isolated rebuild with source/provider/artifact provenance for this consolidation. Finite Water and Undergarden remain excluded. No gameplay qualification, world migration or source-test result follows from manifest membership.
 
-| Repository | Mod ID | Runtime artifact | Local validation and staging |
+| Local checkout | Mod ID | Runtime artifact | Local validation and staging |
 |---|---|---|---|
+| [dynamic-item-load-management](https://github.com/better-content/dynamic-item-load-management) | `staaaaaaaaaaaack` | `dynamic-item-load-management-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; replaces upstream on both sides. ItemPhysic Lite is a separate client-only download. |
 | first-person-particle-culling | `first_person_particle_culling` | `first-person-particle-culling-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar`; client only. Never ship the separate `-Pfixture` test driver. |
-| better-manufacturing | `better_manufacturing` | `better-manufacturing-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; local staged JAR identifies `4c4c3722`; staging does not qualify gameplay |
-| [better-magic-chunk-anchors](https://github.com/better-content/better-magic-chunk-anchors) | `better_magic_chunk_anchors` | `better-magic-chunk-anchors-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-spirit-commerce](https://github.com/better-content/better-spirit-commerce) | `better_spirit_commerce` | `better-spirit-commerce-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar`; resident/settlement simulation and Player Stalls removed from the source candidate; private [better-villager-society](https://github.com/better-content/better-villager-society) is a non-compiling, non-packaged preservation snapshot, not an active dependency |
-| [better-bee-swarms](https://github.com/better-content/better-bee-swarms) | `better_bee_swarms` | `better-bee-swarms-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; deploy with the BC Fixes build that no longer registers colony particles. Roll back both JARs together. |
-| [better-compat-fixes](https://github.com/better-content/better-compat-fixes) | `better_compat_fixes` | `better-compat-fixes-0.1.9.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-gameplay-notices](https://github.com/better-content/better-gameplay-notices) | `better_gameplay_notices` | `better-gameplay-notices-1.0.1.jar` | `./gradlew verifyFast stageRuntimeJar` |
-| [better-discovery-guides](https://github.com/better-content/better-discovery-guides) | `better_discovery_guides` | `better-discovery-guides-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-bumblezone-crops](https://github.com/better-content/better-bumblezone-crops) | `better_bumblezone_crops` | `better-bumblezone-crops-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| better-wildfire | `better_wildfire` | `better-wildfire-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-journal-inventory](https://github.com/better-content/better-journal-inventory) | `better_journal_inventory` | `better-journal-inventory-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-spawns](https://github.com/better-content/better-spawns) | `better_spawns` | `better-spawns-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-world-management](https://github.com/better-content/better-world-management) | `better_world_management` | `better-world-management-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` with reviewed World Axiom API fixtures |
-| [better-create-train-fuel](https://github.com/better-content/better-create-train-fuel) | `better_create_train_fuel` | `better-create-train-fuel-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-create-kinetic-loss](https://github.com/better-content/better-create-kinetic-loss) | `better_create_kinetic_loss` | `better-create-kinetic-loss-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-cave-encounters](https://github.com/better-content/better-cave-encounters) | `better_cave_encounters` | `better-cave-encounters-0.2.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-dimension-fonts](https://github.com/better-content/better-dimension-fonts) | `better_dimension_fonts` | `better-dimension-fonts-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-deaths-door](https://github.com/better-content/better-deaths-door) | `better_deaths_door` | `better-deaths-door-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-survival-hud](https://github.com/better-content/better-survival-hud) | `better_survival_hud` | `better-survival-hud-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-hexerei-dynamic-trees](https://github.com/better-content/better-hexerei-dynamic-trees) | `better_hexerei_dynamic_trees` | `better-hexerei-dynamic-trees-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-malum-dynamic-trees](https://github.com/better-content/better-malum-dynamic-trees) | `better_malum_dynamic_trees` | `better-malum-dynamic-trees-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-industrial-heat](https://github.com/better-content/better-industrial-heat) | `better_industrial_heat` | `better-industrial-heat-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-weathering-offline-progress](https://github.com/better-content/better-weathering-offline-progress) | `better_weathering_offline_progress` | `better-weathering-offline-progress-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-oc2r-create-controls](https://github.com/better-content/better-oc2r-create-controls) | `better_oc2r_create_controls` | `better-oc2r-create-controls-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-oc2r-wireless-messaging](https://github.com/better-content/better-oc2r-wireless-messaging) | `better_oc2r_wireless_messaging` | `better-oc2r-wireless-messaging-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-pillager-campaigns](https://github.com/better-content/better-pillager-campaigns) | `better_pillager_campaigns` | `better-pillager-campaigns-0.5.4.jar` | `./gradlew verifyFull verifyWorld stageRuntimeJar` |
-| [better-player-traces](https://github.com/better-content/better-player-traces) | `better_player_traces` | `better-player-traces-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-craftable-bouquets](https://github.com/better-content/better-craftable-bouquets) | `better_craftable_bouquets` | `better-craftable-bouquets-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-rail-beetle](https://github.com/better-content/better-rail-beetle) | `better_rail_beetle` | `better-rail-beetle-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-ore-geology](https://github.com/better-content/better-ore-geology) | `better_ore_geology` | `better-ore-geology-0.3.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-block-placement-preview](https://github.com/better-content/better-block-placement-preview) | `better_block_placement_preview` | `better-block-placement-preview-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-regolith-farming](https://github.com/better-content/better-regolith-farming) | `better_regolith_farming` | `better-regolith-farming-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-rehooked-grappling](https://github.com/better-content/better-rehooked-grappling) | `better_rehooked_grappling` | `better-rehooked-grappling-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-rpg-progression](https://github.com/better-content/better-rpg-progression) | `better_rpg_progression` | `better-rpg-progression-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-runtime-diagnostics](https://github.com/better-content/better-runtime-diagnostics) | `better_runtime_diagnostics` | `better-runtime-diagnostics-0.1.0.jar` | `./gradlew build stageRuntimeJar` |
-| [better-spicy-farmers](https://github.com/better-content/better-spicy-farmers) | `better_spicy_farmers` | `better-spicy-farmers-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-survival-physiology](https://github.com/better-content/better-survival-physiology) | `better_survival_physiology` | `better-survival-physiology-0.1.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-tinkers-loot-affixes](https://github.com/better-content/better-tinkers-loot-affixes) | `better_tinkers_loot_affixes` | `better-tinkers-loot-affixes-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-village-fortifications](https://github.com/better-content/better-village-fortifications) | `better_village_fortifications` | `better-village-fortifications-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-drinking-water](https://github.com/better-content/better-drinking-water) | `better_drinking_water` | `better-drinking-water-1.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-wild-fruit-trees](https://github.com/better-content/better-wild-fruit-trees) | `better_wild_fruit_trees` | `better-wild-fruit-trees-0.1.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [scalable-tnt](https://github.com/better-content/scalable-tnt) | `scalable_tnt` | `scalable-tnt-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
-| [better-abyssal-city](https://github.com/better-content/better-abyssal-city) | `better_abyssal_city` | `better-abyssal-city-0.1.0.jar` | isolated `scripts/verify_generation.sh` → reobfuscated output; gameplay unqualified |
-| better-midgard | `midgard`, `dtmidgard` | `better-midgard-1.3.1.jar` | `./gradlew verifyFull stageRuntimeJar`; fresh worlds only, replaces RU and DT–RU. Keep the generated preset in sync with `minecraft:normal`. |
-| better-seasonal-flora | `better_seasonal_flora` | `better-seasonal-flora-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; the separate harvest fixture is not a runtime mod. |
-| [better-seasonal-trees](https://github.com/better-content/better-seasonal-trees) | `better_seasonal_trees` | `better-seasonal-trees-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; new-world activation pending gates |
+| [better-manufacturing](https://github.com/better-content/machine-parts-and-performance) | `better_manufacturing` | `better-manufacturing-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; local staged JAR identifies `4c4c3722`; staging does not qualify gameplay |
+| [better-magic-chunk-anchors](https://github.com/better-content/powered-chunk-loaders) | `better_magic_chunk_anchors` | `better-magic-chunk-anchors-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-spirit-commerce](https://github.com/better-content/malum-spirit-shard-trading) | `better_spirit_commerce` | `better-spirit-commerce-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar`; resident/settlement simulation and Player Stalls removed from the source candidate; private [better-villager-society](https://github.com/better-content/better-villager-society) is a non-compiling, non-packaged preservation snapshot, not an active dependency |
+| [better-bee-swarms](https://github.com/better-content/complicated-bees-visible-foraging) | `better_bee_swarms` | `better-bee-swarms-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; deploy with the BC Fixes build that no longer registers colony particles. Roll back both JARs together. |
+| [better-compat-fixes](https://github.com/better-content/cross-mod-fixes-and-tweaks) | `better_compat_fixes` | `better-compat-fixes-0.1.9.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-gameplay-notices](https://github.com/better-content/hud-notification-library) | `better_gameplay_notices` | `better-gameplay-notices-1.0.1.jar` | `./gradlew verifyFast stageRuntimeJar` |
+| [better-discovery-guides](https://github.com/better-content/threads-discovery-cards-and-lessons) | `better_discovery_guides` | `better-discovery-guides-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-bumblezone-crops](https://github.com/better-content/bumblezone-seed-nurseries) | `better_bumblezone_crops` | `better-bumblezone-crops-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-wildfire](https://github.com/better-content/smoldering-and-charred-blocks) | `better_wildfire` | `better-wildfire-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-journal-inventory](https://github.com/better-content/inventory-and-status-journal) | `better_journal_inventory` | `better-journal-inventory-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-spawns](https://github.com/better-content/scout-your-spawn) | `better_spawns` | `better-spawns-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-world-management](https://github.com/better-content/lineage-world-succession-and-inheritance) | `better_world_management` | `better-world-management-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` with reviewed World Axiom API fixtures |
+| [better-create-train-fuel](https://github.com/better-content/create-speed-based-train-fuel-use) | `better_create_train_fuel` | `better-create-train-fuel-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-create-kinetic-loss](https://github.com/better-content/create-transmission-losses) | `better_create_kinetic_loss` | `better-create-kinetic-loss-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-cave-encounters](https://github.com/better-content/depth-scaled-cave-encounters) | `better_cave_encounters` | `better-cave-encounters-0.2.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-dimension-fonts](https://github.com/better-content/timed-dimensional-expeditions) | `better_dimension_fonts` | `better-dimension-fonts-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-deaths-door](https://github.com/better-content/deaths-door-injuries-and-treatment) | `better_deaths_door` | `better-deaths-door-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-survival-hud](https://github.com/better-content/auto-fading-survival-hud) | `better_survival_hud` | `better-survival-hud-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-hexerei-dynamic-trees](https://github.com/better-content/dynamic-trees-for-hexerei) | `better_hexerei_dynamic_trees` | `better-hexerei-dynamic-trees-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-malum-dynamic-trees](https://github.com/better-content/dynamic-trees-for-malum) | `better_malum_dynamic_trees` | `better-malum-dynamic-trees-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-industrial-heat](https://github.com/better-content/heat-pipes-and-coolant-loops) | `better_industrial_heat` | `better-industrial-heat-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-weathering-offline-progress](https://github.com/better-content/immersive-weathering-chunk-catch-up) | `better_weathering_offline_progress` | `better-weathering-offline-progress-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-nuclear-engineering](https://github.com/geraldsummers/create-fission-reactors-and-turbines) (private) | `better_nuclear_engineering` | `better-nuclear-engineering-0.1.0.jar` | `./gradlew check stageRuntimeJar` after Industrial Heat; use the same provider JAR as the pack |
+| [better-oc2r-create-controls](https://github.com/better-content/oc2r-create-machine-controls) | `better_oc2r_create_controls` | `better-oc2r-create-controls-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-oc2r-wireless-messaging](https://github.com/better-content/oc2r-wireless-cards-and-relays) | `better_oc2r_wireless_messaging` | `better-oc2r-wireless-messaging-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-pillager-campaigns](https://github.com/better-content/pillager-scouts-and-hunting-parties) | `better_pillager_campaigns` | `better-pillager-campaigns-0.5.4.jar` | `./gradlew verifyFull verifyWorld stageRuntimeJar` |
+| [better-player-traces](https://github.com/better-content/player-footprints-and-death-echoes) | `better_player_traces` | `better-player-traces-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-craftable-bouquets](https://github.com/better-content/bouquet-designer) | `better_craftable_bouquets` | `better-craftable-bouquets-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-rail-beetle](https://github.com/better-content/rail-beetle-automatic-track-layer) | `better_rail_beetle` | `better-rail-beetle-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-ore-geology](https://github.com/better-content/ore-deposits-and-surface-samples) | `better_ore_geology` | `better-ore-geology-0.3.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-block-placement-preview](https://github.com/better-content/rotavision-block-support-preview) | `better_block_placement_preview` | `better-block-placement-preview-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-regolith-farming](https://github.com/better-content/unearthed-tillable-regolith) | `better_regolith_farming` | `better-regolith-farming-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-rehooked-grappling](https://github.com/better-content/rehooked-starter-hooks-and-mob-grappling) | `better_rehooked_grappling` | `better-rehooked-grappling-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-rpg-progression](https://github.com/better-content/per-life-rpg-stats) | `better_rpg_progression` | `better-rpg-progression-1.0.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-runtime-diagnostics](https://github.com/better-content/recipe-exports-and-server-tick-monitor) | `better_runtime_diagnostics` | `better-runtime-diagnostics-0.1.0.jar` | `./gradlew build stageRuntimeJar` |
+| [better-spicy-farmers](https://github.com/better-content/spices-sauces-and-seasoning) | `better_spicy_farmers` | `better-spicy-farmers-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-survival-physiology](https://github.com/better-content/nutrition-and-metabolism) | `better_survival_physiology` | `better-survival-physiology-0.1.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-tinkers-loot-affixes](https://github.com/better-content/tinkers-part-affixes-and-reforging) | `better_tinkers_loot_affixes` | `better-tinkers-loot-affixes-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-village-fortifications](https://github.com/better-content/village-walls-and-gates) | `better_village_fortifications` | `better-village-fortifications-1.0.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-drinking-water](https://github.com/better-content/water-collection-and-purification) | `better_drinking_water` | `better-drinking-water-1.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-wild-fruit-trees](https://github.com/better-content/wild-fruit-trees-and-berry-bushes) | `better_wild_fruit_trees` | `better-wild-fruit-trees-0.1.1.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [scalable-tnt](https://github.com/better-content/low-and-high-yield-tnt) | `scalable_tnt` | `scalable-tnt-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar` |
+| [better-abyssal-city](https://github.com/better-content/underwater-city-dimension) | `better_abyssal_city` | `better-abyssal-city-0.1.0.jar` | isolated `scripts/verify_generation.sh` → reobfuscated output; gameplay unqualified |
+| [better-midgard](https://github.com/better-content/midgard-overworld-biomes) | `midgard`, `dtmidgard` | `better-midgard-1.3.1.jar` | `./gradlew verifyFull stageRuntimeJar`; fresh worlds only, replaces RU and DT–RU. Keep the generated preset in sync with `minecraft:normal`. |
+| [better-seasonal-flora](https://github.com/better-content/seasonal-blooms-and-cut-flowers) | `better_seasonal_flora` | `better-seasonal-flora-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; the separate harvest fixture is not a runtime mod. |
+| [better-seasonal-trees](https://github.com/better-content/dynamic-trees-seasonal-foliage) | `better_seasonal_trees` | `better-seasonal-trees-0.1.0.jar` | `./gradlew verifyFull stageRuntimeJar`; new-world activation pending gates |
 
 ### Manufacturing ownership and implementation status
 
@@ -579,9 +581,9 @@ catalogues, and universal recipe-introspection scripts have no active owner.
 
 An unmodified obelisk has 15,000 maximum charge, a 600-charge start cost, no join
 cost, and 1.25 passive charge per inactive tick, refilling the base capacity in ten
-in-game minutes. An active run drains 80 charge plus 40
-per participant once per second. Data-driven capacity and efficiency modifiers
-may change run length; a full unmodified Font supplies 120 solo active seconds
+in-game minutes. `RunRegistry.tickActiveRun` drains only the modified
+base amount (80 per second), independent of party size. Capacity and efficiency
+may change run length; a full unmodified Font supplies 180 active seconds
 after its start cost. Starting and joining charge is deducted only after the
 backend accepts the transition; exhausted charge returns participants and closes
 the run. The origin chunk is ticketed for the active run. Arrival sites have no
@@ -602,7 +604,7 @@ An explicitly ordered fresh distribution refreshes Packwiz hashes, packages once
 ## Performance And Mods
 
 This document records current pack state and operational constraints. Active downloaded mods are
-the current `mods/*.pw.toml` files; active Better Content JARs are the machine-readable
+the current `mods/*.pw.toml` files; active Good Content JARs are the machine-readable
 `gradle/active-custom-mods.json` inventory documented in [Custom Mod Workspace](implementation.md#custom-mod-workspace).
 Generated runtimes and old profiling directories are not authorities for active state.
 
@@ -671,7 +673,7 @@ Temperature Bands, the standalone coolant mod, the redundant fission-reactor mod
 Forbidden and Arcanus, Roots Classic, Mahoutsukai, Eidolon, Theurgy, Psi, and Hex Casting have no
 active Packwiz manifests and are inactive unless deliberately reintroduced.
 
-FTB Quests, its Better Content integration, FTB Teams, FTB XMod Compat, and FTB Filter
+FTB Quests, its Good Content integration, FTB Teams, FTB XMod Compat, and FTB Filter
 System are retired. FTB Library remains required by Satako, and independent FTB Backups
 remains active. Learning is owned by Threads, loading lessons, hover, and native surfaces.
 

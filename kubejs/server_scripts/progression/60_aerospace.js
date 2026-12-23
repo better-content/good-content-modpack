@@ -4,6 +4,7 @@ ServerEvents.tags('item', event => {
     // 1.7.21 misspells just the item entry, invalidating the entire shared tag and its consumers.
     event.remove('forge:storage_blocks', 'creatingspace:raw_aluminium_block')
     event.add('forge:storage_blocks', 'creatingspace:raw_aluminum_block')
+    event.add('forge:nuggets/reinforced_copper', 'creatingspace:reinforced_copper_nugget')
     // Constantan is the existing TCon copper/nickel alloy. One stock, not two
     // competing automatic smeltery reactions for copper and nickel.
     ;[['ingots','ingot'],['nuggets','nugget'],['plates','sheet']].forEach(pair =>
@@ -24,15 +25,16 @@ ServerEvents.recipes(event => {
     const alloy = (m, temp, a, na, b, nb) => event.custom({type:'tconstruct:alloy', temperature:temp,
         inputs:[stock(a,na),stock(b,nb)],result:stock(m,na+nb)}).id(root+'alloy/'+m)
     // Stage the nickel alloys through distinct feed pairs. None competes with
-    // Cu+Ni -> constantan or Fe+Ni -> invar. All reactions conserve metal volume.
+    // Cu+Ni -> constantan or bronze+Ni -> invar. Use the bronze-bearing
+    // reinforced copper as Inconel's binder. All reactions conserve volume.
     ;['reinforced_copper','copronickel','monel','inconel','hastelloy'].forEach(m => {
         drop('alloy_recipe/'+m+'_ingot_mixing')
         drop('crafting/'+m+'_ingot_from_nuggets'); drop('crafting/'+m+'_nuggets_from_ingot')
         drop('crafting/'+m+'_block'); drop('crafting/'+m+'_ingot_from_block')
     })
-    alloy('reinforced_copper',950,'copper',2,'steel',1)
+    alloy('reinforced_copper',950,'copper',2,'bronze',1)
     alloy('monel',975,'constantan',2,'nickel',1)
-    alloy('inconel',1000,'nickel',2,'steel',1)
+    alloy('inconel',1000,'nickel',2,'reinforced_copper',1)
     const hastelloyInputs = [
         stock('inconel',2),
         stock('cobalt',1),
@@ -43,6 +45,8 @@ ServerEvents.recipes(event => {
         result:{fluid:molten('hastelloy'),amount:hastelloyInputs.reduce((sum,input) => sum + input.amount,0)}})
         .id(root+'alloy/hastelloy')
     ;['reinforced_copper','monel','inconel','hastelloy'].forEach(m => {
+        event.custom({type:'create:pressing', ingredients:[{item:cs+m+'_ingot'}],
+            results:[{item:cs+m+'_sheet'}]}).id(root+'press/'+m)
         ;[['ingot',90],['nugget',10],['sheet',90]].forEach(pair => {
             const form = pair[0], amount = pair[1], item = cs+m+'_'+form
             event.custom({type:'tconstruct:melting',ingredient:{item:item},result:{fluid:molten(m),amount:amount},

@@ -1,5 +1,5 @@
 // Occultism's tag-output fallback becomes an unusable placeholder when the preferred
-// item is absent. Own only the ten confirmed outputs with present providers and
+// item is absent. Own only the confirmed outputs with present providers and
 // retain their original IDs so downstream recipe references remain stable.
 ;(function () {
     var RECIPES = [
@@ -12,6 +12,7 @@
         ['iesnium_dust_from_ingot', 'forge:ingots/iesnium', 'occultism:iesnium_dust', 1, true],
         ['iesnium_dust_from_raw', 'forge:raw_materials/iesnium', 'occultism:iesnium_dust', 2, false],
         ['iesnium_dust_from_raw_block', 'forge:storage_blocks/raw_iesnium', 'occultism:iesnium_dust', 18, false],
+        ['nickel_dust_from_ingot', 'forge:ingots/nickel', 'creatingspace:nickel_dust', 1, true],
         ['redstone_dust', 'forge:ores/redstone', 'minecraft:redstone', 4, false]
     ]
 

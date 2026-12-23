@@ -46,13 +46,13 @@ class SupervisorFixture:
             build['selected'] = ['deep_compact']
             build['configuration'] = {'deep_compact': AXIOMS.config('deep_compact', {'band': 'shallow'})}
             # Synthetic owner-jar input exercises the REAL projection CLI, not native ore generation.
-            native = {'feature': 'better_ore_geology:ironstone', 'placement': [
+            native = {'feature': 'better_ore_geology:copper_bloom', 'placement': [
                 {'type': 'minecraft:count', 'count': 3},
                 {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform',
                  'min_inclusive': {'absolute': -48}, 'max_inclusive': {'absolute': 16}}}]}
             with zipfile.ZipFile(self.root / 'mods/better-ore-geology-fixture.jar', 'w') as jar:
                 for variant in ('home', 'echo'):
-                    jar.writestr('data/better_ore_geology/worldgen/placed_feature/ironstone_' + variant + '.json', json.dumps(native))
+                    jar.writestr('data/better_ore_geology/worldgen/placed_feature/copper_bloom_' + variant + '.json', json.dumps(native))
         build['sha256'] = hashlib.sha256(AXIOMS.compact(build)).hexdigest()
         self.build = build
         if laws:
@@ -300,6 +300,9 @@ class WorldAxiomSupervisorTests(unittest.TestCase):
         self.assertEqual(runtime['selected'], [])
         self.assertFalse((fixture.root / 'world' / AXIOMS.PACK).exists())
         self.assertEqual(len(list(fixture.tx.glob('failed-attempt-*/datapacks/world_axioms_v1/pack.mcmeta'))), 8)
+        for variant in ('home', 'echo'):
+            path = f'failed-attempt-*/{AXIOMS.PACK}/data/better_ore_geology/worldgen/placed_feature/copper_bloom_{variant}.json'
+            self.assertEqual(len(list(fixture.tx.glob(path))), 8)
         self.assertEqual(len(list(fixture.tx.glob('failed-attempt-*-world-axiom-runtime-v1.json'))), 8)
         self.assertFalse((fixture.control / 'world-axiom-reset-v1.json').exists())
 

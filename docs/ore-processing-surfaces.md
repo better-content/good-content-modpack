@@ -2,7 +2,7 @@
 
 ## Current pack: nine families
 
-See [processing depth](progression.md#processing-depth) and the [72 mesh choices](ore-sifting.md). The pack overrides the standalone geology recipes; presence in the geology JAR alone is not evidence of a pack route.
+See [processing depth](progression.md#processing-depth) and the [64 mesh choices](ore-sifting.md). The pack overrides the standalone geology recipes; presence in the geology JAR alone is not evidence of a pack route.
 
 | Process | Compatible inputs and machines | Boundary |
 |---|---|---|
@@ -11,11 +11,11 @@ See [processing depth](progression.md#processing-depth) and the [72 mesh choices
 | Crushing I | One chunk → two feeds in either Millstone, an AE2 Inscriber, Hexerei Pestle and Mortar or Foliot. Goety Pulverize leaves stone/deepslate and two feeds from a matching placed native margin. | Host liberation alone is not crushing. Twilight’s Crumble Horn swaps blocks and cannot return both a loose feed and the host. |
 | Crushing II | One chunk → four feeds with Crushing Wheels, Ars Crush or an advanced Occultism crusher. | No third tier. Keep Ars magic rolls, not extra ore. |
 | Separation | One crushed feed, four mesh choices × two water states; hand, Sifter and Brass Sifter use the same recipe. | Centrifuge and Gyrofuge do not select a constituent. No Spout, pressure, magnetic, ARC, alchemy or cauldron family split. |
-| Melting | Tinkers’ Melter, Smeltery and Foundry consume standard melting recipes. Seven direct full-chunk routes pay 5 mB, versus 10 mB per meltable nugget. | No small-chunk melt, new tungsten fluid, furnace substitute, separate pan rate or modifier-specific ore bonus. Pan and tool behavior still need an in-game check. |
+| Melting | Tinkers’ Melter, Smeltery and Foundry consume standard melting recipes. Six direct metal routes pay 1 mB per small chunk or 10 mB per full chunk, versus 20/40 mB processed. | No new tungsten fluid, furnace substitute, separate pan rate or modifier-specific ore bonus. Pan and tool behavior still need an in-game check. |
 | Alloying | Smeltery / Scorched Alloyer; heated Create Mixer and PneumaticCraft Fluid Mixer mirror enabled two-metal charges, including ingotless alloys. | No solid inputs, three-fluid mixer recipe or new alloy. |
 | Forming | Casting table and basin size stock. Create Press and Diesel Generators hammer/molds form supported sheets and parts from existing stock. AE2 and PneumaticCraft retain their die, PCB and assembly recipes. | A sheet, printed circuit or assembled part is not a cast ingot. No cold nugget packing or invented molds. |
 
-When Better Nuclear Engineering is installed, Ghostpitch and Embercrown switch to its 10 mB nuggets. Legacy Fallout uranium and KubeJS thorium remain valid. The 90 mB thorium irradiation target is cast, not cold-packed. `node scripts/test_nuclear_integration.js` compares both provider states, including mesh outputs, legacy payments and casting. This conditional integration is not a deployment.
+The restored Nuclear Engineering integration makes Ghostpitch and Embercrown supply its 10 mB nuggets. It owns both recovered metals through molten fluids, casting, irradiation and fuel processing. The 90 mB thorium irradiation target is cast, not cold-packed. `node scripts/test_nuclear_integration.js` compares both provider states, including mesh outputs, ceramic payments and casting. Source checks do not qualify full-pack gameplay.
 
 ### Local validation, not a friends’ playtest
 

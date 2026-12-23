@@ -815,6 +815,10 @@
       "primary_role": "presentation",
       "support_state": "not_applicable"
     },
+    "first_person_particle_culling": {
+      "primary_role": "presentation",
+      "support_state": "not_applicable"
+    },
     "flywheel": {
       "primary_role": "infrastructure",
       "support_state": "not_applicable"
@@ -932,6 +936,10 @@
       "support_state": "not_applicable"
     },
     "jeed": {
+      "primary_role": "presentation",
+      "support_state": "not_applicable"
+    },
+    "itemphysiclite": {
       "primary_role": "presentation",
       "support_state": "not_applicable"
     },
@@ -1056,6 +1064,10 @@
       "support_state": "not_applicable"
     },
     "minecraft": {
+      "primary_role": "content",
+      "support_state": "not_applicable"
+    },
+    "better_nuclear_engineering": {
       "primary_role": "content",
       "support_state": "not_applicable"
     },
@@ -1625,8 +1637,10 @@
           "exact_id": "ae2:crystal_resonance_generator"
         },
         {
-          "namespace": "arseng",
-          "id_prefix": "source_"
+          "exact_id": "arseng:source_acceptor"
+        },
+        {
+          "exact_id": "arseng:cable_source_acceptor"
         }
       ],
       "disposition": "cut",
@@ -2175,9 +2189,6 @@
         },
         {
           "exact_id": "goety:recall_focus"
-        },
-        {
-          "exact_id": "goety:call_focus"
         },
         {
           "exact_id": "goety:end_walk_focus"

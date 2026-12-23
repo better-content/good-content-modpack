@@ -36,7 +36,6 @@ var BC_ROCK_IDENTITY_RECIPES = [
     'better_ore_geology:crafting/ore_reassembly/highland_skarn',
     'better_ore_geology:crafting/ore_reassembly/ghostpitch',
     'better_ore_geology:crafting/ore_reassembly/embercrown',
-    'better_ore_geology:crafting/ore_reassembly/ironstone',
     'better_ore_geology:crafting/ore_reassembly/tin_quartz',
     'unearthed:stone_from_stones',
     'unearthed:stone_regolith',

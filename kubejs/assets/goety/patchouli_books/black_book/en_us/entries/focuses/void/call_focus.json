@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "This focus is unavailable in this pack. Do not spend ritual materials on its original recipe."
+      "text": "Bind the Call Focus to your own servant, then cast to call that servant to you. This moves the servant, not the caster. Check EMI for the crafting ritual."
     }
   ]
 }

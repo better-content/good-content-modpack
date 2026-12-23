@@ -11,11 +11,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The $(l:bloodmagic:rituals/ritual_list/ritual_simple_dungeon)Edge of the Hidden Realm$() ritual uses an Inversion Pillar to reach the Antechamber. Keep the return pillar accessible. The original $(l:bloodmagic:dungeons/keys)Dungeon Key$() route is disabled."
+      "text": "The $(l:bloodmagic:rituals/ritual_list/ritual_simple_dungeon)Edge of the Hidden Realm$() ritual uses an Inversion Pillar to reach the Antechamber. Keep the return pillar accessible. Look for $(l:bloodmagic:dungeons/keys)Dungeon Keys$() in the entrance chest."
     },
     {
       "type": "patchouli:text",
-      "text": "Dungeon keys are not craftable here. Do not plan a route through locked doors around finding or making an Iron Key, Miner’s Key or Foreman’s Key."
+      "text": "Use a key on a matching dungeon seal to open another room. Search the rooms for more keys and Tau Fruit. Keys cannot be crafted."
     }
   ]
 }

@@ -5,9 +5,6 @@ var BC_DIRECT_DIMENSION_ROUTE_ITEMS = [
     'fallout_wastelands_:portal_frame',
     'fallout_wastelands_:wastelands',
     'rats:chunky_cheese_token',
-    'bloodmagic:simplekey',
-    'bloodmagic:minekey',
-    'bloodmagic:mineentrancekey',
     'bloodmagic:teleposer',
     'bloodmagic:telepositionsigil',
     'bloodmagic:reagentteleposition',
@@ -28,6 +25,10 @@ ServerEvents.recipes(function (event) {
     event.remove({ id: 'fallout_wastelands_:portalignitercraft' })
     event.remove({ id: 'rats:chunky_cheese_token' })
     event.remove({ output: 'rats:chunky_cheese_token' })
+    // Dungeon seals, not travel devices: keep keys in native chests only.
+    ;['simplekey', 'minekey', 'mineentrancekey'].forEach(function (key) {
+        event.remove({ output: 'bloodmagic:' + key })
+    })
     event.remove({ id: 'bloodmagic:soulforge/simple_key' })
     event.remove({ id: 'bloodmagic:soulforge/mine_key' })
 

@@ -8,6 +8,32 @@
 
 **101 sources: 92 crushed inputs with sifts, five obsidians processed directly on Wheels instead of sifted, four held.** The owner reports unused excavation spoil as an enjoyment blocker during preparation, not a friends' playtest finding. The goal is a useful outlet across the palette after grout startup, not a four-rock demo or a compulsory sift on every block. Sifts separate loose material; they never assemble a placeable block. The loose products are gravel piles, sand piles, red sand piles, dirt piles, clay balls, calcite shards, ordinary quartz, magma cream and prismarine shards. The holds are four smooth red sandstones (color conversion).
 
+## Brass recovery
+
+**Approved fresh-world candidate; source checks, not survival qualification.** The original ordinary recovery choices below remain. Instead, spend one crushed lining on Brass for exactly one loose product, dry or wet. Of 101 inputs, 91 have both states and magma keeps its dry-only cream. The five obsidians and four smooth red sandstones remain excluded. Exact recipes come from [pack scripts](../kubejs/server_scripts/processing/specialist_linings.js) and Nuclear Engineering’s `geology/` recipes. Variants including cobbled and deep forms follow the listed parent.
+
+| Host | Brass product |
+|---|---|
+| Granite, granodiorite | Zirconium dust |
+| White granite | Beryllium dust |
+| Rhyolite, weathered rhyolite | Lithium mineral concentrate |
+| Gabbro, pillow basalt | Magnesium mineral concentrate |
+| Siltstone | Manganese mineral concentrate |
+| Mudstone, slate | Boron dust |
+| Dark slate, schist | Graphite dust |
+| Limestone (all colors) | Fluorite dust |
+| Phyllite | Arsenopyrite dust for oxygen refining |
+| Quartzite, diorite | Ordinary quartz for silicon blend, not Certus or silicon |
+| Conglomerate | Flint |
+| Basalt, blackstone | Sulfur |
+| Cobbled deepslate, red sandstone | Gray or red pigment respectively |
+| Other eligible sandstone, including white | Sand pile |
+| Andesite, mossy cobblestone and SubWild stone | Gravel pile |
+| Terracotta, including dyed forms | Clay ball, never eight dyes from one |
+| Prismarine | Prismarine shard |
+
+No Mineral Sample or coal/charcoal graphite fabrication. Lithium, magnesium and manganese concentrates pay the respective cooling modules directly. Heated NaK plus fluorine gives both alkali fluorides; heated arsenopyrite plus oxygen supplies arsenic. Enderium takes lead, tin and an Ender pearl; cryotheum takes blue ice, snow and nitrogen. Ordinary sandstone and terracotta remain craftable but cannot substitute for the scarce geological hosts. Test the actual host distribution, ore access, brush-up recipes and end-to-end heat sinks before shared play.
+
 ## What the outputs pay for
 
 These are representative actual uses, not promises that one fraction unlocks an entire mod. Namespaces are significant: a pink sand block is not automatically red casting sand; a shard is not a crystal.

@@ -15,6 +15,7 @@ var BC_CLASH_PATTERNS = {
     'hexerei:polished_mahogany_stairs': ['###', '# #', ' # '],
     'hexerei:polished_mahogany_trapdoor': ['###', '#  ', '## '],
     'goety:end/chiseled_end_stone': ['##'],
+    'createdeco:andesite_trapdoor': ['mmm', ' m '],
     'immersive_weathering:prismarine_brick_wall': ['SSS', 'S S', ' S '],
     'supplementaries:stone_tile': ['000', ' 0 '],
     'untamedwilds:blocks/candle_from_fat': ['#S'],
@@ -136,9 +137,21 @@ function bcClashCoalesce(event, ids) {
 
 ServerEvents.recipes(function (event) {
     // Deliberately untouched: Cold Sweat purity recipes need native water/
-    // temperature state copying, not static NBT results. Goety's two nine-slate
-    // foci cannot gain a discriminator without reducing the shared Blood gate
-    // or consuming a stateful focus. Neither is silently weakened here.
+    // temperature state copying, not static NBT results.
+    // A pristine Cursed Cage costs eight Demon Slates. The ninth stays
+    // explicit; never consume a configured cage or a bound focus.
+    bcClashRewrite(event, 'goety:focus/sensing_focus', function (data) {
+        data.pattern = ['C', 'S']
+        data.key = { C: { type: 'forge:nbt', item: 'goety:cursed_cage' }, S: { item: 'bloodmagic:demonslate' } }
+    })
+    ;['powergrid:crafting/pins', 'iceandfire:copper_pile'].forEach(function (id, i) {
+        bcClashRewrite(event, id, function (data) {
+            data.type = 'minecraft:crafting_shaped'
+            data.pattern = i === 0 ? ['N', 'N'] : ['NN']
+            data.key = { N: { tag: 'forge:nuggets/copper' } }
+            delete data.ingredients
+        })
+    })
     // Explicit material-equivalent finishing keeps alternate forms reachable
     // even where worldgen/casting prefers the primary form. No global retagging,
     // nine-unit compression profit, or quarantined Fallout steel source.
@@ -336,8 +349,7 @@ ServerEvents.recipes(function (event) {
     })
 
     // The native cells are ordinary shapeless recipes, not state-copying upgrade
-    // serializers. Preserve their four effective ingredients (including the
-    // already-applied formal proof) and vanilla assembly/remainder semantics.
+    // serializers. Keep the layouts and exact components; the housing pays proof.
     ;[
         ['arseng:portable_source_cell_64k', ['AB', 'CD']],
         ['arseng:portable_source_cell_256k', ['AC', 'DB']]

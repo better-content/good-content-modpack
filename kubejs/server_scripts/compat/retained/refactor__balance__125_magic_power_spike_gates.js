@@ -66,6 +66,9 @@ ServerEvents.recipes(function (event) {
     // but make the cheap focus entry and altar variants require a Demonic Slate.
      bcMagicGateOutputs(event, [
         'goety:dark_altar',
+        'goety:dark_altar_crypt_stone',
+        'goety:dark_altar_marble',
+        'goety:dark_altar_nether_brick',
         'goety:dark_altar_stone',
         'goety:dark_altar_deepslate',
         'goety:dark_altar_blackstone',
@@ -126,10 +129,9 @@ ServerEvents.recipes(function (event) {
     // Formal depth V: Énergistique is the post-AE2 Source-network capstone.
      bcMagicGateOutputs(event, [
         'arseng:me_source_jar',
-        'arseng:source_acceptor',
-        'arseng:source_cell_housing',
-        'arseng:portable_source_cell_64k',
-        'arseng:portable_source_cell_256k'
+        // Portable cells already pay proof through their housing. Keep each
+        // exact AE2 component: disassembly refunds the first ingredient variant.
+        'arseng:source_acceptor'
     ], commonVanillaValuables.concat([
         '#forge:ingots/iron', 'minecraft:book', 'minecraft:paper',
         'ars_nouveau:manipulation_essence', 'ars_nouveau:source_gem_block',

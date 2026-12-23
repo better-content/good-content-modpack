@@ -2,6 +2,45 @@
 
 **Assessment, not an implementation checklist.** This is supporting evidence for the [existing TCon proposal](design.md#tinkers-parts-as-widely-usable-manufacturing-components). Basic Create and TCon are the workshop of a witch, hunter or artificer just as much as a machinist. Two traditions can produce the same useful stock without becoming the same tradition. The decision is about a **particular use**: same inventory item, same material when made into a part, acceptable for one job, or genuinely different. These are not interchangeable decisions.
 
+## KubeJS metal stock migration
+
+**Approved subset · fresh worlds only.** KubeJS owns bronze solids only; Tinkers owns molten bronze, alloying and tools. Keep Fallout tin, Create zinc/brass, existing copper and gold. Better Ore Geology owns Ghostpitch and Embercrown through crushed feed. Nuclear Engineering owns both recovered metals, including 10/90/810 mB stock, dusts, fluids and nuclear forms. The narrower decision supersedes the proposed migration below. No other provider migration is approved; the inventory and Build 90 survey are historical.
+
+**Earlier broad proposal — deferred, not approved for implementation:** One stack per supported refined metal form. Except for uranium and thorium (see step 4), KubeJS registers `kubejs:<metal>_nugget`, `kubejs:<metal>_ingot` and, where supported, a placeable `kubejs:<metal>_block`. Consumers select `#forge:nuggets/<metal>`, `#forge:ingots/<metal>` or `#forge:storage_blocks/<metal>`; placed-block checks need the **block** tag as well as the inventory item tag. Producers select an explicit ID from the designated owner, never the first tag member. Retain quantities, costs, heat, timing, odds, salvage and the 10/90/810 mB values. No cold resizing, new ore sources or new forms just to complete a set.
+
+**Boundary:** The KubeJS migration covers ordinary solid stock, not molten fluids, ore chunks, raw blocks, dusts, sheets, parts, tools, armor, decorative variants, nuclear isotopes or fuel batches. Their *stock inputs and outputs* are in scope. Keep Tinkers’ materials and existing fluid providers except for the separate nuclear ownership change below. No rebalance, general recipe redesign, remaps, dual production or old-stack converters. Upstream registrations may still exist; remove competing supply and hide redundant entries, not registry objects other code loads.
+
+### Size of the core change
+
+Reference: local Smoke dump `20261222T232140Z-432886`, snapshot `f99f754473128a9e75549c78`, **before Nuclear Engineering was restored**. Count distinct IDs in `recipes.json` whose normalized inputs mention one of the three Forge form tags or an item member from `tags.json`, or whose outputs mention a member. Use iron as the **current** bronze proxy. Columns overlap; item entries include expanded choices, not just hard-coded checks.
+
+| Stock | Tag input | Item input | Item output | Unique recipe IDs |
+|---|---:|---:|---:|---:|
+| Copper | 156 | 11 | 35 | 202 |
+| Tin | 7 | 3 | 45 | 55 |
+| Zinc | 40 | 5 | 21 | 66 |
+| Brass | 703 | 18 | 6 | 727 |
+| Bronze (iron IDs) | 278 | 16 | 11 | 305 |
+| Gold | 223 | 16 | 37 | 275 |
+| **Union** | **1,344** | **41** | **135** | **1,519** |
+
+These are review candidates across 75 recipe namespaces, **not** 1,519 manual rewrites. Also, 214 loaded loot tables mention those item IDs, and 50 other item tags contain at least one. The dump has 44 partial recipe rows pack-wide and cannot prove acquisition or native behavior. Repeat against the restored pack before cutover.
+
+### Order and scope
+
+1. **Tin pilot.** Use one explicit form-to-ID/tag mapping for startup registration and the existing `ore_products.json`, `metal_stock.json` and recipe scripts. Follow Tin Quartz → sift → nugget → melt → ingot/block cast → Fallout industrial hull and bronze alloying. Include loot, press/recycling routes, block placement and drops. Prove that no obtainable Fallout tin stack is required or produced. Do not change which sifts pay tin.
+2. **Complete the six core metals (18 forms total).** Bronze ownership decision: KubeJS registers `kubejs:bronze_nugget`, `kubejs:bronze_ingot` and `kubejs:bronze_block` with their Forge bronze tags. Tinkers’ Construct retains molten bronze, alloying and tool materials. Existing tagged Fallout tin is sufficient for alloying; bronze does not depend on transferring tin ownership. The broader proposal also covers copper, zinc and brass. Preserve the first copper bucket and current brass assignments, including assembly blanks. Convert actual bronze payments to bronze tags **after** applying the intentional brass substitutions. Replace the iron-backed casts, stock melts and associated labels, not every string containing `iron`. Check the first Press, Create sheets, tooling and returns. Handle gold separately: test Nether loot, piglin barter and gold casts. Prove block behaviors including copper weathering/waxing, beacon bases, golem construction and repairs; a new block ID does not inherit these automatically.
+3. **Other sifted metals and aerospace.** Lead, aluminum, nickel, cobalt and silver; keep cadmium, molybdenum, osmium, titanium and tungsten nugget-only where that is all the pack uses. Resolve constantan/copronickel to one stock; include reinforced copper, Monel, Inconel and Hastelloy. Check pressure recipes, casing and tank bills. Do not infer a new ingot from a molten fluid.
+4. **Uranium and thorium — Nuclear Engineering, not KubeJS.** Better Ore Geology retains Ghostpitch and Embercrown deposits, samples, chunks and crushed feeds. Nuclear Engineering should own every recovered form: nuggets, ingots, blocks where supported, dusts, molten fluids, isotopes and fuels. Both nuggets and the thorium ingot already use that namespace. The current 90 mB `alexscaves:uranium`, `tconstruct:molten_uranium` and `better_ore_geology:molten_thorium` still need integration review. Check direct melts, sifts, casts, fluid tags, native consumers, radiation, EMI, Protection Pixel and saved tanks on a disposable world. Preserve the 90 mB thorium target, uranium assay and distinct 144 mB nuclear batches.
+5. **Remaining stock.** Inventory Tinkers’ alloys, netherite, Sky Bronze and other mod-only forms against real producers. `stock_only_metals.json` alone lists 20 specialty families; `metal_stock.json` has 48 specialty rows, including four melt-only variants. Preserve specialty identity, acquisition gates and functional blocks. Do not merge unrelated metals by display name or turn variants into new cast outputs.
+
+### Cross-cutting checks before switching outputs
+
+- **Tags and recipes:** audit Almost Unified priorities/exclusions, `ingot_rewrites.js`, `bronze_workshop.js`, `metal_stock.js`, `family_splits.js` and `60_aerospace.js` together. Keep counted ingredients, NBT, alternatives and tag-based material predicates. No global `iron` alias. The sample had empty lead/aluminum ingot tags and six copper nugget members. Verify actual item and block memberships after restart, not just generated JSON.
+- **Conditional recipes:** Tinkers’ 3.12.1.231 enables bronze stock recipes when tags fill. Its native ingot remelt is 700 °C versus the current iron-backed 800 °C; avoid duplicate casts and silent cost changes. `derive_metal_stock_policy.py` expects a pre-policy dump, not a post-migration snapshot.
+- **Outside recipes:** inspect direct drops (`DirectRawMetalRoute`), generated loot sources, trades, world placements, equipment repairs, trim materials, EMI and guide displays. Better Manufacturing’s pneumatic drill-bit code names `forge:ingots/iron`. Where native code requires a specific item or block, use a narrow source adapter or flag it as a blocker; hiding an item is not a fix.
+- **Acceptance per group:** compare fresh registry, tag, recipe and loot dumps against a matching baseline. Require a single obtainable stack per form, no empty or wrong-material payments, no unintended unlocks or positive recycling loops. Exercise representative machines, player-to-player transfer, block drops and save/restart on a disposable server. Update stock, bronze workshop and nuclear regression checks to assert tag inputs and exact outputs. Keep prior distributions with their original worlds; never roll a world containing new registry IDs back onto the old build.
+
 ## Same stock: where duplicated outputs really load
 
 | Family | What Build 90 actually does | Disposition |
