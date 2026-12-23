@@ -52,9 +52,11 @@ class PackSpaceCompositionTest {
             "better-mining-lamp" to "better_mining_lamp"
         )
         val shared = mods.filterNot { it.path("repository").asText() == "first-person-particle-culling" }
-        assertEquals(48, shared.size)
-        assertEquals(47, shared.count { it.path("repository").asText() != "better-abyssal-horror" })
-        assertEquals(49, mods.size())
+        assertEquals(49, shared.size)
+        assertEquals(48, shared.count { it.path("repository").asText() != "better-abyssal-horror" })
+        assertEquals(50, mods.size())
+        val goety = shared.single { it.path("repository").asText() == "dynamic-trees-for-goety" }
+        assertEquals("dtgoety", goety.path("modId").asText())
         val nuclear = shared.single { it.path("repository").asText() == "better-nuclear-engineering" }
         assertEquals("better_nuclear_engineering", nuclear.path("modId").asText())
         assertEquals("better-nuclear-engineering-0.1.0.jar", nuclear.path("artifact").asText())
