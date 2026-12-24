@@ -20,10 +20,10 @@ import zipfile
 
 ROOT = Path(__file__).absolute().parents[1]
 READY = ROOT / 'dist/build-26/ready.json'
-SERVER = ROOT / 'dist/build-26/server/better-content.zip'
-CLIENT = ROOT / 'dist/build-26/client/better-content.zip'
+SERVER = ROOT / 'dist/build-26/server/good-content.zip'
+CLIENT = ROOT / 'dist/build-26/client/good-content.zip'
 RUN = ROOT / 'generated/test-evidence/20261101T041701Z-2762886/smoke/run.json'
-SMOKE = ROOT / 'generated/test-evidence/20261101T041701Z-2762886/smoke/fixture/server/better-content-server/config'
+SMOKE = ROOT / 'generated/test-evidence/20261101T041701Z-2762886/smoke/fixture/server/good-content-server/config'
 # R3 is a FAILED native attempt. It bounds config-output differences only;
 # neither its source case nor this config comparison is a successor acceptance.
 WITNESS = ROOT / 'generated/world-axiom-runtimes/main21-all24-20261101T0108-r3/config'
@@ -59,8 +59,8 @@ KNOWN_OPTIONAL_BIOMES = OPTIONAL_NEW | OPTIONAL_ABSENT | {
     'forgeendertech/Biomes/natures_spirit$blooming_dunes.cfg',
     'forgeendertech/Biomes/the_bumblezone$sugar_water_floor.cfg',
 }
-WORLD_AXIOM_INSERTIONS = {'better_world_management_feasibility:axiom_recipe_arena',
-                          'better_world_management:empty'}
+WORLD_AXIOM_INSERTIONS = {'lineage_feasibility:axiom_recipe_arena',
+                          'lineage:empty'}
 
 
 def need(ok, message):
@@ -156,7 +156,7 @@ def inventory_sha(rows):
 def zip_config(path):
     need(sha(path) == SERVER_SHA, 'Exact Build22 server ZIP changed')
     result, total = {}, 0
-    prefix = 'better-content-server/config/'
+    prefix = 'good-content-server/config/'
     with zipfile.ZipFile(safe(path)) as archive:
         names = archive.namelist()
         need(len(names) == len(set(names)), 'Duplicate ZIP entries')

@@ -42,15 +42,15 @@ class MidgardTransition(unittest.TestCase):
         return jar
 
     def test_fruit_stand_repair_matches_midgard_replacements(self):
-        jar = self.jar('better-midgard')
+        jar = self.jar('midgard-fork-overworld-biomes')
         rules = json.loads(jar.read('trees/dtmidgard/world_gen/default.json'))
-        repair = read(ROOT / 'kubejs/data/better_wild_fruit_trees/tags/worldgen/biome/replaced_stands.json')
+        repair = read(ROOT / 'kubejs/data/wild_fruit_trees/tags/worldgen/biome/replaced_stands.json')
         self.assertFalse(repair['replace'])
         self.assertCountEqual(repair['values'], [rule['select']['name'] for rule in rules
                               if rule['apply']['species'].get('method', 'REPLACE') == 'REPLACE'])
 
     def test_fresh_world_preset(self):
-        jar = self.jar('better-midgard')
+        jar = self.jar('midgard-fork-overworld-biomes')
         world = 'data/midgard/worldgen/'
         preset = read(PACK_DATA/'world_preset/normal.json')
         self.assertEqual(preset, json.loads(jar.read(world+'world_preset/midgard.json')))
@@ -71,7 +71,7 @@ class MidgardTransition(unittest.TestCase):
         self.assertTrue(selected <= all_ids)
 
     def test_native_climate_and_stair_models(self):
-        jar = self.jar('better-midgard')
+        jar = self.jar('midgard-fork-overworld-biomes')
         def resource(path):
             return json.loads(jar.read(path + '.json'))
 
@@ -96,13 +96,13 @@ class MidgardTransition(unittest.TestCase):
                 self.assertIn(f'assets/midgard/models/{model}.json', jar.namelist())
 
     def test_species_profiles_and_art(self):
-        jar = self.jar('better-midgard')
+        jar = self.jar('midgard-fork-overworld-biomes')
         species = {Path(p).stem for p in jar.namelist() if p.startswith('trees/dtmidgard/species/') and p.endswith('.json')}
         self.assertEqual(len(species),8)
         assets = ROOT / 'kubejs/assets'
-        visuals = read(assets/'better_seasonal_trees/seasonal_visuals/catalogue.json')
+        visuals = read(assets/'seasonal_foliage/seasonal_visuals/catalogue.json')
         for name in species:
-            profile = read(ROOT/f'kubejs/data/better_seasonal_trees/seasonal_trees/dtmidgard__{name}.json')
+            profile = read(ROOT/f'kubejs/data/seasonal_foliage/seasonal_trees/dtmidgard__{name}.json')
             self.assertEqual(profile['speciesId'],'dtmidgard:'+name)
             self.assertEqual(profile['habit'], 'EVERGREEN' if name.endswith('pine') else 'TEMPERATE')
             family = visuals['families'][visuals['visuals'][profile['bloomVisual']]]
@@ -116,16 +116,16 @@ class MidgardTransition(unittest.TestCase):
             self.assertEqual(textures[0] == textures[3], name.endswith('pine'), name)
 
     def test_flora_registration_and_retirement(self):
-        jar = self.jar('better-seasonal-flora')
+        jar = self.jar('serene-seasons-blooms-and-cut-flowers')
         self.assertFalse(any('florafixture' in path for path in jar.namelist()))
         catalogue = json.loads(jar.read('flora_catalogue.json'))
         self.assertEqual(len(catalogue),46)
-        tag = json.loads(jar.read('data/better_seasonal_flora/tags/blocks/plants.json'))
-        self.assertCountEqual(tag['values'], ['better_seasonal_flora:'+prefix+slug for slug in catalogue for prefix in ('','picked_')])
+        tag = json.loads(jar.read('data/seasonal_blooms/tags/blocks/plants.json'))
+        self.assertCountEqual(tag['values'], ['seasonal_blooms:'+prefix+slug for slug in catalogue for prefix in ('','picked_')])
         for slug in catalogue:
-            self.assertIn(f'data/better_seasonal_flora/forge/biome_modifier/{slug}.json',jar.namelist())
+            self.assertIn(f'data/seasonal_blooms/forge/biome_modifier/{slug}.json',jar.namelist())
             for stage in ['dormant','leafy','budding','bloom','fading','cut']:
-                self.assertIn(f'assets/better_seasonal_flora/textures/block/flora/{slug}/{stage}.png',jar.namelist())
+                self.assertIn(f'assets/seasonal_blooms/textures/block/flora/{slug}/{stage}.png',jar.namelist())
         self.assertFalse(any('regions-unexplored' in name or '/dtru' in name for name in self.index))
         self.assertIn('mods/oh-the-trees-youll-grow.pw.toml',self.index)
 

@@ -71,7 +71,7 @@ ServerEvents.recipes(function (event) {
     }
     if (has('iron_law')) {
         event.shapeless('4x kubejs:lineage_refractory_mix', [
-            '#kubejs:geology_payment/embercrown', 'better_ore_geology:black_shale',
+            '#kubejs:geology_payment/embercrown', 'ore_deposits:black_shale',
             '#kubejs:ordinary_sand', '#kubejs:ordinary_sand', 'minecraft:gravel', 'minecraft:gravel'
         ]).id('kubejs:world_axioms/iron_law/refractory_mix')
         event.smelting('tconstruct:seared_brick', 'kubejs:lineage_refractory_mix')
@@ -80,7 +80,7 @@ ServerEvents.recipes(function (event) {
             .id('kubejs:world_axioms/iron_law/blasting')
     }
     if (has('eternal_engine')) {
-        var wheelParts = Platform.isLoaded('better_manufacturing')
+        var wheelParts = Platform.isLoaded('machine_parts')
         if (wheelParts) {
             // Keep the binding visible in the hand-crafted water wheel; seven
             // planks of any species still form its frame without a receipt.
@@ -110,17 +110,17 @@ ServerEvents.recipes(function (event) {
         })
     }
     if (has('captive_hearth')) {
-        if (Platform.isLoaded('better_manufacturing')) {
+        if (Platform.isLoaded('machine_parts')) {
             // Fit the rated plate directly into the eight-brick/furnace shape,
             // replacing one brick rather than hiding the entire native bill.
-            event.custom({ type: 'better_manufacturing:part_variant', pattern: ['BBB', 'BFB', 'BBP'],
+            event.custom({ type: 'machine_parts:part_variant', pattern: ['BBB', 'BFB', 'BBP'],
                 key: { B: { item: 'minecraft:brick' }, F: { item: 'minecraft:furnace' },
                     P: { item: 'tconstruct:large_plate' } },
-                result: { item: 'better_industrial_heat:thermal_firebox' },
-                function: 'better_manufacturing:industrialheat/thermal', parts: [{ role: 'thermal_surface', slot: 8 }]
+                result: { item: 'heat_pipes:thermal_firebox' },
+                function: 'machine_parts:industrialheat/thermal', parts: [{ role: 'thermal_surface', slot: 8 }]
             }).id('kubejs:world_axioms/captive_hearth/firebox')
         } else {
-            event.shaped('better_industrial_heat:thermal_firebox', ['BBB', 'BFB', 'BBB'], {
+            event.shaped('heat_pipes:thermal_firebox', ['BBB', 'BFB', 'BBB'], {
                 B: 'minecraft:brick', F: 'minecraft:furnace'
             }).id('kubejs:world_axioms/captive_hearth/firebox')
         }
@@ -159,14 +159,14 @@ ServerEvents.recipes(function (event) {
             // replacement was a no-op. Approved correction: add ONE shale in an
             // unused corner, keeping four planks, one soulstone and two spirits.
             var hasShale = Object.keys(recipe.key || {}).some(function (key) {
-                return recipe.key[key].item === 'better_ore_geology:black_shale'
+                return recipe.key[key].item === 'ore_deposits:black_shale'
             })
             if (!hasShale) {
                 if (!recipe.pattern || !recipe.key || recipe.key.B || recipe.pattern[0].charAt(0) !== ' ') {
                     console.error('[world_axioms] spirit_awakening: no safe shale corner; counterpart omitted')
                     return
                 }
-                recipe.key.B = { item: 'better_ore_geology:black_shale' }
+                recipe.key.B = { item: 'ore_deposits:black_shale' }
                 recipe.pattern[0] = 'B' + recipe.pattern[0].substring(1)
             }
             custom('spirit_awakening/altar', recipe)
@@ -175,7 +175,7 @@ ServerEvents.recipes(function (event) {
     if (has('chalk_covenant')) {
         cauldron('chalk_covenant/white_impure', 'occultism:chalk_white_impure', 1, [
             'occultism:burnt_otherstone', 'occultism:otherworld_ashes',
-            'better_ore_geology:black_shale', 'minecraft:amethyst_shard',
+            'ore_deposits:black_shale', 'minecraft:amethyst_shard',
             'malum:sacred_spirit', 'malum:wicked_spirit'
         ], true)
     }

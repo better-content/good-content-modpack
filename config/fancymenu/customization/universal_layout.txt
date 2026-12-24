@@ -2,7 +2,7 @@ type = fancymenu_layout
 
 layout-meta {
   identifier = %fancymenu:universal_layout%
-  universal_layout_blacklist = pause_screen;connect_screen;receiving_level_screen;level_loading_screen;com.bettercontent.betterdiscoveryguides.LearningLevelLoadingScreen;
+  universal_layout_blacklist = pause_screen;connect_screen;receiving_level_screen;level_loading_screen;com.goodcontent.threads.LearningLevelLoadingScreen;
   render_custom_elements_behind_vanilla = true
   last_edited_time = 1783059864493
   is_enabled = true

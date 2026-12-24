@@ -2,7 +2,7 @@
   "type": "chest",
   "pools": [
     {
-      "name": "better_content:farm_0",
+      "name": "good_content:farm_0",
       "rolls": 1,
       "entries": [
         {
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "name": "better_content:pantry_1",
+      "name": "good_content:pantry_1",
       "rolls": 1,
       "entries": [
         {

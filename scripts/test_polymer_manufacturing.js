@@ -6,13 +6,13 @@ const path = require('node:path')
 const root = path.join(__dirname, '..')
 const pack = (...parts) => path.join(root, ...parts)
 const materialData = relative => JSON.parse(fs.readFileSync(pack('kubejs', 'data',
-    'better_manufacturing', relative), 'utf8'))
+    'machine_parts', relative), 'utf8'))
 
 assert.equal(fs.existsSync(pack('kubejs', 'server_scripts', 'progression',
     '46_polymer_manufacturing.js')), false, 'retired PLA/PP acquisition script must not execute')
 for (const stock of ['pla', 'pp']) {
     for (const mode of ['stock', 'melt']) {
-        assert.equal(fs.existsSync(pack('kubejs', 'data', 'better_manufacturing', 'recipes',
+        assert.equal(fs.existsSync(pack('kubejs', 'data', 'machine_parts', 'recipes',
             `polymer_${stock}_${mode}_material.json`)), false,
         `retired ${stock} ${mode} casting link must not load`)
     }
@@ -23,7 +23,7 @@ for (const [stock, material, headDurability, headMiningSpeed, handleDurability, 
 ]) {
     assert.equal(materialData(`tinkering/materials/definition/${material}.json`).tier, 1,
         `${material} saved material definition must remain registered`)
-    assert.equal(fs.existsSync(pack('kubejs', 'data', 'better_manufacturing',
+    assert.equal(fs.existsSync(pack('kubejs', 'data', 'machine_parts',
         'engineering', 'materials', `${material}.json`)), false,
         `${material} must not restore a second machine-rating table`)
     const stats = materialData(`tinkering/materials/stats/${material}.json`).stats

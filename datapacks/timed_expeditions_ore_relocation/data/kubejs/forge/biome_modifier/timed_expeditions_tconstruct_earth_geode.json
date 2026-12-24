@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#kubejs:timed_expeditions_ore_targets/deep",
+  "features": "kubejs:timed_expeditions_tconstruct_earth_geode",
+  "step": "local_modifications"
+}

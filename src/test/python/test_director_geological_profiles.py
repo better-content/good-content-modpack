@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 
-DATA = Path(__file__).resolve().parents[3] / 'kubejs/data/better_cave_encounters'
+DATA = Path(__file__).resolve().parents[3] / 'kubejs/data/depth_scaled_cave_encounters'
 
 
 class DirectorGeologicalProfilesTest(unittest.TestCase):
@@ -43,7 +43,7 @@ class DirectorGeologicalProfilesTest(unittest.TestCase):
         for name, habitat in habitats.items():
             with self.subTest(habitat=name):
                 self.assertEqual(habitat['schema_version'], 2)
-                self.assertEqual(habitat['raw_rock_tag'], f'better_cave_encounters:geology/{name}')
+                self.assertEqual(habitat['raw_rock_tag'], f'depth_scaled_cave_encounters:geology/{name}')
                 self.assertTrue(habitat['director'])
                 profile = habitat['encounter']
                 self.assertNotIn('noise_scale', profile)

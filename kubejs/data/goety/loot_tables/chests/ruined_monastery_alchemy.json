@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "better_content:herbs_0",
+      "name": "good_content:herbs_0",
       "rolls": 1,
       "entries": [
         {
@@ -303,12 +303,12 @@
       ]
     },
     {
-      "name": "better_content:bitter_1",
+      "name": "good_content:bitter_1",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "better_drinking_water:dockside_bitter",
+          "name": "water_collection:dockside_bitter",
           "weight": 1
         }
       ],

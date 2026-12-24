@@ -48,7 +48,7 @@ def file_digest(path, algorithm, manifest):
 
 def download(url, destination, algorithm=None, manifest=None):
     digest = new_hasher(algorithm, manifest) if algorithm else None
-    request = urllib.request.Request(url, headers={'User-Agent':'better-content-packager/1.0'})
+    request = urllib.request.Request(url, headers={'User-Agent':'good-content-packager/1.0'})
     with urllib.request.urlopen(request, timeout=120) as response, destination.open('wb') as output:
         while chunk := response.read(1024 * 1024):
             output.write(chunk)
@@ -179,7 +179,7 @@ for folder in (root / 'mods', server / 'mods'):
     for jar in folder.glob('*.jar'):
         with zipfile.ZipFile(jar) as binary:
             require('mixins.epicparcool.json' not in binary.namelist(), f'Epic ParCool in {folder}: {jar.name}')
-provider = root / 'mods/better-compat-fixes-0.1.9.jar'
+provider = root / 'mods/cross-mod-fixes-and-tweaks-0.1.9.jar'
 require(provider.is_file(), 'source-owned compatibility provider missing')
 with zipfile.ZipFile(provider) as archive:
     service = 'META-INF/services/com.bawnorton.mixinsquared.api.MixinCanceller'
@@ -189,7 +189,7 @@ with zipfile.ZipFile(provider) as archive:
             'provider lacks the MixinSquared Forge JarJar dependency')
 with zipfile.ZipFile(client) as archive:
     manifest = json.loads(archive.read('manifest.json'))
-    lock = json.loads(archive.read('better-content-artifacts.json'))
+    lock = json.loads(archive.read('good-content-artifacts.json'))
     require(not any(entry.get('projectID') == 1259252 for entry in manifest['files']), 'Epic ParCool in manifest')
     require(not any(entry.get('project_id') == 1259252 for entry in lock['artifacts']), 'Epic ParCool in lock')
     for descriptor, name, sha1, sha256, project, file in rows:
@@ -240,17 +240,17 @@ install_server() {
   else
     printf '%s\n' '-Xms2G' '-Xmx8G' '-XX:+UseG1GC' '-Dfile.encoding=UTF-8' > "$server/user_jvm_args.txt"
   fi
-  [ -f "$server/mods/better-world-management-0.1.0.jar" ] || fail 'missing staged Lineage: World Succession & Inheritance runtime JAR'
+  [ -f "$server/mods/lineage-world-succession-and-inheritance-0.1.0.jar" ] || fail 'missing staged Lineage: World Succession & Inheritance runtime JAR'
   [ -f "$ROOT/world-axioms.py" ] && [ ! -L "$ROOT/world-axioms.py" ] || fail 'missing regular World Axiom projector'
-  cp "$ROOT/run.sh" "$ROOT/run-forge.sh" "$ROOT/better-world-management-server.sh" "$ROOT/world-axioms.py" "$server/"
-  chmod 0755 "$server/run.sh" "$server/run-forge.sh" "$server/better-world-management-server.sh"
+  cp "$ROOT/run.sh" "$ROOT/run-forge.sh" "$ROOT/lineage-world-succession-and-inheritance-server.sh" "$ROOT/world-axioms.py" "$server/"
+  chmod 0755 "$server/run.sh" "$server/run-forge.sh" "$server/lineage-world-succession-and-inheritance-server.sh"
   chmod 0644 "$server/world-axioms.py"
   cmp -s "$ROOT/world-axioms.py" "$server/world-axioms.py" || fail 'World Axiom server projector copy differs'
 }
 
 archive_server_tree() {
   local server_dir="$1" tree="$1/server-tree"
-  (cd "$tree" && zip -q -r "$server_dir/better-content.zip" better-content-server)
+  (cd "$tree" && zip -q -r "$server_dir/good-content.zip" good-content-server)
   rm -rf -- "$tree"
 }
 
@@ -273,15 +273,15 @@ package_dist() {
   [ ! -e "$release_dir" ] || fail "version directory already exists: $release_dir"
   client_dir="$release_dir/client"
   server_dir="$release_dir/server"
-  stage="$server_dir/server-tree/better-content-server"
+  stage="$server_dir/server-tree/good-content-server"
   local escaped_version
   escaped_version="$(printf '%s' "$version" | sed 's/[&|\\]/\\&/g')"
   mkdir -p "$client_dir" "$stage"
   sed -i -E "0,/^version *=/{s|^version *=.*$|version = \"$escaped_version\"|}" "$ROOT/pack.toml"
-  (cd "$ROOT" && packwiz curseforge export -o "$client_dir/better-content.zip" -s client -y)
+  (cd "$ROOT" && packwiz curseforge export -o "$client_dir/good-content.zip" -s client -y)
   # Record exact filenames, URLs and digests while packaging. Standalone sessions
   # materialize this lock instead of importing from or resolving the live checkout.
-  python3 - "$ROOT" "$client_dir/better-content.zip" <<'PY'
+  python3 - "$ROOT" "$client_dir/good-content.zip" <<'PY'
 import json, pathlib, sys, tomllib, zipfile
 root, output = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 artifacts = []
@@ -306,10 +306,10 @@ for folder in ('mods', 'resourcepacks', 'shaderpacks', 'tacz'):
             record.update(project_id=cf['project-id'], file_id=cf['file-id'])
         artifacts.append(record)
 with zipfile.ZipFile(output, 'a', compression=zipfile.ZIP_DEFLATED) as archive:
-    archive.writestr('better-content-artifacts.json', json.dumps({'schema': 'bc.client_artifacts.v1', 'artifacts': artifacts}, indent=2))
+    archive.writestr('good-content-artifacts.json', json.dumps({'schema': 'bc.client_artifacts.v1', 'artifacts': artifacts}, indent=2))
 PY
   stage_side server "$stage"
-  verify_upstream_interfaces "$client_dir/better-content.zip" "$stage" || fail 'native ParCool / VS compatibility contract failed'
+  verify_upstream_interfaces "$client_dir/good-content.zip" "$stage" || fail 'native ParCool / VS compatibility contract failed'
   install_server "$stage" false production 25565
   cat > "$stage/SERVER_README.txt" <<'TXT'
 Good Content server distribution
@@ -328,7 +328,7 @@ Mojang's EULA. This archive is packaging output and carries no validation,
 verification, compatibility, or runtime-health claim.
 TXT
   archive_server_tree "$server_dir"
-  printf 'version: %s\nclient: %s\nserver: %s\n' "$version" "$client_dir/better-content.zip" "$server_dir/better-content.zip"
+  printf 'version: %s\nclient: %s\nserver: %s\n' "$version" "$client_dir/good-content.zip" "$server_dir/good-content.zip"
 }
 
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then

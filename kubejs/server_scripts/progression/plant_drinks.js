@@ -18,7 +18,7 @@ ServerEvents.recipes(event => {
     ]
     retiredJuices.concat(normalized).forEach(output => {
         event.forEachRecipe({ output: output }, recipe => {
-            if (!String(recipe.getId()).startsWith('better_drinking_water:plant/')) event.remove({ id: recipe.getId() })
+            if (!String(recipe.getId()).startsWith('water_collection:plant/')) event.remove({ id: recipe.getId() })
         })
     })
     // Native fluid-producing workstation recipes are not matched by an item-output filter.
@@ -28,7 +28,7 @@ ServerEvents.recipes(event => {
     ])
     ;['brewinandchewin:fermenting', 'farmersrespite:brewing', 'create:mixing', 'create:compacting'].forEach(type => {
         event.forEachRecipe({ type: type }, recipe => {
-            if (String(recipe.getId()).startsWith('better_drinking_water:plant/')) return
+            if (String(recipe.getId()).startsWith('water_collection:plant/')) return
             const json = JSON.parse(String(recipe.json))
             const results = json.results || (json.result ? [json.result] : [])
             if (results.some(result => replacedFluids.indexOf(result.fluid) >= 0)) event.remove({ id: recipe.getId() })
@@ -42,7 +42,7 @@ ServerEvents.recipes(event => {
     if (event.addedRecipes) event.addedRecipes.forEach(recipe => {
         if (recipe.removed) return
         recipe.serialize()
-        if (String(recipe.getId()).startsWith('better_drinking_water:plant/')) return
+        if (String(recipe.getId()).startsWith('water_collection:plant/')) return
         const json = JSON.parse(String(recipe.json))
         const results = json.results || (json.result ? [json.result] : [])
         const ownedItem = results.some(result => ownedItems.indexOf(typeof result === 'string' ? result : result.item) >= 0)

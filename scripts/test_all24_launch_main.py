@@ -35,7 +35,7 @@ class GateTests(unittest.TestCase):
     def test_wrong_contract_generation_rejected(self):
         with tempfile.TemporaryDirectory(dir='/home/dev/.tmp') as temp:
             root = Path(temp)
-            state = root / '.better_world_management'
+            state = root / '.lineage'
             state.mkdir()
             (state / 'lineage-v5.tsv').write_text('BC_PRESTIGE_LINEAGE_V5\nlineage\tlineage-' + 'a'*32 +
                                                    '\ngeneration\t23\ntotal_prestiges\t24\n')
@@ -252,8 +252,8 @@ class GateTests(unittest.TestCase):
             root = Path(temp)
             main, fixture, out = root / 'main.jar', root / 'fixture.jar', root / 'out'
             out.mkdir()
-            base = b'modLoader="javafml"\nloaderVersion="[47,)"\nlicense="MIT"\n[[mods]]\nmodId="better_world_management"\n'
-            test = b'modLoader="javafml"\nloaderVersion="[47,)"\nlicense="MIT"\n[[mods]]\nmodId="better_world_management_feasibility"\n[[dependencies.better_world_management_feasibility]]\nmodId="better_world_management"\n'
+            base = b'modLoader="javafml"\nloaderVersion="[47,)"\nlicense="MIT"\n[[mods]]\nmodId="lineage"\n'
+            test = b'modLoader="javafml"\nloaderVersion="[47,)"\nlicense="MIT"\n[[mods]]\nmodId="lineage_feasibility"\n[[dependencies.lineage_feasibility]]\nmodId="lineage"\n'
             with zipfile.ZipFile(main, 'w') as z:
                 z.writestr('META-INF/mods.toml', base)
                 z.writestr('com/example/Collide.class', b'A')
@@ -286,8 +286,8 @@ class GateTests(unittest.TestCase):
                 'prior_target_process': '2@2026-10-31T00:00:00Z',
                 'process': '3@2026-10-31T00:00:00Z',
                 'case_observation': 'PASS_AWAITING_NORMAL_SHUTDOWN_AND_POSTEXIT_SAVE_VERIFICATION'}))
-            (root / 'world/data/better_world_management').mkdir(parents=True)
-            (root / 'world/data/better_world_management/world-axiom-journal-v1.json').write_text('{}')
+            (root / 'world/data/lineage').mkdir(parents=True)
+            (root / 'world/data/lineage/world-axiom-journal-v1.json').write_text('{}')
             proof = {'transaction': 'tx', 'fixture': {'source_process': '1@2026-10-31T00:00:00Z',
                      'target_process': '2@2026-10-31T00:00:00Z'}}
             target = {'target_native_disk_proof': {'journal_sha256': 'b'*64}, 'promotion': proof}

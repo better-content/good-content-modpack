@@ -1,5 +1,5 @@
 {
-  "type": "better_manufacturing:part_variant",
+  "type": "machine_parts:part_variant",
   "pattern": ["AAA", "CHC", "SWS"],
   "key": {
     "C": { "item": "minecraft:chain" },
@@ -9,6 +9,6 @@
     "H": { "item": "tconstruct:hammer_head" }
   },
   "result": { "item": "alexscaves:quarry_smasher", "count": 1 },
-  "function": "better_manufacturing:alexscaves/quarry_work",
+  "function": "machine_parts:alexscaves/quarry_work",
   "parts": [{ "role": "head", "slot": 4 }]
 }

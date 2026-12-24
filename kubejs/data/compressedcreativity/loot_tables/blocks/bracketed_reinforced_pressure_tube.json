@@ -19,8 +19,8 @@
               "source": "block_entity",
               "ops": [
                 {
-                  "source": "\"better_manufacturing:pressure_tube_drop\"",
-                  "target": "\"better_manufacturing:settings\"",
+                  "source": "\"machine_parts:pressure_tube_drop\"",
+                  "target": "\"machine_parts:settings\"",
                   "op": "replace"
                 }
               ]

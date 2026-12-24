@@ -5,13 +5,13 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
-        "function": "better_manufacturing:littlelogistics/transfer",
+        "function": "machine_parts:littlelogistics/transfer",
         "parts": [
           {
             "role": "actuator",
@@ -51,7 +51,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

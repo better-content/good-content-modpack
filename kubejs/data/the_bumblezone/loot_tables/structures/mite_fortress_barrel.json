@@ -3,7 +3,7 @@
   "random_sequence": "the_bumblezone:structures",
   "pools": [
     {
-      "name": "better_content:hive_food_0",
+      "name": "good_content:hive_food_0",
       "rolls": 1,
       "entries": [
         {

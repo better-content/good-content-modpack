@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:block",
+  "pools": [{"rolls": 1, "conditions": [{"condition": "minecraft:survives_explosion"}],
+    "entries": [{"type": "minecraft:item", "name": "heat_pipes:heat_pipe",
+      "functions": [{"function": "minecraft:copy_nbt", "source": "block_entity",
+        "ops": [{"source": "\"machine_parts:settings\"", "target": "\"machine_parts:settings\"", "op": "replace"}]}]}]}]
+}

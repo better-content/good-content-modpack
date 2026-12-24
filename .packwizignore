@@ -64,8 +64,8 @@ logs
 /run.sh
 /run-forge.sh
 # Deferred World Management tooling is retained in the checkout, not exported.
-/better-world-management-initial-spawn.py
-/better-world-management-server.sh
+/lineage-world-succession-and-inheritance-initial-spawn.py
+/lineage-world-succession-and-inheritance-server.sh
 /world-axioms.py
 server-instance
 server-template

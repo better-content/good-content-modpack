@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           "ABC",
           "D  "
@@ -31,7 +31,7 @@
         "result": {
           "item": "powergrid:generator_clutch"
         },
-        "function": "better_manufacturing:powergrid/generation",
+        "function": "machine_parts:powergrid/generation",
         "parts": [
           {
             "role": "shaft",
@@ -50,7 +50,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

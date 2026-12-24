@@ -3,7 +3,7 @@ import contextlib, gzip, sys, zipfile
 from clients import client, instrument, expect, uid
 from session import Run, Console, STATE, require, sha, RegionReader, nbt, check_snapshot
 
-PREFIX='better_world_management '
+PREFIX='lineage '
 NAMES=('LineageOne','LineageTwo')
 
 

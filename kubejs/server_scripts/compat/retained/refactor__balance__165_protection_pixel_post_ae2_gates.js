@@ -116,8 +116,8 @@ ServerEvents.recipes(function (event) {
 
     // Keep old stacks valid without broadening payments to every mod's nugget tag.
     function radioactivePayment(metal, legacy) {
-        if (!Platform.isLoaded('better_nuclear_engineering')) return {item: legacy}
-        return {item: 'better_nuclear_engineering:' + metal + '_nugget'}
+        if (!Platform.isLoaded('fission_reactors')) return {item: legacy}
+        return {item: 'fission_reactors:' + metal + '_nugget'}
     }
     event.remove({ output: 'protection_pixel:heatresistantceramicsheet' })
     event.custom({
@@ -126,7 +126,7 @@ ServerEvents.recipes(function (event) {
         ingredients: [
             { item: 'minecraft:white_terracotta' },
             { item: 'minecraft:netherite_scrap' },
-            { item: 'better_industrial_heat:heat_pipe' }
+            { item: 'heat_pipes:heat_pipe' }
         ].concat(Array(4).fill(radioactivePayment('thorium', 'kubejs:thorium_nugget')),
             Array(4).fill(radioactivePayment('uranium', 'fallout_wastelands_:uranium_nugget'))),
         results: [{ item: 'protection_pixel:heatresistantceramicsheet', count: 2 }]
@@ -144,7 +144,7 @@ ServerEvents.recipes(function (event) {
     ], {
         S: { item: 'kubejs:sky_steel_sheet' },
         Q: { item: 'kubejs:sky_steel_sheet' },
-        L: { item: 'better_industrial_heat:heat_pipe' },
+        L: { item: 'heat_pipes:heat_pipe' },
         A: { item: 'protection_pixel:alloyarmorplate' },
         F: { item: 'pneumaticcraft:thermopneumatic_processing_plant' },
         C: { item: 'ae2:engineering_processor' }
@@ -157,7 +157,7 @@ ServerEvents.recipes(function (event) {
         'FQCQF',
         'HFHFH'
     ], {
-        H: { item: 'better_industrial_heat:heat_pipe' },
+        H: { item: 'heat_pipes:heat_pipe' },
         F: { item: 'pneumaticcraft:thermopneumatic_processing_plant' },
         Q: { item: 'kubejs:ae_logic_package' },
         C: { item: 'ae2:engineering_processor' },
@@ -170,7 +170,7 @@ ServerEvents.recipes(function (event) {
         'RHR'
     ], {
         R: { item: 'kubejs:platinum_group_residue' },
-        H: { item: 'better_industrial_heat:coolant_exchanger' },
+        H: { item: 'heat_pipes:coolant_exchanger' },
         Q: { item: 'kubejs:ae_logic_package' },
         E: { item: 'protection_pixel:powerengine' }
     }, 'kubejs:create/mechanical_crafting/protection_pixel/heat_overlock_mechanism')
@@ -325,7 +325,7 @@ ServerEvents.recipes(function (event) {
         'TS ST'
     ], {
         H: { item: 'protection_pixel:heatresistantceramicsheet' },
-        O: { item: 'better_ore_geology:crushed_embercrown' },
+        O: { item: 'ore_deposits:crushed_embercrown' },
         Q: { item: 'kubejs:ae_logic_package' },
         L: { item: 'protection_pixel:linkplate_helmet' },
         S: { item: 'protection_pixel:smallnetheritesheet' },
@@ -339,7 +339,7 @@ ServerEvents.recipes(function (event) {
         'SOS'
     ], {
         H: { item: 'protection_pixel:heatresistantceramicsheet' },
-        O: { item: 'better_ore_geology:crushed_embercrown' },
+        O: { item: 'ore_deposits:crushed_embercrown' },
         Q: { item: 'kubejs:ae_logic_package' },
         L: { item: 'protection_pixel:linkplate_chestplate' },
         A: { item: 'protection_pixel:heatoverlockingmechanism' },
@@ -355,7 +355,7 @@ ServerEvents.recipes(function (event) {
     ], {
         H: { item: 'protection_pixel:heatresistantceramicsheet' },
         Q: { item: 'kubejs:ae_logic_package' },
-        O: { item: 'better_ore_geology:crushed_embercrown' },
+        O: { item: 'ore_deposits:crushed_embercrown' },
         L: { item: 'protection_pixel:linkplate_leggings' },
         S: { item: 'protection_pixel:smallnetheritesheet' },
         I: { item: 'kubejs:titanium_thermal_plate' }

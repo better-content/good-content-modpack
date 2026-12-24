@@ -316,7 +316,7 @@
       "rolls": 1.0
     },
     {
-      "name": "better_content:camp_keepsake_0",
+      "name": "good_content:camp_keepsake_0",
       "rolls": 1,
       "entries": [
         {
@@ -337,7 +337,7 @@
       ]
     },
     {
-      "name": "better_content:camp_power_1",
+      "name": "good_content:camp_power_1",
       "rolls": 1,
       "entries": [
         {
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "better_content:levity_2",
+      "name": "good_content:levity_2",
       "rolls": 1,
       "entries": [
         {
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "name": "better_content:scout_3",
+      "name": "good_content:scout_3",
       "rolls": 1,
       "entries": [
         {

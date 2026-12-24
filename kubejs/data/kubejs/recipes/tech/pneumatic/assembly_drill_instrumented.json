@@ -2,9 +2,9 @@
   "type": "forge:conditional",
   "recipes": [
     {
-      "conditions": [{"type": "forge:mod_loaded", "modid": "better_manufacturing"}],
+      "conditions": [{"type": "forge:mod_loaded", "modid": "machine_parts"}],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
         "pattern": ["HPP", " WP", "IEI"],
         "key": {
@@ -15,7 +15,7 @@
           "E": {"item": "kubejs:electrical_instrumentation_module"}
         },
         "result": {"item": "pneumaticcraft:assembly_drill"},
-        "function": "better_manufacturing:pneumaticcraft/drilling",
+        "function": "machine_parts:pneumaticcraft/drilling",
         "parts": [
           {"role": "head", "slot": 0},
           {"role": "cylinder_a", "slot": 1},
@@ -25,7 +25,7 @@
       }
     },
     {
-      "conditions": [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "better_manufacturing"}}],
+      "conditions": [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "machine_parts"}}],
       "recipe": {
         "type": "minecraft:crafting_shaped",
         "category": "misc",

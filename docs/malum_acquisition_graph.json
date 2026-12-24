@@ -89,9 +89,9 @@
       "evidence": "Minecraft vanilla source"
     },
     {
-      "id": "better_ore_geology:black_shale",
+      "id": "ore_deposits:black_shale",
       "status": "native-runtime-dependent-root",
-      "evidence": "../mod_source/better-ore-geology/tools/geological_worldgen.json"
+      "evidence": "../mod_source/ore-deposits-and-surface-samples/tools/geological_worldgen.json"
     },
     {
       "id": "minecraft:rotten_flesh",
@@ -106,7 +106,7 @@
     {
       "id": "player:confirmed_final_death",
       "status": "conditional-world-root",
-      "evidence": "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/event/CommonForgeEvents.kt"
+      "evidence": "../mod_source/per-life-rpg-stats/src/main/kotlin/com/goodcontent/perliferpgstats/common/event/CommonForgeEvents.kt"
     },
     {
       "id": "malum:cursed_grit",
@@ -116,17 +116,17 @@
     {
       "id": "the_deep_void:dimension_access",
       "status": "runtime-dependent-root",
-      "evidence": "mods/the-deep-void.pw.toml; datapacks/better_dimension_fonts_ore_relocation/data/kubejs/tags/worldgen/biome/better_dimension_fonts_ore_targets/deep.json"
+      "evidence": "mods/the-deep-void.pw.toml; datapacks/timed_expeditions_ore_relocation/data/kubejs/tags/worldgen/biome/timed_expeditions_ore_targets/deep.json"
     },
     {
       "id": "overworld:rare_blight_locus",
       "status": "runtime-dependent-root",
-      "evidence": "../mod_source/better-malum-dynamic-trees/src/main/java/com/bettercontent/bettermalumdynamictrees/BlightLocusBootstrap.java"
+      "evidence": "../mod_source/dynamic-trees-for-malum/src/main/java/com/goodcontent/dtmalum/BlightLocusBootstrap.java"
     },
     {
       "id": "overworld:district_candidate",
       "status": "runtime-dependent-root",
-      "evidence": "../mod_source/better-malum-dynamic-trees/src/main/java/com/bettercontent/bettermalumdynamictrees/WeepingWellDistrictPolicy.java"
+      "evidence": "../mod_source/dynamic-trees-for-malum/src/main/java/com/goodcontent/dtmalum/WeepingWellDistrictPolicy.java"
     },
     {
       "id": "minecraft:skeleton",
@@ -150,8 +150,8 @@
       "malum08Legacy": false,
       "evidence": [
         "mods/malum.pw.toml",
-        "../mod_source/better-malum-dynamic-trees/src/main/resources/trees/better_malum_dynamic_trees/species/runewood.json",
-        "../mod_source/better-malum-dynamic-trees/src/main/resources/trees/better_malum_dynamic_trees/families/runewood.json"
+        "../mod_source/dynamic-trees-for-malum/src/main/resources/trees/dtmalum/species/runewood.json",
+        "../mod_source/dynamic-trees-for-malum/src/main/resources/trees/dtmalum/families/runewood.json"
       ],
       "boundary": "The addon binds Dynamic Trees to Malum Runewood; Malum native worldgen and candidate placement are runtime gates."
     },
@@ -214,7 +214,7 @@
       ],
       "requiresAnyOf": [
         [
-          "better_ore_geology:black_shale"
+          "ore_deposits:black_shale"
         ],
         [
           "minecraft:water"
@@ -236,7 +236,7 @@
       "malum08Legacy": false,
       "evidence": [
         "kubejs/server_scripts/progression/50_malum_soulstone_bootstrap.js",
-        "../mod_source/better-ore-geology/tools/geological_worldgen.json"
+        "../mod_source/ore-deposits-and-surface-samples/tools/geological_worldgen.json"
       ],
       "boundary": "Recipe source exists and Black Shale is a Realistic Ores worldgen material; recipe registration and generated deposits are runtime gates."
     },
@@ -317,7 +317,7 @@
     {
       "id": "bloodmagic.heart_fragment_death_reward",
       "outputs": [
-        "better_rpg_progression:heart_fragment"
+        "per_life_rpg_stats:heart_fragment"
       ],
       "requiresAnyOf": [
         [
@@ -330,9 +330,9 @@
       "status": "source-backed-conditional-on-level-four-or-higher-final-death",
       "malum08Legacy": false,
       "evidence": [
-        "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/event/CommonForgeEvents.kt",
-        "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/item/HeartFragmentData.kt",
-        "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/item/HeartFragmentEntitlements.kt"
+        "../mod_source/per-life-rpg-stats/src/main/kotlin/com/goodcontent/perliferpgstats/common/event/CommonForgeEvents.kt",
+        "../mod_source/per-life-rpg-stats/src/main/kotlin/com/goodcontent/perliferpgstats/common/item/HeartFragmentData.kt",
+        "../mod_source/per-life-rpg-stats/src/main/kotlin/com/goodcontent/perliferpgstats/common/item/HeartFragmentEntitlements.kt"
       ],
       "boundary": "The handler captures level at final death; the default formula awards one fragment at level 4 and four at level 10. This is not a guaranteed first-life resource."
     },
@@ -346,14 +346,14 @@
           "bloodmagic:altar"
         ],
         [
-          "better_rpg_progression:still_beating_heart"
+          "per_life_rpg_stats:still_beating_heart"
         ]
       ],
       "status": "source-backed-conditional-on-heart-fragment",
       "malum08Legacy": false,
       "evidence": [
         "kubejs/server_scripts/compat/retained/refactor__balance__82_blood_magic_lifeforce_rework.js",
-        "../mod_source/better-rpg-progression/src/main/kotlin/com/bettercontent/betterrpgprogression/common/event/StillBeatingHeartAltarHandler.kt"
+        "../mod_source/per-life-rpg-stats/src/main/kotlin/com/goodcontent/perliferpgstats/common/event/StillBeatingHeartAltarHandler.kt"
       ],
       "boundary": "The pack crafts a Blood Altar from ordinary blocks. Insert a Still Beating Heart for 1 LP/t per fragment; remove it before crafting."
     },
@@ -383,11 +383,11 @@
     {
       "id": "bloodmagic.still_beating_heart",
       "outputs": [
-        "better_rpg_progression:still_beating_heart"
+        "per_life_rpg_stats:still_beating_heart"
       ],
       "requiresAnyOf": [
         [
-          "better_rpg_progression:heart_fragment"
+          "per_life_rpg_stats:heart_fragment"
         ],
         [
           "minecraft:rotten_flesh"
@@ -396,7 +396,7 @@
       "status": "source-backed",
       "malum08Legacy": false,
       "evidence": [
-        "../mod_source/better-rpg-progression/src/main/resources/data/better_rpg_progression/recipes/still_beating_heart.json"
+        "../mod_source/per-life-rpg-stats/src/main/resources/data/per_life_rpg_stats/recipes/still_beating_heart.json"
       ],
       "boundary": "The four cardinal slots need one fragment each, with rotten flesh in the center."
     },
@@ -460,9 +460,9 @@
     {
       "id": "malum.spirit_harvest_on_exposed_death",
       "outputs": [
-        "better_spirit_commerce:ordinary_spirits",
-        "better_spirit_commerce:work_spirit",
-        "better_spirit_commerce:control_spirit"
+        "spirit_shard_trading:ordinary_spirits",
+        "spirit_shard_trading:work_spirit",
+        "spirit_shard_trading:control_spirit"
       ],
       "requiresAnyOf": [
         [
@@ -476,8 +476,8 @@
       "malum08Legacy": false,
       "evidence": [
         "mods/malum.pw.toml",
-        "../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/spirit/SpiritAcquisition.java",
-        "../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/spirit/SpiritCreditAllocation.java"
+        "../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/spirit/SpiritAcquisition.java",
+        "../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/spirit/SpiritCreditAllocation.java"
       ],
       "boundary": "Malum: Spirit Shard Trading uses Malum's pinned skeleton spirit vector but releases physical economy spirits immediately from a credited player kill. Region allocation changes the aspect mix while conserving unit count; Work and Control are possible outputs, not guaranteed for each skeleton. Spawner-origin and soulless victims release none. In-world pickup remains a runtime gate.",
       "pinnedProviderResources": [
@@ -499,9 +499,9 @@
       "status": "configured-runtime-dependent",
       "malum08Legacy": false,
       "evidence": [
-        "datapacks/better_dimension_fonts_ore_relocation/data/kubejs/worldgen/configured_feature/better_dimension_fonts_brilliant_ore.json",
-        "datapacks/better_dimension_fonts_ore_relocation/data/kubejs/forge/biome_modifier/better_dimension_fonts_brilliant_ore.json",
-        "datapacks/better_dimension_fonts_ore_relocation/data/kubejs/tags/worldgen/biome/better_dimension_fonts_ore_targets/deep.json"
+        "datapacks/timed_expeditions_ore_relocation/data/kubejs/worldgen/configured_feature/timed_expeditions_brilliant_ore.json",
+        "datapacks/timed_expeditions_ore_relocation/data/kubejs/forge/biome_modifier/timed_expeditions_brilliant_ore.json",
+        "datapacks/timed_expeditions_ore_relocation/data/kubejs/tags/worldgen/biome/timed_expeditions_ore_targets/deep.json"
       ],
       "boundary": "Replacement feature is configured against the Deep Void target tag; distribution and drops need candidate observation."
     },
@@ -536,7 +536,7 @@
           "minecraft:gunpowder"
         ],
         [
-          "better_spirit_commerce:work_spirit"
+          "spirit_shard_trading:work_spirit"
         ],
         [
           "malum:spirit_altar"
@@ -565,9 +565,9 @@
       "status": "configured-runtime-dependent",
       "malum08Legacy": false,
       "evidence": [
-        "datapacks/better_dimension_fonts_ore_relocation/data/kubejs/worldgen/configured_feature/better_dimension_fonts_cthonic_gold_ore.json",
-        "datapacks/better_dimension_fonts_ore_relocation/data/kubejs/forge/biome_modifier/better_dimension_fonts_cthonic_gold_ore.json",
-        "datapacks/better_dimension_fonts_ore_relocation/data/kubejs/tags/worldgen/biome/better_dimension_fonts_ore_targets/deep.json"
+        "datapacks/timed_expeditions_ore_relocation/data/kubejs/worldgen/configured_feature/timed_expeditions_cthonic_gold_ore.json",
+        "datapacks/timed_expeditions_ore_relocation/data/kubejs/forge/biome_modifier/timed_expeditions_cthonic_gold_ore.json",
+        "datapacks/timed_expeditions_ore_relocation/data/kubejs/tags/worldgen/biome/timed_expeditions_ore_targets/deep.json"
       ],
       "boundary": "New target-tag replacement route; candidate ore placement is unobserved."
     },
@@ -610,9 +610,9 @@
       "status": "configured-runtime-dependent",
       "malum08Legacy": false,
       "evidence": [
-        "datapacks/better_dimension_fonts_ore_relocation/data/kubejs/worldgen/configured_feature/better_dimension_fonts_natural_quartz_ore.json",
-        "datapacks/better_dimension_fonts_ore_relocation/data/kubejs/forge/biome_modifier/better_dimension_fonts_natural_quartz_ore.json",
-        "datapacks/better_dimension_fonts_ore_relocation/data/kubejs/tags/worldgen/biome/better_dimension_fonts_ore_targets/deep.json",
+        "datapacks/timed_expeditions_ore_relocation/data/kubejs/worldgen/configured_feature/timed_expeditions_natural_quartz_ore.json",
+        "datapacks/timed_expeditions_ore_relocation/data/kubejs/forge/biome_modifier/timed_expeditions_natural_quartz_ore.json",
+        "datapacks/timed_expeditions_ore_relocation/data/kubejs/tags/worldgen/biome/timed_expeditions_ore_targets/deep.json",
         "mods/malum.pw.toml"
       ],
       "boundary": "Native Malum gem-tag compatibility is declared; relocated target generation is not runtime-observed."
@@ -630,8 +630,8 @@
       "status": "source-authored-native-probabilistic-runtime-dependent",
       "malum08Legacy": false,
       "evidence": [
-        "../mod_source/better-malum-dynamic-trees/src/main/java/com/bettercontent/bettermalumdynamictrees/BlightLocusBootstrap.java",
-        "../mod_source/better-malum-dynamic-trees/src/test/java/com/bettercontent/bettermalumdynamictrees/BlightLocusBootstrapSourceTest.java"
+        "../mod_source/dynamic-trees-for-malum/src/main/java/com/goodcontent/dtmalum/BlightLocusBootstrap.java",
+        "../mod_source/dynamic-trees-for-malum/src/test/java/com/goodcontent/dtmalum/BlightLocusBootstrapSourceTest.java"
       ],
       "boundary": "Locus bootstrap starts native finite blight; Malum may probabilistically add Growth. Never assert a guaranteed starter at each site."
     },
@@ -649,7 +649,7 @@
       "malum08Legacy": false,
       "evidence": [
         "mods/malum.pw.toml",
-        "../mod_source/better-malum-dynamic-trees/src/main/java/com/bettercontent/bettermalumdynamictrees/BlightLocusBootstrap.java"
+        "../mod_source/dynamic-trees-for-malum/src/main/java/com/goodcontent/dtmalum/BlightLocusBootstrap.java"
       ],
       "boundary": "Pinned Malum 1.6.7 Blighted Soil loot yields Gunk without Silk Touch; actual site materialization and mining are runtime-dependent.",
       "pinnedProviderResources": [
@@ -693,9 +693,9 @@
       "status": "source-gated-native-runtime-dependent",
       "malum08Legacy": false,
       "evidence": [
-        "../mod_source/better-malum-dynamic-trees/src/main/java/com/bettercontent/bettermalumdynamictrees/WeepingWellDistrictPolicy.java",
-        "../mod_source/better-malum-dynamic-trees/src/main/java/com/bettercontent/bettermalumdynamictrees/mixin/WeepingWellStructureMixin.java",
-        "../mod_source/better-malum-dynamic-trees/src/main/resources/better_malum_dynamic_trees.mixins.json",
+        "../mod_source/dynamic-trees-for-malum/src/main/java/com/goodcontent/dtmalum/WeepingWellDistrictPolicy.java",
+        "../mod_source/dynamic-trees-for-malum/src/main/java/com/goodcontent/dtmalum/mixin/WeepingWellStructureMixin.java",
+        "../mod_source/dynamic-trees-for-malum/src/main/resources/dtmalum.mixins.json",
         "mods/malum.pw.toml",
         "mods/malum.pw.toml"
       ],
@@ -710,9 +710,9 @@
     "malum:runewood_planks",
     "malum:processed_soulstone",
     "malum:spirit_altar",
-    "better_spirit_commerce:ordinary_spirits",
-    "better_spirit_commerce:control_spirit",
-    "better_spirit_commerce:work_spirit",
+    "spirit_shard_trading:ordinary_spirits",
+    "spirit_shard_trading:control_spirit",
+    "spirit_shard_trading:work_spirit",
     "malum:brilliant_stone",
     "malum:crushed_brilliance",
     "malum:cthonic_gold",

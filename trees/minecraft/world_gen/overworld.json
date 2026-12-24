@@ -23,55 +23,55 @@
   },
   {
     "_comment": "Only where the pack's final Midgard stand replaced the native fruit selectors, restore their original tags, order and weights.",
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/pear_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/pear_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 40, "dtfruitsdelight:pear": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/hawberry_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/hawberry_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 90, "dtfruitsdelight:hawberry": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/persimmon_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/persimmon_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 40, "dtfruitsdelight:persimmon": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/lychee_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/lychee_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 80, "dtfruitsdelight:lychee": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/peach_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/peach_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 40, "dtfruitsdelight:peach": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/orange_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/orange_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 70, "dtfruitsdelight:orange": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/mangosteen_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/mangosteen_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 100, "dtfruitsdelight:mangosteen": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/mango_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/mango_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 180, "dtfruitsdelight:mango": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/durian_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/durian_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 240, "dtfruitsdelight:durian": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/bayberry_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/bayberry_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 70, "dtfruitsdelight:bayberry": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/kiwi_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/kiwi_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 90, "dtfruitsdelight:kiwi": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/fig_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/fig_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 60, "dtfruitsdelight:fig": 1}}}
   },
   {
-    "select": {"tags": ["#better_wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/apple_biomes"]},
+    "select": {"tags": ["#wild_fruit_trees:replaced_stands", "#fruitsdelight:plants/apple_biomes"]},
     "apply": {"species": {"method": "SPLICE_BEFORE", "random": {"...": 40, "apple_oak": 1}}}
   }
 ]

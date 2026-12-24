@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           "SHS",
           "HMH",
@@ -30,7 +30,7 @@
           "item": "createsifter:brass_mesh",
           "count": 1
         },
-        "function": "better_manufacturing:sifter/frame",
+        "function": "machine_parts:sifter/frame",
         "parts": [
           {
             "slot": 1,
@@ -57,7 +57,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

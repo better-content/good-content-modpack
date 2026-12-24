@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:powergrid_mechanical_variant",
+        "type": "machine_parts:powergrid_mechanical_variant",
         "acceptMirrored": true,
         "key": {
           "A": {
@@ -37,7 +37,7 @@
         "result": {
           "item": "powergrid:generator_induction_rotor"
         },
-        "function": "better_manufacturing:powergrid/generation",
+        "function": "machine_parts:powergrid/generation",
         "parts": [
           {
             "role": "shaft",
@@ -56,7 +56,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

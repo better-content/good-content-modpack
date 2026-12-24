@@ -3,16 +3,16 @@
 // outputs have no furnace/smoker/campfire recipes, so drying cannot be folded
 // back into a generic cooking loop.
 ServerEvents.recipes(function (event) {
-    if (!Platform.isLoaded('hexerei') || !Platform.isLoaded('better_industrial_heat')) return
+    if (!Platform.isLoaded('hexerei') || !Platform.isLoaded('heat_pipes')) return
 
     var catalogue = [
-        ['minecraft:beef', 'better_industrial_heat:dried_beef', 'beef'],
-        ['minecraft:porkchop', 'better_industrial_heat:dried_porkchop', 'porkchop'],
-        ['minecraft:chicken', 'better_industrial_heat:dried_chicken', 'chicken'],
-        ['minecraft:mutton', 'better_industrial_heat:dried_mutton', 'mutton'],
-        ['minecraft:rabbit', 'better_industrial_heat:dried_rabbit', 'rabbit'],
-        ['minecraft:cod', 'better_industrial_heat:dried_cod', 'cod'],
-        ['minecraft:salmon', 'better_industrial_heat:dried_salmon', 'salmon']
+        ['minecraft:beef', 'heat_pipes:dried_beef', 'beef'],
+        ['minecraft:porkchop', 'heat_pipes:dried_porkchop', 'porkchop'],
+        ['minecraft:chicken', 'heat_pipes:dried_chicken', 'chicken'],
+        ['minecraft:mutton', 'heat_pipes:dried_mutton', 'mutton'],
+        ['minecraft:rabbit', 'heat_pipes:dried_rabbit', 'rabbit'],
+        ['minecraft:cod', 'heat_pipes:dried_cod', 'cod'],
+        ['minecraft:salmon', 'heat_pipes:dried_salmon', 'salmon']
     ]
 
     catalogue.forEach(function (entry) {

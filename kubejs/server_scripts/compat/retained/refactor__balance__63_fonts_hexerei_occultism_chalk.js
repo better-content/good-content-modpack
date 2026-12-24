@@ -94,13 +94,13 @@ ServerEvents.recipes(function (event) {
 
     bcFontCauldron(event, 'crystal_ball_overworld', 'hexerei:crystal_ball', 1, 'minecraft:lava', [
         'minecraft:glass',
-        'better_ore_geology:black_shale',
+        'ore_deposits:black_shale',
         'minecraft:glass',
         'minecraft:amethyst_shard',
         'hexerei:moon_dust',
         'minecraft:sculk_catalyst',
         'minecraft:glass',
-        'better_ore_geology:black_shale'
+        'ore_deposits:black_shale'
     ], { heatRequirement: 'heated' })
 
     // Impure chalk proves the three live expedition Fonts: Aether ambrosium,

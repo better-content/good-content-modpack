@@ -31,7 +31,7 @@ class MaterializerTest(unittest.TestCase):
         lock = {"schema": "bc.client_artifacts.v1", "artifacts": artifacts or []}
         with zipfile.ZipFile(self.archive, "w") as archive:
             archive.writestr("manifest.json", json.dumps(manifest))
-            archive.writestr("better-content-artifacts.json", json.dumps(lock))
+            archive.writestr("good-content-artifacts.json", json.dumps(lock))
             archive.writestr("overrides/options.txt", "packaged setting")
             for name, content in (extra or {}).items():
                 archive.writestr(name, content)

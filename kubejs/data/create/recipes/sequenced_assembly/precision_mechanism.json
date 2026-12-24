@@ -2,7 +2,7 @@
   "type": "forge:conditional",
   "recipes": [
     {
-      "conditions": [{ "type": "forge:mod_loaded", "modid": "better_manufacturing" }],
+      "conditions": [{ "type": "forge:mod_loaded", "modid": "machine_parts" }],
       "recipe": {
         "type": "create:sequenced_assembly",
         "ingredient": { "tag": "forge:plates/gold" },
@@ -56,7 +56,7 @@
       }
     },
     {
-      "conditions": [{ "type": "forge:not", "value": { "type": "forge:mod_loaded", "modid": "better_manufacturing" } }],
+      "conditions": [{ "type": "forge:not", "value": { "type": "forge:mod_loaded", "modid": "machine_parts" } }],
       "recipe": {
         "type": "create:sequenced_assembly",
         "ingredient": { "tag": "forge:plates/gold" },

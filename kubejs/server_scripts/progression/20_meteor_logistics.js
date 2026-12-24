@@ -17,7 +17,7 @@ ServerEvents.recipes(function (event) {
         event.remove({ output: item })
     })
 
-    var partConstruction = Platform.isLoaded('better_manufacturing')
+    var partConstruction = Platform.isLoaded('machine_parts')
     event.remove({ output: 'prettypipes:pipe' })
     var pipeKey = { R: 'minecraft:redstone', G: '#forge:glass', I: 'minecraft:iron_bars',
         Q: 'ae2:certus_quartz_crystal' }
@@ -76,14 +76,14 @@ ServerEvents.recipes(function (event) {
     })
 
     event.remove({ output: 'sophisticatedstorage:hopper_upgrade' })
-    if (Platform.isLoaded('better_manufacturing')) {
-        event.custom({ type: 'better_manufacturing:part_variant', pattern: ['IRI', 'HQH', 'AU '],
+    if (Platform.isLoaded('machine_parts')) {
+        event.custom({ type: 'machine_parts:part_variant', pattern: ['IRI', 'HQH', 'AU '],
             key: {
                 I: { tag: 'forge:ingots/iron' }, R: { tag: 'forge:dusts/redstone' },
                 H: { item: 'minecraft:hopper' }, Q: { item: 'ae2:certus_quartz_crystal' },
                 A: { item: 'tconstruct:tool_handle' }, U: { item: 'sophisticatedstorage:upgrade_base' }
             }, result: { item: 'sophisticatedstorage:hopper_upgrade' },
-            function: 'better_manufacturing:sophisticatedstorage/hopper',
+            function: 'machine_parts:sophisticatedstorage/hopper',
             parts: [{ role: 'actuator', slot: 6 }]
         }).id('kubejs:meteor_logistics/storage_automation')
     } else {
@@ -104,7 +104,7 @@ ServerEvents.recipes(function (event) {
     // Basic rat work and ordinary boats use their native recipes again.
     // With Manufacturing the native-ID variant preserves this Certus gate; without it
     // keep the prior pack root, not the upstream no-Certus shortcut.
-    if (!Platform.isLoaded('better_manufacturing')) {
+    if (!Platform.isLoaded('machine_parts')) {
         event.remove({ id: 'littlelogistics:rapid_hopper' })
         event.shaped('littlelogistics:rapid_hopper', ['GHG', ' Q ', ' R '], {
             G: '#forge:ingots/gold', H: 'minecraft:hopper',
@@ -123,13 +123,13 @@ ServerEvents.recipes(function (event) {
     }).id('prettypipes:item_terminal')
     event.remove({ id: 'prettypipes:pressurizer' })
     if (partConstruction) {
-        event.custom({ type: 'better_manufacturing:prettypipes_mechanical',
+        event.custom({ type: 'machine_parts:prettypipes_mechanical',
             pattern: ['TST', 'SBS', 'TSA', 'H  '],
             key: { T: { item: 'minecraft:iron_ingot' }, S: { item: 'prettypipes:high_speed_module' },
                 B: { item: 'ae2:sky_stone_block' }, A: { item: 'minecraft:iron_ingot' },
                 H: { item: 'tconstruct:tough_handle' } },
             result: { item: 'prettypipes:pressurizer' }, acceptMirrored: false,
-            function: 'better_manufacturing:prettypipes/pressurizer', handle_slot: 9
+            function: 'machine_parts:prettypipes/pressurizer', handle_slot: 9
         }).id('prettypipes:pressurizer')
     } else {
         event.shaped('prettypipes:pressurizer', ['TST', 'SBS', 'TSA'], {

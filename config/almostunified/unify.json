@@ -1,6 +1,6 @@
 {
   "modPriorities": [
-    "better_ore_geology",
+    "ore_deposits",
     "minecraft",
     "tconstruct",
     "occultism",
@@ -506,8 +506,8 @@
     "alexscaves:uranium_shard",
     "fallout_wastelands_:uranium_ingot",
     "fallout_wastelands_:uranium_nugget",
-    "better_nuclear_engineering:uranium_nugget",
-    "better_nuclear_engineering:thorium_nugget",
+    "fission_reactors:uranium_nugget",
+    "fission_reactors:thorium_nugget",
     "excavated_variants:aether_holystone_lead_zinc_vein",
     "excavated_variants:aether_mossy_holystone_lead_zinc_vein",
     "excavated_variants:andesite_lead_zinc_vein",
@@ -552,9 +552,9 @@
     "cucumber:shaped_tag"
   ],
   "ignoredRecipes": [
-    "^better_ore_geology:compat/create/crushing/.*$",
-    "^better_ore_geology:crafting/ore_reassembly/.*$",
-    "^kubejs:better_ore_geology/.*$"
+    "^ore_deposits:compat/create/crushing/.*$",
+    "^ore_deposits:crafting/ore_reassembly/.*$",
+    "^kubejs:ore_deposits/.*$"
   ],
   "itemsHidingJeiRei": true,
   "customTags": {

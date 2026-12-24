@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:block",
+  "pools": [{"bonus_rolls": 0.0, "conditions": [{"condition": "minecraft:survives_explosion"}],
+    "entries": [{"type": "minecraft:item", "name": "heat_pipes:boiler_heater",
+      "functions": [{"function": "minecraft:copy_nbt", "source": "block_entity",
+        "ops": [{"source": "\"machine_parts:settings\"", "target": "\"machine_parts:settings\"", "op": "replace"}]}]}], "rolls": 1.0}],
+  "random_sequence": "heat_pipes:blocks/boiler_heater"
+}

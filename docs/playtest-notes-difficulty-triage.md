@@ -61,7 +61,7 @@ Impact abbreviations: **E!** = provisional critical enjoyment blocker; **T!** = 
 ## Evidence locations
 
 - Pack recipes: `kubejs/server_scripts/compat/retained/check__30_stone_cobble_compat.js`, `check__75_stone_cobble_tag_compat.js`; `kubejs/server_scripts/progression/20_powered_works.js`.
-- Supporting source repositories under `/home/dev/mod_source`: `better-compat-fixes`, `better-manufacturing`, `better-seasonal-daylight`, `better-ore-geology`, `better-dimension-fonts`, `better-rpg-progression`, `better-survival-physiology`, `better-pillager-campaigns`, `better-gameplay-notices`, `better-block-placement-preview`, `better-spawns`, `better-cooking`, `better-spicy-farmers`, `better-spirit-commerce`.
+- Supporting source repositories under `/home/dev/mod_source`: `cross-mod-fixes-and-tweaks`, `tinkers-construct-and-create-machine-parts-and-performance`, `better-seasonal-daylight`, `ore-deposits-and-surface-samples`, `timed-dimensional-expeditions`, `per-life-rpg-stats`, `diet-nutrition-and-metabolism`, `pillager-scouts-and-hunting-parties`, `hud-notification-library`, `rotavision-realistic-block-physics-and-realistic-physics-block-support-preview`, `scout-your-spawn`, `better-cooking`, `farmers-delight-and-dynamic-trees-spices-sauces-and-seasoning`, `malum-spirit-shard-trading`.
 - Pinned upstream JAR inspection supplied the TCon cast-tag, Rotavision reset and Epic x ParCool bridge findings. Source presence is not proof the reported session exercised that code.
 
 No gameplay files changed, builds performed or tests executed for this triage. Further findings should be appended below so the preliminary table remains distinguishable from later evidence.
@@ -77,7 +77,7 @@ No gameplay files changed, builds performed or tests executed for this triage. F
 
 ### 2026-11-14: sifter failure boundaries
 
-- The actual sifter recipe requires a specially prepared Nether brick carrying `better_manufacturing.sifter_paid_sticks`, not an ordinary Nether brick. The preparatory recipe exists in `20_powered_works.js`; this is a concrete additional matching condition to check when reproducing the failure, not proof of player error.
+- The actual sifter recipe requires a specially prepared Nether brick carrying `machine_parts.sifter_paid_sticks`, not an ordinary Nether brick. The preparatory recipe exists in `20_powered_works.js`; this is a concrete additional matching condition to check when reproducing the failure, not proof of player error.
 - Read the pinned Forge 47.4.13 `PartialNBTIngredient.Serializer`: it accepts the recipe's `item` plus `nbt` shape. This rules out that particular JSON-schema suspicion by inspection; it does not prove the recipe loads or transfers correctly.
 - The two part bindings (slots 3 and 5) agree with the shaped recipe and `SifterFrameSettings`' required `left`/`right` tool handles. No obvious role/slot mismatch was found.
 - Assembly can still fail through native material registry availability, material/stat validity or missing iron reference stats. `PartVariantRecipe` converts `IllegalArgumentException` from settings calculation into an empty output without exposing the reason. Distinguish ingredient mismatch, settings rejection and EMI transfer before changing recipes broadly.

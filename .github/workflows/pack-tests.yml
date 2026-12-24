@@ -41,8 +41,8 @@ jobs:
           SERVER_URL: ${{ inputs.server_url }}
         run: |
           mkdir -p dist/candidate/client dist/candidate/server
-          curl --fail --location --retry 3 "$CLIENT_URL" -o dist/candidate/client/better-content.zip
-          curl --fail --location --retry 3 "$SERVER_URL" -o dist/candidate/server/better-content.zip
+          curl --fail --location --retry 3 "$CLIENT_URL" -o dist/candidate/client/good-content.zip
+          curl --fail --location --retry 3 "$SERVER_URL" -o dist/candidate/server/good-content.zip
       - name: Run selected lifecycle
         env:
           TIER: ${{ inputs.tier }}

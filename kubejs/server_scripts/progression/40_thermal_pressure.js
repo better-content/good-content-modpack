@@ -18,17 +18,17 @@ ServerEvents.recipes(function (event) {
     }).id('kubejs:thermal_pressure/airtight_machine_block')
 
     event.remove({ output: 'compressedcreativity:rotational_compressor' })
-    if (Platform.isLoaded('better_manufacturing')) {
+    if (Platform.isLoaded('machine_parts')) {
         // The complete 3x3 assembly already contains aerogel, a gear and a
         // brass casing. Use the real aerogel directly, not a hidden receipt.
-        event.custom({ type: 'better_manufacturing:part_variant', pattern: ['XSP', 'GAL', 'CHB'],
+        event.custom({ type: 'machine_parts:part_variant', pattern: ['XSP', 'GAL', 'CHB'],
             key: { X: { item: 'aether:aerogel' }, S: { item: 'create:shaft' },
                 P: { item: 'create:propeller' }, G: { item: 'pneumaticcraft:compressed_iron_gear' },
                 A: { item: 'kubejs:pressure_seal' }, C: { item: 'create:brass_casing' },
                 B: { item: 'pneumaticcraft:pressure_tube' }, L: { item: 'tconstruct:large_plate' },
                 H: { item: 'tconstruct:tough_handle' } },
             result: { item: 'compressedcreativity:rotational_compressor' },
-            function: 'better_manufacturing:compressedcreativity/conversion',
+            function: 'machine_parts:compressedcreativity/conversion',
             parts: [{ role: 'plate', slot: 5 }, { role: 'handle', slot: 7 }]
         }).id('kubejs:thermal_pressure/direct_root/rotational_compressor')
     } else {
@@ -40,12 +40,12 @@ ServerEvents.recipes(function (event) {
     }
 
     event.remove({ id: 'pneumaticcraft:pressure_chamber_interface' })
-    if (Platform.isLoaded('better_manufacturing')) {
-        event.custom({ type: 'better_manufacturing:part_variant', pattern: ['HWX', 'AW '],
+    if (Platform.isLoaded('machine_parts')) {
+        event.custom({ type: 'machine_parts:part_variant', pattern: ['HWX', 'AW '],
             key: { H: { item: 'minecraft:hopper' }, W: { item: 'pneumaticcraft:pressure_chamber_wall' },
                 A: { item: 'kubejs:pressure_seal' }, X: { item: 'tconstruct:large_plate' } },
             result: { item: 'pneumaticcraft:pressure_chamber_interface', count: 2 },
-            function: 'better_manufacturing:pneupressure/pressure', parts: [{ role: 'body', slot: 2 }]
+            function: 'machine_parts:pneupressure/pressure', parts: [{ role: 'body', slot: 2 }]
         }).id('kubejs:thermal_pressure/direct_root/pressure_chamber_interface')
     } else {
         event.shaped('2x pneumaticcraft:pressure_chamber_interface', ['HW', 'AW'], {
@@ -59,8 +59,8 @@ ServerEvents.recipes(function (event) {
     event.custom({
         type: 'create:mixing', heatRequirement: 'heated',
         ingredients: [
-            { item: 'better_ore_geology:crushed_embercrown' },
-            { item: 'better_ore_geology:crushed_black_shale' },
+            { item: 'ore_deposits:crushed_embercrown' },
+            { item: 'ore_deposits:crushed_black_shale' },
             { item: 'minecraft:basalt' },
             { fluid: 'minecraft:water', amount: 500 }
         ],

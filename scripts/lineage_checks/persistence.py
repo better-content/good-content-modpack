@@ -14,14 +14,14 @@ def plant(c):
     c.send('setblock 326 239 450 minecraft:farmland[moisture=7]')
     c.send('setblock 327 239 450 minecraft:water')
     c.send('setblock 326 240 450 minecraft:wheat[age=7]')
-    c.send('setblock 328 240 450 better_seasonal_flora:cinder_poppy')
+    c.send('setblock 328 240 450 seasonal_blooms:cinder_poppy')
     c.send('setblock 331 240 450 create:creative_motor[facing=east]')
     c.send('setblock 332 240 450 create:shaft[axis=x]')
     c.send('scoreboard objectives add continuity dummy')
     c.send('scoreboard players set Anchor continuity 731')
     c.send('data modify storage lineage:probe stamp set value "lineage-check"')
     path='trees/dtmidgard/jo_codes/white_pine.txt'
-    with zipfile.ZipFile(next((c.s/'mods').glob('better-midgard-*.jar'))) as z:
+    with zipfile.ZipFile(next((c.s/'mods').glob('midgard-fork-overworld-biomes-*.jar'))) as z:
         code=max(row[2:] for row in z.read(path).decode().splitlines() if row.startswith('8:'))
     c.send(f'dt settree 344 239 472 dtmidgard:white_pine "{code}" 0 15')
 
@@ -31,7 +31,7 @@ def verify(c):
     for test in ['block 322 240 450 minecraft:barrel{Items:[{Slot:7b,id:"minecraft:emerald",Count:17b}]}',
                  'block 323 240 450 minecraft:furnace{Items:[{Slot:2b,id:"minecraft:brick",Count:5b}]}',
                  'block 324 240 450 create:fluid_tank','block 325 240 450 create:shaft[axis=x]',
-                 'block 326 240 450 minecraft:wheat[age=7]','block 328 240 450 better_seasonal_flora:cinder_poppy',
+                 'block 326 240 450 minecraft:wheat[age=7]','block 328 240 450 seasonal_blooms:cinder_poppy',
                  'block 331 240 450 create:creative_motor','block 332 240 450 create:shaft[axis=x]',
                  'block 344 240 472 dtmidgard:pine_branch', 'score Anchor continuity matches 731',
                  'data storage lineage:probe {stamp:"lineage-check"}']:

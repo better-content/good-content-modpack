@@ -5,7 +5,7 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
@@ -23,7 +23,7 @@
         "pressure": 3.0,
         "speed": 0.5,
         "item_input": {
-          "type": "better_manufacturing:pneu_prepared_drill_bit",
+          "type": "machine_parts:pneu_prepared_drill_bit",
           "output": "pneumaticcraft:drill_bit_iron",
           "tag": "forge:ingots/bronze"
         }
@@ -35,7 +35,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

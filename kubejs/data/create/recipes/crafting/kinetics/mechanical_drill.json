@@ -2,9 +2,9 @@
   "type": "forge:conditional",
   "recipes": [
     {
-      "conditions": [{"type": "forge:mod_loaded", "modid": "better_manufacturing"}],
+      "conditions": [{"type": "forge:mod_loaded", "modid": "machine_parts"}],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
         "pattern": ["IA ", "APA", " C "],
         "key": {
@@ -14,12 +14,12 @@
           "P": {"item": "tconstruct:pick_head"}
         },
         "result": {"item": "create:mechanical_drill"},
-        "function": "better_manufacturing:create/cutting",
+        "function": "machine_parts:create/cutting",
         "parts": [{"role": "head", "slot": 4}]
       }
     },
     {
-      "conditions": [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "better_manufacturing"}}],
+      "conditions": [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "machine_parts"}}],
       "recipe": {
         "type": "minecraft:crafting_shaped",
         "category": "misc",

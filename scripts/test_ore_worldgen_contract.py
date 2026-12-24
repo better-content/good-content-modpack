@@ -37,7 +37,7 @@ REMOVAL = (
 # Calibrated against saved blocks, not a quota of successful writes per chunk.
 HOME_ATTEMPTS = {'black_shale': 9, 'brassroot': 14, 'coal_measures': 29, 'copper_bloom': 25,
                  'tin_quartz': 14}
-PLACED = Path('kubejs/data/better_ore_geology/worldgen/placed_feature')
+PLACED = Path('kubejs/data/ore_deposits/worldgen/placed_feature')
 SKARN_HOME = 'highland_skarn_home.json'
 DEPOSITS = Path('config/adlods/Deposits')
 GHOSTPITCH_CFG = DEPOSITS / 'ghostpitch.cfg'
@@ -51,10 +51,10 @@ class OreWorldgenContractTests(unittest.TestCase):
             self.assertIn('B:enabled=true', cfg)
             self.assertIn(f'I:rarity={rarity}', cfg)
             self.assertRegex(cfg, r'Size\s*\{\s*I:max=120000\s+I:min=60000\s*\}')
-            self.assertIn('better_ore_geology:surface_sample_' + rock + ', 6', cfg)
+            self.assertIn('ore_deposits:surface_sample_' + rock + ', 6', cfg)
         for profile in ('home', 'echo'):
             self.assertFalse((ROOT / PLACED / f'ironstone_{profile}.json').exists())
-        path = 'datapacks/better_dimension_fonts_ore_relocation/data/tconstruct/forge/biome_modifier/cobalt_ore.json'
+        path = 'datapacks/timed_expeditions_ore_relocation/data/tconstruct/forge/biome_modifier/cobalt_ore.json'
         cobalt = json.loads((ROOT / path).read_text())
         self.assertEqual(cobalt['biomes'], '#minecraft:is_nether')
         self.assertEqual(cobalt['features'], ['tconstruct:cobalt_ore_small', 'tconstruct:cobalt_ore_large'])
@@ -73,10 +73,10 @@ class OreWorldgenContractTests(unittest.TestCase):
         self.assertRegex(cfg, r'Dimensions\s*\{\s*S:blackList\s*<\s*>\s*'
                               r'S:whiteList\s*<\s*minecraft:overworld\s*>\s*\}')
         self.assertRegex(cfg, r'Biomes\s*\{\s*S:blackList\s*<\s*>\s*S:whiteList\s*<\s*>\s*\}')
-        self.assertRegex(cfg, r'S:ores\s*<\s*better_ore_geology:ghostpitch\s*>')
-        self.assertRegex(cfg, r'S:circles\s*<\s*better_ore_geology:surface_sample_ghostpitch, 6\s*>')
+        self.assertRegex(cfg, r'S:ores\s*<\s*ore_deposits:ghostpitch\s*>')
+        self.assertRegex(cfg, r'S:circles\s*<\s*ore_deposits:surface_sample_ghostpitch, 6\s*>')
         for host, variant in [('stone', 'ghostpitch'), ('deepslate', 'deepslate_ghostpitch')]:
-            self.assertIn(f'#minecraft:{host}_ore_replaceables -> better_ore_geology:{variant}', cfg)
+            self.assertIn(f'#minecraft:{host}_ore_replaceables -> ore_deposits:{variant}', cfg)
         for path in (ROOT / DEPOSITS).rglob('*.cfg'):
             if path != ROOT / GHOSTPITCH_CFG:
                 self.assertNotRegex(path.read_text(), r'ghostpitch|embercrown|hotstone', path)
@@ -93,7 +93,7 @@ class OreWorldgenContractTests(unittest.TestCase):
                     self.assertNotRegex(path.read_text(), r'ghostpitch|embercrown|hotstone', path)
 
     def assert_split_family_worldgen(self, names, read):
-        base = 'data/better_ore_geology/'
+        base = 'data/ore_deposits/'
         configured = base + 'worldgen/configured_feature/embercrown.json'
         placed = base + 'worldgen/placed_feature/' + EMBERCROWN_HOME
         modifier = base + 'forge/biome_modifier/add_embercrown_home.json'
@@ -104,7 +104,7 @@ class OreWorldgenContractTests(unittest.TestCase):
         for name in features - {configured, placed}:
             self.assertNotRegex(read(name).decode(), r'ghostpitch|embercrown|hotstone', name)
         self.assertEqual(json.loads(read(placed)), {
-            'feature': 'better_ore_geology:embercrown',
+            'feature': 'ore_deposits:embercrown',
             'placement': [
                 {'type': 'minecraft:rarity_filter', 'chance': 2},
                 {'type': 'minecraft:in_square'},
@@ -115,15 +115,15 @@ class OreWorldgenContractTests(unittest.TestCase):
             ],
         })
         feature = json.loads(read(configured))
-        self.assertEqual(feature['type'], 'better_ore_geology:geological_deposit')
+        self.assertEqual(feature['type'], 'ore_deposits:geological_deposit')
         body = feature['config']
         self.assertEqual((body['deposit_class'], body['block_budget'], body['budget_spread']), ('home', 16, 4))
         self.assertEqual(body['morphology'], 'shoreline_strand_lenses')
         self.assertEqual(body['discard_chance_on_air_exposure'], 0)
         self.assertEqual([(target['target']['tag'], target['state']['Name']) for target in body['targets']], [
-            ('minecraft:stone_ore_replaceables', 'better_ore_geology:embercrown'),
-            ('minecraft:deepslate_ore_replaceables', 'better_ore_geology:deepslate_embercrown'),
-            ('better_ore_geology:embercrown_sediments', 'better_ore_geology:embercrown'),
+            ('minecraft:stone_ore_replaceables', 'ore_deposits:embercrown'),
+            ('minecraft:deepslate_ore_replaceables', 'ore_deposits:deepslate_embercrown'),
+            ('ore_deposits:embercrown_sediments', 'ore_deposits:embercrown'),
         ])
         sediments = json.loads(read(base + 'tags/blocks/embercrown_sediments.json'))
         self.assertEqual(sediments['values'], ['minecraft:' + host for host in
@@ -134,12 +134,12 @@ class OreWorldgenContractTests(unittest.TestCase):
         self.assertEqual({modifier}, related_modifiers)
         self.assertEqual(json.loads(read(modifier)), {
             'type': 'forge:add_features', 'biomes': '#minecraft:is_overworld',
-            'features': 'better_ore_geology:embercrown_home', 'step': 'underground_ores',
+            'features': 'ore_deposits:embercrown_home', 'step': 'underground_ores',
         })
         self.assertNotIn(base + 'tags/worldgen/biome/embercrown_shores.json', names)
 
     def test_shipping_split_family_worldgen_is_exclusive(self):
-        jar, = (ROOT / 'mods').glob('better-ore-geology-*.jar')
+        jar, = (ROOT / 'mods').glob('ore-deposits-and-surface-samples-*.jar')
         with zipfile.ZipFile(jar) as geology:
             self.assert_split_family_worldgen(geology.namelist(), geology.read)
 
@@ -147,11 +147,11 @@ class OreWorldgenContractTests(unittest.TestCase):
         """Fail on stale pack overrides when the ore mod changes a shape, band or rate."""
         names = {f'{family}_{profile}.json' for family in HOME_ATTEMPTS for profile in ('home', 'echo')}
         self.assertEqual(names | {SKARN_HOME}, {p.name for p in (ROOT / PLACED).glob('*.json')})
-        jar, = (ROOT / 'mods').glob('better-ore-geology-*.jar')
+        jar, = (ROOT / 'mods').glob('ore-deposits-and-surface-samples-*.jar')
         with zipfile.ZipFile(jar) as geology:
             for name in sorted(names):
                 with self.subTest(name=name):
-                    expected = json.loads(geology.read(f'data/better_ore_geology/worldgen/placed_feature/{name}'))
+                    expected = json.loads(geology.read(f'data/ore_deposits/worldgen/placed_feature/{name}'))
                     placement = expected['placement']
                     if name.endswith('_home.json'):
                         self.assertEqual(placement[0]['type'], 'minecraft:count')
@@ -167,7 +167,7 @@ class OreWorldgenContractTests(unittest.TestCase):
     def test_skarn_pack_placement_is_rare_high_and_home_only(self):
         skarn = json.loads((ROOT / PLACED / SKARN_HOME).read_text())
         self.assertEqual(skarn, {
-            'feature': 'better_ore_geology:highland_skarn',
+            'feature': 'ore_deposits:highland_skarn',
             'placement': [
                 {'type': 'minecraft:rarity_filter', 'chance': 8},
                 {'type': 'minecraft:in_square'},
@@ -183,9 +183,9 @@ class OreWorldgenContractTests(unittest.TestCase):
         self.assertEqual([], sorted((ROOT / 'config/adlods/Deposits').glob('*highland_skarn*')))
 
     def test_shipping_skarn_has_one_mountain_biome_modifier_and_no_echo(self):
-        jar, = (ROOT / 'mods').glob('better-ore-geology-*.jar')
+        jar, = (ROOT / 'mods').glob('ore-deposits-and-surface-samples-*.jar')
         with zipfile.ZipFile(jar) as geology:
-            base = 'data/better_ore_geology/'
+            base = 'data/ore_deposits/'
             features = [name for name in geology.namelist() if name.startswith(base + 'worldgen/placed_feature/')]
             self.assertEqual([base + 'worldgen/placed_feature/' + SKARN_HOME],
                              [name for name in features if 'highland_skarn' in name])
@@ -199,7 +199,7 @@ class OreWorldgenContractTests(unittest.TestCase):
                       if name.startswith(base + 'forge/biome_modifier/') and name.endswith('.json')
                       and b'highland_skarn' in geology.read(name)]
             self.assertEqual([{'type': 'forge:add_features', 'biomes': '#minecraft:is_mountain',
-                               'features': 'better_ore_geology:highland_skarn_home',
+                               'features': 'ore_deposits:highland_skarn_home',
                                'step': 'underground_ores'}], adders)
 
     def test_biome_ore_removal_remains_active(self):
@@ -261,29 +261,29 @@ class OreWorldgenContractTests(unittest.TestCase):
                 self.assertEqual(step.count('minecraft:ore_emerald'), int(biome.stem == 'windswept_forest'))
 
     def test_fonts_no_longer_replaces_four_native_ore_adders(self):
-        root = ROOT / 'datapacks/better_dimension_fonts_ore_relocation/data'
+        root = ROOT / 'datapacks/timed_expeditions_ore_relocation/data'
         for ore in ('jade_ore', 'natural_quartz_ore', 'brilliant_ore', 'blazing_quartz_ore'):
             native = 'goety/forge/biome_modifier/add_' if ore == 'jade_ore' else 'malum/forge/biome_modifier/'
             self.assertFalse((root / (native + ore + '.json')).exists())
-            self.assertFalse((root / f'kubejs/forge/biome_modifier/better_dimension_fonts_{ore}.json').exists())
+            self.assertFalse((root / f'kubejs/forge/biome_modifier/timed_expeditions_{ore}.json').exists())
 
     def test_shipping_geology_rules_preserve_gems_only(self):
-        jar, = (ROOT / 'mods').glob('better-ore-geology-*.jar')
+        jar, = (ROOT / 'mods').glob('ore-deposits-and-surface-samples-*.jar')
         with zipfile.ZipFile(jar) as geology:
             for scope in ('vanilla', 'fallout_wasteland'):
-                path = f'data/better_ore_geology/disabled_placed_features/{scope}.json'
+                path = f'data/ore_deposits/disabled_placed_features/{scope}.json'
                 removed = json.loads(geology.read(path))['features']
                 self.assertTrue(set(removed).isdisjoint(GEM_FEATURES + ['minecraft:ore_emerald']))
                 self.assertIn('minecraft:ore_redstone', removed)
-            path, = (p for p in geology.namelist() if p.endswith('better_ore_geology_vanilla_blacklist.json5'))
+            path, = (p for p in geology.namelist() if p.endswith('ore_deposits_vanilla_blacklist.json5'))
             self.assertEqual(set(re.findall(r"'ore:([^']+)'", geology.read(path).decode())),
                              {'coal_ore', 'iron_ore', 'gold_ore', 'nether_gold_ore', 'redstone_ore', 'copper_ore'})
             for mask in ('brilliance', 'blazing_quartz'):
-                self.assertIn(f'assets/better_ore_geology/textures/block/gem_overlays/{mask}.png', geology.namelist())
+                self.assertIn(f'assets/ore_deposits/textures/block/gem_overlays/{mask}.png', geology.namelist())
 
     def test_modded_ev_gem_bindings(self):
-        resources = ROOT / 'globalresources/better_dimension_fonts/excavated_variants/better_dimension_fonts/variants'
-        definitions = (resources / 'better_dimension_fonts_modded_ores.json5').read_text()
+        resources = ROOT / 'globalresources/timed_expeditions/excavated_variants/timed_expeditions/variants'
+        definitions = (resources / 'timed_expeditions_modded_ores.json5').read_text()
         for block in ('iceandfire:sapphire_ore', 'goety:jade_ore', 'malum:natural_quartz_ore', 'malum:deepslate_quartz_ore'):
             self.assertEqual(definitions.count(repr(block)), 1, block)
         for root in ('defaultresources', 'globalresources'):

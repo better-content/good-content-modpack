@@ -24,7 +24,7 @@ const cases = [
   }, 'large_cogwheel']
 ]
 const read = file => JSON.parse(fs.readFileSync(path.join(root, file + '.json'), 'utf8'))
-const absent = { type: 'forge:not', value: { type: 'forge:mod_loaded', modid: 'better_manufacturing' } }
+const absent = { type: 'forge:not', value: { type: 'forge:mod_loaded', modid: 'machine_parts' } }
 
 test('each exact alternative consumes a part in loaded native assembly; no-Mod preserves pinned recipe', () => {
   const cache = path.join(os.homedir(), '.gradle/caches/forge_gradle/deobf_dependencies/com/simibubi/create/create-1.20.1')
@@ -37,7 +37,7 @@ test('each exact alternative consumes a part in loaded native assembly; no-Mod p
     const override = read(id)
     assert.equal(override.type, 'forge:conditional', id)
     assert.equal(override.recipes.length, 2, `${id}: loaded and no-Mod branches`)
-    assert.deepEqual(override.recipes[0].conditions, [{ type: 'forge:mod_loaded', modid: 'better_manufacturing' }])
+    assert.deepEqual(override.recipes[0].conditions, [{ type: 'forge:mod_loaded', modid: 'machine_parts' }])
     assert.deepEqual(override.recipes[1].conditions, [absent])
     const loaded = override.recipes[0].recipe
     const fallback = override.recipes[1].recipe
@@ -72,7 +72,7 @@ test('part-gated primary shaft/cogwheel routes remain distinct, conditional and 
     const primary = read('crafting/kinetics/' + output)
     assert.equal(primary.type, 'forge:conditional', id)
     assert.equal(primary.recipes.length, 2, `${output}: loaded and no-Mod branches`)
-    assert.deepEqual(primary.recipes[0].conditions, [{ type: 'forge:mod_loaded', modid: 'better_manufacturing' }])
+    assert.deepEqual(primary.recipes[0].conditions, [{ type: 'forge:mod_loaded', modid: 'machine_parts' }])
     assert.deepEqual(primary.recipes[1].conditions, [absent])
     const loaded = primary.recipes[0].recipe
     const fallback = primary.recipes[1].recipe

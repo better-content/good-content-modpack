@@ -364,7 +364,7 @@ For every theme below the **four staple rows are always selected**, four of sixt
 34. `minecraft:tnt` ×4 — 16 †; explosion/mining balance.
 35. `supplementaries:cannon` ×1 — 32 †; **hold** if it bypasses a weapons/progression root.
 
-36. **Campfire:** `better_spirit_commerce:power_campfire` ×1 — 1 †; proposed *new* registry ID, not present in current checkout.
+36. **Campfire:** `spirit_shard_trading:power_campfire` ×1 — 1 †; proposed *new* registry ID, not present in current checkout.
 
 ### Motion wanderer — journeys and transport
 
@@ -415,7 +415,7 @@ For every theme below the **four staple rows are always selected**, four of sixt
 34. `littlelogistics:fishing_barge` ×1 — 24 †; Starcatcher rod route.
 35. `littlelogistics:fluid_barge` ×1 — 24 †; finite logistics, no fluid generation.
 
-36. **Campfire:** `better_spirit_commerce:motion_campfire` ×1 — 1 †; proposed new registry ID.
+36. **Campfire:** `spirit_shard_trading:motion_campfire` ×1 — 1 †; proposed new registry ID.
 
 ### Endurance wanderer — expedition outfitter
 
@@ -466,7 +466,7 @@ For every theme below the **four staple rows are always selected**, four of sixt
 34. `tconstruct:iron_reinforcement` ×4 — 16 †; check reinforcement material route.
 35. `minecraft:turtle_helmet` ×1 — 24 †; turtle source and water survival.
 
-36. **Campfire:** `better_spirit_commerce:endurance_campfire` ×1 — 1 †; proposed new registry ID.
+36. **Campfire:** `spirit_shard_trading:endurance_campfire` ×1 — 1 †; proposed new registry ID.
 
 ### Renewal wanderer — provisioning and restoration
 
@@ -517,7 +517,7 @@ For every theme below the **four staple rows are always selected**, four of sixt
 34. `aether:healing_stone` ×2 — 24 †; **hold** if Aether-only acquisition is intended.
 35. `aether:skyroot_remedy_bucket` ×1 — 24 †; **hold** if Aether-only acquisition is intended.
 
-36. **Campfire:** `better_spirit_commerce:renewal_campfire` ×1 — 1 †; proposed new registry ID.
+36. **Campfire:** `spirit_shard_trading:renewal_campfire` ×1 — 1 †; proposed new registry ID.
 
 ### Control wanderer — signals and selective action
 
@@ -568,7 +568,7 @@ For every theme below the **four staple rows are always selected**, four of sixt
 34. `morered:pulse_gate` ×4 — 20 †; check circuit route.
 35. `create:display_board` ×1 — 24 †; **hold** if Brass Casing production is bypassed.
 
-36. **Campfire:** `better_spirit_commerce:control_campfire` ×1 — 1 †; proposed new registry ID.
+36. **Campfire:** `spirit_shard_trading:control_campfire` ×1 — 1 †; proposed new registry ID.
 
 ## Excluded from the launch suggestion, despite old catalogue presence
 
@@ -590,6 +590,6 @@ For every theme below the **four staple rows are always selected**, four of sixt
 
 ## Source anchors inspected
 
-- Current source catalogues and validators: [`EconomyPolicy.java`](../../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/config/EconomyPolicy.java), [`WanderingPool.java`](../../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/config/WanderingPool.java), [`VillagerCatalogue.java`](../../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/trader/VillagerCatalogue.java), [`WanderingOfferSelector.java`](../../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/trader/WanderingOfferSelector.java), [`wandering_pool.json`](../../mod_source/better-spirit-commerce/src/main/resources/data/better_spirit_commerce/spiritcommerce/wandering_pool.json), [`spirit_economy_policy.json`](../../mod_source/better-spirit-commerce/src/main/resources/data/better_spirit_commerce/spiritcommerce/spirit_economy_policy.json).
-- Merchant paths: [`BetterSpiritCommerce.java`](../../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/BetterSpiritCommerce.java), [`AbstractVillagerMixin.java`](../../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/mixin/AbstractVillagerMixin.java), [`LocalMarket.java`](../../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/trader/LocalMarket.java), [`LocalMarketClient.java`](../../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/trader/LocalMarketClient.java), [`AuthoredStockData.java`](../../mod_source/better-spirit-commerce/src/main/java/com/bettercontent/spiritcommerce/trader/AuthoredStockData.java), [`spirit-acquisition.md`](../../mod_source/better-spirit-commerce/docs/spirit-acquisition.md).
+- Current source catalogues and validators: [`EconomyPolicy.java`](../../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/config/EconomyPolicy.java), [`WanderingPool.java`](../../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/config/WanderingPool.java), [`VillagerCatalogue.java`](../../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/trader/VillagerCatalogue.java), [`WanderingOfferSelector.java`](../../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/trader/WanderingOfferSelector.java), [`wandering_pool.json`](../../mod_source/malum-spirit-shard-trading/src/main/resources/data/spirit_shard_trading/spiritcommerce/wandering_pool.json), [`spirit_economy_policy.json`](../../mod_source/malum-spirit-shard-trading/src/main/resources/data/spirit_shard_trading/spiritcommerce/spirit_economy_policy.json).
+- Merchant paths: [`BetterSpiritCommerce.java`](../../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/BetterSpiritCommerce.java), [`AbstractVillagerMixin.java`](../../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/mixin/AbstractVillagerMixin.java), [`LocalMarket.java`](../../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/trader/LocalMarket.java), [`LocalMarketClient.java`](../../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/trader/LocalMarketClient.java), [`AuthoredStockData.java`](../../mod_source/malum-spirit-shard-trading/src/main/java/com/goodcontent/spiritshardtrading/trader/AuthoredStockData.java), [`spirit-acquisition.md`](../../mod_source/malum-spirit-shard-trading/docs/spirit-acquisition.md).
 - Pack gates and policy: [`design.md` (five-category proposal)](design.md#five-gameplay-categories-for-diet-life-development-and-commerce), [`progression.md`](progression.md), [`world-and-player.md`](world-and-player.md), [`food_eras.js`](../kubejs/server_scripts/progression/food_eras.js), [`00_primitive_workshop.js`](../kubejs/server_scripts/progression/00_primitive_workshop.js), [`20_powered_works.js`](../kubejs/server_scripts/progression/20_powered_works.js), [`30_precision_factory.js`](../kubejs/server_scripts/progression/30_precision_factory.js), [`86_dimension_transport.js`](../kubejs/server_scripts/progression/86_dimension_transport.js), [`removed_items.js`](../kubejs/server_scripts/policy/removed_items.js).

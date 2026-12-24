@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           "LTB",
           "CRI",
@@ -41,7 +41,7 @@
         "result": {
           "item": "compressedcreativity:compressed_air_engine"
         },
-        "function": "better_manufacturing:compressedcreativity/conversion",
+        "function": "machine_parts:compressedcreativity/conversion",
         "parts": [
           {
             "role": "plate",
@@ -64,7 +64,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

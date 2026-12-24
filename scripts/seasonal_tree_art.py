@@ -11,7 +11,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / 'docs/assets/seasonal-trees'
 ASSETS = ROOT / 'kubejs/assets'
-MOD = 'better_seasonal_trees'
+MOD = 'seasonal_foliage'
 ORCHARD = 'apple pear peach hawberry kiwi persimmon orange mangosteen olive mango lychee durian pink_wisteria joshua red_maple maple'
 FOREST = 'oak birch acacia mahogany bayberry cinnamon clove cocoa mangrove aspen willow witch_hazel azalea palo_verde blue_wisteria purple_wisteria'
 PETALS = 'apple pear peach hawberry kiwi persimmon orange mangosteen olive mango lychee durian azalea cherry witch_hazel acacia'
@@ -85,7 +85,7 @@ def package():
     families, visuals = data['families'], data['visuals']
     flowers = dict(atlas('orchard', ORCHARD)) | dict(atlas('forest', FOREST))
     petals = dict(atlas('petals', PETALS))
-    jar_path, = (ROOT / 'mods').glob('better-seasonal-trees-*.jar')
+    jar_path, = (ROOT / 'mods').glob('dynamic-trees-and-serene-seasons-seasonal-foliage-*.jar')
     with zipfile.ZipFile(jar_path) as jar:
         def texture(name):
             return Image.open(io.BytesIO(jar.read(f'assets/{MOD}/textures/block/{name}.png'))).convert('RGBA')

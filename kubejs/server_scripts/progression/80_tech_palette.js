@@ -15,7 +15,7 @@ ServerEvents.recipes(function (event) {
         global.bcPncrStack('powergrid:integrated_circuit', 1),
         global.bcPncrStack('create:electron_tube', 2)
     ]
-    if (Platform.isLoaded('better_manufacturing')) controllerInputs.push(global.bcPncrStack('tconstruct:large_plate', 1))
+    if (Platform.isLoaded('machine_parts')) controllerInputs.push(global.bcPncrStack('tconstruct:large_plate', 1))
     event.custom({
         type: 'pneumaticcraft:pressure_chamber', pressure: 4.0,
         inputs: controllerInputs,
@@ -52,7 +52,7 @@ ServerEvents.recipes(function (event) {
     }).id('kubejs:tech/ae2/engineering_processor_meteor_palette')
 
     event.remove({ output: 'ae2:cell_workbench' })
-    var workbenchParts = Platform.isLoaded('better_manufacturing')
+    var workbenchParts = Platform.isLoaded('machine_parts')
     var workbenchKey = { Q: 'ae2:quartz_glass', G: '#forge:glass', C: 'ae2:calculation_processor',
         P: 'powergrid:integrated_circuit' }
     if (workbenchParts) workbenchKey.H = 'tconstruct:large_plate'
@@ -61,9 +61,9 @@ ServerEvents.recipes(function (event) {
 
     // WLM is compile-only in the active pack. Never register a recipe with a
     // missing result; retain the meteor gate when that optional mod is present.
-    if (Platform.isLoaded('better_world_management')) {
-        event.remove({ output: 'better_world_management:world_condenser_interface' })
-        event.shaped('better_world_management:world_condenser_interface', ['SBS', 'BOB', 'SBS'], {
+    if (Platform.isLoaded('lineage')) {
+        event.remove({ output: 'lineage:world_condenser_interface' })
+        event.shaped('lineage:world_condenser_interface', ['SBS', 'BOB', 'SBS'], {
             S: 'ae2:sky_stone_block', B: 'create:brass_sheet', O: 'minecraft:obsidian'
         }).id('kubejs:tech/world_condenser_interface_meteor_gate')
     }

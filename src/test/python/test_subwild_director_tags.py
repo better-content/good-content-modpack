@@ -8,7 +8,7 @@ from pathlib import Path
 import unittest
 
 PACK = Path(__file__).resolve().parents[3]
-TAGS = PACK / 'kubejs/data/better_cave_encounters/tags/blocks/geology'
+TAGS = PACK / 'kubejs/data/depth_scaled_cave_encounters/tags/blocks/geology'
 
 
 class SubWildDirectorTagsTest(unittest.TestCase):

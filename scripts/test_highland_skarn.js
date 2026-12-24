@@ -22,7 +22,7 @@ const event = {
     replaceInput() {},
     replaceOutput() {}
 }
-global.Platform = {isLoaded: id => ['creatingspace', 'better_manufacturing'].includes(id)}
+global.Platform = {isLoaded: id => ['creatingspace', 'machine_parts'].includes(id)}
 const tags = new Map()
 global.ServerEvents = {recipes: registerRecipes => registerRecipes(event), tags(type, apply) {
     if (type === 'item') apply({add: (tag, item) => tags.set(tag, item), remove() {}})
@@ -54,10 +54,10 @@ const drill = 'pneumaticcraft:assembly_drill'
 assert.deepEqual(removals.filter(filter => filter.id === drill || filter.output === drill), [{id:drill}])
 assert.equal(drillBranches.length, 2)
 const [configured, fallback] = drillBranches
-const manufacturing = {type:'forge:mod_loaded', modid:'better_manufacturing'}
+const manufacturing = {type:'forge:mod_loaded', modid:'machine_parts'}
 assert.deepEqual(configured.conditions, [manufacturing])
-assert.equal(configured.recipe.type, 'better_manufacturing:part_variant')
-assert.equal(configured.recipe.function, 'better_manufacturing:pneumaticcraft/drilling')
+assert.equal(configured.recipe.type, 'machine_parts:part_variant')
+assert.equal(configured.recipe.function, 'machine_parts:pneumaticcraft/drilling')
 assert.deepEqual(configured.recipe.parts, [
     {role:'head', slot:0}, {role:'cylinder_a', slot:1}, {role:'cylinder_b', slot:2}, {role:'cylinder_c', slot:5}
 ])
@@ -84,7 +84,7 @@ assert.equal(alloy.temperature, 1000)
 assert.deepEqual(alloy.inputs, [
     {fluid:'kubejs:molten_inconel', amount:180},
     {fluid:'tconstruct:molten_cobalt', amount:90},
-    {fluid:'better_ore_geology:molten_molybdenum', amount:40}
+    {fluid:'ore_deposits:molten_molybdenum', amount:40}
 ])
 assert.deepEqual(alloy.result, {fluid:hastelloy, amount:310})
 assert.equal(alloy.result.amount, alloy.inputs.reduce((sum, input) => sum + input.amount, 0))

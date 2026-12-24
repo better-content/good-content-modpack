@@ -11,12 +11,12 @@ import structure_loot_inputs as inputs
 
 
 def verify_drinks(root, general):
-    jars = list((root / 'mods').glob('better-drinking-water-*.jar'))
+    jars = list((root / 'mods').glob('thirst-was-taken-water-collection-and-purification-*.jar'))
     require(len(jars) == 1, 'expected one staged Water Collection & Purification JAR')
     with zipfile.ZipFile(jars[0]) as jar:
         plants = json.loads(jar.read('plant_drinks.json'))['drinks']
-    expected = {row['item'] for row in plants if row['item'].startswith('better_drinking_water:')}
-    authored = {'better_drinking_water:' + name for name in general['drinks']}
+    expected = {row['item'] for row in plants if row['item'].startswith('water_collection:')}
+    authored = {'water_collection:' + name for name in general['drinks']}
     require(authored == expected, f'general drink catalogue drift: {sorted(authored ^ expected)}')
 
 
@@ -255,10 +255,10 @@ def archive_evidence(scan, details, owners, files, excluded, actions, hooks, pro
         if 'general' in owner:
             general = owner['general']
             lootjs['drink_chance'] = general['drink_chance']
-            direct[key].update('better_drinking_water:' + name for name in general['drinks'])
+            direct[key].update('water_collection:' + name for name in general['drinks'])
             lootjs.setdefault('hooks', {'items': actions['hook_order'], 'chance': general['hook_chance']})
         if 'hooks' in lootjs:
-            direct[key].update('better_rehooked_grappling:' + name for name in lootjs['hooks']['items'])
+            direct[key].update('starter_hooks:' + name for name in lootjs['hooks']['items'])
         if 'beetle' in owner:
             direct[key].add(actions['starter_package']['item'])
         delivery = owner.get('delivery', 'override') if document else 'missing'

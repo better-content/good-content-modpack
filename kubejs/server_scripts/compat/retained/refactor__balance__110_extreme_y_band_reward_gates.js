@@ -20,7 +20,7 @@ var BC_EXTREME = {
         iridium: 'kubejs:titanium_thermal_plate',
         debris: 'minecraft:netherite_scrap'
     },
-    embercrown: 'better_ore_geology:crushed_embercrown',
+    embercrown: 'ore_deposits:crushed_embercrown',
     gate: {
         brass: 'create:brass_casing',
         power: 'powergrid:conductive_casing',

@@ -103,7 +103,7 @@ active achievement ledger or replacement reward system.
 **Five core shards are represented in the locally staged Commerce JAR; staging is not gameplay qualification.** Ordinary
 markets, professions and payments use **Power, Motion, Endurance, Renewal and
 Control**. The five registered core shard items are
-`better_spirit_commerce:{power,motion,endurance,renewal,control}_spirit`; they are
+`spirit_shard_trading:{power,motion,endurance,renewal,control}_spirit`; they are
 both physical currency and native Malum reagents. Eldritch and Umbral remain
 specialist Malum items, not ordinary commerce currencies.
 
@@ -161,10 +161,10 @@ before catalogue/recipe follow-up and authorized runtime qualification.
 
 **Lineage needs more than the FTB ZIP.** A manual FTB Backups 2 archive on
 Build 155 (`lineage-persistence-vz5ngdmg`, disposable generation zero) contained
-`world/` but not the external `.better_world_management/lineage-v5.tsv`.
+`world/` but not the external `.lineage/lineage-v5.tsv`.
 For a recovery point, cleanly stop the supervised server outside a succession,
 verify a successful save and no pending reset, then preserve the world, the
-entire matching `.better_world_management/` directory, server properties,
+entire matching `.lineage/` directory, server properties,
 configuration and build identity together. Keep an independent copy off-host.
 Do not mix generations, clear recovery vetoes, or boot a restored world with
 missing lifecycle state. Test on an isolated copy using `./run.sh`; compare
@@ -325,7 +325,7 @@ The [1.3 placement rewrite](https://github.com/SbeevYT/Midgard-Forge-1.20.1/comm
 ### First checks: where things generate
 
 - [ ] **Preset and biome reachability.** Confirm the 17 selected Midgard biomes in fresh full-pack chunks. Verify white pine in `minecraft:old_growth_pine_taiga` and golden and warm sand in `midgard:xeric_shrubland`. All eight Seasonal Flora habitat tags still name selected biomes, including five for meadow and three for warm. These are possible sites, not observed yields.
-- [ ] **Other biome providers.** Build 150 logged TerraBlender registration for Hexerei, Ars Nouveau, Ars Elemental and Quark. Locate Willow Swamp, Vexing Archwood Forest, the elemental forests and Glimmering Weald, then confirm generated chunks and their resources. Check Alex's Caves at depth. Registration and a successful `/locate` alone aren't proof of usable terrain. Check whether `ArchwoodRegionMixin` redirects `ars_nouveau:archwood_forest` to `better_world_management:vexing_forest` before using the old ID for temperature or successor preferences.
+- [ ] **Other biome providers.** Build 150 logged TerraBlender registration for Hexerei, Ars Nouveau, Ars Elemental and Quark. Locate Willow Swamp, Vexing Archwood Forest, the elemental forests and Glimmering Weald, then confirm generated chunks and their resources. Check Alex's Caves at depth. Registration and a successful `/locate` alone aren't proof of usable terrain. Check whether `ArchwoodRegionMixin` redirects `ars_nouveau:archwood_forest` to `lineage:vexing_forest` before using the old ID for temperature or successor preferences.
 - [ ] **Climate and terrain.** Compare multiple fresh seeds for biome area, border frequency and travel from spawn to required climates. Keep Tectonic's terrain router, both `0.025` climate scales, Midgard surfaces and vanilla large ore veins off. Check shorelines, riverbanks, peaks and cave openings. See [climate intent](design.md#broader-climate-zones-for-fair-temperature-exploration).
 - [ ] **Biome tags.** For each reachable biome compare effective `minecraft`, `forge` and mod-specific tags with actual ground, precipitation and vegetation. Start with `forest_edge` (Forge forest), `steppe` (Forge savanna), `monsoon_forest` (Minecraft jungle), `riverbank` (not automatically river), `white_shore` (beach) and `arid_peaks` (mountain). Check hot/cold, wet/dry and snowy tags independently. Prefer a consumer-specific tag over a broad tag that also changes ores, mobs and structures.
 
@@ -340,12 +340,12 @@ The [1.3 placement rewrite](https://github.com/SbeevYT/Midgard-Forge-1.20.1/comm
   | Monsoon and wet river margins | Jungle, sparse jungle, swamp | Mango, lychee and peach in monsoon forest; apple and fig on riverbanks; cranberry fields in both |
   | White shore and dry lowlands | Beach, desert | Pineapple on suitable beach soil; hamimelon only where desert conditions fit |
 
-- [ ] **Wild fruit access and ownership.** The Build 169 Smoke debug log (`20261222T043610Z-1873877`) loads `dtmidgard:default` both before and after `dtfruitsdelight:default`. The pack's [Overworld rules](../trees/minecraft/world_gen/overworld.json) restore native fruit selections on [those replacement stands](../kubejs/data/better_wild_fruit_trees/tags/worldgen/biome/replaced_stands.json) and add apple oak only outside the thirteen fruit habitats. Recheck the final selector order on provider updates to avoid missing or doubled choices. Check new terrain for apple oak in plains, native pear in birch forest, and tropical fruit in monsoon forest; no duplicate static fruit trees or displaced stands. Check the thirteen core trees at native selector weights; wild fields retain the extra 1-in-8 roll. Find a productive tree/field, harvest, return after regrowth and use the food in cooking/drinks. Keep protected stock non-plantable. Check sweet berries and sourceberries too; don't count retired salmonberries.
+- [ ] **Wild fruit access and ownership.** The Build 169 Smoke debug log (`20261222T043610Z-1873877`) loads `dtmidgard:default` both before and after `dtfruitsdelight:default`. The pack's [Overworld rules](../trees/minecraft/world_gen/overworld.json) restore native fruit selections on [those replacement stands](../kubejs/data/wild_fruit_trees/tags/worldgen/biome/replaced_stands.json) and add apple oak only outside the thirteen fruit habitats. Recheck the final selector order on provider updates to avoid missing or doubled choices. Check new terrain for apple oak in plains, native pear in birch forest, and tropical fruit in monsoon forest; no duplicate static fruit trees or displaced stands. Check the thirteen core trees at native selector weights; wild fields retain the extra 1-in-8 roll. Find a productive tree/field, harvest, return after regrowth and use the food in cooking/drinks. Keep protected stock non-plantable. Check sweet berries and sourceberries too; don't count retired salmonberries.
 - [ ] **Fresh-world fruit handoff.** With both updated mods and pack data, check [all 19 families](design.md#fixed-location-forage-extensions). Confirm wild fields on white sand and xeric sand, attached stems after picking and regrowth, and persistent hanging supports. Have two players pick the same fruit, unload/rejoin and revisit; verify one yield, no ghost harvest and no catch-up burst. Try portable planting, fake-player use, bonemeal, Silk Touch, tree growing and nursery draws. Check slicing, cooking, pumpkin and ordinary forestry controls. Measure replenishment over 50,000 active ticks, not a calendar day; check native golden apple yield separately.
 - [ ] **Cold Sweat — ambient habitability.** Check all 22 [Midgard baselines](../config/coldsweat/world.toml) against the unmodified [habitable limits](../config/coldsweat/main.toml) (10–37.78 °C), including seasonal offsets and shade. Convert `mc` to °C before comparing. Build 151's dry single-biome calculation gives a winter minimum of **7.5 °C** for Autumnal Maple, Boreal, Pine and Sparse Pine forests and a summer maximum of **38.1 °C** for Monsoon Forest, Steppe, Subtropical Pine Forest, Eroded Steppe and Westlands. That's nine of 22 definitions, six of 17 selected. Source now uses 19–21.5 °C and 30–32.5 °C respectively, giving 11–36.5 °C across all 22 with seasonal offsets and shade, without activating unused biomes or widening global player limits. Verify actual ambient and body response in fresh chunks; record elevation, wetness, immersion and nearby heat separately. This is a configuration calculation, not a gameplay result. Track non-Midgard coverage separately: 31 configured vanilla biomes also cross a limit, including deliberately extreme climates in the [existing five-band design](design.md#five-band-biome-temperature-baselines). Don't claim pack-wide habitability from a Midgard pass.
 - [ ] **Serene Seasons, Weather2 and water.** Source changes native `2.0` to `0.6` for four aspen variants and `0.25` for regular and sparse pine forests, matching birch and taiga respectively. Check snow, ice, storms, crop fertility and rain collection there. The new tropical tag adds `midgard:monsoon_forest`; verify seasonal behavior against jungle. Check drinking-water access and refill behavior in dry starts. Don't change world climate noise to fix body temperature.
 - [ ] **Forage and farming.** The pack disables seven Farmer's Delight wild-crop modifiers in favor of [pack patches](../kubejs/data/kubejs/forge/biome_modifier/forage). Check six land crops on real soils and rice at water level: `#kubejs:forage_rice` now includes `midgard:riverbank` alongside river/swamp selectors. Verify Farmer's Respite tea in swamps and the four new Monsoon Forest placements for Ube's Delight garlic, ginger, lemongrass and ube alongside the original vanilla jungle sites. Preserve finite Overworld forage versus renewable Bumblezone stock.
-- [ ] **Spawn and navigation.** Check ordinary generation-zero spawn and Scout Your Spawn scouting separately from [successor preferences](../config/better_world_management-successor-biomes.txt). Test safe ground, water, food, wood and shelter without creative travel. Check that offered successor choices and Nature's Compass searches lead to real sites, not just registered IDs.
+- [ ] **Spawn and navigation.** Check ordinary generation-zero spawn and Scout Your Spawn scouting separately from [successor preferences](../config/lineage-successor-biomes.txt). Test safe ground, water, food, wood and shelter without creative travel. Check that offered successor choices and Nature's Compass searches lead to real sites, not just registered IDs.
 
 ### Other biome-dependent systems
 
@@ -388,7 +388,7 @@ EMI Loot excludes only Untamed's baleen whale preview. Its client worker otherwi
 
 ## Depth Director cave encounters
 
-The ten [geological habitats](../kubejs/data/better_cave_encounters/geological_ecologies/) pair rock tags and local monster lists with encounter settings. For new Overworld encounters, the Director samples rock around the group's center, not a separate noise map. At least eight matching samples are required. Mixed rock weights the timing, warning sounds and reinforcement settings. The encounter keeps that profile through movement, while each spawn still checks its own surroundings. Crossing a boundary does not refill the budget or restart a warning.
+The ten [geological habitats](../kubejs/data/depth_scaled_cave_encounters/geological_ecologies/) pair rock tags and local monster lists with encounter settings. For new Overworld encounters, the Director samples rock around the group's center, not a separate noise map. At least eight matching samples are required. Mixed rock weights the timing, warning sounds and reinforcement settings. The encounter keeps that profile through movement, while each spawn still checks its own surroundings. Crossing a boundary does not refill the budget or restart a warning.
 
 Unmapped underground uses general pacing and a limited spider/decrepit-skeleton roster at unmapped spawn sites. `/depthdirector inspect` distinguishes the encounter profile from the player's current rock and the last spawn habitat. The older `director_ecologies` data remains for saved encounters and the dedicated Deep Void route, not fresh Overworld territory selection. Ordinary natural spawns are separate.
 
@@ -657,8 +657,8 @@ especially for solo and multiplayer travel, distant deaths, and repeated deaths.
    return calls `canceledDeath` and leaves the player alive. `FinalDeath` means
    Forge accepted this death path. It fires before the rest of vanilla death and
    later respawn processing finish; it is not a receipt for every consequence.
-   Source: Revival's [server-death redirect](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/mixin/ServerDeathMixin.java)
-   and [final-death publisher](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/bettercontent/betterdeathsdoor/RevivalManager.java).
+   Source: Revival's [server-death redirect](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/goodcontent/deathsdoor/mixin/ServerDeathMixin.java)
+   and [final-death publisher](https://github.com/good-content-modpack/deaths-door-injuries-and-treatment/blob/main/src/main/java/com/goodcontent/deathsdoor/RevivalManager.java).
 3. **Final death.** Revival clears active bodily state while retaining a death
    recap until respawn. [RPG Stats](https://github.com/good-content-modpack/per-life-rpg-stats)
    clears the current life's committed allocations and grants its XP-level-based
@@ -805,7 +805,7 @@ reveal and completion stages. Exact recipes and apparatus remain in EMI, Ponder,
 native guides; survival fundamentals remain in the 18 loading/Lessons entries.
 
 The canonical definitions, trigger routes, and art scene specifications live in
-[`Learning Surfaces authoring roster`](../../mod_source/better-discovery-guides/authoring/discoveries.json).
+[`Learning Surfaces authoring roster`](../../mod_source/threads-discovery-cards-and-lessons/authoring/discoveries.json).
 The active roster is Return Point, A Sharp Edge, First Hand Axe, Tinkers Tools, Backpack, Cultivars Abroad,
 Tinkers Tool Maintenance, and Dimensional Font. The packaged catalogue contains only these
 eight cards. A Sharp Edge teaches knapping after 30 active seconds; acquiring a typed shard teaches the knife and axe recipes. Retired entries are dropped when discovery history loads, and retired card
@@ -869,7 +869,7 @@ verify their own outcomes. These checks do not imply pack deployment or full-pac
 
 Good Content teaches through the systems the player encounters, not an achievement
 ledger or objective graph. FTB Quests and its custom integration are not active pack
-content. Their tasks and rewards are not transferred into Learning Surfaces or another system. The `better_discovery_guides` mod owns cards and on-demand lessons; Threads remains the card reader and card vocabulary.
+content. Their tasks and rewards are not transferred into Learning Surfaces or another system. The `threads` mod owns cards and on-demand lessons; Threads remains the card reader and card vocabulary.
 
 ### Information ownership
 
@@ -1022,8 +1022,8 @@ they do not require a whole-image tint or the retired four-suit composition rule
 ### Editable source and review
 
 Card scenes and teaching definitions are maintained in
-[`authoring/discoveries.json`](../../mod_source/better-discovery-guides/authoring/discoveries.json).
-[GUI masters and crops](../../mod_source/better-discovery-guides/authoring/gui_masters/README.md)
+[`authoring/discoveries.json`](../../mod_source/threads-discovery-cards-and-lessons/authoring/discoveries.json).
+[GUI masters and crops](../../mod_source/threads-discovery-cards-and-lessons/authoring/gui_masters/README.md)
 are separate from `authoring/masters/` for the item facsimiles. Water uses
 `authoring/lessons/water.png` rather than a sheet crop.
 

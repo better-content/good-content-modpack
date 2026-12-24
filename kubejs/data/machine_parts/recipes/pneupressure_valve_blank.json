@@ -1,0 +1,23 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "machine_parts" },
+        { "type": "forge:mod_loaded", "modid": "pneumaticcraft" }
+      ],
+      "recipe": {
+        "type": "machine_parts:part_variant",
+        "category": "misc",
+        "pattern": ["BX"],
+        "key": {
+          "B": { "item": "pneumaticcraft:compressed_iron_block" },
+          "X": { "item": "tconstruct:large_plate" }
+        },
+        "result": { "item": "machine_parts:compressed_iron_valve_blank" },
+        "function": "machine_parts:pneupressure/valve_blank",
+        "parts": [{ "role": "body", "slot": 1 }]
+      }
+    }
+  ]
+}

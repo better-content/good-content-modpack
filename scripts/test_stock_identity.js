@@ -30,8 +30,8 @@ add('test:brass',{type:'unknown',key:{C:{item:'create:brass_ingot'},I:{item:'min
 require(root+'server_scripts/compat/reviewed/stock_identity.js')
 assert(cast.removed && !updated.has(old) && !updated.has('test:stale') && !preserved.removed)
 assert.equal(updated.get(melt+'bronze/ingot').temperature,800)
-assert.deepEqual(updated.get(melt+'uranium/nugget').result,{fluid:'better_nuclear_engineering:molten_uranium',amount:10})
-assert.deepEqual(updated.get('alexscaves:uranium_rod').key,{U:{item:'better_nuclear_engineering:uranium_ingot'},B:{tag:'forge:ingots/brass'}})
+assert.deepEqual(updated.get(melt+'uranium/nugget').result,{fluid:'fission_reactors:molten_uranium',amount:10})
+assert.deepEqual(updated.get('alexscaves:uranium_rod').key,{U:{item:'fission_reactors:uranium_ingot'},B:{tag:'forge:ingots/brass'}})
 assert.deepEqual(updated.get('test:brass'),{type:'minecraft:crafting_shaped',key:{C:{item:'create:brass_ingot'},I:{item:'kubejs:bronze_block'}}})
 const expected=payload.recipes[0].recipe
 expected.key={A:{tag:'forge:nuggets/bronze'},B:{item:'kubejs:bronze_ingot'},C:{tag:'forge:storage_blocks/bronze'}}
@@ -43,7 +43,7 @@ for(const [path,form] of [['items/ingots','ingot'],['items/nuggets','nugget'],['
 }
 for(const metal of ['uranium','thorium']) {
     const tag=JSON.parse(fs.readFileSync(root+'data/forge/tags/fluids/molten_'+metal+'.json'))
-    assert(tag.replace); assert.equal(tag.values[0],'better_nuclear_engineering:molten_'+metal)
+    assert(tag.replace); assert.equal(tag.values[0],'fission_reactors:molten_'+metal)
 }
 assert(tags.some(([type,tag,item])=>type==='block'&&tag==='minecraft:mineable/pickaxe'&&item==='kubejs:bronze_block'))
 console.log('PASS final stock identities, brass exclusions, native melts, nested outputs, tags and preserved NBT')

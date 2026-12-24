@@ -7,7 +7,7 @@ const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8')
 function register(compat) {
     const handlers = new Map()
     vm.runInNewContext(read('kubejs/startup_scripts/policy/tcon_weapon_mining.js'), {
-        Platform: { isLoaded: id => compat && id === 'better_compat_fixes' },
+        Platform: { isLoaded: id => compat && id === 'cross_mod_fixes' },
         JsonIO: { readString: read },
         ForgeEvents: { onEvent: (type, callback) => handlers.set(type, callback) }
     })
@@ -31,13 +31,13 @@ vm.runInNewContext(read('kubejs/server_scripts/policy/combat_first.js'), {
 const knife = 'additionalweaponry:butcher_knife'
 const catalogue = JSON.parse(read('kubejs/config/tcon_edps_catalogue.json'))
 assert.equal(tags.size, catalogue.tools.length + catalogue.weapons.length)
-for (const row of catalogue.tools) assert.equal(tags.get(row.item), 'better_compat_fixes:adaptive_tools')
-for (const row of catalogue.weapons) assert.equal(tags.get(row.item), 'better_compat_fixes:combat_first')
+for (const row of catalogue.tools) assert.equal(tags.get(row.item), 'cross_mod_fixes:adaptive_tools')
+for (const row of catalogue.weapons) assert.equal(tags.get(row.item), 'cross_mod_fixes:combat_first')
 for (const weapon of ['tconstruct:cleaver', 'additionalweaponry:cutlass', 'construct_arsenal:helix_blade',
     'additionalweaponry:pitchfork', 'tconstruct:swasher', 'tinker_rapier:estoc_tic', 'tinker_rapier:rapier_tic']) {
-    assert.equal(tags.get(weapon), 'better_compat_fixes:combat_first')
+    assert.equal(tags.get(weapon), 'cross_mod_fixes:combat_first')
 }
-assert.equal(tags.get('tinkers_battle_spades:battle_spade'), 'better_compat_fixes:adaptive_tools')
+assert.equal(tags.get('tinkers_battle_spades:battle_spade'), 'cross_mod_fixes:adaptive_tools')
 assert.equal(catalogue.tools.filter(row => row.item === knife).length, 1)
 assert.ok(!catalogue.weapons.some(row => row.item === knife))
 const data = p => JSON.parse(read(`kubejs/data/${p}.json`))

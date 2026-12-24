@@ -2,7 +2,7 @@
   "feature": "kubejs:forage/onions",
   "placement": [
     {
-      "type": "better_bumblezone_crops:overworld_forage"
+      "type": "seed_nurseries:overworld_forage"
     },
     {
       "type": "minecraft:rarity_filter",

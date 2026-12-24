@@ -1,7 +1,7 @@
 // ReHooked's six introductory prototypes are loot-only; stronger native tiers
 // retain their authored mechanical-assembly routes.
 LootJS.modifiers(event => {
-    if (!Platform.isLoaded('rehooked') || !Platform.isLoaded('better_rehooked_grappling')) return
+    if (!Platform.isLoaded('rehooked') || !Platform.isLoaded('starter_hooks')) return
 
     const earlyTables = {
         'minecraft:chests/abandoned_mineshaft': 0.035,
@@ -41,7 +41,7 @@ LootJS.modifiers(event => {
     }
 
     Object.entries(placement).forEach(([name, tables]) => {
-        const item = `better_rehooked_grappling:${name}`
+        const item = `starter_hooks:${name}`
         if (!Item.exists(item)) return
         event.addLootTableModifier(
             "aether:chests/dungeon/bronze/bronze_dungeon",
@@ -56,11 +56,11 @@ LootJS.modifiers(event => {
             "alexscaves:chests/toxic_ruins",
             "alexscaves:chests/witch_hut",
             "artifacts:chests/campsite_barrel",
-            "better_content:expeditions/coven_post",
-            "better_content:expeditions/ocean_mothership",
-            "better_content:expeditions/village_trade",
-            "better_content:expeditions/void_workshop",
-            "better_content:expeditions/watch_library",
+            "good_content:expeditions/coven_post",
+            "good_content:expeditions/ocean_mothership",
+            "good_content:expeditions/village_trade",
+            "good_content:expeditions/void_workshop",
+            "good_content:expeditions/watch_library",
             "bloodmagic:chests/mines/decent_loot",
             "bloodmagic:chests/mines/food_loot",
             "bloodmagic:chests/mines/ore_loot",

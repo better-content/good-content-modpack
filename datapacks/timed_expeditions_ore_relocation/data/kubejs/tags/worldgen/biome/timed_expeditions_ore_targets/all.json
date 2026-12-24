@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#kubejs:timed_expeditions_ore_targets/sky",
+    "#kubejs:timed_expeditions_ore_targets/deep",
+    "#kubejs:timed_expeditions_ore_targets/nether"
+  ]
+}

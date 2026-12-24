@@ -18,15 +18,15 @@ PACK = Path(__file__).absolute().parents[1]
 ROOT = PACK
 RUNTIMES = PACK / 'generated/world-axiom-runtimes'
 RELEASE = PACK / 'dist/build-26'
-SERVER = RELEASE / 'server/better-content.zip'
-CLIENT = RELEASE / 'client/better-content.zip'
+SERVER = RELEASE / 'server/good-content.zip'
+CLIENT = RELEASE / 'client/good-content.zip'
 SERVER_SHA = 'c18aebc94e5b5d14860c5ef72725f65003d6f313c37295f7833216ec40d0c6fa'
 CLIENT_SHA = 'e6bad4c0e1598dfd917e8494d3640a18b11d8268e7dcf26687c7743596145af9'
-FEATURES = {'better-world-management': 'better-world-management-0.1.0.jar',
+FEATURES = {'lineage-world-succession-and-inheritance': 'lineage-world-succession-and-inheritance-0.1.0.jar',
             'better-celestial-events': 'better-celestial-events-0.1.0.jar',
-            'better-village-fortifications': 'better-village-fortifications-1.0.0.jar',
-            'better-spirit-commerce': 'better-spirit-commerce-1.0.1.jar'}
-FORBIDDEN = {'world', 'saves', 'logs', 'crash-reports', '.better_world_management', '.prestige',
+            'village-walls-and-gates': 'village-walls-and-gates-1.0.0.jar',
+            'malum-spirit-shard-trading': 'malum-spirit-shard-trading-1.0.1.jar'}
+FORBIDDEN = {'world', 'saves', 'logs', 'crash-reports', '.lineage', '.prestige',
              'ops.json', 'whitelist.json', 'usercache.json', 'banned-ips.json', 'banned-players.json',
              'credentials.json', 'accounts.json', 'session.lock'}
 MAX_ENTRY = 2 * 1024**3
@@ -82,7 +82,7 @@ def validate_zip(archive):
     for member in archive.infolist():
         raw = member.filename
         parts = PurePosixPath(raw).parts
-        need(raw not in seen and parts and parts[0] == 'better-content-server' and '..' not in parts
+        need(raw not in seen and parts and parts[0] == 'good-content-server' and '..' not in parts
              and '\\' not in raw and ':' not in raw and not raw.startswith('/') and not member.flag_bits & 1,
              'unsafe/duplicate/encrypted ZIP member: '+raw)
         seen.add(raw)
@@ -130,7 +130,7 @@ def materialize(destination):
         entries, total = validate_zip(archive)
         files = {rel for _, rel in entries}
         need(len(files) == len(entries) and 'run.sh' in files and 'run-forge.sh' in files
-             and 'better-world-management-server.sh' in files and 'world-axioms.py' in files
+             and 'lineage-world-succession-and-inheritance-server.sh' in files and 'world-axioms.py' in files
              and 'server.properties' in files and 'user_jvm_args.txt' in files
              and 'kubejs/config/crafting_policy.json' in files, 'incomplete production server ZIP')
         need(all('mods/'+jar in files for jar in FEATURES.values()), 'feature runtime JAR missing')
@@ -161,7 +161,7 @@ def materialize(destination):
                         output.write(block)
                     output.flush(); os.fsync(output.fileno())
                 need(copied == member.file_size, 'ZIP member size changed')
-                os.chmod(target, 0o755 if rel in ('run.sh','run-forge.sh','better-world-management-server.sh') else 0o600)
+                os.chmod(target, 0o755 if rel in ('run.sh','run-forge.sh','lineage-world-succession-and-inheritance-server.sh') else 0o600)
                 state['final_files'][rel] = {'sha256':digest.hexdigest(),'bytes':copied,'origin':'pinned_main_build26_server_zip'}
             for repo, artifact in FEATURES.items():
                 rel = 'mods/'+artifact

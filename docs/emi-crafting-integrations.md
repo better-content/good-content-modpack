@@ -2,9 +2,9 @@
 
 ## Ownership
 
-- `better-compat-fixes`: `compat/emi/CauldronEmiPlugin`, `AmendmentsCauldronDisplays`, `CauldronFluidStack`.
-- `better-spicy-farmers`: `integration/emi/SeasoningEmiPlugin`.
-- `better-ore-geology`: `compat/emi/GeologyEmiPlugin`.
+- `cross-mod-fixes-and-tweaks`: `compat/emi/CauldronEmiPlugin`, `AmendmentsCauldronDisplays`, `CauldronFluidStack`.
+- `farmers-delight-and-dynamic-trees-spices-sauces-and-seasoning`: `integration/emi/SeasoningEmiPlugin`.
+- `ore-deposits-and-surface-samples`: `compat/emi/GeologyEmiPlugin`.
 - Pack: `kubejs/client_scripts/policy/hide_excavated_variants.js` keeps the legacy hide policy for JEI-only clients. With EMI, the geology plugin removes hosted variants from the index **without disabling recipe ingredients**.
 
 All plugins use the pinned EMI 1.1.24 Forge API. EMI is compile-only and the Forge `@EmiEntrypoint` is the client discovery boundary. No gameplay recipe, output, dose, or crafting permission is changed.

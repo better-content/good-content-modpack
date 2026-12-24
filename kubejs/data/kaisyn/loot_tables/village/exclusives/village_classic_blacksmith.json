@@ -157,7 +157,7 @@
       ]
     },
     {
-      "name": "better_content:smith_0",
+      "name": "good_content:smith_0",
       "rolls": 1,
       "entries": [
         {
@@ -238,22 +238,22 @@
       ]
     },
     {
-      "name": "better_content:bench_1",
+      "name": "good_content:bench_1",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "better_tinkers_loot_affixes:recasting_flux",
+          "name": "part_affixes:recasting_flux",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "better_tinkers_loot_affixes:shearing_flux",
+          "name": "part_affixes:shearing_flux",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "better_tinkers_loot_affixes:grafting_flux",
+          "name": "part_affixes:grafting_flux",
           "weight": 1
         }
       ],
@@ -265,12 +265,12 @@
       ]
     },
     {
-      "name": "better_content:parts_2",
+      "name": "good_content:parts_2",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "better_tinkers_loot_affixes:affixed_part_cache",
+          "name": "part_affixes:affixed_part_cache",
           "weight": 1
         }
       ],

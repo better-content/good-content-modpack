@@ -38,7 +38,7 @@ ServerEvents.recipes(event => {
     const hastelloyInputs = [
         stock('inconel',2),
         stock('cobalt',1),
-        {fluid:'better_ore_geology:molten_molybdenum',amount:40}
+        {fluid:'ore_deposits:molten_molybdenum',amount:40}
     ]
     // Four 10 mB molybdenum nuggets per batch. Keep the Inconel and cobalt charges.
     event.custom({type:'tconstruct:alloy', temperature:1000, inputs:hastelloyInputs,

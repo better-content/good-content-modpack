@@ -19,7 +19,7 @@ ServerEvents.recipes(function (event) {
     }).id('kubejs:primitive_workshop/backpack_from_canvas')
 
     event.remove({ id: 'create:crafting/kinetics/chute' })
-    var chuteParts = Platform.isLoaded('better_manufacturing')
+    var chuteParts = Platform.isLoaded('machine_parts')
     var chuteKey = { N: '#forge:nuggets/iron', C: 'farmersdelight:canvas' }
     if (chuteParts) chuteKey.H = 'tconstruct:tool_handle'
     event.shaped('4x create:chute', chuteParts ? ['NCN', 'CHC', 'NCN'] : ['NCN', 'C C', 'NCN'], chuteKey)

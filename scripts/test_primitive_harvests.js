@@ -15,7 +15,7 @@ const rewards = {
     charred_bones: ['minecraft:bone', 'minecraft:charcoal'],
     muddy_bones: ['minecraft:bone', 'minecraft:mud']
 }
-const cover = read('better_compat_fixes/tags/blocks/break_only_groundcover.json')
+const cover = read('cross_mod_fixes/tags/blocks/break_only_groundcover.json')
 const hand = read('kubejs/tags/blocks/hand_breakable.json').values
 assert.deepEqual(cover.values.slice().sort(), Object.keys(rewards).map(k => `projectvibrantjourneys:${k}`).sort())
 const silk = {condition:'minecraft:match_tool',predicate:{enchantments:[{enchantment:'minecraft:silk_touch',levels:{min:1}}]}}
@@ -38,10 +38,10 @@ for (const [name, [base, bonus]] of Object.entries(rewards)) {
         {condition:'minecraft:random_chance',chance:0.5}
     ])
 }
-const jar = fs.readdirSync(path.join(root,'mods')).filter(f => /^better-compat-fixes-[\d.]+\.jar$/.test(f))
+const jar = fs.readdirSync(path.join(root,'mods')).filter(f => /^cross-mod-fixes-and-tweaks-[\d.]+\.jar$/.test(f))
 assert.equal(jar.length, 1)
 function inputs(name) {
-    const file = `data/better_compat_fixes/tags/items/knappable_${name}.json`
+    const file = `data/cross_mod_fixes/tags/items/knappable_${name}.json`
     return JSON.parse(execFileSync('unzip',['-p',path.join(root,'mods',jar[0]),file])).values.map(v => v.id || v).sort()
 }
 assert.deepEqual(inputs('rocks'), ['subwild:pebble','subwild:red_sandstone_pebble','subwild:sandstone_pebble'])

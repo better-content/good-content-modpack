@@ -10,7 +10,7 @@ SITES=[(10000,0),(-10000,2000)]
 
 
 def place_tree(c,kind,x,y,z):
-    with zipfile.ZipFile(next((c.s/'mods').glob('better-midgard-*.jar'))) as jar:
+    with zipfile.ZipFile(next((c.s/'mods').glob('midgard-fork-overworld-biomes-*.jar'))) as jar:
         pool=jar.read(f'trees/dtmidgard/jo_codes/{kind}.txt').decode().splitlines()
     code=max((row[2:] for row in pool if row.startswith('8:')),key=len)
     c.command(f'dt settree {x} {y} {z} dtmidgard:{kind} "{code}" 0 15','Successfully set tree',30)

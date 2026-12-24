@@ -1,7 +1,7 @@
 // Generated burnt and smoldering block states remain available to the
 // world simulation, but do not need standalone entries in recipe viewers.
 function bcHideFireContent(event) {
-    event.hide('@better_wildfire')
+    event.hide('@smoldering_blocks')
 }
 
 JEIEvents.hideItems(function (event) {

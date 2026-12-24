@@ -62,12 +62,12 @@ The runner adds a test-only KubeJS probe to the disposable client, opens the inv
 **Dimension Fonts (standalone gameplay suite).** For example, with authorization to run:
 
 ```sh
-./test.main.kts dimension-fonts --client dist/build-106/client/better-content.zip --server dist/build-106/server/better-content.zip
+./test.main.kts dimension-fonts --client dist/build-106/client/good-content.zip --server dist/build-106/server/good-content.zip
 ```
 
 One fresh dedicated world and one connected full-pack client. The suite checks the live `/font audit` candidate roster against the expected Aether, Bumblezone and Nether routes (Overworld and End definitions are disabled in this pack). A missing or unexpected route fails the suite. For each route the server-only fixture command creates a charged origin and invokes the block's empty-hand use on the connected player. The suite requires fresh client receipt in the expected destination, native return-seal use, receipt back in the Overworld near that exact origin, and no remaining active/pending Font run. Evidence: `generated/test-evidence/<run-id>/dimension-fonts/{run.json,events.jsonl,server.log,client.log}`. Normal save, cleanup and ZIP hash checks still apply. This is a travel test, not proof of natural generation, survival acquisition, physical mouse input, or visual quality. It neither runs as part of Smoke nor writes a release marker.
 
-Without explicit paths, `dist/` must contain exactly one matching `client/better-content.zip` and `server/better-content.zip` pair in the same release directory. Supply both explicit paths or neither. None of these tiers accepts `--minutes`. Overworld Tele Soak has a fixed 30-minute Overworld dwell; full Tele Soak has a 30-minute total sweep including arrivals and recovery. The standing approval covers these runs; neither `BC_PACK_EULA_ACCEPTED` nor `BC_PACK_EULA_AUTHORIZATION` is needed. A later user revocation supersedes the approval.
+Without explicit paths, `dist/` must contain exactly one matching `client/good-content.zip` and `server/good-content.zip` pair in the same release directory. Supply both explicit paths or neither. None of these tiers accepts `--minutes`. Overworld Tele Soak has a fixed 30-minute Overworld dwell; full Tele Soak has a 30-minute total sweep including arrivals and recovery. The standing approval covers these runs; neither `BC_PACK_EULA_ACCEPTED` nor `BC_PACK_EULA_AUTHORIZATION` is needed. A later user revocation supersedes the approval.
 
 ### Non-acceptance diagnostic replay after a failure
 
@@ -88,7 +88,7 @@ Old `dev`, `dist`, `debug`, targets, retry/handoff protocols and queue commands 
 
 ## Exact inputs and disposable profile
 
-Each run hashes both ZIPs before starting and checks those hashes again after execution, including failure paths. The server is extracted into a new fixture, never into a player's installation. The client is assembled from its exported manifest, packaged overrides and the embedded `better-content-artifacts.json` lock. Downloads use the lock's exact URLs, filenames and digests. The runner does not consult current checkout configs/recipes/mod JARs, import another pack, or invoke `package.sh` as a fallback.
+Each run hashes both ZIPs before starting and checks those hashes again after execution, including failure paths. The server is extracted into a new fixture, never into a player's installation. The client is assembled from its exported manifest, packaged overrides and the embedded `good-content-artifacts.json` lock. Downloads use the lock's exact URLs, filenames and digests. The runner does not consult current checkout configs/recipes/mod JARs, import another pack, or invoke `package.sh` as a fallback.
 
 The packager creates the client artifact lock while packaging. Older exports lacking it are not silently supplemented from live source: explicitly prepare a new distribution.
 
@@ -308,7 +308,7 @@ this distinct from OFF/ON mask differences and from release qualification.
 ## Standalone start/stop stress (server only)
 
 ```sh
-./test.main.kts start-stop-stress --server dist/build-114/server/better-content.zip \
+./test.main.kts start-stop-stress --server dist/build-114/server/good-content.zip \
   --world same --minutes 120 --timeout-minutes 45
 ```
 

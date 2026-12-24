@@ -7,7 +7,7 @@ const path = require('node:path')
 const vm = require('node:vm')
 
 const scripts = path.resolve(__dirname, '../../../kubejs/server_scripts/progression')
-const nativeStats = path.resolve(__dirname, '../../../kubejs/data/better_manufacturing/tinkering/materials/stats')
+const nativeStats = path.resolve(__dirname, '../../../kubejs/data/machine_parts/tinkering/materials/stats')
 function recipes(file, manufacturing) {
   const added = []
   const event = {
@@ -20,7 +20,7 @@ function recipes(file, manufacturing) {
     shapeless(output, inputs) { return { id(id) { added.push({ type: 'minecraft:crafting_shapeless', output, inputs, id }) } } }
   }
   const context = {
-    Platform: { isLoaded(mod) { return mod === 'better_manufacturing' && manufacturing } },
+    Platform: { isLoaded(mod) { return mod === 'machine_parts' && manufacturing } },
     ServerEvents: { recipes(callback) { callback(event) } }
   }
   vm.runInNewContext(fs.readFileSync(path.join(scripts, file), 'utf8'), context, { filename: file })
@@ -61,7 +61,7 @@ test('powered-work roots retain native gates and no-Manufacturing recipes', () =
       assert.equal(items.filter(i => i === 'create:andesite_alloy').length,
         name === 'mechanical_pump' ? 4 : items.filter(i => i === 'create:andesite_alloy').length)
       if (loaded) {
-        assert.equal(root.type, 'better_manufacturing:part_variant')
+        assert.equal(root.type, 'machine_parts:part_variant')
         assert.equal(items.filter(i => i === part).length, 1)
         assert.equal(root.parts.length, 1)
         assert.equal(root.parts[0].slot, slot)
@@ -89,14 +89,14 @@ test('harvester construction consumes a blade without fabricated baked settings'
 })
 
 test('obsolete pack machine-rating JSON is disconnected without deleting native TCon materials', () => {
-  const legacy = path.resolve(__dirname, '../../../kubejs/data/better_manufacturing/engineering/materials')
+  const legacy = path.resolve(__dirname, '../../../kubejs/data/machine_parts/engineering/materials')
   for (const id of ['iron', 'wood', 'rock', 'copper', 'pla', 'polypropylene']) {
     assert.equal(fs.existsSync(path.join(legacy, id + '.json')), false, `${id} must not restore a second rating table`)
   }
   for (const id of ['pla', 'polypropylene']) {
     assert.ok(fs.existsSync(path.join(nativeStats, id + '.json')), `${id} native TCon stats must remain`)
     assert.ok(fs.existsSync(path.resolve(__dirname,
-      `../../../kubejs/data/better_manufacturing/recipes/polymer_${id === 'pla' ? 'pla' : 'pp'}_stock_material.json`)))
+      `../../../kubejs/data/machine_parts/recipes/polymer_${id === 'pla' ? 'pla' : 'pp'}_stock_material.json`)))
   }
 })
 
@@ -124,18 +124,18 @@ test('conductive casing keeps the copper/red-wire gate and a no-Manufacturing di
     assert.deepEqual(Array.from(stage.ingredients, ingredient => ingredient.item),
       ['create:copper_casing', 'morered:red_alloy_wire'])
     assert.equal(stage.results[0].item, loaded
-      ? 'better_manufacturing:conductive_casing_blank' : 'powergrid:conductive_casing')
+      ? 'machine_parts:conductive_casing_blank' : 'powergrid:conductive_casing')
     assert.equal(stage.results.length, 1)
     if (loaded) {
       const finish = get(all, 'kubejs:electrical_control/conductive_casing')
       assert.equal(finish.type, 'create:deploying')
       assert.deepEqual(Array.from(finish.ingredients, ingredient => ingredient.item),
-        ['better_manufacturing:conductive_casing_blank', 'tconstruct:large_plate'])
+        ['machine_parts:conductive_casing_blank', 'tconstruct:large_plate'])
       assert.equal(finish.results[0].item, 'powergrid:conductive_casing')
       assert.equal(finish.results.length, 1)
     } else {
       assert.ok(!all.some(recipe => recipe.results?.some(result =>
-        result.item === 'better_manufacturing:conductive_casing_blank')))
+        result.item === 'machine_parts:conductive_casing_blank')))
     }
     const block = get(all, 'kubejs:electrical_control/electrical_machine_block')
     assert.ok(block.inputs.some(input => input.item === 'powergrid:conductive_casing'))
@@ -164,7 +164,7 @@ test('later Nether-magma PNCR root masks earlier source candidate pending native
     }
     const context = {
       global: {},
-      Platform: { isLoaded(mod) { return mod === 'better_manufacturing' && manufacturing } },
+      Platform: { isLoaded(mod) { return mod === 'machine_parts' && manufacturing } },
       ServerEvents: { recipes(callback) { callback(event) } }
     }
     vm.createContext(context)
@@ -176,7 +176,7 @@ test('later Nether-magma PNCR root masks earlier source candidate pending native
       'earlier authored route must not be counted as effective after later output removal')
     const dimension = get(added, 'kubejs:fonts/nether/thermopneumatic_plant')
     assert.equal(dimension.result?.item || dimension.output, 'pneumaticcraft:thermopneumatic_processing_plant')
-    assert.equal(dimension.type, manufacturing ? 'better_manufacturing:part_variant' : 'minecraft:crafting_shaped')
+    assert.equal(dimension.type, manufacturing ? 'machine_parts:part_variant' : 'minecraft:crafting_shaped')
     assert.ok(ingredients(dimension).includes('minecraft:magma_cream'))
   }
 })

@@ -1,7 +1,7 @@
 plugins {
     id("net.minecraftforge.gradle") version "6.0.54"
 }
-group = "com.bettercontent.test"
+group = "com.goodcontent.test"
 version = "0.1.0"
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(17)) }
 minecraft { mappings("official", "1.20.1") }
@@ -13,10 +13,10 @@ val heatFixture by sourceSets.creating {
     compileClasspath += sourceSets.main.get().compileClasspath
     providers.gradleProperty("heatApiDir").orNull?.let { directory ->
         compileClasspath += fileTree(directory) {
-            include("better-industrial-heat-*.jar", "better-manufacturing-*.jar", "create-1.20*.jar",
+            include("create-heat-pipes-and-coolant-loops-*.jar", "tinkers-construct-and-create-machine-parts-and-performance-*.jar", "create-1.20*.jar",
                 "powergrid-*.jar", "pneumaticcraft-repressurized-*.jar", "ColdSweat-*.jar",
                 "appliedenergistics2-*.jar", "TConstruct-*.jar", "Mantle-*.jar", "hexerei-*.jar",
-                "better-drinking-water-*.jar", "better-spicy-farmers-*.jar", "kaleidoscopecookery-*.jar",
+                "thirst-was-taken-water-collection-and-purification-*.jar", "farmers-delight-and-dynamic-trees-spices-sauces-and-seasoning-*.jar", "kaleidoscopecookery-*.jar",
                 "curios-forge-*.jar", "FarmersDelight-*.jar", "ubesdelight-*.jar")
         }
     }
@@ -32,7 +32,7 @@ reobf { create("heatFixtureJar") }
 val lineageFixture by sourceSets.creating {
     compileClasspath += sourceSets.main.get().compileClasspath
     providers.gradleProperty("lineageApiDir").orNull?.let { directory ->
-        compileClasspath += fileTree(directory) { include("SereneSeasons-*.jar", "GlitchCore-*.jar", "better-seasonal-trees-*.jar") }
+        compileClasspath += fileTree(directory) { include("SereneSeasons-*.jar", "GlitchCore-*.jar", "dynamic-trees-and-serene-seasons-seasonal-foliage-*.jar") }
     }
 }
 val lineageFixtureJar by tasks.registering(Jar::class) {

@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:mechanical_part_variant",
+        "type": "machine_parts:mechanical_part_variant",
         "pattern": [
           "CIC",
           "I I",
@@ -33,7 +33,7 @@
         "result": {
           "item": "compressedcreativity:mesh_empty"
         },
-        "function": "better_manufacturing:compressedcreativity/mesh",
+        "function": "machine_parts:compressedcreativity/mesh",
         "parts": [
           {
             "role": "handle",
@@ -52,7 +52,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

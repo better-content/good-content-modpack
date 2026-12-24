@@ -36,7 +36,7 @@
               "type": "minecraft:item"
             },
             {
-              "name": "better_bumblezone_crops:farmersdelight_rice_seeds",
+              "name": "seed_nurseries:farmersdelight_rice_seeds",
               "type": "minecraft:item"
             }
           ],
@@ -59,7 +59,7 @@
       ],
       "entries": [
         {
-          "name": "better_bumblezone_crops:farmersdelight_rice_seeds",
+          "name": "seed_nurseries:farmersdelight_rice_seeds",
           "type": "minecraft:item"
         }
       ],

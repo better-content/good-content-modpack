@@ -40,32 +40,32 @@ LootJS.modifiers(event => {
         "alexscaves:chests/witch_hut",
         "artifacts:chests/campsite_barrel",
         "artifacts:chests/campsite_chest",
-        "better_content:expeditions/beach_command",
-        "better_content:expeditions/challenge_tower",
-        "better_content:expeditions/coven_post",
-        "better_content:expeditions/dungeon_core",
-        "better_content:expeditions/garrison",
-        "better_content:expeditions/lab_reserve",
-        "better_content:expeditions/lookout",
-        "better_content:expeditions/monastery_reliquary",
-        "better_content:expeditions/ocean_mothership"
+        "good_content:expeditions/beach_command",
+        "good_content:expeditions/challenge_tower",
+        "good_content:expeditions/coven_post",
+        "good_content:expeditions/dungeon_core",
+        "good_content:expeditions/garrison",
+        "good_content:expeditions/lab_reserve",
+        "good_content:expeditions/lookout",
+        "good_content:expeditions/monastery_reliquary",
+        "good_content:expeditions/ocean_mothership"
     )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+        .removeLoot('part_affixes:affixed_part_cache')
+        .removeLoot('part_affixes:recasting_flux')
+        .removeLoot('part_affixes:shearing_flux')
+        .removeLoot('part_affixes:grafting_flux')
+        .removeLoot('part_affixes:ruinous_flux')
     event.addLootTableModifier(
-        "better_content:expeditions/osprey",
-        "better_content:expeditions/ossuary",
-        "better_content:expeditions/penitentiary",
-        "better_content:expeditions/trapped_monolith",
-        "better_content:expeditions/village_trade",
-        "better_content:expeditions/void_archive",
-        "better_content:expeditions/void_workshop",
-        "better_content:expeditions/watch_library",
-        "better_content:expeditions/watchtower",
-        "better_content:expeditions/wilden_den",
+        "good_content:expeditions/osprey",
+        "good_content:expeditions/ossuary",
+        "good_content:expeditions/penitentiary",
+        "good_content:expeditions/trapped_monolith",
+        "good_content:expeditions/village_trade",
+        "good_content:expeditions/void_archive",
+        "good_content:expeditions/void_workshop",
+        "good_content:expeditions/watch_library",
+        "good_content:expeditions/watchtower",
+        "good_content:expeditions/wilden_den",
         "bloodmagic:chests/mines/decent_loot",
         "bloodmagic:chests/mines/food_loot",
         "bloodmagic:chests/mines/mine_key_loot",
@@ -89,11 +89,11 @@ LootJS.modifiers(event => {
         "bloodmagic:chests/standard_dungeon/poor_loot",
         "bloodmagic:chests/standard_dungeon/strong_alchemy"
     )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+        .removeLoot('part_affixes:affixed_part_cache')
+        .removeLoot('part_affixes:recasting_flux')
+        .removeLoot('part_affixes:shearing_flux')
+        .removeLoot('part_affixes:grafting_flux')
+        .removeLoot('part_affixes:ruinous_flux')
     event.addLootTableModifier(
         "fallout_wastelands_:chests/ammotier_1",
         "fallout_wastelands_:chests/bo_stier_1",
@@ -128,11 +128,11 @@ LootJS.modifiers(event => {
         "goety:chests/graveyard_treasure",
         "goety:chests/ruined_monastery_alchemy"
     )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+        .removeLoot('part_affixes:affixed_part_cache')
+        .removeLoot('part_affixes:recasting_flux')
+        .removeLoot('part_affixes:shearing_flux')
+        .removeLoot('part_affixes:grafting_flux')
+        .removeLoot('part_affixes:ruinous_flux')
     event.addLootTableModifier(
         "goety:chests/ruined_monastery_clutter",
         "goety:chests/ruined_monastery_crypt",
@@ -167,11 +167,11 @@ LootJS.modifiers(event => {
         "minecraft:chests/bastion_hoglin_stable",
         "minecraft:chests/bastion_other"
     )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+        .removeLoot('part_affixes:affixed_part_cache')
+        .removeLoot('part_affixes:recasting_flux')
+        .removeLoot('part_affixes:shearing_flux')
+        .removeLoot('part_affixes:grafting_flux')
+        .removeLoot('part_affixes:ruinous_flux')
     event.addLootTableModifier(
         "minecraft:chests/bastion_treasure",
         "minecraft:chests/buried_treasure",
@@ -206,11 +206,11 @@ LootJS.modifiers(event => {
         "minecraft:chests/village/village_mason",
         "minecraft:chests/village/village_plains_house"
     )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+        .removeLoot('part_affixes:affixed_part_cache')
+        .removeLoot('part_affixes:recasting_flux')
+        .removeLoot('part_affixes:shearing_flux')
+        .removeLoot('part_affixes:grafting_flux')
+        .removeLoot('part_affixes:ruinous_flux')
     event.addLootTableModifier(
         "minecraft:chests/village/village_savanna_house",
         "minecraft:chests/village/village_shepherd",
@@ -245,11 +245,11 @@ LootJS.modifiers(event => {
         "twilightforest:chests/hill_3",
         "twilightforest:chests/labyrinth_dead_end"
     )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+        .removeLoot('part_affixes:affixed_part_cache')
+        .removeLoot('part_affixes:recasting_flux')
+        .removeLoot('part_affixes:shearing_flux')
+        .removeLoot('part_affixes:grafting_flux')
+        .removeLoot('part_affixes:ruinous_flux')
     event.addLootTableModifier(
         "twilightforest:chests/labyrinth_room",
         "twilightforest:chests/labyrinth_vault",
@@ -272,11 +272,11 @@ LootJS.modifiers(event => {
         "wares:chests/village/taiga_warehouse",
         "wythers:chests/village/forest_ruins_big_house"
     )
-        .removeLoot('better_tinkers_loot_affixes:affixed_part_cache')
-        .removeLoot('better_tinkers_loot_affixes:recasting_flux')
-        .removeLoot('better_tinkers_loot_affixes:shearing_flux')
-        .removeLoot('better_tinkers_loot_affixes:grafting_flux')
-        .removeLoot('better_tinkers_loot_affixes:ruinous_flux')
+        .removeLoot('part_affixes:affixed_part_cache')
+        .removeLoot('part_affixes:recasting_flux')
+        .removeLoot('part_affixes:shearing_flux')
+        .removeLoot('part_affixes:grafting_flux')
+        .removeLoot('part_affixes:ruinous_flux')
     event.addLootTableModifier('bloodmagic:chests/mines/smithy_loot').apply(ctx => {
         roll(ctx, 1, 10, [["minecraft:iron_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["minecraft:iron_ingot", 1, 2, 1]])
     })
@@ -298,7 +298,7 @@ LootJS.modifiers(event => {
         roll(ctx, 0.015, 1, [["relics:shadow_glaive", 1, 1, 1]])
     })
     event.addLootTableModifier('minecraft:chests/ancient_city_ice_box').apply(ctx => {
-        roll(ctx, 1, 4, [["farmersdelight:hot_cocoa", 1, 1, 1], ["farmersdelight:apple_cider", 1, 1, 1], ["better_industrial_heat:dried_mutton", 2, 4, 1], ["minecraft:charcoal", 5, 8, 1]])
+        roll(ctx, 1, 4, [["farmersdelight:hot_cocoa", 1, 1, 1], ["farmersdelight:apple_cider", 1, 1, 1], ["heat_pipes:dried_mutton", 2, 4, 1], ["minecraft:charcoal", 5, 8, 1]])
     })
     event.addLootTableModifier('minecraft:chests/bastion_bridge').apply(ctx => {
         roll(ctx, 0.09, 5, [["relics:bastion_ring", 1, 1, 3], ["relics:blazing_flask", 1, 1, 1], ["relics:space_dissector", 1, 1, 1]])
@@ -329,13 +329,13 @@ LootJS.modifiers(event => {
         roll(ctx, 0.7, 5, [["minecraft:fire_charge", 2, 4, 1], ["minecraft:magma_cream", 1, 2, 1], ["minecraft:crying_obsidian", 1, 2, 1], ["minecraft:gold_nugget", 5, 10, 2]])
     })
     event.addLootTableModifier('minecraft:chests/pillager_outpost').apply(ctx => {
-        roll(ctx, 0.35, 5, [["better_industrial_heat:dried_porkchop", 2, 4, 2], ["minecraft:baked_potato", 3, 6, 2], ["farmersdelight:bacon_sandwich", 1, 1, 1]])
+        roll(ctx, 0.35, 5, [["heat_pipes:dried_porkchop", 2, 4, 2], ["minecraft:baked_potato", 3, 6, 2], ["farmersdelight:bacon_sandwich", 1, 1, 1]])
     })
     event.addLootTableModifier('minecraft:chests/ruined_portal').apply(ctx => {
         roll(ctx, 0.6, 7, [["minecraft:flint", 3, 6, 2], ["minecraft:iron_nugget", 6, 12, 2], ["minecraft:obsidian", 1, 1, 2], ["minecraft:fire_charge", 1, 3, 1]])
     })
     event.addLootTableModifier('minecraft:chests/shipwreck_supply').apply(ctx => {
-        roll(ctx, 1, 6, [["better_industrial_heat:dried_cod", 3, 5, 3], ["better_industrial_heat:dried_salmon", 2, 4, 2], ["minecraft:dried_kelp", 5, 9, 1]])
+        roll(ctx, 1, 6, [["heat_pipes:dried_cod", 3, 5, 3], ["heat_pipes:dried_salmon", 2, 4, 2], ["minecraft:dried_kelp", 5, 9, 1]])
         roll(ctx, 0.45, 5, [["farmersdelight:rope", 3, 6, 3], ["minecraft:string", 4, 8, 1], ["minecraft:leather", 2, 3, 1]])
     })
     event.addLootTableModifier('minecraft:chests/shipwreck_treasure').apply(ctx => {
@@ -348,13 +348,13 @@ LootJS.modifiers(event => {
     })
     event.addLootTableModifier('minecraft:chests/spawn_bonus_chest').apply(ctx => {
         roll(ctx, 1, 7, [["minecraft:torch", 6, 12, 4], ["minecraft:lantern", 1, 1, 2], ["minecraft:coal", 3, 5, 1]])
-        roll(ctx, 1, 4, [["better_industrial_heat:dried_beef", 2, 4, 1], ["better_industrial_heat:dried_chicken", 2, 4, 1], ["farmersdelight:egg_sandwich", 1, 1, 1], ["minecraft:bread", 2, 4, 1]])
+        roll(ctx, 1, 4, [["heat_pipes:dried_beef", 2, 4, 1], ["heat_pipes:dried_chicken", 2, 4, 1], ["farmersdelight:egg_sandwich", 1, 1, 1], ["minecraft:bread", 2, 4, 1]])
     })
     event.addLootTableModifier('minecraft:chests/stronghold_corridor').apply(ctx => {
         roll(ctx, 0.5, 8, [["minecraft:paper", 4, 9, 3], ["minecraft:book", 1, 2, 2], ["minecraft:ink_sac", 2, 4, 2], ["minecraft:feather", 2, 4, 1]])
     })
     event.addLootTableModifier('minecraft:chests/stronghold_crossing').apply(ctx => {
-        roll(ctx, 0.58, 6, [["better_industrial_heat:dried_cod", 3, 5, 3], ["better_industrial_heat:dried_salmon", 2, 4, 2], ["minecraft:dried_kelp", 5, 9, 1]])
+        roll(ctx, 0.58, 6, [["heat_pipes:dried_cod", 3, 5, 3], ["heat_pipes:dried_salmon", 2, 4, 2], ["minecraft:dried_kelp", 5, 9, 1]])
     })
     event.addLootTableModifier('minecraft:chests/stronghold_library').apply(ctx => {
         roll(ctx, 0.6, 3, [["minecraft:book", 2, 4, 1], ["minecraft:lapis_lazuli", 3, 6, 1], ["minecraft:experience_bottle", 1, 2, 1]])
@@ -386,125 +386,125 @@ LootJS.modifiers(event => {
     })
     // Optional plant integrations register only with their ingredient mods present.
     const drinks = [
-        'better_drinking_water:apple_juice',
-        'better_drinking_water:bayberry_juice',
-        'better_drinking_water:beetroot_juice',
-        'better_drinking_water:belladonna_juice',
-        'better_drinking_water:bittergold_tonic',
-        'better_drinking_water:blackbough_cordial',
-        'better_drinking_water:blackwake_reserve',
-        'better_drinking_water:blueberry_juice',
-        'better_drinking_water:bluehour_cordial',
-        'better_drinking_water:bluewind_infusion',
-        'better_drinking_water:blushpetal_tea',
-        'better_drinking_water:bogclear_tonic',
-        'better_drinking_water:bramblefoot_fizz',
-        'better_drinking_water:cabbage_juice',
-        'better_drinking_water:cane_juice',
-        'better_drinking_water:canefire_brew',
-        'better_drinking_water:carrot_juice',
-        'better_drinking_water:cascara_tonic',
-        'better_drinking_water:chorus_juice',
-        'better_drinking_water:clearbrook_infusion',
-        'better_drinking_water:cloudbreak_cordial',
-        'better_drinking_water:cloudwhite_remedy',
-        'better_drinking_water:coconut_juice',
-        'better_drinking_water:coconut_milk',
-        'better_drinking_water:coffee_cherry_juice',
-        'better_drinking_water:copperpetal_tea',
-        'better_drinking_water:corn_milk',
-        'better_drinking_water:cranberry_juice',
-        'better_drinking_water:dawnheart_cordial',
-        'better_drinking_water:desert_turnip_juice',
-        'better_drinking_water:dockside_bitter',
-        'better_drinking_water:dreamwalker_tea',
-        'better_drinking_water:duneward_kvass',
-        'better_drinking_water:durian_juice',
-        'better_drinking_water:duskberry_cordial',
-        'better_drinking_water:duskmelon_juice',
-        'better_drinking_water:duskmelon_tonic',
-        'better_drinking_water:earlight_juice',
-        'better_drinking_water:earlight_kvass',
-        'better_drinking_water:embergold_tonic',
-        'better_drinking_water:emberpetal_tea',
-        'better_drinking_water:enchanted_cloudbreak',
-        'better_drinking_water:enchanted_skyberry_juice',
-        'better_drinking_water:evening_lilac_tea',
-        'better_drinking_water:featherfall_nectar',
-        'better_drinking_water:fig_juice',
-        'better_drinking_water:firethorn_guard',
-        'better_drinking_water:firethorn_juice',
-        'better_drinking_water:garlic_juice',
-        'better_drinking_water:ginger_juice',
-        'better_drinking_water:glow_berry_juice',
-        'better_drinking_water:goldeneye_tonic',
-        'better_drinking_water:goldrush_fizz',
-        'better_drinking_water:gravebloom_draught',
-        'better_drinking_water:greenbound_fizz',
-        'better_drinking_water:greenward_kvass',
-        'better_drinking_water:grimberry_juice',
-        'better_drinking_water:grimberry_rush',
-        'better_drinking_water:groveguard_tonic',
-        'better_drinking_water:hamimelon_juice',
-        'better_drinking_water:harvestgold_brew',
-        'better_drinking_water:hawberry_juice',
-        'better_drinking_water:hearthfire_ginger_tea',
-        'better_drinking_water:hearthroot_infusion',
-        'better_drinking_water:ivorypetal_tea',
-        'better_drinking_water:kelp_juice',
-        'better_drinking_water:kiwi_juice',
-        'better_drinking_water:lemon_juice',
-        'better_drinking_water:lemongrass_infusion',
-        'better_drinking_water:lychee_juice',
-        'better_drinking_water:mandrake_fortifier',
-        'better_drinking_water:mango_juice',
-        'better_drinking_water:mangosteen_juice',
-        'better_drinking_water:marshlight_infusion',
-        'better_drinking_water:meadowrest_tea',
-        'better_drinking_water:melon_juice',
-        'better_drinking_water:mulberry_juice',
-        'better_drinking_water:nightshade_veil',
-        'better_drinking_water:olive_juice',
-        'better_drinking_water:onion_juice',
-        'better_drinking_water:orange_juice',
-        'better_drinking_water:orchard_soother',
-        'better_drinking_water:palmshelter_cordial',
-        'better_drinking_water:peach_juice',
-        'better_drinking_water:pear_juice',
-        'better_drinking_water:peony_heartcordial',
-        'better_drinking_water:persimmon_juice',
-        'better_drinking_water:pineapple_juice',
-        'better_drinking_water:potato_juice',
-        'better_drinking_water:pumpkin_juice',
-        'better_drinking_water:pumpkin_seed_milk',
-        'better_drinking_water:redpetal_tea',
-        'better_drinking_water:rice_milk',
-        'better_drinking_water:rose_hip_juice',
-        'better_drinking_water:salmonberry_cordial',
-        'better_drinking_water:salmonberry_juice',
-        'better_drinking_water:skyberry_juice',
-        'better_drinking_water:sourceberry_juice',
-        'better_drinking_water:spellbloom_tonic',
-        'better_drinking_water:stillwater_infusion',
-        'better_drinking_water:summerheart_cordial',
-        'better_drinking_water:summerheart_reserve',
-        'better_drinking_water:suncrest_tonic',
-        'better_drinking_water:sungrain_kvass',
-        'better_drinking_water:sunward_tea',
-        'better_drinking_water:sweet_berry_juice',
-        'better_drinking_water:thornhide_brew',
-        'better_drinking_water:tideward_infusion',
-        'better_drinking_water:tomato_juice',
-        'better_drinking_water:torchberry_juice',
-        'better_drinking_water:torchlight_tonic',
-        'better_drinking_water:ube_milk',
-        'better_drinking_water:violetguard_tea',
-        'better_drinking_water:voidstep_elixir',
-        'better_drinking_water:warped_veil',
-        'better_drinking_water:wheat_milk',
-        'better_drinking_water:white_apple_juice',
-        'better_drinking_water:whiteclove_tonic',
-        'better_drinking_water:widows_whisper'
+        'water_collection:apple_juice',
+        'water_collection:bayberry_juice',
+        'water_collection:beetroot_juice',
+        'water_collection:belladonna_juice',
+        'water_collection:bittergold_tonic',
+        'water_collection:blackbough_cordial',
+        'water_collection:blackwake_reserve',
+        'water_collection:blueberry_juice',
+        'water_collection:bluehour_cordial',
+        'water_collection:bluewind_infusion',
+        'water_collection:blushpetal_tea',
+        'water_collection:bogclear_tonic',
+        'water_collection:bramblefoot_fizz',
+        'water_collection:cabbage_juice',
+        'water_collection:cane_juice',
+        'water_collection:canefire_brew',
+        'water_collection:carrot_juice',
+        'water_collection:cascara_tonic',
+        'water_collection:chorus_juice',
+        'water_collection:clearbrook_infusion',
+        'water_collection:cloudbreak_cordial',
+        'water_collection:cloudwhite_remedy',
+        'water_collection:coconut_juice',
+        'water_collection:coconut_milk',
+        'water_collection:coffee_cherry_juice',
+        'water_collection:copperpetal_tea',
+        'water_collection:corn_milk',
+        'water_collection:cranberry_juice',
+        'water_collection:dawnheart_cordial',
+        'water_collection:desert_turnip_juice',
+        'water_collection:dockside_bitter',
+        'water_collection:dreamwalker_tea',
+        'water_collection:duneward_kvass',
+        'water_collection:durian_juice',
+        'water_collection:duskberry_cordial',
+        'water_collection:duskmelon_juice',
+        'water_collection:duskmelon_tonic',
+        'water_collection:earlight_juice',
+        'water_collection:earlight_kvass',
+        'water_collection:embergold_tonic',
+        'water_collection:emberpetal_tea',
+        'water_collection:enchanted_cloudbreak',
+        'water_collection:enchanted_skyberry_juice',
+        'water_collection:evening_lilac_tea',
+        'water_collection:featherfall_nectar',
+        'water_collection:fig_juice',
+        'water_collection:firethorn_guard',
+        'water_collection:firethorn_juice',
+        'water_collection:garlic_juice',
+        'water_collection:ginger_juice',
+        'water_collection:glow_berry_juice',
+        'water_collection:goldeneye_tonic',
+        'water_collection:goldrush_fizz',
+        'water_collection:gravebloom_draught',
+        'water_collection:greenbound_fizz',
+        'water_collection:greenward_kvass',
+        'water_collection:grimberry_juice',
+        'water_collection:grimberry_rush',
+        'water_collection:groveguard_tonic',
+        'water_collection:hamimelon_juice',
+        'water_collection:harvestgold_brew',
+        'water_collection:hawberry_juice',
+        'water_collection:hearthfire_ginger_tea',
+        'water_collection:hearthroot_infusion',
+        'water_collection:ivorypetal_tea',
+        'water_collection:kelp_juice',
+        'water_collection:kiwi_juice',
+        'water_collection:lemon_juice',
+        'water_collection:lemongrass_infusion',
+        'water_collection:lychee_juice',
+        'water_collection:mandrake_fortifier',
+        'water_collection:mango_juice',
+        'water_collection:mangosteen_juice',
+        'water_collection:marshlight_infusion',
+        'water_collection:meadowrest_tea',
+        'water_collection:melon_juice',
+        'water_collection:mulberry_juice',
+        'water_collection:nightshade_veil',
+        'water_collection:olive_juice',
+        'water_collection:onion_juice',
+        'water_collection:orange_juice',
+        'water_collection:orchard_soother',
+        'water_collection:palmshelter_cordial',
+        'water_collection:peach_juice',
+        'water_collection:pear_juice',
+        'water_collection:peony_heartcordial',
+        'water_collection:persimmon_juice',
+        'water_collection:pineapple_juice',
+        'water_collection:potato_juice',
+        'water_collection:pumpkin_juice',
+        'water_collection:pumpkin_seed_milk',
+        'water_collection:redpetal_tea',
+        'water_collection:rice_milk',
+        'water_collection:rose_hip_juice',
+        'water_collection:salmonberry_cordial',
+        'water_collection:salmonberry_juice',
+        'water_collection:skyberry_juice',
+        'water_collection:sourceberry_juice',
+        'water_collection:spellbloom_tonic',
+        'water_collection:stillwater_infusion',
+        'water_collection:summerheart_cordial',
+        'water_collection:summerheart_reserve',
+        'water_collection:suncrest_tonic',
+        'water_collection:sungrain_kvass',
+        'water_collection:sunward_tea',
+        'water_collection:sweet_berry_juice',
+        'water_collection:thornhide_brew',
+        'water_collection:tideward_infusion',
+        'water_collection:tomato_juice',
+        'water_collection:torchberry_juice',
+        'water_collection:torchlight_tonic',
+        'water_collection:ube_milk',
+        'water_collection:violetguard_tea',
+        'water_collection:voidstep_elixir',
+        'water_collection:warped_veil',
+        'water_collection:wheat_milk',
+        'water_collection:white_apple_juice',
+        'water_collection:whiteclove_tonic',
+        'water_collection:widows_whisper'
     ].filter(id => Item.exists(id))
     if (!drinks.length) return
     function addDrink(ctx) {
@@ -526,11 +526,11 @@ LootJS.modifiers(event => {
         "alexscaves:chests/toxic_ruins",
         "alexscaves:chests/witch_hut",
         "artifacts:chests/campsite_barrel",
-        "better_content:expeditions/coven_post",
-        "better_content:expeditions/ocean_mothership",
-        "better_content:expeditions/village_trade",
-        "better_content:expeditions/void_workshop",
-        "better_content:expeditions/watch_library",
+        "good_content:expeditions/coven_post",
+        "good_content:expeditions/ocean_mothership",
+        "good_content:expeditions/village_trade",
+        "good_content:expeditions/void_workshop",
+        "good_content:expeditions/watch_library",
         "bloodmagic:chests/mines/decent_loot",
         "bloodmagic:chests/mines/food_loot",
         "bloodmagic:chests/mines/ore_loot",

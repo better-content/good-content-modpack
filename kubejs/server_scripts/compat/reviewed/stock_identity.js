@@ -20,11 +20,11 @@ ServerEvents.recipes(event => {
         'minecraft:iron_block':'kubejs:bronze_block', 'iron_block':'kubejs:bronze_block',
         'forge:ingots/iron':'forge:ingots/bronze', 'forge:nuggets/iron':'forge:nuggets/bronze',
         'forge:storage_blocks/iron':'forge:storage_blocks/bronze',
-        'alexscaves:uranium':'better_nuclear_engineering:uranium_ingot',
-        'alexscaves:uranium_shard':'better_nuclear_engineering:uranium_nugget',
-        'alexscaves:block_of_uranium':'better_nuclear_engineering:uranium_block',
-        'tconstruct:molten_uranium':'better_nuclear_engineering:molten_uranium',
-        'better_ore_geology:molten_thorium':'better_nuclear_engineering:molten_thorium'
+        'alexscaves:uranium':'fission_reactors:uranium_ingot',
+        'alexscaves:uranium_shard':'fission_reactors:uranium_nugget',
+        'alexscaves:block_of_uranium':'fission_reactors:uranium_block',
+        'tconstruct:molten_uranium':'fission_reactors:molten_uranium',
+        'ore_deposits:molten_thorium':'fission_reactors:molten_thorium'
     }
     function visit(node) {
         if (!node || typeof node !== 'object') return false
@@ -63,14 +63,14 @@ ServerEvents.recipes(event => {
         // Do not retag an ingot as raw ore: that would enable ore multiplication.
         if (id.startsWith('alexscaves:') && d.key) Object.keys(d.key).forEach(k => {
             if (d.key[k].tag === 'forge:raw_materials/uranium') {
-                d.key[k] = {item:'better_nuclear_engineering:uranium_ingot'}
+                d.key[k] = {item:'fission_reactors:uranium_ingot'}
                 changed = true
             }
         })
         if (bronzeMelt) { d.temperature = 800; changed = true }
         if (uraniumMelt) {
             d.temperature = Math.max(950,d.temperature)
-            d.result = {fluid:'better_nuclear_engineering:molten_uranium',amount:d.result.amount}
+            d.result = {fluid:'fission_reactors:molten_uranium',amount:d.result.amount}
             changed = true
         }
         if (changed) edits.set(id, {recipe:r, data:d})

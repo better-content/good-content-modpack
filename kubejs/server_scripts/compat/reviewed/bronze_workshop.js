@@ -38,7 +38,7 @@ ServerEvents.recipes(event => {
     }
     // Keep the standalone reactor's IDs and cooling rules. In the pack the iron
     // sheet is bronze, and lead/aluminum are cast as exact Fallout items.
-    const nuclear = /^better_nuclear_engineering:(fabrication\/((fission_reactor|heat_exchanger|turbine)_casing|steel_turbine_rotor_blade|lead_steel_reflector|californium_source|(lead|aluminum)_fission_(heat_sink|coolant_heater))|mixing\/(thermoconducting_alloy|enderium_blend|lead_nak|aluminum_nak)|compacting\/radiation_lining)$/
+    const nuclear = /^fission_reactors:(fabrication\/((fission_reactor|heat_exchanger|turbine)_casing|steel_turbine_rotor_blade|lead_steel_reflector|californium_source|(lead|aluminum)_fission_(heat_sink|coolant_heater))|mixing\/(thermoconducting_alloy|enderium_blend|lead_nak|aluminum_nak)|compacting\/radiation_lining)$/
     function update(id, d) {
         if (nuclear.test(id)) {
             // Rhino redeclares captured block-scoped constants on the next recipe.

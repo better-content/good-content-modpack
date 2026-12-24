@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
         "pattern": [
           "ALA",
@@ -26,7 +26,7 @@
         "result": {
           "item": "create:basin"
         },
-        "function": "better_manufacturing:create/fluid_envelope",
+        "function": "machine_parts:create/fluid_envelope",
         "parts": [
           {
             "role": "liner",
@@ -41,7 +41,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

@@ -1,7 +1,7 @@
 {
-  "type": "better_manufacturing:part_variant",
+  "type": "machine_parts:part_variant",
   "category": "misc",
-  "function": "better_manufacturing:createbulk/weighted_ejector",
+  "function": "machine_parts:createbulk/weighted_ejector",
   "key": {
     "A": {"tag": "forge:plates/gold"},
     "D": {"item": "create:depot"},

@@ -3,18 +3,18 @@ ServerEvents.recipes(function (event) {
     // Preserve the pack's copper casing + red-wire electrical gate. Deploying has
     // only two inputs, so Manufacturing consumes a physical blank in a second step
     // rather than replacing either original cost or fabricating a material rating.
-    var conductiveBlank = Platform.isLoaded('better_manufacturing')
+    var conductiveBlank = Platform.isLoaded('machine_parts')
     event.custom({
         type: 'create:deploying',
         ingredients: [{ item: 'create:copper_casing' }, { item: 'morered:red_alloy_wire' }],
         results: [{ item: conductiveBlank
-            ? 'better_manufacturing:conductive_casing_blank' : 'powergrid:conductive_casing' }]
+            ? 'machine_parts:conductive_casing_blank' : 'powergrid:conductive_casing' }]
     }).id(conductiveBlank ? 'kubejs:electrical_control/conductive_casing_blank'
         : 'kubejs:electrical_control/conductive_casing')
     if (conductiveBlank) {
         event.custom({
             type: 'create:deploying',
-            ingredients: [{ item: 'better_manufacturing:conductive_casing_blank' },
+            ingredients: [{ item: 'machine_parts:conductive_casing_blank' },
                 { item: 'tconstruct:large_plate' }],
             results: [{ item: 'powergrid:conductive_casing' }]
         }).id('kubejs:electrical_control/conductive_casing')
@@ -62,7 +62,7 @@ ServerEvents.recipes(function (event) {
         'powergrid:vertical_generator_housing'
     ]).id('kubejs:electrical_control/generator_horizontal_conversion')
     event.remove({ id: 'morered:soldering_table' })
-    var solderingParts = Platform.isLoaded('better_manufacturing')
+    var solderingParts = Platform.isLoaded('machine_parts')
     var solderingKey = { P: 'morered:stone_plate', W: 'morered:red_alloy_wire',
         M: 'pneumaticcraft:printed_circuit_board', C: '#forge:plates/copper' }
     if (solderingParts) { solderingKey.H = 'tconstruct:tool_handle'; solderingKey.L = 'tconstruct:large_plate' }

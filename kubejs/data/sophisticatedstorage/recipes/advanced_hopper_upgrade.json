@@ -2,10 +2,10 @@
   "type": "forge:conditional",
   "recipes": [
     {"conditions": [
-      {"type": "forge:mod_loaded", "modid": "better_manufacturing"},
+      {"type": "forge:mod_loaded", "modid": "machine_parts"},
       {"type": "sophisticatedcore:item_enabled", "itemRegistryName": "sophisticatedstorage:advanced_hopper_upgrade"}
     ], "recipe": {
-      "type": "better_manufacturing:part_variant",
+      "type": "machine_parts:part_variant",
       "pattern": ["AD ", "GHG", "ROR"],
       "key": {
         "A": {"item": "tconstruct:tool_handle"},
@@ -16,11 +16,11 @@
         "O": {"item": "minecraft:dropper"}
       },
       "result": {"item": "sophisticatedstorage:advanced_hopper_upgrade"},
-      "function": "better_manufacturing:sophisticatedstorage/hopper",
+      "function": "machine_parts:sophisticatedstorage/hopper",
       "parts": [{"role": "actuator", "slot": 0}]
     }},
     {"conditions": [
-      {"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "better_manufacturing"}},
+      {"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "machine_parts"}},
       {"type": "sophisticatedcore:item_enabled", "itemRegistryName": "sophisticatedstorage:advanced_hopper_upgrade"}
     ], "recipe": {
       "type": "sophisticatedcore:upgrade_next_tier",

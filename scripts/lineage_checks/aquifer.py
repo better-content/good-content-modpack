@@ -78,7 +78,7 @@ def continuity(run):
               for path in ('config/c2me.toml','server-config/config-overrides/c2me.toml')]
     require(type(settings[0]) is bool and settings[0] is settings[1],'aquifer configs disagree')
     original=sample(run,settings[0],configured=True)
-    s=run.root/'configured/better-content-server'
+    s=run.root/'configured/good-content-server'
     positions=sorted({(x,z) for x,z,y in original})
     check_snapshot(s/'world',positions)
     pending=[tick for x,z in positions for tick in chunk(s/'world',x,z)['fluid_ticks'] if -128<=tick['y']<=31]

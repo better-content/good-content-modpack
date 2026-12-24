@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           "ATH",
           "GTG",
@@ -38,7 +38,7 @@
         "result": {
           "item": "pneumaticcraft:vortex_tube"
         },
-        "function": "better_manufacturing:pneuprocess/vacuum_thermal",
+        "function": "machine_parts:pneuprocess/vacuum_thermal",
         "parts": [
           {
             "role": "plate",
@@ -57,7 +57,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

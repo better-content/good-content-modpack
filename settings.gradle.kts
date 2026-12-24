@@ -5,4 +5,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "better-content-modpack-tests"
+rootProject.name = "good-content-modpack-tests"

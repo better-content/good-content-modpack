@@ -111,7 +111,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "better_bumblezone_crops:farmersdelight_rice_seeds",
+          "name": "seed_nurseries:farmersdelight_rice_seeds",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -175,7 +175,7 @@
       }
     },
     {
-      "name": "better_content:kitchen_0",
+      "name": "good_content:kitchen_0",
       "rolls": 1,
       "entries": [
         {

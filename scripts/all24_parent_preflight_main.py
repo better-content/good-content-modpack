@@ -104,7 +104,7 @@ def validate_runtime(runtime, receipt_sha256, *, lab=ROOT):
     inventory = report.get('final_files')
     need(isinstance(inventory, dict) and len(inventory) == report.get('expected_archive_files')
          and len(inventory) >= 3000, 'Incomplete copied-file inventory')
-    required = {'run.sh', 'run-forge.sh', 'better-world-management-server.sh', 'world-axioms.py',
+    required = {'run.sh', 'run-forge.sh', 'lineage-world-succession-and-inheritance-server.sh', 'world-axioms.py',
                 'server.properties', 'user_jvm_args.txt', 'eula.txt'}
     need(required <= inventory.keys(), 'Required native/projector inputs absent')
     need(report.get('eula') == 'explicit_user_permission_flag'
@@ -116,7 +116,7 @@ def validate_runtime(runtime, receipt_sha256, *, lab=ROOT):
          and all(row.get('mode') == 'already_packaged_exact_source_build_no_replacement'
                  and row.get('sha256') == pins['source_build_sha256'][row['repository']] for row in overrides),
          'Wrong exact production JAR overrides')
-    forbidden_root = {'world', 'saves', 'logs', 'crash-reports', '.better_world_management', '.prestige',
+    forbidden_root = {'world', 'saves', 'logs', 'crash-reports', '.lineage', '.prestige',
                       'ops.json', 'whitelist.json', 'usercache.json', 'playerdata', 'advancements', 'stats'}
     need(not any((runtime / name).exists() for name in forbidden_root)
          and not (runtime / 'kubejs/config/world_axioms_runtime.json').exists(),

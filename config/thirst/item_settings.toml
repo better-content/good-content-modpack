@@ -1,7 +1,7 @@
 
 [Drinks]
 	#Defines fallback items that will recover thirst when drunk.
-	#better_drinking_water owns its finite catalogue at runtime (manual intake and paid reserve),
+	#water_collection owns its finite catalogue at runtime (manual intake and paid reserve),
 	#overriding stale native/config quantities exactly once: per250mB water/unsweetened tea4/5,
 	#juice/milk3/4, fermented alcohol3/3, spirits1/0, mixed alcohol2/2. Milk buckets are1000mB.
 	#Cooking-managed food uses ServingHydration completion credits instead of native food credits.
@@ -54,9 +54,9 @@
 		["ubesdelight:kinilaw",1,1], ["ubesdelight:leche_flan",1,1], ["ubesdelight:sinangag",1,1], ["ubesdelight:bangsilog",1,1],
 		["ubesdelight:chicken_inasal_rice",1,1], ["ubesdelight:tosilog",1,1], ["ubesdelight:ube",1,1], ["ubesdelight:ginger",1,1],
 		["ubesdelight:garlic",1,1], ["ubesdelight:ginger_chop",1,1], ["ubesdelight:garlic_chop",1,1], ["ubesdelight:lemongrass",1,1],
-		["better_spicy_farmers:chilli",1,1], ["better_spicy_farmers:green_chilli",1,1], ["better_spicy_farmers:mustard_leaves",1,1],
-		["better_spicy_farmers:wasabi_leaves",1,1], ["better_spicy_farmers:wasabi",1,1], ["better_spicy_farmers:horseradish",1,1],
-		["better_spicy_farmers:garlic",1,1], ["better_spicy_farmers:ginger",1,1], ["better_spicy_farmers:onion",1,1],
+		["spices_and_seasoning:chilli",1,1], ["spices_and_seasoning:green_chilli",1,1], ["spices_and_seasoning:mustard_leaves",1,1],
+		["spices_and_seasoning:wasabi_leaves",1,1], ["spices_and_seasoning:wasabi",1,1], ["spices_and_seasoning:horseradish",1,1],
+		["spices_and_seasoning:garlic",1,1], ["spices_and_seasoning:ginger",1,1], ["spices_and_seasoning:onion",1,1],
 		["kaleidoscope_cookery:beef_meatball_soup",4,5], ["kaleidoscope_cookery:beef_noodle",4,5], ["kaleidoscope_cookery:borscht",4,5],
 		["kaleidoscope_cookery:braised_beef_with_potatoes",2,3], ["kaleidoscope_cookery:brown_mushroom_pot_soup",4,5], ["kaleidoscope_cookery:buddha_jumps_over_the_wall",4,5],
 		["kaleidoscope_cookery:chicken_and_mushroom_stew",4,5], ["kaleidoscope_cookery:crimson_fungus_pot_soup",4,5], ["kaleidoscope_cookery:dough_drop_soup",4,5],

@@ -7,7 +7,7 @@ from pathlib import Path
 PACK = Path(__file__).resolve().parents[3]
 JAR = Path.home() / ".cache/bc/packwiz-downloads/mods/complicated_bees-1.20.1-3.4.6.jar"
 ROOT = PACK / "kubejs/data/complicated_bees/recipes"
-MOD_LOADED = {"type": "forge:mod_loaded", "modid": "better_manufacturing"}
+MOD_LOADED = {"type": "forge:mod_loaded", "modid": "machine_parts"}
 MOD_ABSENT = {"type": "forge:not", "value": MOD_LOADED}
 
 
@@ -92,7 +92,7 @@ class MellariumConstructionSourceTest(unittest.TestCase):
         self.assertEqual([MOD_ABSENT], fallback["conditions"])
         self.assertEqual(original, fallback["recipe"])
         first = loaded["recipe"]
-        expected_first = dict(original, result={"item": "better_manufacturing:mellarium_temp_blank"})
+        expected_first = dict(original, result={"item": "machine_parts:mellarium_temp_blank"})
         self.assertEqual(expected_first, first)
         self.assertEqual(["I#I", "#A#", "I#I"], first["pattern"])
         self.assertEqual(4, "".join(first["pattern"]).count("I"))
@@ -108,7 +108,7 @@ class MellariumConstructionSourceTest(unittest.TestCase):
         self.assertEqual("misc", finishing["category"])
         self.assertEqual(original["result"], finishing["result"])
         self.assertCountEqual([
-            {"item": "better_manufacturing:mellarium_temp_blank"},
+            {"item": "machine_parts:mellarium_temp_blank"},
             {"item": "tconstruct:tool_handle"},
         ], finishing["ingredients"])
 

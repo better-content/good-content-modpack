@@ -11,7 +11,7 @@ ServerEvents.recipes(function (event) {
     ]
 
     variants.forEach(function (entry) {
-        event.shaped('better_magic_chunk_anchors:' + entry[0], [
+        event.shaped('powered_chunk_loaders:' + entry[0], [
             'OEO',
             'EPE',
             'OCO'
@@ -19,7 +19,7 @@ ServerEvents.recipes(function (event) {
             O: 'minecraft:crying_obsidian',
             E: 'minecraft:ender_pearl',
             P: entry[1],
-            C: '#better_magic_chunk_anchors:magic_catalysts'
-        }).id('better_magic_chunk_anchors:' + entry[0])
+            C: '#powered_chunk_loaders:magic_catalysts'
+        }).id('powered_chunk_loaders:' + entry[0])
     })
 })

@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           "ASL",
           "GDG",
@@ -35,7 +35,7 @@
         "result": {
           "item": "pneumaticcraft:refinery_output"
         },
-        "function": "better_manufacturing:pneuprocess/chemistry",
+        "function": "machine_parts:pneuprocess/chemistry",
         "parts": [
           {
             "role": "liner",
@@ -50,7 +50,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

@@ -1,7 +1,7 @@
 // Each first Font trip opens a repeatable transport route from its own terrain.
 // Vanilla boats, rails, and minecarts retain their ordinary recipes.
 ServerEvents.recipes(function (event) {
-    var partConstruction = Platform.isLoaded('better_manufacturing')
+    var partConstruction = Platform.isLoaded('machine_parts')
     // Nether gold and brick are abundant enough to lay a useful line after one
     // trip. A rail car, cargo car, and steam engine can be built from that line.
     event.shaped('32x minecraft:rail', ['GQG', 'GBG', 'GQG'], {
@@ -21,7 +21,7 @@ ServerEvents.recipes(function (event) {
         .id('littlelogistics:chest_car')
     // Its settings-bearing datapack recipe owns the Nether gate when Manufacturing is present;
     // without it retain the original pack root rather than falling back to upstream.
-    if (!Platform.isLoaded('better_manufacturing')) {
+    if (!Platform.isLoaded('machine_parts')) {
         event.remove({ output: 'littlelogistics:steam_locomotive' })
         event.shaped('littlelogistics:steam_locomotive', [' G ', 'BFB', 'RCR'], {
             G: 'minecraft:gold_ingot', B: 'minecraft:blaze_rod',
@@ -50,13 +50,13 @@ ServerEvents.recipes(function (event) {
     }).id('kubejs:fonts/bumblezone/wax_saddle')
 
     // One consumed collar per tier allows a player to mark three companions.
-    event.shaped('better_dimension_fonts:canvas_collar', [' S ', 'W W', ' S '], {
+    event.shaped('timed_expeditions:canvas_collar', [' S ', 'W W', ' S '], {
         S: 'minecraft:string', W: 'minecraft:white_wool'
     }).id('kubejs:fonts/companions/canvas_collar')
-    event.shaped('better_dimension_fonts:iron_collar', [' I ', 'ICI', ' I '], {
-        I: 'create:brass_ingot', C: 'better_dimension_fonts:canvas_collar'
+    event.shaped('timed_expeditions:iron_collar', [' I ', 'ICI', ' I '], {
+        I: 'create:brass_ingot', C: 'timed_expeditions:canvas_collar'
     }).id('kubejs:fonts/companions/iron_collar')
-    event.shaped('better_dimension_fonts:diamond_collar', [' D ', 'DID', ' D '], {
-        D: 'minecraft:diamond', I: 'better_dimension_fonts:iron_collar'
+    event.shaped('timed_expeditions:diamond_collar', [' D ', 'DID', ' D '], {
+        D: 'minecraft:diamond', I: 'timed_expeditions:iron_collar'
     }).id('kubejs:fonts/companions/diamond_collar')
 })

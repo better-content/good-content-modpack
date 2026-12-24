@@ -7,12 +7,12 @@ import unittest
 
 PACK = Path(__file__).resolve().parents[1] / 'kubejs'
 ASSETS = PACK / 'assets'
-PROFILES = PACK / 'data/better_seasonal_trees/seasonal_trees'
+PROFILES = PACK / 'data/seasonal_foliage/seasonal_trees'
 
 
 class ArchwoodSeasons(unittest.TestCase):
     def test_canopies(self):
-        catalogue = json.loads((ASSETS / 'better_seasonal_trees/seasonal_visuals/catalogue.json').read_text())
+        catalogue = json.loads((ASSETS / 'seasonal_foliage/seasonal_visuals/catalogue.json').read_text())
         textures = set()
         for colour, bloom, fruit_end in [('green', 1.5, 4), ('red', 4.5, 6.67), ('yellow', 5.5, 8),
                                          ('blue', 9.5, None), ('purple', 1.5, None)]:

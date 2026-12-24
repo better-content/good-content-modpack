@@ -21,7 +21,7 @@ function run(manufacturing) {
     shapeless(result, ingredients) { return this.custom({ result, ingredients }) }
   }
   const context = vm.createContext({ global: {}, JsonIO: { read: json }, Item: { exists: () => true },
-    Platform: { isLoaded: mod => mod !== 'better_manufacturing' || manufacturing },
+    Platform: { isLoaded: mod => mod !== 'machine_parts' || manufacturing },
     ServerEvents: { recipes: apply => apply(event) } })
   function execute(file) { vm.runInContext(read('kubejs/server_scripts/' + file + '.js'), context, { filename: file }) }
   execute('utility/10_recipe_surface_helpers')
@@ -47,8 +47,8 @@ function run(manufacturing) {
   if (manufacturing) {
     expected['tconstruct:tool_handle'] = 3
     expected['tconstruct:large_plate'] = 1
-    assert.equal(mill.type, 'better_manufacturing:part_variant')
-    assert.equal(mill.function, 'better_manufacturing:create/milling')
+    assert.equal(mill.type, 'machine_parts:part_variant')
+    assert.equal(mill.function, 'machine_parts:create/milling')
     assert.deepEqual(mill.parts, [{ role: 'working_surface', slot: 6 }])
     assert.equal(mill.key[mill.pattern.join('')[6]].item, 'tconstruct:large_plate')
   }

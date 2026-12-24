@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           " F ",
           "III",
@@ -26,7 +26,7 @@
         "result": {
           "item": "compressedcreativity:mesh_haunted"
         },
-        "function": "better_manufacturing:compressedcreativity/mesh",
+        "function": "machine_parts:compressedcreativity/mesh",
         "parts": [
           {
             "role": "frame",
@@ -45,7 +45,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

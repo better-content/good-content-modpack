@@ -203,12 +203,12 @@
       "rolls": 1
     },
     {
-      "name": "better_content:camp_food_0",
+      "name": "good_content:camp_food_0",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "better_industrial_heat:dried_cod",
+          "name": "heat_pipes:dried_cod",
           "weight": 1,
           "functions": [
             {
@@ -223,7 +223,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "better_industrial_heat:dried_beef",
+          "name": "heat_pipes:dried_beef",
           "weight": 1,
           "functions": [
             {
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "name": "better_content:camp_supplies_1",
+      "name": "good_content:camp_supplies_1",
       "rolls": 1,
       "entries": [
         {

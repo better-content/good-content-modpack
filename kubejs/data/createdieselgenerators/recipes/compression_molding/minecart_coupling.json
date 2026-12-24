@@ -2,7 +2,7 @@
   "type": "forge:conditional",
   "recipes": [
     {
-      "conditions": [{"type": "forge:mod_loaded", "modid": "better_manufacturing"}],
+      "conditions": [{"type": "forge:mod_loaded", "modid": "machine_parts"}],
       "recipe": {
         "type": "createdieselgenerators:compression_molding",
         "ingredients": [
@@ -14,7 +14,7 @@
       }
     },
     {
-      "conditions": [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "better_manufacturing"}}],
+      "conditions": [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "machine_parts"}}],
       "recipe": {
         "type": "createdieselgenerators:compression_molding",
         "ingredients": [{"item": "create:andesite_alloy"}],

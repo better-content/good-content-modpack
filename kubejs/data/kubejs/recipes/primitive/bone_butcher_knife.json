@@ -3,7 +3,7 @@
   "category": "equipment",
   "ingredients": [
     {
-      "item": "better_compat_fixes:bone_shard"
+      "item": "cross_mod_fixes:bone_shard"
     },
     {
       "tag": "kubejs:primitive_tool_handles"

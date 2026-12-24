@@ -2,7 +2,7 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "name": "better_content:void_food_0",
+      "name": "good_content:void_food_0",
       "rolls": 1,
       "entries": [
         {

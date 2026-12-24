@@ -1,6 +1,6 @@
 {
-  "type": "better_manufacturing:bulk_wheel_variant",
-  "function": "better_manufacturing:createbulk/crushing_wheel",
+  "type": "machine_parts:bulk_wheel_variant",
+  "function": "machine_parts:createbulk/crushing_wheel",
   "acceptMirrored": false,
   "key": {
     "A": {"item": "create:andesite_alloy"},

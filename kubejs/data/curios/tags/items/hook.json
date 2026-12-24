@@ -1,11 +1,11 @@
 {
   "replace": false,
   "values": [
-    "better_rehooked_grappling:soap_on_a_rope",
-    "better_rehooked_grappling:block_and_tackle",
-    "better_rehooked_grappling:grapnel_bundle",
-    "better_rehooked_grappling:climbing_vine",
-    "better_rehooked_grappling:ratchet_reel",
-    "better_rehooked_grappling:anglers_gaff"
+    "starter_hooks:soap_on_a_rope",
+    "starter_hooks:block_and_tackle",
+    "starter_hooks:grapnel_bundle",
+    "starter_hooks:climbing_vine",
+    "starter_hooks:ratchet_reel",
+    "starter_hooks:anglers_gaff"
   ]
 }

@@ -124,9 +124,9 @@ def main(run):
                 c.send('fill 321 239 449 389 239 491 minecraft:dirt')
                 c.send('fillbiome 324 236 448 332 248 456 minecraft:plains')
                 c.send('fillbiome 324 236 460 332 248 468 minecraft:snowy_plains')
-                c.send('setblock '+FLOWER+' better_seasonal_flora:cinder_poppy')
+                c.send('setblock '+FLOWER+' seasonal_blooms:cinder_poppy')
             else:
-                expect(s,'block '+FLOWER,'better_seasonal_flora:picked_cinder_poppy')
+                expect(s,'block '+FLOWER,'seasonal_blooms:picked_cinder_poppy')
                 canopy(s,344,'maple',False)
                 c.load(272,64,5)
                 canopy(s,312,'maple',False,y=60,z=104)
@@ -138,7 +138,7 @@ def main(run):
                         c.load(10240,256)
                         c.send('setblock 10248 238 264 minecraft:bedrock')
                         c.send('setblock 10248 239 264 minecraft:dirt')
-                        c.send('setblock '+REMOTE+' better_seasonal_flora:cinder_poppy')
+                        c.send('setblock '+REMOTE+' seasonal_blooms:cinder_poppy')
                     if phase=='EARLY_WINTER' or (phase=='LATE_SPRING' and year==0):
                         settle_transition(run,s,year,phase)
                     if phase=='LATE_SPRING' and year>0:
@@ -153,7 +153,7 @@ def main(run):
                             require(ask(s,'harvest '+REMOTE)=='1','missed unloaded annual bloom')
                         release(c,REMOTE_AREA,REMOTE)
                         require([ask(s,'harvest '+FLOWER) for _ in range(2)]==['1','0'],'annual harvest count')
-                        if peer:expect(peer,'block '+FLOWER,'better_seasonal_flora:picked_cinder_poppy')
+                        if peer:expect(peer,'block '+FLOWER,'seasonal_blooms:picked_cinder_poppy')
                         expect(s,'fertile '+FLOWER+' minecraft:wheat','true')
                     if phase in ('MID_SUMMER','MID_WINTER'):
                         winter=phase=='MID_WINTER'
@@ -176,7 +176,7 @@ def main(run):
                                    snow_eligible=ask(s,'snow 328 240 464'))
                     time.sleep(.5)
                 if year==2:set_season(c,peer,'EARLY_SPRING')
-        clock=nbt(s/'world/data/better_seasonal_flora_year.dat')['data']
+        clock=nbt(s/'world/data/seasonal_blooms_year.dat')['data']
         require(clock['Year']==year+(year==2),'missed/duplicate annual transition')
         run.record('saved-calendar',clock=clock)
 

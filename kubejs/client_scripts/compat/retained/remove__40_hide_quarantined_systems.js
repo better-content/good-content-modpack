@@ -49,14 +49,14 @@ var BC_HIDDEN_ITEMS = (BC_QUARANTINE_POLICY.items || [])
         'createsifter:advanced_custom_mesh',
         // Registered Manufacturing components remain for save continuity, but
         // the removed PLA/PP chain no longer grants these acquisitions.
-        'better_manufacturing:pla_stock',
-        'better_manufacturing:pp_stock',
-        'better_manufacturing:lactide',
-        'better_manufacturing:propylene',
-        'better_manufacturing:tin_carboxylate_catalyst',
-        'better_manufacturing:supported_dehydrogenation_catalyst',
-        'better_manufacturing:coordination_polymerisation_catalyst',
-        'better_manufacturing:lactic_culture'
+        'machine_parts:pla_stock',
+        'machine_parts:pp_stock',
+        'machine_parts:lactide',
+        'machine_parts:propylene',
+        'machine_parts:tin_carboxylate_catalyst',
+        'machine_parts:supported_dehydrogenation_catalyst',
+        'machine_parts:coordination_polymerisation_catalyst',
+        'machine_parts:lactic_culture'
     ])
 
 function bcHideRegisteredItems(event) {
@@ -68,14 +68,14 @@ function bcHideRegisteredItems(event) {
 }
 
 var BC_HIDDEN_FLUIDS = [
-    'better_manufacturing:sugar_solution',
-    'better_manufacturing:lactic_acid_broth',
-    'better_manufacturing:concentrated_lactic_acid',
-    'better_manufacturing:dry_lactide',
-    'better_manufacturing:molten_pla',
-    'better_manufacturing:hot_propylene',
-    'better_manufacturing:propylene_stream',
-    'better_manufacturing:molten_pp'
+    'machine_parts:sugar_solution',
+    'machine_parts:lactic_acid_broth',
+    'machine_parts:concentrated_lactic_acid',
+    'machine_parts:dry_lactide',
+    'machine_parts:molten_pla',
+    'machine_parts:hot_propylene',
+    'machine_parts:propylene_stream',
+    'machine_parts:molten_pp'
 ]
 
 JEIEvents.hideItems(function (event) {

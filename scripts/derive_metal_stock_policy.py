@@ -63,7 +63,7 @@ def derive(path):
             current = r['requirements'].get('heat')
             if current is not None and current < 950 and m in metals - {'iron','copper'}:
                 temps[r['id']]=950
-            elif m=='iron' and r['id'].startswith('better_ore_geology:') and current and current>800:
+            elif m=='iron' and r['id'].startswith('ore_deposits:') and current and current>800:
                 temps[r['id']]=800
     for r in recipes:
         if len(r['outputs']) != 1 or not r['inputs'] or r['fluids_in'] or r['fluids_out']:
@@ -89,7 +89,7 @@ def derive(path):
     temps['tconstruct:smeltery/melting/metal/cadmium/nugget'] = 950
     # The pack also normalizes the *amount* on each full-chunk rewrite,
     # including those whose provider temperatures are already correct.
-    geology = 'better_ore_geology:compat/tconstruct/melting/'
+    geology = 'ore_deposits:compat/tconstruct/melting/'
     for key in list(temps):
         if key.startswith(geology): del temps[key]
     for family in ('brassroot','copper_bloom','embercrown','ghostpitch','ironstone','tin_quartz'):

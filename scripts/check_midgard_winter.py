@@ -27,7 +27,7 @@ class RegionReader(NbtReader):
 def states(section):
     storage = section.get('block_states', {})
     palette = storage.get('palette', [])
-    if not any(p['Name'].startswith(('dtmidgard:', 'better_seasonal_flora:')) for p in palette):
+    if not any(p['Name'].startswith(('dtmidgard:', 'seasonal_blooms:')) for p in palette):
         return
     if len(palette) == 1:
         yield palette[0], 4096
@@ -65,7 +65,7 @@ def check(world):
             for section in chunk['sections']:
                 for entry, n in states(section):
                     name = entry['Name']
-                    if name.startswith('better_seasonal_flora:'):
+                    if name.startswith('seasonal_blooms:'):
                         if entry['Properties']['stage'] != '0':
                             raise ValueError(f'non-dormant {name} in winter at chunk {x},{z}')
                         counts['dormant'] += n

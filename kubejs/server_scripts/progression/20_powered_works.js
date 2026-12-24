@@ -6,7 +6,7 @@ ServerEvents.recipes(function (event) {
         I: '#forge:ingots/iron', S: '#forge:stone', L: '#forge:stripped_logs'
     }).id('kubejs:powered_works/andesite_machine_block')
 
-    var partVariants = Platform.isLoaded('better_manufacturing')
+    var partVariants = Platform.isLoaded('machine_parts')
     function variant(output, pattern, key, role, slot, operation, id) {
         if (!partVariants) { event.shaped(output, pattern, key).id(id); return }
         var ingredients = {}
@@ -14,8 +14,8 @@ ServerEvents.recipes(function (event) {
             var value = key[symbol]
             ingredients[symbol] = value.charAt(0) === '#' ? { tag: value.substring(1) } : { item: value }
         })
-        event.custom({ type: 'better_manufacturing:part_variant', pattern: pattern, key: ingredients,
-            result: { item: output }, function: 'better_manufacturing:create/' + operation,
+        event.custom({ type: 'machine_parts:part_variant', pattern: pattern, key: ingredients,
+            result: { item: output }, function: 'machine_parts:create/' + operation,
             parts: [{ role: role, slot: slot }] }).id(id)
     }
     // Iron workshop transmission is available before Seared metallurgy. Keep
@@ -72,10 +72,10 @@ ServerEvents.recipes(function (event) {
         'liner', 1, 'fluid_envelope', 'kubejs:powered_works/workshop/basin')
     event.remove({ id: 'create:crafting/kinetics/whisk' })
     if (partVariants) {
-        event.custom({ type: 'better_manufacturing:part_variant', pattern: ['CH ', 'SCS', 'SSS'],
+        event.custom({ type: 'machine_parts:part_variant', pattern: ['CH ', 'SCS', 'SSS'],
             key: { H: { item: 'tconstruct:tool_handle' }, C: { tag: 'forge:ingots/iron' },
                 S: { tag: 'forge:plates/iron' } }, result: { item: 'create:whisk' },
-            function: 'better_manufacturing:create/mixing', parts: [{ role: 'shaft', slot: 1 }]
+            function: 'machine_parts:create/mixing', parts: [{ role: 'shaft', slot: 1 }]
         }).id('kubejs:powered_works/workshop/whisk')
     } else {
         event.shaped('create:whisk', [' C ', 'SCS', 'SSS'], {
@@ -119,10 +119,10 @@ ServerEvents.recipes(function (event) {
     // hidden alloy prerequisite for fans or the Aether wind-power branch.
     event.remove({ id: 'create:crafting/kinetics/propeller' })
     if (partVariants) {
-        event.custom({ type: 'better_manufacturing:part_variant', pattern: ['PBP', 'BSB', 'PBP'],
+        event.custom({ type: 'machine_parts:part_variant', pattern: ['PBP', 'BSB', 'PBP'],
             key: { B: { item: 'tconstruct:small_blade' }, P: { tag: 'forge:plates/iron' },
                 S: { item: 'create:shaft' } },
-            result: { item: 'create:propeller' }, function: 'better_manufacturing:create/airflow',
+            result: { item: 'create:propeller' }, function: 'machine_parts:create/airflow',
             parts: [{ role: 'north', slot: 1 }, { role: 'west', slot: 3 },
                 { role: 'east', slot: 5 }, { role: 'south', slot: 7 }]
         }).id('kubejs:powered_works/workshop/propeller')
@@ -184,12 +184,12 @@ ServerEvents.recipes(function (event) {
         if (partVariants) {
             // Put the native stick cost and Nether-brick gate directly around
             // the two working handles. No visually identical marked precursor.
-            event.custom({ type: 'better_manufacturing:part_variant',
+            event.custom({ type: 'machine_parts:part_variant',
                 pattern: ['WAW', 'HCH', 'SNS'],
                 key: { W: { tag: 'minecraft:planks' }, A: { item: 'create:andesite_casing' },
                     H: { item: 'tconstruct:tool_handle' }, C: { item: 'create:cogwheel' },
                     S: { item: 'minecraft:stick' }, N: { item: 'minecraft:nether_brick' } },
-                result: { item: 'createsifter:sifter' }, function: 'better_manufacturing:sifter/machine',
+                result: { item: 'createsifter:sifter' }, function: 'machine_parts:sifter/machine',
                 parts: [{ role: 'left', slot: 3 }, { role: 'right', slot: 5 }]
             }).id('kubejs:powered_works/refinement/sifter')
         } else {
@@ -203,8 +203,8 @@ ServerEvents.recipes(function (event) {
     }
     event.remove({ id: 'create:mechanical_crafting/crushing_wheel' })
     if (partVariants) {
-        event.custom({ type: 'better_manufacturing:bulk_wheel_variant',
-            function: 'better_manufacturing:createbulk/crushing_wheel', acceptMirrored: false,
+        event.custom({ type: 'machine_parts:bulk_wheel_variant',
+            function: 'machine_parts:createbulk/crushing_wheel', acceptMirrored: false,
             pattern: ['   H   ', '  AAA  ', ' AAPAA ', ' APNPA ', ' AAPAA ', '  AAA  ', '   L   '],
             key: { A: { item: 'create:andesite_alloy' }, P: { tag: 'minecraft:planks' },
                 N: { item: 'minecraft:nether_brick' }, H: { item: 'tconstruct:hammer_head' },

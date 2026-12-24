@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
         "pattern": [
           "B",
@@ -30,7 +30,7 @@
         "result": {
           "item": "create:portable_fluid_interface"
         },
-        "function": "better_manufacturing:create/fluid_transfer",
+        "function": "machine_parts:create/fluid_transfer",
         "parts": [
           {
             "role": "wetted_fitting",
@@ -45,7 +45,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

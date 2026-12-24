@@ -5,13 +5,13 @@ var BC_RAW_METAL_RECIPE_ROUTES = [
     {
         source: 'quark:building/crafting/raw_iron_bricks_revert',
         id: 'kubejs:ore_policy/raw_iron_bricks_to_tin_quartz',
-        output: '9x better_ore_geology:small_ore_chunk_tin_quartz',
+        output: '9x ore_deposits:small_ore_chunk_tin_quartz',
         ingredients: ['quark:raw_iron_bricks']
     },
     {
         source: 'quark:building/crafting/raw_copper_bricks_revert',
         id: 'kubejs:ore_policy/raw_copper_bricks_to_copper_bloom',
-        output: '9x better_ore_geology:small_ore_chunk_copper_bloom',
+        output: '9x ore_deposits:small_ore_chunk_copper_bloom',
         ingredients: ['quark:raw_copper_bricks']
     },
     {
@@ -29,7 +29,7 @@ var BC_RAW_METAL_RECIPE_ROUTES = [
 ]
 
 ServerEvents.recipes(function (event) {
-    if (!Platform.isLoaded('better_ore_geology')) return
+    if (!Platform.isLoaded('ore_deposits')) return
 
     for (var i = 0; i < BC_RAW_METAL_RECIPE_ROUTES.length; i++) {
         var route = BC_RAW_METAL_RECIPE_ROUTES[i]

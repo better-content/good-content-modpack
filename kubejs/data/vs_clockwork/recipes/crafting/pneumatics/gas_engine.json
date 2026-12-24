@@ -9,11 +9,11 @@
         },
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           " P ",
           "DTD",
@@ -33,7 +33,7 @@
         "result": {
           "item": "vs_clockwork:gas_engine"
         },
-        "function": "better_manufacturing:clockwork/gas_engine",
+        "function": "machine_parts:clockwork/gas_engine",
         "parts": [
           {
             "role": "left",
@@ -56,7 +56,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

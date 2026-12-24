@@ -16,8 +16,8 @@ import zipfile
 IDS = frozenset('iron_law eternal_engine alloy_testament captive_hearth ark seed_covenant patient_hive familiars_name cartographers_memory font_atlas prospectors_eye celestial_almanac communal_archive fortified_beginnings founders_exchange sacrificial_tradition spirit_awakening chalk_covenant patient_alchemist shaped_horizon turning_year deep_compact chosen_omen'.split())
 INHERITANCE = frozenset('ark seed_covenant patient_hive familiars_name'.split())
 FIELDS = ('schema', 'phase', 'lineage', 'base_generation', 'revision', 'transaction', 'source_world', 'selected', 'configuration', 'payloads', 'nominators')
-SNAPSHOT = Path('data/better_world_management/world-axioms-v1.json')
-STATE = Path('.better_world_management')
+SNAPSHOT = Path('data/lineage/world-axioms-v1.json')
+STATE = Path('.lineage')
 RUNTIME = Path('kubejs/config/world_axioms_runtime.json')
 PACK = Path('datapacks/world_axioms_v1')
 FAMILIES = ('copper_bloom', 'tin_quartz', 'brassroot')
@@ -243,15 +243,15 @@ def ore_projection(root, build):
     options = config('deep_compact', build['configuration'].get('deep_compact', {}))
     low, high = (0, 80) if options['band'] == 'shallow' else (-48, 16)
     safe(root / 'mods')
-    jars = list((root / 'mods').glob('better-ore-geology-*.jar'))
-    require(len(jars) == 1, 'Deep Compact requires exactly one native better-ore-geology jar')
+    jars = list((root / 'mods').glob('ore-deposits-and-surface-samples-*.jar'))
+    require(len(jars) == 1, 'Deep Compact requires exactly one native ore-deposits-and-surface-samples jar')
     jar = safe(jars[0])
     require(jar.is_file(), 'Invalid geology owner jar')
     files = {}
     with zipfile.ZipFile(jar) as archive:
         require(len(archive.namelist()) == len(set(archive.namelist())), 'Duplicate jar entries')
         for variant in ('home', 'echo'):
-            name = 'data/better_ore_geology/worldgen/placed_feature/' + options['deposit'] + '_' + variant + '.json'
+            name = 'data/ore_deposits/worldgen/placed_feature/' + options['deposit'] + '_' + variant + '.json'
             info = archive.getinfo(name)
             require(info.file_size <= 65536 and (info.external_attr >> 16) & 0o170000 != 0o120000, 'Unsafe native feature entry')
             raw = archive.read(info)
@@ -293,7 +293,7 @@ def owned_pack(world, target=None):
             if path.is_file():
                 actual.append(path.relative_to(target).as_posix())
         require(set(actual) == set(owned['files']) | {marker}, 'Unowned files in generated datapack')
-        allowed = {'pack.mcmeta'} | {'data/better_ore_geology/worldgen/placed_feature/' + f + '_' + v + '.json' for f in FAMILIES for v in ('home', 'echo')}
+        allowed = {'pack.mcmeta'} | {'data/ore_deposits/worldgen/placed_feature/' + f + '_' + v + '.json' for f in FAMILIES for v in ('home', 'echo')}
         require(set(owned['files']) <= allowed, 'Invalid owned datapack manifest')
     else:
         owned = {'files': []}

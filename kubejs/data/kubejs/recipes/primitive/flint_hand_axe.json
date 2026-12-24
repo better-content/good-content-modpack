@@ -3,7 +3,7 @@
   "category": "equipment",
   "ingredients": [
     {
-      "item": "better_compat_fixes:flint_shard"
+      "item": "cross_mod_fixes:flint_shard"
     },
     {
       "item": "farmersdelight:canvas"

@@ -33,9 +33,9 @@ SCHEMA = 'world_axioms_real_succession_launch_v1'
 BOOTSTRAP_CODE_SHA = 'efd82147bc16945b8e6a14b71d6556299d94f2ff26427fc1791ac9205634fd6d'
 PRODUCTION_SHA = 'b5e160ddc3654d24223f30fa187221abd009d278b175a857bfd93e030adf025f'
 FIXTURE_SHA = '9f832f7c27622140a60c7a98c28250a85bdbc7a8670fd6c3fbce83750e11c8a7'
-FIXTURE = ROOT.parent / 'mod_source/better-world-management/build/libs/better-world-management-0.1.0-native-fixtures.jar'
+FIXTURE = ROOT.parent / 'mod_source/lineage-world-succession-and-inheritance/build/libs/lineage-world-succession-and-inheritance-0.1.0-native-fixtures.jar'
 JAVA = Path('/home/dev/.sdkman/candidates/java/17.0.17-tem/bin/java')
-CLASS = 'com.bettercontent.betterworldmanagement.worldshaping.AxiomSuccessionNativeTests'
+CLASS = 'com.goodcontent.lineage.worldshaping.AxiomSuccessionNativeTests'
 TESTS = {'source': 'sourcestageall24andrequestrealreset',
          'target': 'successorall24nativestateclaimsandretry',
          'postclaim-restart': 'postclaimrestartpreservesreceiptsandentities'}
@@ -460,17 +460,17 @@ def bundle(production, fixture, out):
         a, b = set(main.namelist()), set(tests.namelist())
         collision = {n for n in a & b if not (main.getinfo(n).is_dir() and tests.getinfo(n).is_dir())}
         allowed = {'META-INF/MANIFEST.MF', 'META-INF/mods.toml', 'pack.mcmeta'}
-        refmap = 'better_world_management.refmap.json'
+        refmap = 'lineage.refmap.json'
         if refmap in collision:
             need(main.read(refmap) == tests.read(refmap), 'Refmap collision differs')
             allowed.add(refmap)
         need(collision <= allowed, 'Fixture overrides production class/resource')
         raw_main, raw_test = main.read('META-INF/mods.toml'), tests.read('META-INF/mods.toml')
         m, t = tomllib.loads(raw_main.decode()), tomllib.loads(raw_test.decode())
-        namespace = 'better_world_management_feasibility'
+        namespace = 'lineage_feasibility'
         need(set(t) == {'modLoader', 'loaderVersion', 'license', 'mods', 'dependencies'}
              and all(t[k] == m[k] for k in ('modLoader', 'loaderVersion', 'license'))
-             and [x['modId'] for x in m['mods']] == ['better_world_management']
+             and [x['modId'] for x in m['mods']] == ['lineage']
              and [x['modId'] for x in t['mods']] == [namespace]
              and set(t['dependencies']) == {namespace}, 'Unexpected fixture namespace or metadata')
         match = re.search(rb'(?m)^\[\[mods\]\]\s*$', raw_test)
@@ -505,7 +505,7 @@ def bundle(production, fixture, out):
 def policy(runtime, out):
     path = runtime / 'kubejs/config/crafting_policy.json'
     original = read(path)
-    ns = 'better_world_management_feasibility'
+    ns = 'lineage_feasibility'
     need(ns not in original.get('namespaces', {}) and original.get('enforcement', {}).get('unknown_loaded_namespaces') == 'blocking',
          'Fixture namespace already classified or unknown namespaces not blocked')
     (out / 'original-native-crafting-policy.json').write_bytes(path.read_bytes())
@@ -558,9 +558,9 @@ def validate_source(runtime, material_sha=None, bootstrap_sha=None, fresh_nonce=
     module = bootstrap_module()
     module.validate(runtime, material_sha, bootstrap_sha)
     receipt = read(runtime / 'runtime-inputs-v1.json')
-    need(receipt.get('pinned_release', {}).get('source_build_sha256', {}).get('better-world-management') == PRODUCTION_SHA,
+    need(receipt.get('pinned_release', {}).get('source_build_sha256', {}).get('lineage-world-succession-and-inheritance') == PRODUCTION_SHA,
          'Production JAR source/build pin changed')
-    production = runtime / 'mods/better-world-management-0.1.0.jar'
+    production = runtime / 'mods/lineage-world-succession-and-inheritance-0.1.0.jar'
     need(sha(production) == PRODUCTION_SHA and sha(FIXTURE) == FIXTURE_SHA, 'Production/fixture changed')
     with zipfile.ZipFile(FIXTURE) as z:
         need(CLASS.replace('.', '/') + '.class' in z.namelist(), 'Exact main fixture class absent')
@@ -594,14 +594,14 @@ def validate_pins(runtime, material_sha, bootstrap_sha, fresh_nonce):
          and boot_receipt.get('actual_resets_performed') == 0
          and boot_receipt.get('native_acceptance') is False,
          'Bootstrap origin/identity changed')
-    need(sha(ROOT / 'dist/build-26/server/better-content.zip') == material['accepted_zip_expected_sha256']
-         and sha(ROOT / 'dist/build-26/client/better-content.zip') == material['client_zip_expected_sha256'],
+    need(sha(ROOT / 'dist/build-26/server/good-content.zip') == material['accepted_zip_expected_sha256']
+         and sha(ROOT / 'dist/build-26/client/good-content.zip') == material['client_zip_expected_sha256'],
          'Exact accepted Build26 ZIP pair drifted')
     return material
 
 
 def lineage(runtime, generation):
-    row = contract(runtime / '.better_world_management/lineage-v5.tsv', 'BC_PRESTIGE_LINEAGE_V5')
+    row = contract(runtime / '.lineage/lineage-v5.tsv', 'BC_PRESTIGE_LINEAGE_V5')
     need(row.get('generation') == row.get('total_prestiges') == str(generation)
          and row.get('lineage') == bootstrap_module().LINEAGE,
          'Wrong native lineage')
@@ -646,7 +646,7 @@ def promotion(runtime, line):
         need(str(f['source_seed']) != str(f['target_seed']), 'Target reused source world seed')
     tx = f.get('transaction')
     need(isinstance(tx, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}', tx), 'Unsafe transaction')
-    state = runtime / '.better_world_management'
+    state = runtime / '.lineage'
     tr = state / 'transactions' / tx
     phase = contract(tr / 'phase-v2.tsv', 'BC_PRESTIGE_TRANSACTION_PHASE_V2')
     need(phase == {'transaction': tx, 'phase': 'lineage-committed'}, 'Supervisor did not commit lineage')
@@ -679,12 +679,12 @@ def promotion(runtime, line):
     need(all(axiom.get(k) == v for k, v in {'schema': 'world_axiom_health_v1', 'status': 'healthy',
          'lineage': line, 'transaction': tx, 'generation': 24, 'build_sha256': f['build_sha256']}.items()),
          'No native all23 policy health')
-    build = read(runtime / 'world/data/better_world_management/world-axioms-v1.json')
+    build = read(runtime / 'world/data/lineage/world-axioms-v1.json')
     need(build.get('lineage') == line and build.get('transaction') == tx
          and build.get('base_generation') == 23 and build.get('sha256') == f['build_sha256']
          and isinstance(build.get('selected'), list) and len(build['selected']) == len(set(build['selected'])) == 23,
          'Promoted active all23 build mismatch' )
-    build_bytes = (runtime / 'world/data/better_world_management/world-axioms-v1.json').read_bytes()
+    build_bytes = (runtime / 'world/data/lineage/world-axioms-v1.json').read_bytes()
     need(all(p.read_bytes() == build_bytes for p in (state / 'world-axioms-v1.json', tr / 'world-axiom-reset-v1.json')),
          'Frozen source/target snapshot bytes mismatch')
     projection = read(runtime / 'kubejs/config/world_axioms_runtime.json')
@@ -696,7 +696,7 @@ def promotion(runtime, line):
     archive = safe(archives[0]); digest = sha(archive)
     need(Path(str(archive) + '.sha256').read_text() == digest + '  ' + archive.name + '\n', 'Archive sidecar mismatch')
     with zipfile.ZipFile(archive) as z:
-        need({'world/level.dat', 'better-world-management-archive-manifest-v1.tsv'} <= set(z.namelist()),
+        need({'world/level.dat', 'lineage-world-succession-and-inheritance-archive-manifest-v1.tsv'} <= set(z.namelist()),
              'Source archive omits native world/manifest')
     control = state / 'control'
     for p in ('*reset*', '*successor-request*', '*staged*', '*shutdown-request*'):
@@ -712,7 +712,7 @@ def target_disk(runtime, proof):
     need(f.get('natural_selected_biome') == proof['health']['resolved_biome']
          and type(f.get('natural_selected_spawn')) is int,
          'Native selected-biome arrival proof absent or differs from health')
-    journal_path = runtime / 'world/data/better_world_management/world-axiom-journal-v1.json'
+    journal_path = runtime / 'world/data/lineage/world-axiom-journal-v1.json'
     journal = read(journal_path)
     need(journal.get('transaction') == proof['transaction'] and journal.get('build_sha256') == proof['build_sha256'],
          'Claim journal transaction changed')
@@ -828,7 +828,7 @@ def verify_restart(runtime, target, proof, report, manifest_sha):
     need(observation.get('process') == started
          and started not in {proof['fixture']['source_process'], proof['fixture']['target_process']},
          'Restart was not a distinct third JVM')
-    need(sha(runtime / 'world/data/better_world_management/world-axiom-journal-v1.json') == observation['journal_sha256'],
+    need(sha(runtime / 'world/data/lineage/world-axiom-journal-v1.json') == observation['journal_sha256'],
          'Restart altered released claim journal')
     return {'observation_sha256': sha(runtime / 'postclaim-restart-observation-v1.json'),
             'native_process': started}
@@ -859,9 +859,9 @@ def admission(args, runtime):
 
 def verify_wrapper(runtime):
     entry = (runtime / 'run.sh').read_text()
-    wrapper = (runtime / 'better-world-management-server.sh').read_text()
+    wrapper = (runtime / 'lineage-world-succession-and-inheritance-server.sh').read_text()
     forge = (runtime / 'run-forge.sh').read_text()
-    need('better-world-management-server.sh' in entry and 'run-forge.sh' in wrapper
+    need('lineage-world-succession-and-inheritance-server.sh' in entry and 'run-forge.sh' in wrapper
          and 'cat <&0 >&8' in wrapper and 'wait "$SUCCESSOR_PID"' in wrapper,
          'Unreviewed production supervisor/stdin path')
     matches = re.findall(r'@(libraries/[^\s"\']+/unix_args\.txt)', forge)
@@ -877,13 +877,13 @@ def overlay(runtime, out, phase, target_sha=None):
     prior = shlex.split(jvm_path.read_text(), comments=True)
     need(all(x.startswith('-') and 'gameTestServer' not in x for x in prior), 'Unsafe inherited JVM argument')
     kept = [x for x in prior if not x.startswith(('-Xms', '-Xmx', '-XX:ActiveProcessorCount=',
-            '-Djava.io.tmpdir=', '-Dworld_axioms.', '-Dbetter_world_management.fixture.'))]
+            '-Djava.io.tmpdir=', '-Dworld_axioms.', '-Dlineage.fixture.'))]
     jvm = kept + ['-Xms512m', '-Xmx6G', '-XX:ActiveProcessorCount=4', '-Djava.io.tmpdir=/home/dev/.tmp',
                   '-Dworld_axioms.nativeFixtures=true', '-Dworld_axioms.campaign=succession',
                   '-Dworld_axioms.autoFixtures=true', '-Dworld_axioms.test=' + TESTS[phase],
                   '-Dworld_axioms.stopAfterFixtures=' + ('false' if phase == 'source' else 'true'),
-                  '-Dbetter_world_management.fixture.allow_real_succession=true',
-                  '-Dbetter_world_management.fixture.synthetic_parent_generation=23']
+                  '-Dlineage.fixture.allow_real_succession=true',
+                  '-Dlineage.fixture.synthetic_parent_generation=23']
     manifest_sha = None
     if phase == 'postclaim-restart':
         path = runtime / 'postclaim-restart-input-v1.json'
@@ -914,14 +914,14 @@ def immutable_paths(runtime, material, phase, out):
     # Forge rewrites configs: a separate exact-pair inventory and finite
     # same-pair Smoke-output attestation guards ALL config paths, not a skip.
     # Bundle, policy, JVM args and server.properties are explicit overlays.
-    excluded = {'mods/better-world-management-0.1.0.jar', 'kubejs/config/crafting_policy.json',
+    excluded = {'mods/lineage-world-succession-and-inheritance-0.1.0.jar', 'kubejs/config/crafting_policy.json',
                 'user_jvm_args.txt', 'server.properties'}
     paths = [runtime / name for name in material['final_files'] if name not in excluded
              and not name.startswith('config/')]
     paths += [runtime / 'runtime-inputs-v1.json', runtime / 'all24-source-bootstrap-v1/result.json',
               FIXTURE, ROOT / 'scripts/all24_bootstrap_main.py', ROOT / 'scripts/all24_materialize_main.py',
               ROOT / 'scripts/all24_config_attestation_main.py',
-              ROOT / 'dist/build-26/server/better-content.zip', ROOT / 'dist/build-26/client/better-content.zip',
+              ROOT / 'dist/build-26/server/good-content.zip', ROOT / 'dist/build-26/client/good-content.zip',
               Path(__file__), runtime / OUT / 'source/original-production.jar',
               runtime / OUT / 'source/native-bundle.json', runtime / OUT / 'source/native-policy.json']
     paths += [p for p in (runtime / 'all24-source-bootstrap-v1').rglob('*') if p.is_file()]
@@ -970,14 +970,14 @@ def run_phase(args, runtime, material, predecessor):
         with zipfile.ZipFile(FIXTURE) as z:
             need(CLASS.replace('.', '/') + '.class' in z.namelist(), 'Exact fixture class absent')
         if args.phase == 'source':
-            report['native_bundle'] = bundle(runtime / 'mods/better-world-management-0.1.0.jar', FIXTURE, out)
+            report['native_bundle'] = bundle(runtime / 'mods/lineage-world-succession-and-inheritance-0.1.0.jar', FIXTURE, out)
             report['native_policy'] = policy(runtime, out)
             line = lineage(runtime, 23)
         else:
             source = read(runtime / OUT / 'source/result.json')
             report['native_bundle'] = source['native_bundle']
             report['native_policy'] = source['native_policy']
-            need(sha(runtime / 'mods/better-world-management-0.1.0.jar') == report['native_bundle']['bundle_sha256'],
+            need(sha(runtime / 'mods/lineage-world-succession-and-inheritance-0.1.0.jar') == report['native_bundle']['bundle_sha256'],
                  'Source native bundle changed')
             need(sha(runtime / 'kubejs/config/crafting_policy.json') == report['native_policy']['policy_sha256'],
                  'Source fixture namespace policy changed')
@@ -988,7 +988,7 @@ def run_phase(args, runtime, material, predecessor):
         if manifest_sha: report['restart_manifest_sha256'] = manifest_sha
         immutable = snapshot(immutable_paths(runtime, material, args.phase, out))
         write(out / 'immutable-pre.json', immutable)
-        need(immutable[str(ROOT / 'dist/build-26/server/better-content.zip')] ==
+        need(immutable[str(ROOT / 'dist/build-26/server/good-content.zip')] ==
              material['accepted_zip_expected_sha256'], 'Exact accepted ZIP drifted')
         config_gate = config_module()
         config_refs = config_gate.anchors()  # Pins BOTH ZIPs, ready/Smoke, and source witness.
@@ -1031,16 +1031,16 @@ def run_phase(args, runtime, material, predecessor):
                     raise ValueError('Production retry/rollback/startup fatal observed')
                 if args.phase == 'source' and not report['normal_console_stop_sent']:
                     fixture_path = runtime / 'world-axiom-succession-fixture-v1.json'
-                    if fixture_path.exists() and (runtime / '.better_world_management/lineage-v5.tsv').exists():
+                    if fixture_path.exists() and (runtime / '.lineage/lineage-v5.tsv').exists():
                         native_paths = set((runtime / 'axiom-native-results').glob('*/results.json')) - prior
                         source_process = read(fixture_path).get('source_process', '')
                         source_pid = source_process.split('@')[0]
                         source_reports = [p for p in native_paths if read(p).get('process_id') == int(source_pid)] if source_pid.isdigit() else []
                         native_fixture = read(fixture_path)
-                        if source_reports and native_fixture.get('source_successor_guard') == 'PASS_NO_RESTAGE' and contract(runtime / '.better_world_management/lineage-v5.tsv',
+                        if source_reports and native_fixture.get('source_successor_guard') == 'PASS_NO_RESTAGE' and contract(runtime / '.lineage/lineage-v5.tsv',
                                                         'BC_PRESTIGE_LINEAGE_V5').get('generation') == '24':
                             proof = promotion(runtime, line)
-                            active = contract(runtime / '.better_world_management/control/active-successor-process-v2.tsv',
+                            active = contract(runtime / '.lineage/control/active-successor-process-v2.tsv',
                                               'BC_PRESTIGE_ACTIVE_SUCCESSOR_V2')
                             target_pid = active.get('pid')
                             now = owned(token)
@@ -1174,7 +1174,7 @@ def run_phase(args, runtime, material, predecessor):
                                     and bool(report.get('config_output_sha256')))
         if report['phase_accepted'] and args.phase in ('source', 'target'):
             try:
-                saved = [p for base in (runtime / 'world', runtime / '.better_world_management')
+                saved = [p for base in (runtime / 'world', runtime / '.lineage')
                          for p in base.rglob('*') if p.is_file()]
                 saved += [runtime / 'world-axiom-succession-fixture-v1.json', runtime / 'server.properties']
                 report['saved_state_sha256'] = snapshot(saved)

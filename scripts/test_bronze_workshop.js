@@ -31,7 +31,7 @@ const fuel = 'tconstruct:smeltery/alloys/molten_invar'
 add(fuel,{type:'tconstruct:alloy',inputs:[{tag:'forge:molten_iron',amount:180},{tag:'forge:molten_nickel',amount:90}], result:{tag:'forge:molten_invar',amount:270}})
 add('fallout_wastelands_:wrenchcraft',{type:'minecraft:crafting_shaped',key:{I:{tag:'forge:ingots/steel'},N:{tag:'forge:nuggets/steel'},R:{item:'fallout_wastelands_:tire_iron'}}})
 add('tconstruct:tools/materials/iron/ingot',{type:'tconstruct:material',material:'tconstruct:iron'})
-const reactor = 'better_nuclear_engineering:'
+const reactor = 'fission_reactors:'
 const casing = reactor+'fabrication/fission_reactor_casing'
 const alloy = reactor+'mixing/thermoconducting_alloy'
 const coolant = reactor+'mixing/aluminum_nak'
@@ -69,5 +69,5 @@ for (const [name,family] of Object.entries(products.families)) {
     }
 }
 for (const name of ['config/adlods/Deposits/iron.cfg','config/adlods/Deposits/iron_echo.cfg',
-    'kubejs/data/better_ore_geology/worldgen/placed_feature/ironstone_home.json','kubejs/data/better_ore_geology/worldgen/placed_feature/ironstone_echo.json']) assert(!fs.existsSync(path.join(root,name)),name)
+    'kubejs/data/ore_deposits/worldgen/placed_feature/ironstone_home.json','kubejs/data/ore_deposits/worldgen/placed_feature/ironstone_echo.json']) assert(!fs.existsSync(path.join(root,name)),name)
 console.log('PASS workshop tiers, steel substitutions, relic exclusions, bronze stock, copper bootstrap and 64 sifts')

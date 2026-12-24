@@ -110,12 +110,12 @@
       ]
     },
     {
-      "name": "better_content:coast_0",
+      "name": "good_content:coast_0",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "better_industrial_heat:dried_cod",
+          "name": "heat_pipes:dried_cod",
           "weight": 3,
           "functions": [
             {
@@ -130,7 +130,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "better_industrial_heat:dried_salmon",
+          "name": "heat_pipes:dried_salmon",
           "weight": 2,
           "functions": [
             {

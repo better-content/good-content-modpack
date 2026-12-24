@@ -59,7 +59,7 @@ console.log('PASS source: 101 sources accounted for, 182 exact sift recipes, fou
 
 // Inspect both recipe owners. The optional integration ships inside the
 // reobfuscated reactor JAR, not in a generated source-tree staging folder.
-const nuclear = 'better_nuclear_engineering:'
+const nuclear = 'fission_reactors:'
 const specialist = new Map(), blocked = new Set()
 const capture = r => ({id:id=>{
     if (id==='goety:pulverize/diorite_pulverize') return
@@ -71,9 +71,9 @@ vm.runInNewContext(read('kubejs/server_scripts/processing/specialist_linings.js'
 })
 const shipped = JSON.parse(require('node:child_process').execFileSync('python3',['-c',`
 import glob,json,zipfile
-jar,=glob.glob('mods/better-nuclear-engineering-*.jar')
+jar,=glob.glob('mods/nuclearcraft-neohaul-fork-create-fission-reactors-and-turbines-*.jar')
 with zipfile.ZipFile(jar) as z:
-    base='data/better_nuclear_engineering/recipes/'
+    base='data/fission_reactors/recipes/'
     assert 'mineral_sample' not in json.loads(z.read('nuclear_catalog.json'))['items']
     assert base+'mixing/graphite_dust.json' not in z.namelist()
     print(json.dumps({n[len(base):-5]:json.loads(z.read(n)) for n in z.namelist() if n.startswith(base+'geology/') and n.endswith('.json')}))

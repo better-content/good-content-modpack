@@ -12,7 +12,7 @@ function execute(worldManagementInstalled) {
   const event = {
     remove(query) { removed.push(query.output) },
     shaped(result, pattern, key) {
-      if (result === 'better_world_management:world_condenser_interface' && !worldManagementInstalled) {
+      if (result === 'lineage:world_condenser_interface' && !worldManagementInstalled) {
         throw Error('KubeJS would reject absent World Management result')
       }
       assert.ok(Array.isArray(pattern) && pattern.length > 0 && key)
@@ -23,8 +23,8 @@ function execute(worldManagementInstalled) {
   vm.runInNewContext(script, {
     ServerEvents: { recipes(callback) { callback(event) } },
     Platform: { isLoaded(mod) {
-      assert.ok(['better_manufacturing', 'better_world_management'].includes(mod))
-      return mod === 'better_manufacturing' || worldManagementInstalled
+      assert.ok(['machine_parts', 'lineage'].includes(mod))
+      return mod === 'machine_parts' || worldManagementInstalled
     } },
     global: { bcPncrStack(item, count) { return { item, count } } }
   }, { filename: '80_tech_palette.js', timeout: 1000 })
@@ -32,7 +32,7 @@ function execute(worldManagementInstalled) {
 }
 const missing = execute(false)
 const installed = execute(true)
-const wlm = 'better_world_management:world_condenser_interface'
+const wlm = 'lineage:world_condenser_interface'
 assert.ok(!missing.removed.includes(wlm))
 assert.ok(!missing.recipes.some(row => row.result === wlm))
 assert.ok(installed.removed.includes(wlm))

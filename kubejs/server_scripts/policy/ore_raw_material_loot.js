@@ -5,21 +5,21 @@ var BC_RAW_METAL_LOOT_ROUTES = [
     ['minecraft:iron_ingot', 'kubejs:bronze_ingot'],
     ['minecraft:iron_nugget', 'kubejs:bronze_nugget'],
     ['minecraft:iron_block', 'kubejs:bronze_block'],
-    ['alexscaves:uranium', 'better_nuclear_engineering:uranium_ingot'],
-    ['alexscaves:uranium_shard', 'better_nuclear_engineering:uranium_nugget'],
-    ['alexscaves:block_of_uranium', 'better_nuclear_engineering:uranium_block'],
-    ['minecraft:raw_iron', 'better_ore_geology:small_ore_chunk_tin_quartz'],
-    ['minecraft:raw_copper', 'better_ore_geology:small_ore_chunk_copper_bloom'],
+    ['alexscaves:uranium', 'fission_reactors:uranium_ingot'],
+    ['alexscaves:uranium_shard', 'fission_reactors:uranium_nugget'],
+    ['alexscaves:block_of_uranium', 'fission_reactors:uranium_block'],
+    ['minecraft:raw_iron', 'ore_deposits:small_ore_chunk_tin_quartz'],
+    ['minecraft:raw_copper', 'ore_deposits:small_ore_chunk_copper_bloom'],
     ['minecraft:raw_gold', 'minecraft:gold_nugget'],
     // Raw metal blocks already represent refined block value. Preserve their
     // stack count in the equivalent block instead of multiplying loot value.
-    ['minecraft:raw_iron_block', 'better_ore_geology:ore_chunk_tin_quartz'],
+    ['minecraft:raw_iron_block', 'ore_deposits:ore_chunk_tin_quartz'],
     ['minecraft:raw_copper_block', 'minecraft:copper_block'],
     ['minecraft:raw_gold_block', 'minecraft:gold_block']
 ]
 
 LootJS.modifiers(function (event) {
-    if (!Platform.isLoaded('better_ore_geology')) return
+    if (!Platform.isLoaded('ore_deposits')) return
 
     var rawMetalLoot = event.addLootTableModifier(/^(?!minecraft:empty$).*$/)
     for (var i = 0; i < BC_RAW_METAL_LOOT_ROUTES.length; i++) {

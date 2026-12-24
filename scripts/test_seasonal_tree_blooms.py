@@ -9,20 +9,20 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / 'kubejs'
-DATA = 'data/better_seasonal_trees/seasonal_trees/'
+DATA = 'data/seasonal_foliage/seasonal_trees/'
 
 
 class SeasonalTreeBlooms(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        jar, = (ROOT / 'mods').glob('better-seasonal-trees-*.jar')
+        jar, = (ROOT / 'mods').glob('dynamic-trees-and-serene-seasons-seasonal-foliage-*.jar')
         cls.jar = zipfile.ZipFile(jar)
         cls.addClassCleanup(cls.jar.close)
         paths = {n for n in cls.jar.namelist() if n.startswith(DATA) and n.endswith('.json')}
         paths.update(p.relative_to(PACK).as_posix() for p in (PACK / DATA).glob('*.json'))
         cls.profiles = [json.loads(cls.read(n)) for n in sorted(paths)]
         cls.species = {p['speciesId']: p for p in cls.profiles}
-        cls.visuals = json.loads(cls.read('assets/better_seasonal_trees/seasonal_visuals/catalogue.json'))
+        cls.visuals = json.loads(cls.read('assets/seasonal_foliage/seasonal_visuals/catalogue.json'))
 
     @classmethod
     def read(cls, name):
@@ -80,9 +80,9 @@ class SeasonalTreeBlooms(unittest.TestCase):
         roster = {
             'dynamictrees': 'acacia apple_oak azalea birch cherry cocoa dark_oak jungle jungle_undergrowth mangrove mega_jungle mega_spruce oak oak_undergrowth spruce swamp_oak tall_birch',
             'dtfruitsdelight': 'bayberry durian fig hawberry kiwi lychee mango mangosteen orange peach pear persimmon',
-            'better_hexerei_dynamic_trees': 'mahogany willow witch_hazel',
-            'better_malum_dynamic_trees': 'runewood azure_runewood',
-            'better_spicy_farmers': 'cinnamon clove',
+            'dthexerei': 'mahogany willow witch_hazel',
+            'dtmalum': 'runewood azure_runewood',
+            'spices_and_seasoning': 'cinnamon clove',
             'dtarsnouveau': 'blue_archwood green_archwood purple_archwood red_archwood yellow_archwood',
             'dtmidgard': 'aspen yellow_aspen maple orange_maple red_maple yellow_maple pine white_pine',
             'dtquark': 'ancient fiery_blossom frosty_blossom serene_blossom sunny_blossom warm_blossom',
@@ -114,7 +114,7 @@ class SeasonalTreeBlooms(unittest.TestCase):
         orchard = ['dynamictrees:apple_oak'] + ['dtfruitsdelight:' + n for n in
                     ('hawberry', 'pear', 'peach', 'kiwi', 'orange', 'persimmon', 'bayberry')]
         self.assertEqual(len({self.visuals['visuals'][self.species[s]['bloomVisual']] for s in orchard}), len(orchard))
-        for s in ('better_spicy_farmers:clove', 'better_spicy_farmers:cinnamon', 'dynamictrees:mangrove'):
+        for s in ('spices_and_seasoning:clove', 'spices_and_seasoning:cinnamon', 'dynamictrees:mangrove'):
             self.assertEqual(self.species[s]['habit'], 'EVERGREEN')
         for s in ('dtmidgard:red_maple', 'dtmidgard:aspen', 'dtfruitsdelight:peach'):
             self.assertLess(self.species[s]['bloomStart'], self.species[s]['leafOutStart'])

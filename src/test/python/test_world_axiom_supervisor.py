@@ -22,22 +22,22 @@ class SupervisorFixture:
     def __init__(self, mode='success', laws=True, deep=False):
         self.root = Path(tempfile.mkdtemp(prefix='world-axiom-supervisor-', dir=TEMP))
         self.mode = mode
-        self.control = self.root / '.better_world_management/control'
+        self.control = self.root / '.lineage/control'
         self.control.mkdir(parents=True)
-        for directory in ('mods', 'config', 'world/data/better_world_management'):
+        for directory in ('mods', 'config', 'world/data/lineage'):
             (self.root / directory).mkdir(parents=True, exist_ok=True)
-        for name in ('better-world-management-server.sh', 'world-axioms.py'):
+        for name in ('lineage-world-succession-and-inheritance-server.sh', 'world-axioms.py'):
             shutil.copy2(PACK / name, self.root / name)
-        (self.root / 'mods/better-world-management-fixture.jar').write_bytes(b'PROCESS MOCK ONLY')
-        (self.root / 'config/better_world_management-biomes.txt').write_text('minecraft:plains\n')
+        (self.root / 'mods/lineage-world-succession-and-inheritance-fixture.jar').write_bytes(b'PROCESS MOCK ONLY')
+        (self.root / 'config/lineage-biomes.txt').write_text('minecraft:plains\n')
         (self.root / 'server.properties').write_text('level-name=world\nlevel-seed=7\nlevel-type=minecraft:normal\n')
         (self.root / 'world/level.dat').write_bytes(b'MOCK OLD LEVEL DATA')
-        self.tsv(self.root / '.better_world_management/lineage-v5.tsv', 'BC_PRESTIGE_LINEAGE_V5',
+        self.tsv(self.root / '.lineage/lineage-v5.tsv', 'BC_PRESTIGE_LINEAGE_V5',
                  lineage='lineage-test', total_prestiges=0, generation=0)
         identity = dict(lineage='lineage-test', base_generation=0, transaction='tx-test', world='world', old_seed=7,
                         biome_1='minecraft:plains', biome_2='-', biome_3='-')
         self.tsv(self.control / 'reset-request-v5.tsv', 'BC_PRESTIGE_RESET_V5', state='committed', **identity, seed_mode='random')
-        self.tsv(self.root / 'world/data/better_world_management/reset-binding-v5.tsv', 'BC_PRESTIGE_WORLD_BINDING_V5', **identity)
+        self.tsv(self.root / 'world/data/lineage/reset-binding-v5.tsv', 'BC_PRESTIGE_WORLD_BINDING_V5', **identity)
         self.tsv(self.control / 'reset-perks-v2.tsv', 'BC_PRESTIGE_RESET_PERKS_V2', lineage='lineage-test', base_generation=0,
                  target_generation=1, transaction='tx-test', perks='biome_selection', biome_1='minecraft:plains', biome_2='-', biome_3='-')
         build = dict(schema='world_axioms_v1', phase='committed', lineage='lineage-test', base_generation=0, revision=0,
@@ -46,13 +46,13 @@ class SupervisorFixture:
             build['selected'] = ['deep_compact']
             build['configuration'] = {'deep_compact': AXIOMS.config('deep_compact', {'band': 'shallow'})}
             # Synthetic owner-jar input exercises the REAL projection CLI, not native ore generation.
-            native = {'feature': 'better_ore_geology:copper_bloom', 'placement': [
+            native = {'feature': 'ore_deposits:copper_bloom', 'placement': [
                 {'type': 'minecraft:count', 'count': 3},
                 {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform',
                  'min_inclusive': {'absolute': -48}, 'max_inclusive': {'absolute': 16}}}]}
-            with zipfile.ZipFile(self.root / 'mods/better-ore-geology-fixture.jar', 'w') as jar:
+            with zipfile.ZipFile(self.root / 'mods/ore-deposits-and-surface-samples-fixture.jar', 'w') as jar:
                 for variant in ('home', 'echo'):
-                    jar.writestr('data/better_ore_geology/worldgen/placed_feature/copper_bloom_' + variant + '.json', json.dumps(native))
+                    jar.writestr('data/ore_deposits/worldgen/placed_feature/copper_bloom_' + variant + '.json', json.dumps(native))
         build['sha256'] = hashlib.sha256(AXIOMS.compact(build)).hexdigest()
         self.build = build
         if laws:
@@ -73,7 +73,7 @@ elif len(args)>5 and args[3]=='manifest':
         launcher.write_text('''#!/usr/bin/env python3
 import json,os,pathlib,time
 root=pathlib.Path(__file__).parent
-control=root/'.better_world_management/control'
+control=root/'.lineage/control'
 request=control/'successor-request-v5.tsv'
 with (root/'boots.jsonl').open('a') as out:
  out.write(json.dumps({'successor':request.exists(),'runtime':json.loads((root/'kubejs/config/world_axioms_runtime.json').read_text())})+'\\n')
@@ -81,7 +81,7 @@ if not request.exists(): raise SystemExit(0)
 values=dict(line.split('\\t',1) for line in request.read_text().splitlines()[1:])
 def tsv(path,magic,pairs): path.write_text(magic+'\\n'+''.join(k+'\\t'+str(v)+'\\n' for k,v in pairs))
 world=root/'world'
-assert (world/'data/better_world_management/world-axioms-v1.json').is_file(), 'prepare must precede Forge boot'
+assert (world/'data/lineage/world-axioms-v1.json').is_file(), 'prepare must precede Forge boot'
 (world/'level.dat').write_bytes(b'MOCK NEW LEVEL DATA')
 mode=os.environ.get('MOCK_MODE','success')
 pairs=[('lineage',values['lineage']),('base_generation',values['base_generation']),('target_generation',values['target_generation']),
@@ -93,7 +93,7 @@ if mode!='missing_legacy_health': tsv(control/'health-result-v5.tsv','BC_PRESTIG
 tsv(control/'perk-health-v3.tsv','BC_PRESTIGE_PERK_HEALTH_V3',[
  ('lineage',values['lineage']),('base_generation',values['base_generation']),('target_generation',values['target_generation']),
  ('transaction',values['transaction']),('attempt',values['attempt']),('resolved_biome',values['biome_1']),('spawn_x',0),('spawn_y',80),('spawn_z',0)])
-build=json.loads((world/'data/better_world_management/world-axioms-v1.json').read_text())
+build=json.loads((world/'data/lineage/world-axioms-v1.json').read_text())
 health=dict(schema='world_axiom_health_v1',status='healthy',lineage=build['lineage'],transaction=build['transaction'],
  generation=build['base_generation']+1,build_sha256=build['sha256'])
 if mode=='bad_axiom_digest': health['build_sha256']='0'*64
@@ -116,7 +116,7 @@ while request.exists() and not (control/'shutdown-request-v5.tsv').exists(): tim
             env.pop('PRESTIGE_TEST_INTERRUPT_AT', None)
         invocation = self.root / ('invocation-' + str(len(list(self.root.glob('invocation-*.log')))) + '.log')
         with invocation.open('w') as output:
-            result = subprocess.run(['bash', str(self.root / 'better-world-management-server.sh')], input='', text=True,
+            result = subprocess.run(['bash', str(self.root / 'lineage-world-succession-and-inheritance-server.sh')], input='', text=True,
                                     stdout=output, stderr=output, env=env, timeout=120)
         result.stdout = ''
         result.stderr = invocation.read_text()
@@ -126,10 +126,10 @@ while request.exists() and not (control/'shutdown-request-v5.tsv').exists(): tim
 
     @property
     def tx(self):
-        return self.root / '.better_world_management/transactions/tx-test'
+        return self.root / '.lineage/transactions/tx-test'
 
     def generation(self):
-        return (self.root / '.better_world_management/lineage-v5.tsv').read_text().splitlines()[-1]
+        return (self.root / '.lineage/lineage-v5.tsv').read_text().splitlines()[-1]
 
 
 class WorldAxiomSupervisorTests(unittest.TestCase):
@@ -138,7 +138,7 @@ class WorldAxiomSupervisorTests(unittest.TestCase):
         reset = fixture.control / 'reset-request-v5.tsv'
         reset.rename(fixture.control / 'held-request')
         launcher = fixture.root / 'run-forge.sh'
-        launcher.write_text('#!/bin/bash\ncd "$(dirname "$0")/.better_world_management/control" || exit 2\n'
+        launcher.write_text('#!/bin/bash\ncd "$(dirname "$0")/.lineage/control" || exit 2\n'
                             'mv held-request reset-request-v5.tsv || exit 3\nexit 17\n')
         for _ in range(2):
             result = fixture.run()
@@ -173,7 +173,7 @@ class WorldAxiomSupervisorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         boot = json.loads((fixture.root / 'boots.jsonl').read_text())
         self.assertFalse(boot['successor'])
-        self.assertFalse((fixture.root / '.better_world_management/initial-spawn').exists())
+        self.assertFalse((fixture.root / '.lineage/initial-spawn').exists())
 
     def test_legacy_extra_line_still_rejected(self):
         fixture = SupervisorFixture()
@@ -264,7 +264,7 @@ class WorldAxiomSupervisorTests(unittest.TestCase):
         self.assertEqual(fixture.generation(), 'generation\t1')
         frozen = fixture.tx / 'world-axiom-reset-v1.json'
         self.assertEqual(frozen.read_bytes(), (fixture.root / 'world' / AXIOMS.SNAPSHOT).read_bytes())
-        self.assertEqual(frozen.read_bytes(), (fixture.root / '.better_world_management/world-axioms-v1.json').read_bytes())
+        self.assertEqual(frozen.read_bytes(), (fixture.root / '.lineage/world-axioms-v1.json').read_bytes())
         self.assertTrue((fixture.tx / 'world-axiom-health-v1.json').is_file())
         self.assertFalse(list(fixture.control.glob('world-axiom-*.json')))
         self.assertEqual(json.loads((fixture.root / AXIOMS.RUNTIME).read_text())['generation'], 1)
@@ -277,7 +277,7 @@ class WorldAxiomSupervisorTests(unittest.TestCase):
         result = fixture.run()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(fixture.generation(), 'generation\t1')
-        self.assertTrue((fixture.root / '.better_world_management/world-axioms-v1.json').is_file())
+        self.assertTrue((fixture.root / '.lineage/world-axioms-v1.json').is_file())
 
     def test_changed_frozen_snapshot_is_rejected_on_resume(self):
         fixture = SupervisorFixture()
@@ -301,7 +301,7 @@ class WorldAxiomSupervisorTests(unittest.TestCase):
         self.assertFalse((fixture.root / 'world' / AXIOMS.PACK).exists())
         self.assertEqual(len(list(fixture.tx.glob('failed-attempt-*/datapacks/world_axioms_v1/pack.mcmeta'))), 8)
         for variant in ('home', 'echo'):
-            path = f'failed-attempt-*/{AXIOMS.PACK}/data/better_ore_geology/worldgen/placed_feature/copper_bloom_{variant}.json'
+            path = f'failed-attempt-*/{AXIOMS.PACK}/data/ore_deposits/worldgen/placed_feature/copper_bloom_{variant}.json'
             self.assertEqual(len(list(fixture.tx.glob(path))), 8)
         self.assertEqual(len(list(fixture.tx.glob('failed-attempt-*-world-axiom-runtime-v1.json'))), 8)
         self.assertFalse((fixture.control / 'world-axiom-reset-v1.json').exists())

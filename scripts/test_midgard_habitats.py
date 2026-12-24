@@ -44,21 +44,21 @@ class MidgardHabitats(unittest.TestCase):
             'fruitsdelight/hamimelon': 'fruitsdelight:hamimelon_stem',
             'minecraft/patch_melon': 'minecraft:melon_stem',
             'aether/berry_bush_patch': 'aether:berry_bush',
-            'better_wild_fruit_trees/firethorn': 'goety:firethorn',
+            'wild_fruit_trees/firethorn': 'goety:firethorn',
         }.items():
             namespace, key = name.split('/')
             feature = read(DATA / namespace / 'worldgen/configured_feature' / (key + '.json'))
-            self.assertEqual(feature, {'type': 'better_wild_fruit_trees:bush_field', 'config': {'block': anchor}})
+            self.assertEqual(feature, {'type': 'wild_fruit_trees:bush_field', 'config': {'block': anchor}})
         soil = read(DATA / 'fruitsdelight/tags/blocks/pineapple_grows_on.json')
         self.assertFalse(soil['replace'])
         self.assertIn('midgard:white_sand', soil['values'])
         moss = read(DATA / 'goety/worldgen/configured_feature/red_moss_bonemeal.json')
         self.assertEqual({row['data']['Name']: row['weight'] for row in moss['config']['state_provider']['entries']},
                          {'goety:sienna_grass': 50, 'goety:sienna_fern': 30, 'goety:windswept_dead_bush': 10})
-        wild = DATA / 'better_wild_fruit_trees'
+        wild = DATA / 'wild_fruit_trees'
         modifier = read(wild / 'forge/biome_modifier/firethorn.json')
         self.assertEqual(modifier['biomes'], '#goety:has_windswept_tree')
-        self.assertEqual(modifier['features'], 'better_wild_fruit_trees:firethorn')
+        self.assertEqual(modifier['features'], 'wild_fruit_trees:firethorn')
         self.assertEqual(read(wild / 'worldgen/placed_feature/firethorn.json')['feature'], modifier['features'])
 
     def test_overworld_fruit_fallback_covers_the_complement_of_tree_habitats(self):
@@ -72,7 +72,7 @@ class MidgardHabitats(unittest.TestCase):
                                                         'random': {'...': 40, 'apple_oak': 1}}})
         self.assertCountEqual([rule['select']['tags'][1] for rule in rules[1:]], habitats)
         for rule in rules[1:]:
-            self.assertEqual(rule['select']['tags'][0], '#better_wild_fruit_trees:replaced_stands')
+            self.assertEqual(rule['select']['tags'][0], '#wild_fruit_trees:replaced_stands')
             self.assertEqual(set(rule['apply']), {'species'})
             self.assertEqual(rule['apply']['species']['method'], 'SPLICE_BEFORE')
 

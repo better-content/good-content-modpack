@@ -1,6 +1,6 @@
 {
   "starter_package": {
-    "item": "better_rail_beetle:better_rail_beetle",
+    "item": "rail_beetle:rail_beetle",
     "nbt": "{RailBeetleStarterPackage:1b}"
   },
   "hook_order": [
@@ -29,7 +29,7 @@
       "[world.ancient_wood]/\"Ancient City Loot Quality\"": 1
     },
     "server-config/config-overrides/quark-common.toml": "config/quark-common.toml",
-    "defaultconfigs/better_tinkers_loot_affixes-server.toml": {
+    "defaultconfigs/part_affixes-server.toml": {
       "/chestCacheChance": 0.06,
       "/chestCurrencyChance": 0.15
     },

@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
         "pattern": [
           "HM0",
@@ -48,7 +48,7 @@
         "result": {
           "item": "complicated_bees:centrifuge"
         },
-        "function": "better_manufacturing:bees/separation",
+        "function": "machine_parts:bees/separation",
         "parts": [
           {
             "role": "rotor",
@@ -63,7 +63,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

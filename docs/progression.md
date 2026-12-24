@@ -89,7 +89,7 @@ acceptance claim. Tinkers' Construct & Create: Machine Parts & Performance remai
 Create: Transmission Losses adds component- and RPM-dependent transmission demand
 to the native network's stress total. Shafts, gears, belts and chains consume part
 of the available capacity; this is not gradual RPM decay along a shaft. Its rates
-come from [pack configuration](../config/better_create_kinetic_loss-common.toml),
+come from [pack configuration](../config/transmission_losses-common.toml),
 not the material of a handle used to craft a shaft.
 
 A central shaft-driven workshop and local air/electric drives therefore present
@@ -132,7 +132,7 @@ do not establish the whole current roster. Both conditional Tinkers' Construct &
 and no-Manufacturing recipe branches, native alternatives and later KubeJS removal
 passes must be checked before a release claim.
 
-The [Manufacturing selection ledger](../kubejs/data/better_manufacturing/coverage.json)
+The [Manufacturing selection ledger](../kubejs/data/machine_parts/coverage.json)
 lists 93 Create IDs and 73 Sifting/Diesel/Compressed Creativity/Clockwork/Trackwork
 IDs, including six explicitly excluded entries. It inventories part coverage,
 **not** 166 progression gates, live machines or accepted routes. The separately
@@ -186,7 +186,7 @@ its deferral live in [Aspirational features](design.md#create-power-and-capabili
 **2026-11-17 approved five-choice source contract — source and tests authored,
 compile-only checked; not staged or gameplay-accepted.** The bounded [five-aspect exception](design.md#five-gameplay-categories-for-diet-life-development-and-commerce)
 replaces the eight Life builds with **Power, Motion, Endurance, Renewal and
-Control**, using IDs `better_rpg_progression:power`, `:motion`, `:endurance`,
+Control**, using IDs `per_life_rpg_stats:power`, `:motion`, `:endurance`,
 `:renewal` and `:control`. This is a fresh-world change, not an update to existing
 characters. Old body-part/build allocations and auto-plans receive no migration,
 refund or compatibility guarantee; keep existing worlds untouched.
@@ -253,7 +253,7 @@ for sacks, awnings, doormats, feeding troughs, thatch, and wattle-and-daub, whil
 coal provides the ordinary fire-pit route. Explicitly bamboo-, flax-, food-, or
 magic-themed content remains tied to its own material.
 
-Break loose rocks for pebbles and twigs for sticks. The eight [break-only decorations](../kubejs/data/better_compat_fixes/tags/blocks/break_only_groundcover.json) drop 1–2 resources and have a 50% chance of one extra item. Empty-hand right-click no longer collects them. Silk Touch returns only the decoration.
+Break loose rocks for pebbles and twigs for sticks. The eight [break-only decorations](../kubejs/data/cross_mod_fixes/tags/blocks/break_only_groundcover.json) drop 1–2 resources and have a 50% chance of one extra item. Empty-hand right-click no longer collects them. Silk Touch returns only the decoration.
 
 | Ground cover | Primary | Possible extra |
 |---|---|---|
@@ -262,7 +262,7 @@ Break loose rocks for pebbles and twigs for sticks. The eight [break-only decora
 | Twigs | Sticks | Tree bark |
 | Bones / charred bones / muddy bones | Bones | Bone meal / charcoal / mud |
 
-For a knife and hand axe, gather two sticks and two pieces of raw material (SubWild pebbles, vanilla bones or flint, in any combination). Three gravel also craft into two flint. Right-click natural or placed stone with the raw material. Each valid strike turns one piece into **one matching shard**. The [pack surface list](../kubejs/data/better_compat_fixes/tags/blocks/knapping_surfaces.json) extends ordinary stone and cobblestone with solid geological linings, not terracotta, molten rock or magma. All three pebble types give stone shards. PVJ decorations themselves cannot be knapped.
+For a knife and hand axe, gather two sticks and two pieces of raw material (SubWild pebbles, vanilla bones or flint, in any combination). Three gravel also craft into two flint. Right-click natural or placed stone with the raw material. Each valid strike turns one piece into **one matching shard**. The [pack surface list](../kubejs/data/cross_mod_fixes/tags/blocks/knapping_surfaces.json) extends ordinary stone and cobblestone with solid geological linings, not terracotta, molten rock or magma. All three pebble types give stone shards. PVJ decorations themselves cannot be knapped.
 
 Craft one shard with a handle for a TCon butcher knife. Cut grass and craft four straw into canvas. Combine canvas, a handle and a shard for a TCon hand axe. Each tool takes its material from its own shard. Shards have no other recipes. This is a scoped port of [No Tree Punching](https://github.com/alcatrazEscapee/no-tree-punching/tree/05c46ca24a69302f0b1fe86b48a54e5704cf4928), not its global harvesting changes or a second set of tools.
 
@@ -824,7 +824,7 @@ The reference is the former same-material TCon Sword baseline. Native attack spe
 
 The pack uses Epic Fight 20.15.5. Every chassis in the 44-entry balance catalogue has an explicit capability selecting an existing Epic Fight form. Longbow, Crossbow, and Swasher retain the integration's dedicated ranged capabilities.
 
-`kubejs/config/tcon_edps_catalogue.json` drives hover guidance and two synced item tags. The 18 `better_compat_fixes:adaptive_tools` retain contextual mining and combat. The 26 `better_compat_fixes:combat_first` weapons, including Cleaver, cannot mine even if their tool definitions include harvesting hooks. The form alone does not decide this: Battle Spade uses Sword attacks but remains a tool. The Butcher Knife follows normal tool rules. `#kubejs:butcher_knife_cuts` selects vegetation cuts that cost three base durability, not the blocks the knife is allowed to break.
+`kubejs/config/tcon_edps_catalogue.json` drives hover guidance and two synced item tags. The 18 `cross_mod_fixes:adaptive_tools` retain contextual mining and combat. The 26 `cross_mod_fixes:combat_first` weapons, including Cleaver, cannot mine even if their tool definitions include harvesting hooks. The form alone does not decide this: Battle Spade uses Sword attacks but remains a tool. The Butcher Knife follows normal tool rules. `#kubejs:butcher_knife_cuts` selects vegetation cuts that cost three base durability, not the blocks the knife is allowed to break.
 
 | Tool form | Tools |
 |---|---|

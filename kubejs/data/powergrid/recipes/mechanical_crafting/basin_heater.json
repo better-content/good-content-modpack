@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:powergrid_mechanical_variant",
+        "type": "machine_parts:powergrid_mechanical_variant",
         "acceptMirrored": true,
         "key": {
           "C": {
@@ -33,7 +33,7 @@
         "result": {
           "item": "powergrid:basin_heater"
         },
-        "function": "better_manufacturing:powergrid/heating",
+        "function": "machine_parts:powergrid/heating",
         "parts": [
           {"role": "thermal_support", "slot": 5},
           {"role": "coil_0", "slot": 0},
@@ -50,7 +50,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:prettypipes_mechanical",
+        "type": "machine_parts:prettypipes_mechanical",
         "pattern": [
           "TST",
           "SRS",
@@ -36,7 +36,7 @@
         "result": {
           "item": "prettypipes:pressurizer"
         },
-        "function": "better_manufacturing:prettypipes/pressurizer",
+        "function": "machine_parts:prettypipes/pressurizer",
         "handle_slot": 9
       }
     },
@@ -46,7 +46,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

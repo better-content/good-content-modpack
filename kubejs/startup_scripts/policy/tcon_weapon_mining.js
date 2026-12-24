@@ -1,5 +1,5 @@
 // Standalone fallback only. With Compat Fixes installed its shared client/server policy owns both events.
-if (!Platform.isLoaded('better_compat_fixes')) {
+if (!Platform.isLoaded('cross_mod_fixes')) {
     const weapons = {}
     JSON.parse(JsonIO.readString('kubejs/config/tcon_edps_catalogue.json')).weapons.forEach(function (row) {
         weapons[row.item] = true

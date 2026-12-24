@@ -5,7 +5,7 @@ ServerEvents.recipes(event => {
     const groups = {
         'minecraft:quartz': 'unearthed:quartzite minecraft:diorite',
         'minecraft:flint': 'unearthed:conglomerate unearthed:deep_conglomerate',
-        'better_nuclear_engineering:zirconium_dust': 'minecraft:granite',
+        'fission_reactors:zirconium_dust': 'minecraft:granite',
         'bloodmagic:sulfur': 'minecraft:blackstone minecraft:basalt',
         'minecraft:gray_dye': 'minecraft:cobbled_deepslate',
         'subwild:gravel_pile': 'minecraft:mossy_cobblestone minecraft:andesite',

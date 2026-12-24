@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:pneu_drill_bit_source",
+        "type": "machine_parts:pneu_drill_bit_source",
         "output": "pneumaticcraft:drill_bit_netherite",
         "material_tag": "forge:ingots/netherite"
       }
@@ -20,7 +20,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

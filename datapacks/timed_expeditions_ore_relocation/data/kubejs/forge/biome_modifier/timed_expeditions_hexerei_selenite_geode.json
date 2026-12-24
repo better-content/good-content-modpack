@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#kubejs:timed_expeditions_ore_targets/sky",
+  "features": "kubejs:timed_expeditions_hexerei_selenite_geode",
+  "step": "underground_decoration"
+}

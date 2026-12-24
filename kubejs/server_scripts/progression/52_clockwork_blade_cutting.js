@@ -2,7 +2,7 @@
 // source crafts pay one real broad blade and tough handle for each resulting
 // blade while retaining the input plank species and each pair's material rate.
 ServerEvents.recipes(function (event) {
-    if (!Platform.isLoaded('vs_clockwork') || !Platform.isLoaded('better_manufacturing')) return
+    if (!Platform.isLoaded('vs_clockwork') || !Platform.isLoaded('machine_parts')) return
 
     var ids = Ingredient.of('#minecraft:planks').itemIds
     if (!ids || !ids.length) throw new Error('Clockwork blade cutting requires the loaded plank tag')
@@ -21,7 +21,7 @@ ServerEvents.recipes(function (event) {
         event.custom({
             type: 'create:cutting',
             ingredients: [{ type: 'forge:partial_nbt', items: planks,
-                nbt: { 'better_manufacturing:clockwork_blade_cutting': { output: 'vs_clockwork:' + name } } }],
+                nbt: { 'machine_parts:clockwork_blade_cutting': { output: 'vs_clockwork:' + name } } }],
             processingTime: 100,
             results: [{ item: 'vs_clockwork:' + name, count: count }]
         }).id(id)

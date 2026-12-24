@@ -9,14 +9,14 @@
         },
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:mechanical_part_variant",
+        "type": "machine_parts:mechanical_part_variant",
         "category": "misc",
         "acceptMirrored": false,
-        "function": "better_manufacturing:clockwork/gas_thermal",
+        "function": "machine_parts:clockwork/gas_thermal",
         "pattern": [
           "PGP",
           "KCK",
@@ -62,7 +62,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

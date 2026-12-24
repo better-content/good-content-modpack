@@ -7,7 +7,7 @@ sys.path.insert(0, str(PACK / 'scripts'))
 from check_midgard_winter import RegionReader
 
 SEED = 2035470883242020178
-STATE = '.better_world_management'
+STATE = '.lineage'
 JAVA = Path(os.getenv('JAVA_HOME', Path.home()/'.sdkman/candidates/java/17.0.17-tem'))/'bin'
 
 
@@ -65,7 +65,7 @@ class Run:
         require(ready['status']=='passed' and ready['tiers']['smoke']['status']=='passed', 'need Smoke pair')
         self.zip = {}
         for side in ('client','server'):
-            path = self.dist/side/'better-content.zip'
+            path = self.dist/side/'good-content.zip'
             require(sha(path)==ready['candidates'][side+'_sha256'], 'artifact mismatch: '+side)
             self.zip[side] = path
         self.root = Path(tempfile.mkdtemp(prefix=f'lineage-{phase}-',dir=PACK/'generated/test-evidence'))
@@ -81,9 +81,9 @@ class Run:
         dest = self.root/name
         dest.mkdir()
         with zipfile.ZipFile(self.zip['server']) as z: z.extractall(dest)
-        s = dest/'better-content-server'
+        s = dest/'good-content-server'
         require(not (s/'world').exists() and not (s/STATE).exists(), 'not pristine')
-        for n in ('run.sh','run-forge.sh','better-world-management-server.sh'): (s/n).chmod(0o755)
+        for n in ('run.sh','run-forge.sh','lineage-world-succession-and-inheritance-server.sh'): (s/n).chmod(0o755)
         props = s/'server.properties'
         text = props.read_text()
         for k,v in {'server-ip':'127.0.0.1','server-port':port(),'online-mode':'false','enable-query':'false',

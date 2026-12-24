@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           "WAW",
           "HCH",
@@ -39,7 +39,7 @@
           "item": "createsifter:sifter",
           "count": 1
         },
-        "function": "better_manufacturing:sifter/machine",
+        "function": "machine_parts:sifter/machine",
         "parts": [
           {
             "slot": 3,
@@ -58,7 +58,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

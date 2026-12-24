@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = Path('scripts/loot')
 DATA = Path('kubejs/data')
 JS = Path('kubejs/server_scripts')
-BEETLES = JS / 'transport/20_found_better_rail_beetles.js'
+BEETLES = JS / 'transport/20_found_rail_beetles.js'
 HOOKS = JS / 'utility/21_starter_hook_loot.js'
 PNCR = JS / 'progression/82_pneumaticcraft_acquisition.js'
 REGISTRY = DATA / 'forge/loot_modifiers/global_loot_modifiers.json'
@@ -114,7 +114,7 @@ def lootjs(owners, root, actions):
     require(re.fullmatch(r'\{[a-zA-Z0-9_:,]+\}', beetle['nbt']), 'invalid starter package marker')
     lines = ["// Found Beetles are an early rail-work exception to manufactured machine parts.",
              '// The item marker is read once by RailBeetleItem and yields fixed, ordinary supplies.',
-             'LootJS.modifiers(event => {', "    if (!Platform.isLoaded('better_rail_beetle')) return"]
+             'LootJS.modifiers(event => {', "    if (!Platform.isLoaded('rail_beetle')) return"]
     for key, row in sorted(owners.items()):
         if 'beetle' in row:
             lines += [f"    event.addLootTableModifier('{key}')",

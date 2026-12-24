@@ -3,7 +3,7 @@
 #	Namespaces:   '<minecraft>'
 #	Tags:         '#forge:stone'
 #	IDs:          'minecraft:stone'
-Blocks = ["better_dimension_fonts:dimensional_font"]
+Blocks = ["timed_expeditions:dimensional_font"]
 
 [Physics]
 	#The maximum weight the block(s) can support both horizontally and vertically.

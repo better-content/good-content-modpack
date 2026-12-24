@@ -19,8 +19,8 @@
     "molybdenum": "kubejs:molybdenum_nugget"
   },
   "nuclear_nuggets": {
-    "uranium": "better_nuclear_engineering:uranium_nugget",
-    "thorium": "better_nuclear_engineering:thorium_nugget"
+    "uranium": "fission_reactors:uranium_nugget",
+    "thorium": "fission_reactors:thorium_nugget"
   },
   "tints": {
     "cadmium": "#D8D4A6", "titanium": "#B4C5D6", "osmium": "#627DA1",
@@ -30,8 +30,8 @@
     "coal": "minecraft:coal", "flint": "minecraft:flint", "clay": "minecraft:clay_ball",
     "sand": "subwild:sand_pile", "gravel": "subwild:gravel_pile", "calcite": "kubejs:calcite_shard",
     "sulfur": "bloodmagic:sulfur", "redstone": "minecraft:redstone", "quartz": "minecraft:quartz",
-    "lapis": "minecraft:lapis_lazuli", "amethyst": "better_ore_geology:amethyst_chip",
-    "emerald": "better_ore_geology:emerald_chip", "diamond": "better_ore_geology:diamond_chip",
+    "lapis": "minecraft:lapis_lazuli", "amethyst": "ore_deposits:amethyst_chip",
+    "emerald": "ore_deposits:emerald_chip", "diamond": "ore_deposits:diamond_chip",
     "silver_dust": "occultism:silver_dust"
   },
   "families": {

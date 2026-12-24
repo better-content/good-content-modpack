@@ -28,7 +28,7 @@ def make_pool(name, choices, rate, index):
         entries.append(entry)
     require(entries and rate > 0, f'empty reward: {name}')
     chance(rate)
-    pool = {'name': f'better_content:{name}_{index}', 'rolls': 1, 'entries': entries}
+    pool = {'name': f'good_content:{name}_{index}', 'rolls': 1, 'entries': entries}
     if rate < 1:
         pool['conditions'] = [{'condition': 'minecraft:random_chance', 'chance': rate}]
     return pool
@@ -119,13 +119,13 @@ def expand_variants(design, owners, files, excluded):
     # Variants have no native/migration counterpart. They are independent table IDs, not aliases.
     for key, plan in design['variants'].items():
         resource(key)
-        require(key.startswith('better_content:expeditions/') and key not in owners and key not in excluded,
+        require(key.startswith('good_content:expeditions/') and key not in owners and key not in excluded,
                 f'invalid placement variant: {key}')
         row = {'kind': 'container', 'table': {'type': 'minecraft:chest', 'random_sequence': key, 'pools': []}}
         if 'stock_from' in plan:
             base = plan['stock_from']
             require(base in design['locations'], f'unknown base stock: {base}')
-            row['table']['pools'].append({'name': 'better_content:site_stock', 'rolls': 1,
+            row['table']['pools'].append({'name': 'good_content:site_stock', 'rolls': 1,
                                           'entries': [{'type': 'minecraft:loot_table', 'name': base}]})
         require(not plan.get('supplement') and not plan.get('omit') and not plan.get('rolls'),
                 f'variant must own its prize directly: {key}')
@@ -165,7 +165,7 @@ def projections(source, owners, design):
     affixes = design['omit_workshop_injections']
     require(len(set(affixes)) == len(affixes) and all(owners[k]['kind'] == 'container' for k in affixes),
             'invalid workshop exclusions')
-    remove[tuple('better_tinkers_loot_affixes:' + item for item in (
+    remove[tuple('part_affixes:' + item for item in (
         'affixed_part_cache', 'recasting_flux', 'shearing_flux', 'grafting_flux', 'ruinous_flux'))] = affixes
     lines = []
     for items, keys in remove.items():
@@ -174,7 +174,7 @@ def projections(source, owners, design):
             lines += [f"        .removeLoot('{item}')" for item in items]
     general = design['general']
     keys = sorted(k for k, row in owners.items() if 'general' in row)
-    drinks = ',\n'.join(f"        'better_drinking_water:{name}'" for name in general['drinks'])
+    drinks = ',\n'.join(f"        'water_collection:{name}'" for name in general['drinks'])
     js = (source / 'rewards.js.in').read_text().replace('@assignments@', '\n'.join(lines + additions))
     js = js.replace('@drinks@', drinks).replace('@drink_chance@', chance(general['drink_chance']))
     js = js.replace('@general@', '\n'.join(group + '.apply(addDrink)' for group in modifier_groups(keys)))

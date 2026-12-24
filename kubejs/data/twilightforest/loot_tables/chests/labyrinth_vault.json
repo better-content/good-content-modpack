@@ -298,7 +298,7 @@
       "rolls": 1.0
     },
     {
-      "name": "better_content:labyrinth_0",
+      "name": "good_content:labyrinth_0",
       "rolls": 1,
       "entries": [
         {
@@ -349,7 +349,7 @@
       ]
     },
     {
-      "name": "better_content:maze_guard_1",
+      "name": "good_content:maze_guard_1",
       "rolls": 1,
       "entries": [
         {

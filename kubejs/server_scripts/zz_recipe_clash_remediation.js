@@ -5,7 +5,7 @@
 // a runtime clash detector or an allocator. Pattern costs/results are preserved,
 // and custom/stateful serializers are deliberately not rewritten by this pass.
 var BC_CLASH_PATTERNS = {
-    'better_drinking_water:rain_collector': ['###', ' # ', ' # '],
+    'water_collection:rain_collector': ['###', ' # ', ' # '],
     'hexerei:polished_mahogany_door': ['# #', '# #', '# #'],
     'hexerei:polished_mahogany_fence': ['# #', ' ||', '# #'],
     'hexerei:polished_mahogany_fence_gate': ['||#', '||#'],

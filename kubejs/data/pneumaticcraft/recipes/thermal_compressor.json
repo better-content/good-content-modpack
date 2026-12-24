@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
         "key": {
           "A": {
@@ -43,7 +43,7 @@
           "item": "pneumaticcraft:thermal_compressor"
         },
         "show_notification": true,
-        "function": "better_manufacturing:pneupressure/compression",
+        "function": "machine_parts:pneupressure/compression",
         "parts": [
           {
             "role": "body",
@@ -62,7 +62,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

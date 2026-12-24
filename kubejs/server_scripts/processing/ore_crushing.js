@@ -1,6 +1,6 @@
 // One chunk, one pass. Leave core and host recipes untouched.
 ServerEvents.recipes(event => {
-    const geo = 'better_ore_geology:'
+    const geo = 'ore_deposits:'
     const products = JSON.parse(String(JsonIO.readString('kubejs/config/ore_products.json')))
     Object.keys(products.families).forEach(family => {
         const chunk = {item: geo + 'ore_chunk_' + family}

@@ -85,7 +85,7 @@ def verify(folder):
         if fluid in ('tconstruct:molten_iron','tconstruct:molten_steel'):
             ore = item in ('create:crushed_raw_iron','quark:raw_iron_bricks') or item.endswith('iron_ore')
             fluid = 'tconstruct:molten_tin' if ore else 'tconstruct:molten_bronze'
-        if fluid == 'tconstruct:molten_uranium': fluid = 'better_nuclear_engineering:molten_uranium'
+        if fluid == 'tconstruct:molten_uranium': fluid = 'fission_reactors:molten_uranium'
         melt(item,fluid,size,heat)
     for item,m,size,t,castable in policy['specialty']:
         fluid='kubejs:molten_stock_'+m;assert fluid in regs['fluids'],fluid
@@ -93,7 +93,7 @@ def verify(folder):
         if castable: cast(item,fluid,size)
     for m,names in [('tin',['tinnugget','tiningot','tin_block']),('lead',['lead_nugget','lead_ingot','lead_block']),('aluminum',['aluminiumnugget','aluminum_ingot','aluminum_block'])]:
         for name,size in zip(names,[10,90,810]): cast('fallout_wastelands_:'+name,'tconstruct:molten_'+m,size)
-    reactor = 'better_nuclear_engineering:'
+    reactor = 'fission_reactors:'
     for form,size in [('block',810),('ingot',90),('nugget',10),('dust',90)]:
         melt(reactor+'thorium_'+form, reactor+'molten_thorium', size, 950)
         if form != 'dust': cast(reactor+'thorium_'+form, reactor+'molten_thorium', size)
@@ -107,15 +107,15 @@ def verify(folder):
             assert [(f['id'],f['count']) for f in c['fluids_in']] == [(reactor+'molten_uranium',size)]
     assert 'kubejs:metal_stock/melt/alexscaves/uranium' not in rows
     products = read(ROOT/'kubejs/config/ore_products.json')
-    geo = 'better_ore_geology:'
+    geo = 'ore_deposits:'
     assert set(products['nuggets'].values()) <= regs['items'].keys()
-    nuclear = products['nuclear_nuggets'] if 'better_nuclear_engineering:uranium_nugget' in regs['items'] else {}
+    nuclear = products['nuclear_nuggets'] if 'fission_reactors:uranium_nugget' in regs['items'] else {}
     assert set(nuclear.values()) <= regs['items'].keys()
     for metal, legacy_nugget in products['nuggets'].items():
         nugget = nuclear.get(metal, legacy_nugget)
-        provider = 'better_ore_geology' if metal in ('molybdenum','titanium','thorium') else 'tconstruct'
+        provider = 'ore_deposits' if metal in ('molybdenum','titanium','thorium') else 'tconstruct'
         fluid = f'{provider}:molten_{metal}'
-        if provider == 'better_ore_geology' and metal not in nuclear:
+        if provider == 'ore_deposits' and metal not in nuclear:
             melt(legacy_nugget,fluid,10,950)
             cast(nugget,fluid,10)
         legacy = geo+metal+'_concentrate'

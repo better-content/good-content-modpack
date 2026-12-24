@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:powergrid_mechanical_variant",
+        "type": "machine_parts:powergrid_mechanical_variant",
         "acceptMirrored": true,
         "key": {
           "C": {
@@ -40,7 +40,7 @@
         "result": {
           "item": "powergrid:electric_motor"
         },
-        "function": "better_manufacturing:powergrid/motors",
+        "function": "machine_parts:powergrid/motors",
         "parts": [
           {
             "role": "rotor",
@@ -55,7 +55,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

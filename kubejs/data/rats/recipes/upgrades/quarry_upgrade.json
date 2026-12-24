@@ -1,5 +1,5 @@
 {
-  "type": "better_manufacturing:part_variant",
+  "type": "machine_parts:part_variant",
   "category": "misc",
   "pattern": ["PFP", "HUF", "CCC"],
   "key": {
@@ -10,7 +10,7 @@
     "H": { "item": "tconstruct:pick_head" }
   },
   "result": { "count": 3, "item": "rats:rat_upgrade_quarry" },
-  "function": "better_manufacturing:rats/quarry_work",
+  "function": "machine_parts:rats/quarry_work",
   "parts": [{ "role": "head", "slot": 3 }],
   "show_notification": true
 }

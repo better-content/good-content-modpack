@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
         "pattern": [
           "HMP",
@@ -48,7 +48,7 @@
         "result": {
           "item": "complicated_bees:gyrofuge_advanced_speed_unit"
         },
-        "function": "better_manufacturing:bees/gyrofuge/speed",
+        "function": "machine_parts:bees/gyrofuge/speed",
         "parts": [
           {
             "role": "rotor",
@@ -67,7 +67,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

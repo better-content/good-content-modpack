@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict')
 const {execFileSync} = require('node:child_process')
 const fs = require('node:fs')
-const geo = 'better_ore_geology:'
+const geo = 'ore_deposits:'
 const products = require('../kubejs/config/ore_products.json')
 assert.equal(fs.readFileSync(__dirname+'/../docs/ore-sifting.md','utf8'),require('./ore_sifting_table.js'), 'regenerate the player table')
 const item = item => ({item})
@@ -19,10 +19,10 @@ const fixtures = {
 }
 const shipped = JSON.parse(execFileSync('python3', ['-c', `
 import json,zipfile,glob
-jar,=glob.glob('mods/better-ore-geology-*.jar')
+jar,=glob.glob('mods/ore-deposits-and-surface-samples-*.jar')
 with zipfile.ZipFile(jar) as z:
-    base='data/better_ore_geology/recipes/'
-    print(json.dumps({'better_ore_geology:'+n[len(base):-5]:json.loads(z.read(n)) for n in z.namelist() if n.startswith(base) and n.endswith('.json')}))
+    base='data/ore_deposits/recipes/'
+    print(json.dumps({'ore_deposits:'+n[len(base):-5]:json.loads(z.read(n)) for n in z.namelist() if n.startswith(base) and n.endswith('.json')}))
 `], {cwd:__dirname+'/..'}))
 Object.assign(fixtures, shipped)
 const recipes = new Map(), removedIds = new Set()
@@ -34,7 +34,7 @@ global.JsonIO = {readString:path => fs.readFileSync(__dirname+'/../'+path,'utf8'
 global.ServerEvents = {tags(type, fn) {
     assert.equal(type,'item')
     fn({add(id, selector) {
-        assert(/^(kubejs:geology_payment|better_ore_geology:radioactive_forms)\//.test(id))
+        assert(/^(kubejs:geology_payment|ore_deposits:radioactive_forms)\//.test(id))
         if (!localTags.has(id)) localTags.set(id, [])
         localTags.get(id).push(selector)
     }})
@@ -119,7 +119,7 @@ for (const [family, material] of Object.entries(primary)) {
         assert.deepEqual(r.item_result,{item:feed,count:2})
     }
 }
-for (const id of Object.keys(shipped)) if (/^better_ore_geology:compat\/(create\/rinsing|pneumaticcraft\/separation|bloodmagic\/separation|hexerei\/(diamond_assay|separation))\//.test(id)) {
+for (const id of Object.keys(shipped)) if (/^ore_deposits:compat\/(create\/rinsing|pneumaticcraft\/separation|bloodmagic\/separation|hexerei\/(diamond_assay|separation))\//.test(id)) {
     assert(removedIds.has(id) && !recipes.has(id),id)
 }
 assert.equal(Object.keys(products.nuggets).length,17)

@@ -1,7 +1,7 @@
 // Check the registered progression recipes without starting Forge.
 const assert = require('node:assert/strict')
 const recipes = new Map(), removals = [], substitutions = [], oreTagRemovals = new Map()
-const geo = 'better_ore_geology:'
+const geo = 'ore_deposits:'
 const item = item => ({item})
 const register = recipe => ({id(id) {
     assert(!recipes.has(id), id)
@@ -17,7 +17,7 @@ const event = {
     replaceInput: (...args) => substitutions.push(args),
 }
 global.Item = {exists: () => true}
-global.Platform = {isLoaded: id => id === 'better_manufacturing'}
+global.Platform = {isLoaded: id => id === 'machine_parts'}
 global.JsonIO = {readString: () => JSON.stringify({
     schema: 'world_axioms_runtime_v1',
     lineage: 'test',
@@ -34,7 +34,7 @@ global.ServerEvents = {
 require('../kubejs/server_scripts/utility/10_recipe_surface_helpers.js')
 require('../kubejs/server_scripts/99_world_axioms.js')
 require('../kubejs/server_scripts/progression/40_thermal_pressure.js')
-require('../kubejs/server_scripts/policy/better_ore_geology_tag_policy.js')
+require('../kubejs/server_scripts/policy/ore_deposits_tag_policy.js')
 const retained = '../kubejs/server_scripts/compat/retained/'
 require(retained + 'check__75_stone_cobble_tag_compat.js')
 require(retained + 'refactor__balance__110_extreme_y_band_reward_gates.js')

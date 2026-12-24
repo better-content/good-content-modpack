@@ -1,0 +1,18 @@
+{
+  "speciesId": "spices_and_seasoning:clove",
+  "requiredMods": [
+    "dynamictrees"
+  ],
+  "optionalMods": [
+    "spices_and_seasoning"
+  ],
+  "autumnColor": "#669240",
+  "habit": "EVERGREEN",
+  "leafOutStart": 0,
+  "leafOutDuration": 0,
+  "shedStart": 0,
+  "shedEnd": 0,
+  "bloomVisual": "clove",
+  "bloomStart": 4.05,
+  "bloomEnd": 5.05
+}

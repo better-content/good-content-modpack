@@ -142,17 +142,17 @@ function run(loaded, missing, roll = 0) {
   for (const code of scripts) vm.runInNewContext(code, ctx)
   return calls
 }
-console.log(JSON.stringify([run(true), run(false), run(true, 'better_rehooked_grappling:grapnel_bundle'),
+console.log(JSON.stringify([run(true), run(false), run(true, 'starter_hooks:grapnel_bundle'),
                             run(true, undefined, 0.99)]))
 '''
         programs = [self.outputs[BEETLES], self.outputs[HOOKS], self.outputs[PNCR][self.outputs[PNCR].index('LootJS.modifiers'):]]
         active, absent, missing, failed = json.loads(subprocess.check_output(
             ['node', '-e', js], input=json.dumps(programs), text=True))
         self.assertEqual(0, len([a for a in failed if len(a) > 2]), 'Failed rolls must not add hooks or beetles')
-        self.assertEqual([[MINE, 'better_rail_beetle:better_rail_beetle', .08, '{RailBeetleStarterPackage:1b}', None],
-                          ['minecraft:chests/village/village_toolsmith', 'better_rail_beetle:better_rail_beetle', .04,
+        self.assertEqual([[MINE, 'rail_beetle:rail_beetle', .08, '{RailBeetleStarterPackage:1b}', None],
+                          ['minecraft:chests/village/village_toolsmith', 'rail_beetle:rail_beetle', .04,
                            '{RailBeetleStarterPackage:1b}', None]], active[:2])
-        self.assertEqual([[MINE, 'better_rehooked_grappling:' + key, .035, None, 1]
+        self.assertEqual([[MINE, 'starter_hooks:' + key, .035, None, 1]
                           for key in ['soap_on_a_rope', 'block_and_tackle', 'grapnel_bundle']],
                          [a for a in active[2:] if a[0] == MINE])
         rates = {MINE: .035, SHIP: .03, 'minecraft:chests/simple_dungeon': .03,
@@ -163,7 +163,7 @@ console.log(JSON.stringify([run(true), run(false), run(true, 'better_rehooked_gr
             plan = row.get('reward', {})
             eligible = plan.get('role') == 'normal' and 'preserve' not in plan
             names = row['hooks']['items'] if key in rates else self.actions['hook_order']
-            self.assertCountEqual([[key, 'better_rehooked_grappling:' + name, rates.get(key, .03), None, 1]
+            self.assertCountEqual([[key, 'starter_hooks:' + name, rates.get(key, .03), None, 1]
                                    for name in names] if eligible else [],
                                   [a for a in active[2:-2] if a[0] == key], key)
         self.assertEqual([a for a in active if not a[1].endswith(':grapnel_bundle')], missing)
@@ -289,7 +289,7 @@ const event = { addLootTableModifier(...ids) {
 } }
 vm.runInNewContext(fs.readFileSync(0, 'utf8'), {
   LootJS: {modifiers: fn => fn(event)},
-  Item: {of: (id,n) => [id,n], exists: id => id !== 'better_drinking_water:apple_juice'}
+  Item: {of: (id,n) => [id,n], exists: id => id !== 'water_collection:apple_juice'}
 })
 function run(groups, high) {
   const added = [], removed = []
@@ -316,7 +316,7 @@ console.log(JSON.stringify(Object.fromEntries(Object.entries(rules).map(([id,g])
                     item, bounds = list(self.design['themes'][name].items())[-high]
                     expected.append([item, bounds[high]])
                 if general and not high:
-                    expected.append(['better_drinking_water:bayberry_juice', 1])
+                    expected.append(['water_collection:bayberry_juice', 1])
                 self.assertEqual(expected, actual['added'], key)
         for root in ('simple_dungeon', 'bastion_other', 'bastion_treasure'):
             self.assertIn('minecraft:chests/' + root, rules)
@@ -324,7 +324,7 @@ console.log(JSON.stringify(Object.fromEntries(Object.entries(rules).map(([id,g])
         self.assertNotIn('moreartifacts:', json.dumps(self.design))
         self.assertNotIn('moreartifacts:', (ROOT / rewards.SUPPLEMENTS).read_text())
         self.assertFalse(any(p.is_file() for p in (ROOT / 'kubejs/assets/moreartifacts').rglob('*')))
-        cache = 'better_tinkers_loot_affixes:affixed_part_cache'
+        cache = 'part_affixes:affixed_part_cache'
         self.assertIn(cache, rules['alexscaves:chests/underground_cabin_candy_cavity'][0]['removed'])
         self.assertNotIn(cache, rules['minecraft:chests/village/village_toolsmith'][0]['removed'])
 

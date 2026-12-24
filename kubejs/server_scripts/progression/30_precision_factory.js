@@ -20,7 +20,7 @@ ServerEvents.recipes(function (event) {
 
     event.remove({ id: 'create:crafting/kinetics/deployer' })
     // Construction-only neighbors: retain the era roots and native behavior, with no material bonuses.
-    var partConstruction = Platform.isLoaded('better_manufacturing')
+    var partConstruction = Platform.isLoaded('machine_parts')
     var deployerParts = { E: 'create:electron_tube', B: 'create:brass_casing', H: 'create:brass_hand' }
     if (partConstruction) deployerParts.P = 'tconstruct:tool_handle'
     event.shaped('create:deployer', partConstruction ? [' E ', ' BP', ' H '] : [' E ', ' B ', ' H '], deployerParts)
@@ -57,11 +57,11 @@ ServerEvents.recipes(function (event) {
 
     event.remove({ output: 'create:steam_engine' })
     if (partConstruction) {
-        event.custom({ type: 'better_manufacturing:part_variant', pattern: ['TG ', 'ABA', ' C '],
+        event.custom({ type: 'machine_parts:part_variant', pattern: ['TG ', 'ABA', ' C '],
             key: { T: { item: 'tconstruct:tough_handle' }, G: { tag: 'forge:plates/gold' },
                 A: { item: 'create:andesite_alloy' }, B: { item: 'create:precision_mechanism' },
                 C: { tag: 'forge:storage_blocks/copper' } },
-            result: { item: 'create:steam_engine' }, function: 'better_manufacturing:createbulk/steam_engine',
+            result: { item: 'create:steam_engine' }, function: 'machine_parts:createbulk/steam_engine',
             parts: [{ role: 'piston_rod', slot: 0 }]
         }).id('kubejs:precision_factory/direct_root/steam_engine')
     } else {

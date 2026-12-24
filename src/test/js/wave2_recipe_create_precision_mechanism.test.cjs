@@ -15,7 +15,7 @@ const jars = process.env.CREATE_RECIPE_JAR ? [process.env.CREATE_RECIPE_JAR] :
       .map(name => path.join(cache, dir, name)))
 const original = jar => JSON.parse(execFileSync('unzip', ['-p', jar, `data/create/recipes/${id}.json`],
   { encoding: 'utf8' }))
-const loadedCondition = [{ type: 'forge:mod_loaded', modid: 'better_manufacturing' }]
+const loadedCondition = [{ type: 'forge:mod_loaded', modid: 'machine_parts' }]
 const absentCondition = [{ type: 'forge:not', value: loadedCondition[0] }]
 const part = { item: 'tconstruct:tool_handle' }
 

@@ -43,7 +43,7 @@ function emitted(withParts) {
     }
     vm.runInNewContext(script, {
         ServerEvents: { recipes(callback) { callback(event) } },
-        Platform: { isLoaded(mod) { return withParts && mod === 'better_manufacturing' } },
+        Platform: { isLoaded(mod) { return withParts && mod === 'machine_parts' } },
         Item: { of(id, nbt) { return {id, nbt} } }
     }, {filename: '40_thermal_pressure.js', timeout: 1000})
     return {recipes, removed}

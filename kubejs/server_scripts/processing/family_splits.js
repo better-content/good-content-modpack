@@ -4,21 +4,21 @@
 ServerEvents.tags('item', event => {
     ;['tin_quartz','black_shale','embercrown'].forEach(family => {
         const tag = 'kubejs:geology_payment/' + family
-        event.add(tag, ['better_ore_geology:' + family, 'better_ore_geology:deepslate_' + family])
+        event.add(tag, ['ore_deposits:' + family, 'ore_deposits:deepslate_' + family])
         event.add(tag, new RegExp('^excavated_variants:.+_' + family + '$'))
     })
-    event.add('better_ore_geology:radioactive_forms/uranium/final_forms', 'fallout_wastelands_:uranium_nugget')
-    event.add('better_ore_geology:radioactive_forms/thorium/final_forms', 'kubejs:thorium_nugget')
-    if (Platform.isLoaded('better_nuclear_engineering')) {
+    event.add('ore_deposits:radioactive_forms/uranium/final_forms', 'fallout_wastelands_:uranium_nugget')
+    event.add('ore_deposits:radioactive_forms/thorium/final_forms', 'kubejs:thorium_nugget')
+    if (Platform.isLoaded('fission_reactors')) {
         var nuclear = JSON.parse(String(JsonIO.readString('kubejs/config/ore_products.json'))).nuclear_nuggets
-        Object.keys(nuclear).forEach(m => event.add('better_ore_geology:radioactive_forms/' + m + '/final_forms', nuclear[m]))
+        Object.keys(nuclear).forEach(m => event.add('ore_deposits:radioactive_forms/' + m + '/final_forms', nuclear[m]))
     }
 })
 ServerEvents.recipes(event => {
-    const geo = 'better_ore_geology:'
+    const geo = 'ore_deposits:'
     const products = JSON.parse(String(JsonIO.readString('kubejs/config/ore_products.json')))
     const nugget = products.nuggets
-    if (Platform.isLoaded('better_nuclear_engineering')) Object.keys(products.nuclear_nuggets).forEach(m => {
+    if (Platform.isLoaded('fission_reactors')) Object.keys(products.nuclear_nuggets).forEach(m => {
         nugget[m] = products.nuclear_nuggets[m]
     })
     function product(key) {

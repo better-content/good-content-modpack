@@ -33,7 +33,7 @@ for (const [material, part] of Object.entries(expected)) {
         assert.equal(recipe.type, 'minecraft:crafting_shapeless')
         const shard = material === 'rock' ? 'stone' : material
         assert.deepEqual(recipe.ingredients, [
-            {item: `better_compat_fixes:${shard}_shard`},
+            {item: `cross_mod_fixes:${shard}_shard`},
             ...(binding ? [{item: 'farmersdelight:canvas'}] : []),
             {tag: 'kubejs:primitive_tool_handles'}
         ], `${name} requires one typed shard, a handle and only the axe binding`)
@@ -50,7 +50,7 @@ for (const [material, part] of Object.entries(expected)) {
 }
 const tag = file => JSON.parse(fs.readFileSync(path.join(root, 'kubejs/data', file), 'utf8')).values
 const palette = tag('kubejs/tags/items/grout_linings.json')
-const surfaces = new Set(tag('better_compat_fixes/tags/blocks/knapping_surfaces.json'))
+const surfaces = new Set(tag('cross_mod_fixes/tags/blocks/knapping_surfaces.json'))
 for (const block of palette) {
     const excluded = block.endsWith('terracotta') || block === 'minecraft:magma_block' || block.startsWith('subwild:molten_')
     assert.equal(surfaces.has(block), !excluded, `review knapping coverage: ${block}`)

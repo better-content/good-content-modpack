@@ -27,7 +27,7 @@ tasks.register<JavaExec>("startStopStress") {
     description = "Standalone dedicated-server restart stress; invoke through test.main.kts."
     dependsOn(tasks.classes)
     classpath = sourceSets.main.get().runtimeClasspath
-    mainClass.set("com.bettercontent.tests.StartStopStressKt")
+    mainClass.set("com.goodcontent.tests.StartStopStressKt")
     args(layout.projectDirectory.asFile.absolutePath, providers.gradleProperty("stressServer").orElse("").get(),
         providers.gradleProperty("stressWorld").orElse("same").get(), providers.gradleProperty("stressMinutes").orElse("60").get(),
         providers.gradleProperty("stressTimeout").orElse("30").get())
@@ -38,7 +38,7 @@ tasks.register<JavaExec>("packSession") {
     description = "Runs one Smoke, Soak or separate Tele Soak session on existing packaged artifacts; invoke through test.main.kts."
     dependsOn(tasks.classes)
     classpath = sourceSets.main.get().runtimeClasspath
-    mainClass.set("com.bettercontent.tests.PackSessionKt")
+    mainClass.set("com.goodcontent.tests.PackSessionKt")
     args(layout.projectDirectory.asFile.absolutePath,
         providers.gradleProperty("sessionTier").orElse("smoke").get(),
         providers.gradleProperty("sessionMinutes").orElse("0").get(),
@@ -52,7 +52,7 @@ tasks.register<JavaExec>("prepareFreshDist") {
     description = "Fresh release with explicitly selected optional runtime tiers; unselected tiers remain not_run."
     dependsOn(tasks.classes)
     classpath = sourceSets.main.get().runtimeClasspath
-    mainClass.set("com.bettercontent.tests.release.ReleasePipelineKt")
+    mainClass.set("com.goodcontent.tests.release.ReleasePipelineKt")
     args(layout.projectDirectory.asFile.absolutePath,
         providers.gradleProperty("releaseJobs").orElse("2").get(),
         providers.gradleProperty("releaseSoakMinutes").orElse("0").get(),
@@ -66,7 +66,7 @@ tasks.register<JavaExec>("validateFreshVisualTier") {
     description = "Validates a separate, optional independent in-world visual review for a packaged exact pair."
     dependsOn(tasks.classes)
     classpath = sourceSets.main.get().runtimeClasspath
-    mainClass.set("com.bettercontent.tests.release.ReleasePipelineKt")
+    mainClass.set("com.goodcontent.tests.release.ReleasePipelineKt")
     args("--visual-tier", layout.projectDirectory.asFile.absolutePath,
         providers.gradleProperty("releaseVisualPackage").get(),
         providers.gradleProperty("releaseVisualReview").get())
@@ -77,7 +77,7 @@ tasks.register<JavaExec>("finalizeFreshDist") {
     description = "Finalizes an already sealed immutable fresh-source pair after independent approved human or agent in-world visual review; does not package or start a server."
     dependsOn(tasks.classes)
     classpath = sourceSets.main.get().runtimeClasspath
-    mainClass.set("com.bettercontent.tests.release.ReleasePipelineKt")
+    mainClass.set("com.goodcontent.tests.release.ReleasePipelineKt")
     args("--finalize-visual", layout.projectDirectory.asFile.absolutePath,
         providers.gradleProperty("releaseVisualPending").get(),
         providers.gradleProperty("releaseVisualReview").get())

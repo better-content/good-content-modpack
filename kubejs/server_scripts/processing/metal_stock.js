@@ -5,8 +5,8 @@
 ServerEvents.recipes(event => {
     const policy = JsonIO.read('kubejs/config/metal_stock.json')
     const products = JSON.parse(String(JsonIO.readString('kubejs/config/ore_products.json')))
-    const nuclear = Platform.isLoaded('better_nuclear_engineering') ? products.nuclear_nuggets : {}
-    const reactor = 'better_nuclear_engineering:'
+    const nuclear = Platform.isLoaded('fission_reactors') ? products.nuclear_nuggets : {}
+    const reactor = 'fission_reactors:'
     const retired = new Set()
     policy.removed_ids.forEach(id => { retired.add(String(id)); event.remove({id: String(id)}) })
     // Exact-ID lookups only see originalRecipes in the pinned KubeJS build.
@@ -34,7 +34,7 @@ ServerEvents.recipes(event => {
         if (typeof d.temperature !== 'number') throw new Error('Expected numeric melting temperature in '+d.type)
         d.temperature = target === 800 ? target : Math.max(target,d.temperature)
     }
-    const geo = 'better_ore_geology:compat/tconstruct/melting/'
+    const geo = 'ore_deposits:compat/tconstruct/melting/'
     policy.heat.forEach(row => rewrite(String(row[0]), d => {
         setHeat(d, Number(row[1]))
         if (String(row[0]).startsWith(geo)) {
@@ -88,9 +88,9 @@ ServerEvents.recipes(event => {
     Object.keys(products.families).forEach(family => {
         const metal = products.families[family].primary
         if (!products.nuggets[metal]) return
-        const provider = nuclear[metal] ? reactor : metal === 'thorium' ? 'better_ore_geology:' : 'tconstruct:'
+        const provider = nuclear[metal] ? reactor : metal === 'thorium' ? 'ore_deposits:' : 'tconstruct:'
         const result = metal === 'tungsten' ? {tag:'forge:molten_tungsten',amount:1} : {fluid:provider+'molten_'+metal,amount:1}
-        event.custom({type:'tconstruct:melting', ingredient:{item:'better_ore_geology:small_ore_chunk_'+family},
+        event.custom({type:'tconstruct:melting', ingredient:{item:'ore_deposits:small_ore_chunk_'+family},
             result:result, temperature:metal === 'copper' ? 500 : 950, time:20})
             .id('kubejs:geology/melting/'+family+'_small_chunk')
     })
@@ -100,7 +100,7 @@ ServerEvents.recipes(event => {
     // Tinkers already supplies molten tungsten and its tag-based nugget melt
     // and casts. Skarn has no native chunk recipe; use the same 120 ticks as
     // the other full chunks. The carbide insert still uses a solid nugget.
-    event.custom({type:'tconstruct:melting', ingredient:{item:'better_ore_geology:ore_chunk_highland_skarn'},
+    event.custom({type:'tconstruct:melting', ingredient:{item:'ore_deposits:ore_chunk_highland_skarn'},
         result:{tag:'forge:molten_tungsten',amount:10}, temperature:950, time:120})
         .id('kubejs:geology/melting/highland_skarn_chunk')
     // Nuclear stock uses 10/90/810 mB, not the 144 mB process batch.
@@ -120,7 +120,7 @@ ServerEvents.recipes(event => {
     }
     ;['titanium','thorium','molybdenum'].forEach(metal => {
         if (nuclear[metal]) return
-        const fluid = 'better_ore_geology:molten_' + metal
+        const fluid = 'ore_deposits:molten_' + metal
         melt(products.nuggets[metal], fluid, 10)
         cast(fluid, nuclear[metal] || products.nuggets[metal], 10)
     })

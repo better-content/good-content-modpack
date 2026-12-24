@@ -72,7 +72,7 @@ ServerEvents.recipes(function (event) {
     event.remove({ id: 'tconstruct:smeltery/entity_melting/silverfish' })
 
     event.remove({ id: 'create:crafting/kinetics/hand_crank' })
-    var handCrankParts = Platform.isLoaded('better_manufacturing')
+    var handCrankParts = Platform.isLoaded('machine_parts')
     var handCrankKey = { P: '#minecraft:planks', A: 'minecraft:stick', S: 'minecraft:stone' }
     if (handCrankParts) handCrankKey.H = 'tconstruct:tool_handle'
     event.shaped('create:hand_crank', handCrankParts ? ['PPP', ' A ', 'HS '] : ['PPP', ' A ', ' S '], handCrankKey)

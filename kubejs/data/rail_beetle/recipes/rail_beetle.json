@@ -1,0 +1,118 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "rail_beetle"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "machine_parts"
+        }
+      ],
+      "recipe": {
+        "type": "machine_parts:mechanical_part_variant",
+        "acceptMirrored": false,
+        "pattern": [
+          "ECE",
+          "RFR",
+          "BMQ",
+          "H P"
+        ],
+        "key": {
+          "E": {
+            "item": "create:electron_tube"
+          },
+          "C": {
+            "item": "create:railway_casing"
+          },
+          "B": {
+            "item": "minecraft:barrel"
+          },
+          "M": {
+            "item": "minecraft:minecart"
+          },
+          "R": {
+            "item": "minecraft:rail"
+          },
+          "F": {
+            "item": "minecraft:furnace"
+          },
+          "Q": {
+            "item": "minecraft:compass"
+          },
+          "H": {
+            "item": "tconstruct:tough_handle"
+          },
+          "P": {
+            "item": "tconstruct:large_plate"
+          }
+        },
+        "result": {
+          "item": "rail_beetle:rail_beetle"
+        },
+        "function": "machine_parts:rail_beetle/drives",
+        "parts": [
+          {
+            "role": "drive_shaft",
+            "slot": 9
+          },
+          {
+            "role": "working_surface",
+            "slot": 11
+          }
+        ]
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "rail_beetle"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "create"
+        },
+        {
+          "type": "forge:not",
+          "value": {
+            "type": "forge:mod_loaded",
+            "modid": "machine_parts"
+          }
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "ECE",
+          " B ",
+          " M "
+        ],
+        "key": {
+          "E": {
+            "item": "create:electron_tube"
+          },
+          "C": {
+            "item": "create:railway_casing"
+          },
+          "B": {
+            "item": "minecraft:barrel"
+          },
+          "M": {
+            "item": "minecraft:minecart"
+          }
+        },
+        "result": {
+          "item": "rail_beetle:rail_beetle"
+        }
+      }
+    }
+  ]
+}

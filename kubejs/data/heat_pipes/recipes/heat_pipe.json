@@ -1,0 +1,19 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {"conditions": [{"type": "forge:mod_loaded", "modid": "machine_parts"}], "recipe": {
+      "type": "machine_parts:mechanical_part_variant",
+      "pattern": ["CCC", "IRI", "CCC", "L  "],
+      "key": {"C": {"tag": "forge:plates/copper"}, "L": {"item": "tconstruct:large_plate"}, "I": {"tag": "forge:plates/iron"}, "R": {"item": "create:fluid_pipe"}},
+      "result": {"item": "heat_pipes:heat_pipe", "count": 4},
+      "function": "machine_parts:industrialheat/thermal",
+      "parts": [{"role": "thermal_surface", "slot": 9}]
+    }},
+    {"conditions": [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "machine_parts"}}], "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": ["CCC", "IRI", "CCC"],
+      "key": {"C": {"tag": "forge:plates/copper"}, "I": {"tag": "forge:plates/iron"}, "R": {"item": "create:fluid_pipe"}},
+      "result": {"item": "heat_pipes:heat_pipe", "count": 4}
+    }}
+  ]
+}

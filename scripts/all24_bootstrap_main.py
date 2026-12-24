@@ -29,8 +29,8 @@ INIT = 'all24-source-bootstrap-v1'
 RECEIPT = INIT + '/result.json'
 LINEAGE = 'lineage-all23-main24'
 SOURCE = '''import java.nio.file.*;
-import com.bettercontent.betterworldmanagement.PrestigeContracts;
-import com.bettercontent.betterworldmanagement.PrestigeActivePerksContract;
+import com.goodcontent.lineage.PrestigeContracts;
+import com.goodcontent.lineage.PrestigeActivePerksContract;
 public final class RecipeSourceParentWriter {
  public static void main(String[] a) throws Exception {
   Path lineage = Path.of(a[1]), active = Path.of(a[2]);
@@ -133,14 +133,14 @@ def validate(runtime, materialization_sha256, receipt_sha256):
     actual.pop(RECEIPT, None)
     need(actual == result['final_files'] and all(actual.get(name) == row for name, row in before.items()),
          'Unexpected source bootstrap file/hash closure')
-    allowed = {'.better_world_management/lineage-v5.tsv', '.better_world_management/perks-v2.tsv'}
+    allowed = {'.lineage/lineage-v5.tsv', '.lineage/perks-v2.tsv'}
     need(set(actual) - set(before) == allowed | {name for name in actual if name.startswith(INIT + '/')},
          'Source bootstrap may add only public parent contracts and own evidence')
     lineage, neutral = expected_bytes()
-    need((runtime / '.better_world_management/lineage-v5.tsv').read_bytes() == lineage
-         and (runtime / '.better_world_management/perks-v2.tsv').read_bytes() == neutral,
+    need((runtime / '.lineage/lineage-v5.tsv').read_bytes() == lineage
+         and (runtime / '.lineage/perks-v2.tsv').read_bytes() == neutral,
          'Published public contracts differ from source neutral parent23')
-    need(not any((runtime / path).exists() for path in ('world', 'logs', '.better_world_management/control',
+    need(not any((runtime / path).exists() for path in ('world', 'logs', '.lineage/control',
               'kubejs/config/world_axioms_runtime.json', 'axiom-native-results')),
          'Pre-source world, control, projection and native results must not exist')
     return result
@@ -150,14 +150,14 @@ def bootstrap(runtime, materialization_sha256, *, allow_synthetic_source=False):
     need(allow_synthetic_source is True, 'Explicit --allow-synthetic-source required')
     material = parent.validate_runtime(runtime, materialization_sha256)
     runtime = safe(runtime)
-    owners = [row for row in material['overrides'] if row.get('repository') == 'better-world-management']
+    owners = [row for row in material['overrides'] if row.get('repository') == 'lineage-world-succession-and-inheritance']
     need(len(owners) == 1, 'Exactly one pinned production World Management JAR')
     jar = safe(runtime / owners[0]['path'])
     need(jar.parent == runtime / 'mods' and sha(jar) == material['final_files'][owners[0]['path']]['sha256'],
          'Wrong pinned main Build22 production JAR')
     with zipfile.ZipFile(jar) as archive:
-        need({'com/bettercontent/betterworldmanagement/PrestigeContracts.class',
-              'com/bettercontent/betterworldmanagement/PrestigeActivePerksContract.class'} <= set(archive.namelist()),
+        need({'com/goodcontent/lineage/PrestigeContracts.class',
+              'com/goodcontent/lineage/PrestigeActivePerksContract.class'} <= set(archive.namelist()),
              'Public lineage/neutral active contract absent from actual production JAR')
     before = inventory(runtime)
     evidence = runtime / INIT
@@ -194,7 +194,7 @@ def bootstrap(runtime, materialization_sha256, *, allow_synthetic_source=False):
              'Production public writer produced unexpected bytes')
         need({name: row for name, row in inventory(runtime).items() if not name.startswith(INIT + '/')} == before,
              'Materialized files changed during public writer')
-        state = runtime / '.better_world_management'
+        state = runtime / '.lineage'
         state.mkdir(mode=0o700)
         for name, value in zip(names, values): publish(state / name, value)
         need(run_owned([*prefix, 'read', state / names[0], state / names[1], LINEAGE], evidence,

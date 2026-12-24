@@ -5,13 +5,13 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
         "type": "pneumaticcraft:assembly_drill",
         "input": {
-          "type": "better_manufacturing:pneu_prepared_assembly"
+          "type": "machine_parts:pneu_prepared_assembly"
         },
         "program": "drill",
         "result": {
@@ -25,7 +25,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

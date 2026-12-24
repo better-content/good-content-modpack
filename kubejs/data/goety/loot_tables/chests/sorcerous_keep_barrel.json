@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "better_content:winter_0",
+      "name": "good_content:winter_0",
       "rolls": 1,
       "entries": [
         {
@@ -235,7 +235,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "better_industrial_heat:dried_mutton",
+          "name": "heat_pipes:dried_mutton",
           "weight": 1,
           "functions": [
             {

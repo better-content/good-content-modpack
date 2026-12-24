@@ -15,8 +15,8 @@ def build_probe(run):
     api=run.root/'compile-only'
     api.mkdir()
     with zipfile.ZipFile(run.zip['server']) as archive:
-        for prefix in ('SereneSeasons-', 'GlitchCore-', 'better-seasonal-trees-'):
-            entry,=[n for n in archive.namelist() if n.startswith('better-content-server/mods/'+prefix) and n.endswith('.jar')]
+        for prefix in ('SereneSeasons-', 'GlitchCore-', 'dynamic-trees-and-serene-seasons-seasonal-foliage-'):
+            entry,=[n for n in archive.namelist() if n.startswith('good-content-server/mods/'+prefix) and n.endswith('.jar')]
             (api/Path(entry).name).write_bytes(archive.read(entry))
     with (run.root/'build.log').open('w') as log:
         subprocess.run(['./gradlew','--offline','--no-daemon','--max-workers=2','-PlineageApiDir='+str(api),
@@ -26,7 +26,7 @@ def build_probe(run):
     run.probe.write_bytes(jar.read_bytes())
     with zipfile.ZipFile(run.probe) as archive:
         for name in ('LocalWorld','Probe','Peer'):
-            require('com/bettercontent/lineagecheck/'+name+'.class' in archive.namelist(),'bad fixture')
+            require('com/goodcontent/lineagecheck/'+name+'.class' in archive.namelist(),'bad fixture')
     run.record('built-probe',sha256=sha(run.probe))
 
 

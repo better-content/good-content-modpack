@@ -10,8 +10,8 @@
         "function": "minecraft:copy_nbt",
         "source": "block_entity",
         "ops": [{
-          "source": "ForgeData.\"better_manufacturing:settings\"",
-          "target": "\"better_manufacturing:settings\"",
+          "source": "ForgeData.\"machine_parts:settings\"",
+          "target": "\"machine_parts:settings\"",
           "op": "replace"
         }]
       }]

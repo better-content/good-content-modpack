@@ -195,12 +195,12 @@
       ]
     },
     {
-      "name": "better_content:bitter_0",
+      "name": "good_content:bitter_0",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "better_drinking_water:dockside_bitter",
+          "name": "water_collection:dockside_bitter",
           "weight": 1
         }
       ],

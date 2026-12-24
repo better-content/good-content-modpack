@@ -15,7 +15,7 @@ const ctx = vm.createContext({
     let i = 0
     return {hasNext: () => i < ids.length, next: () => ids[i++]}
   }})}})},
-  Platform: {isLoaded: id => id === 'better_ore_geology'},
+  Platform: {isLoaded: id => id === 'ore_deposits'},
   JsonIO: {read: file => JSON.parse(fs.readFileSync(file, 'utf8'))},
   Item: {exists: id => known.has(id)},
   LootJS: {modifiers: register => register({

@@ -2,244 +2,244 @@
   "schema": "bc.active_custom_mods.v1",
   "mods": [
     {
-      "repository": "dynamic-item-load-management",
+      "repository": "staaaaaaaaaaaack-fork-dynamic-item-load-management",
       "modId": "staaaaaaaaaaaack",
-      "artifact": "dynamic-item-load-management-0.1.0.jar",
+      "artifact": "staaaaaaaaaaaack-fork-dynamic-item-load-management-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-manufacturing",
-      "modId": "better_manufacturing",
-      "artifact": "better-manufacturing-0.1.0.jar",
-      "tasks": [
-        "verifyFull",
-        "stageRuntimeJar"
-      ],
-      "dependsOn": [
-        "better-industrial-heat",
-        "better-rail-beetle"
-      ]
-    },
-    {
-      "repository": "better-magic-chunk-anchors",
-      "modId": "better_magic_chunk_anchors",
-      "artifact": "better-magic-chunk-anchors-0.1.0.jar",
+      "repository": "tinkers-construct-and-create-machine-parts-and-performance",
+      "modId": "machine_parts",
+      "artifact": "tinkers-construct-and-create-machine-parts-and-performance-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-compat-fixes",
-        "better-gameplay-notices"
+        "create-heat-pipes-and-coolant-loops",
+        "rail-beetle-automatic-track-layer"
       ]
     },
     {
-      "repository": "better-spirit-commerce",
-      "modId": "better_spirit_commerce",
-      "artifact": "better-spirit-commerce-1.0.1.jar",
+      "repository": "powered-chunk-loaders",
+      "modId": "powered_chunk_loaders",
+      "artifact": "powered-chunk-loaders-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-compat-fixes",
-        "better-gameplay-notices",
-        "better-dimension-fonts"
+        "cross-mod-fixes-and-tweaks",
+        "hud-notification-library"
       ]
     },
     {
-      "repository": "better-bee-swarms",
-      "modId": "better_bee_swarms",
-      "artifact": "better-bee-swarms-0.1.0.jar",
-      "tasks": [
-        "verifyFull",
-        "stageRuntimeJar"
-      ]
-    },
-    {
-      "repository": "better-compat-fixes",
-      "modId": "better_compat_fixes",
-      "artifact": "better-compat-fixes-0.1.9.jar",
+      "repository": "malum-spirit-shard-trading",
+      "modId": "spirit_shard_trading",
+      "artifact": "malum-spirit-shard-trading-1.0.1.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-gameplay-notices",
-        "better-survival-hud",
-        "better-industrial-heat"
+        "cross-mod-fixes-and-tweaks",
+        "hud-notification-library",
+        "timed-dimensional-expeditions"
       ]
     },
     {
-      "repository": "better-gameplay-notices",
-      "modId": "better_gameplay_notices",
-      "artifact": "better-gameplay-notices-1.0.1.jar",
+      "repository": "complicated-bees-visible-foraging",
+      "modId": "visible_foraging",
+      "artifact": "complicated-bees-visible-foraging-0.1.0.jar",
+      "tasks": [
+        "verifyFull",
+        "stageRuntimeJar"
+      ]
+    },
+    {
+      "repository": "cross-mod-fixes-and-tweaks",
+      "modId": "cross_mod_fixes",
+      "artifact": "cross-mod-fixes-and-tweaks-0.1.9.jar",
+      "tasks": [
+        "verifyFull",
+        "stageRuntimeJar"
+      ],
+      "dependsOn": [
+        "hud-notification-library",
+        "auto-fading-survival-hud",
+        "create-heat-pipes-and-coolant-loops"
+      ]
+    },
+    {
+      "repository": "hud-notification-library",
+      "modId": "hud_notifications",
+      "artifact": "hud-notification-library-1.0.1.jar",
       "tasks": [
         "verifyFast",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-discovery-guides",
-      "modId": "better_discovery_guides",
-      "artifact": "better-discovery-guides-1.0.0.jar",
+      "repository": "threads-discovery-cards-and-lessons",
+      "modId": "threads",
+      "artifact": "threads-discovery-cards-and-lessons-1.0.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-magic-chunk-anchors",
-        "better-spirit-commerce",
-        "better-compat-fixes",
-        "better-gameplay-notices",
-        "better-bumblezone-crops",
-        "better-create-train-fuel",
-        "better-create-kinetic-loss",
-        "better-cave-encounters",
-        "better-dimension-fonts",
-        "better-deaths-door",
-        "better-industrial-heat",
-        "better-oc2r-create-controls",
-        "better-oc2r-wireless-messaging",
-        "better-pillager-campaigns",
-        "better-player-traces",
-        "better-rail-beetle",
-        "better-ore-geology",
-        "better-rpg-progression",
-        "better-survival-physiology",
-        "better-tinkers-loot-affixes",
-        "better-drinking-water",
-        "better-world-management"
+        "powered-chunk-loaders",
+        "malum-spirit-shard-trading",
+        "cross-mod-fixes-and-tweaks",
+        "hud-notification-library",
+        "the-bumblezone-seed-nurseries",
+        "create-speed-based-train-fuel-use",
+        "create-transmission-losses",
+        "depth-scaled-cave-encounters",
+        "timed-dimensional-expeditions",
+        "deaths-door-injuries-and-treatment",
+        "create-heat-pipes-and-coolant-loops",
+        "oc2r-create-machine-controls",
+        "oc2r-wireless-cards-and-relays",
+        "pillager-scouts-and-hunting-parties",
+        "player-footprints-and-death-echoes",
+        "rail-beetle-automatic-track-layer",
+        "ore-deposits-and-surface-samples",
+        "per-life-rpg-stats",
+        "diet-nutrition-and-metabolism",
+        "tinkers-construct-part-affixes-and-reforging",
+        "thirst-was-taken-water-collection-and-purification",
+        "lineage-world-succession-and-inheritance"
       ]
     },
     {
-      "repository": "better-bumblezone-crops",
-      "modId": "better_bumblezone_crops",
-      "artifact": "better-bumblezone-crops-0.1.0.jar",
+      "repository": "the-bumblezone-seed-nurseries",
+      "modId": "seed_nurseries",
+      "artifact": "the-bumblezone-seed-nurseries-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-compat-fixes",
-        "better-gameplay-notices",
-        "better-midgard"
+        "cross-mod-fixes-and-tweaks",
+        "hud-notification-library",
+        "midgard-fork-overworld-biomes"
       ]
     },
     {
-      "repository": "better-wildfire",
-      "modId": "better_wildfire",
-      "artifact": "better-wildfire-0.1.0.jar",
+      "repository": "smoldering-and-charred-blocks",
+      "modId": "smoldering_blocks",
+      "artifact": "smoldering-and-charred-blocks-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-journal-inventory",
-      "modId": "better_journal_inventory",
-      "artifact": "better-journal-inventory-0.1.0.jar",
-      "tasks": [
-        "verifyFull",
-        "stageRuntimeJar"
-      ],
-      "dependsOn": [
-        "better-compat-fixes",
-        "better-deaths-door",
-        "better-rpg-progression",
-        "better-survival-physiology",
-        "better-survival-hud",
-        "better-gameplay-notices"
-      ]
-    },
-    {
-      "repository": "better-spawns",
-      "modId": "better_spawns",
-      "artifact": "better-spawns-1.0.0.jar",
+      "repository": "inventory-and-status-journal",
+      "modId": "status_journal",
+      "artifact": "inventory-and-status-journal-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-gameplay-notices",
-        "better-deaths-door",
-        "better-world-management"
+        "cross-mod-fixes-and-tweaks",
+        "deaths-door-injuries-and-treatment",
+        "per-life-rpg-stats",
+        "diet-nutrition-and-metabolism",
+        "auto-fading-survival-hud",
+        "hud-notification-library"
       ]
     },
     {
-      "repository": "better-create-train-fuel",
-      "modId": "better_create_train_fuel",
-      "artifact": "better-create-train-fuel-0.1.0.jar",
-      "tasks": [
-        "verifyFull",
-        "stageRuntimeJar"
-      ]
-    },
-    {
-      "repository": "better-create-kinetic-loss",
-      "modId": "better_create_kinetic_loss",
-      "artifact": "better-create-kinetic-loss-0.1.0.jar",
-      "tasks": [
-        "verifyFull",
-        "stageRuntimeJar"
-      ]
-    },
-    {
-      "repository": "better-cave-encounters",
-      "modId": "better_cave_encounters",
-      "artifact": "better-cave-encounters-0.2.1.jar",
+      "repository": "scout-your-spawn",
+      "modId": "scout_your_spawn",
+      "artifact": "scout-your-spawn-1.0.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-compat-fixes",
-        "better-deaths-door",
-        "better-gameplay-notices"
+        "hud-notification-library",
+        "deaths-door-injuries-and-treatment",
+        "lineage-world-succession-and-inheritance"
       ]
     },
     {
-      "repository": "better-dimension-fonts",
-      "modId": "better_dimension_fonts",
-      "artifact": "better-dimension-fonts-1.0.0.jar",
+      "repository": "create-speed-based-train-fuel-use",
+      "modId": "speed_based_train_fuel",
+      "artifact": "create-speed-based-train-fuel-use-0.1.0.jar",
+      "tasks": [
+        "verifyFull",
+        "stageRuntimeJar"
+      ]
+    },
+    {
+      "repository": "create-transmission-losses",
+      "modId": "transmission_losses",
+      "artifact": "create-transmission-losses-0.1.0.jar",
+      "tasks": [
+        "verifyFull",
+        "stageRuntimeJar"
+      ]
+    },
+    {
+      "repository": "depth-scaled-cave-encounters",
+      "modId": "depth_scaled_cave_encounters",
+      "artifact": "depth-scaled-cave-encounters-0.2.1.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-compat-fixes",
-        "better-gameplay-notices"
+        "cross-mod-fixes-and-tweaks",
+        "deaths-door-injuries-and-treatment",
+        "hud-notification-library"
       ]
     },
     {
-      "repository": "better-deaths-door",
-      "modId": "better_deaths_door",
-      "artifact": "better-deaths-door-1.0.0.jar",
+      "repository": "timed-dimensional-expeditions",
+      "modId": "timed_expeditions",
+      "artifact": "timed-dimensional-expeditions-1.0.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-gameplay-notices",
-        "better-survival-hud"
+        "cross-mod-fixes-and-tweaks",
+        "hud-notification-library"
       ]
     },
     {
-      "repository": "better-survival-hud",
-      "modId": "better_survival_hud",
-      "artifact": "better-survival-hud-1.0.0.jar",
+      "repository": "deaths-door-injuries-and-treatment",
+      "modId": "deaths_door",
+      "artifact": "deaths-door-injuries-and-treatment-1.0.0.jar",
+      "tasks": [
+        "verifyFull",
+        "stageRuntimeJar"
+      ],
+      "dependsOn": [
+        "hud-notification-library",
+        "auto-fading-survival-hud"
+      ]
+    },
+    {
+      "repository": "auto-fading-survival-hud",
+      "modId": "auto_fading_survival_hud",
+      "artifact": "auto-fading-survival-hud-1.0.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-hexerei-dynamic-trees",
-      "modId": "better_hexerei_dynamic_trees",
-      "artifact": "better-hexerei-dynamic-trees-1.0.1.jar",
+      "repository": "dynamic-trees-for-hexerei",
+      "modId": "dthexerei",
+      "artifact": "dynamic-trees-for-hexerei-1.0.1.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
@@ -255,119 +255,119 @@
       ]
     },
     {
-      "repository": "better-malum-dynamic-trees",
-      "modId": "better_malum_dynamic_trees",
-      "artifact": "better-malum-dynamic-trees-1.0.1.jar",
+      "repository": "dynamic-trees-for-malum",
+      "modId": "dtmalum",
+      "artifact": "dynamic-trees-for-malum-1.0.1.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-industrial-heat",
-      "modId": "better_industrial_heat",
-      "artifact": "better-industrial-heat-0.1.0.jar",
+      "repository": "create-heat-pipes-and-coolant-loops",
+      "modId": "heat_pipes",
+      "artifact": "create-heat-pipes-and-coolant-loops-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-drinking-water",
-        "better-spicy-farmers"
+        "thirst-was-taken-water-collection-and-purification",
+        "farmers-delight-and-dynamic-trees-spices-sauces-and-seasoning"
       ]
     },
     {
-      "repository": "better-weathering-offline-progress",
-      "modId": "better_weathering_offline_progress",
-      "artifact": "better-weathering-offline-progress-0.1.0.jar",
+      "repository": "immersive-weathering-chunk-catch-up",
+      "modId": "weathering_chunk_catchup",
+      "artifact": "immersive-weathering-chunk-catch-up-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-nuclear-engineering",
-      "modId": "better_nuclear_engineering",
-      "artifact": "better-nuclear-engineering-0.1.0.jar",
+      "repository": "nuclearcraft-neohaul-fork-create-fission-reactors-and-turbines",
+      "modId": "fission_reactors",
+      "artifact": "nuclearcraft-neohaul-fork-create-fission-reactors-and-turbines-0.1.0.jar",
       "tasks": [
         "check",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-industrial-heat"
+        "create-heat-pipes-and-coolant-loops"
       ]
     },
     {
-      "repository": "better-oc2r-create-controls",
-      "modId": "better_oc2r_create_controls",
-      "artifact": "better-oc2r-create-controls-0.1.0.jar",
+      "repository": "oc2r-create-machine-controls",
+      "modId": "oc2r_machine_controls",
+      "artifact": "oc2r-create-machine-controls-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-compat-fixes",
-        "better-gameplay-notices"
+        "cross-mod-fixes-and-tweaks",
+        "hud-notification-library"
       ]
     },
     {
-      "repository": "better-oc2r-wireless-messaging",
-      "modId": "better_oc2r_wireless_messaging",
-      "artifact": "better-oc2r-wireless-messaging-1.0.0.jar",
+      "repository": "oc2r-wireless-cards-and-relays",
+      "modId": "oc2r_wireless",
+      "artifact": "oc2r-wireless-cards-and-relays-1.0.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-pillager-campaigns",
-      "modId": "better_pillager_campaigns",
-      "artifact": "better-pillager-campaigns-0.5.4.jar",
+      "repository": "pillager-scouts-and-hunting-parties",
+      "modId": "pillager_scouts",
+      "artifact": "pillager-scouts-and-hunting-parties-0.5.4.jar",
       "tasks": [
         "verifyFull",
         "verifyWorld",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-deaths-door",
-        "better-gameplay-notices"
+        "deaths-door-injuries-and-treatment",
+        "hud-notification-library"
       ]
     },
     {
-      "repository": "better-player-traces",
-      "modId": "better_player_traces",
-      "artifact": "better-player-traces-0.1.0.jar",
+      "repository": "player-footprints-and-death-echoes",
+      "modId": "footprints_and_death_echoes",
+      "artifact": "player-footprints-and-death-echoes-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-deaths-door",
-        "better-gameplay-notices"
+        "deaths-door-injuries-and-treatment",
+        "hud-notification-library"
       ]
     },
     {
-      "repository": "better-craftable-bouquets",
-      "modId": "better_craftable_bouquets",
-      "artifact": "better-craftable-bouquets-0.1.0.jar",
+      "repository": "bouquet-designer",
+      "modId": "bouquet_designer",
+      "artifact": "bouquet-designer-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-rail-beetle",
-      "modId": "better_rail_beetle",
-      "artifact": "better-rail-beetle-0.1.0.jar",
+      "repository": "rail-beetle-automatic-track-layer",
+      "modId": "rail_beetle",
+      "artifact": "rail-beetle-automatic-track-layer-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-ore-geology",
-      "modId": "better_ore_geology",
-      "artifact": "better-ore-geology-0.3.0.jar",
+      "repository": "ore-deposits-and-surface-samples",
+      "modId": "ore_deposits",
+      "artifact": "ore-deposits-and-surface-samples-0.3.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
@@ -380,184 +380,184 @@
       "tasks": ["verifyFull", "stageRuntimeJar"]
     },
     {
-      "repository": "better-block-placement-preview",
-      "modId": "better_block_placement_preview",
-      "artifact": "better-block-placement-preview-0.1.0.jar",
+      "repository": "rotavision-realistic-block-physics-and-realistic-physics-block-support-preview",
+      "modId": "block_support_preview",
+      "artifact": "rotavision-realistic-block-physics-and-realistic-physics-block-support-preview-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-regolith-farming",
-      "modId": "better_regolith_farming",
-      "artifact": "better-regolith-farming-0.1.0.jar",
+      "repository": "unearthed-tillable-regolith",
+      "modId": "tillable_regolith",
+      "artifact": "unearthed-tillable-regolith-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-rehooked-grappling",
-      "modId": "better_rehooked_grappling",
-      "artifact": "better-rehooked-grappling-0.1.0.jar",
+      "repository": "rehooked-starter-hooks-and-mob-grappling",
+      "modId": "starter_hooks",
+      "artifact": "rehooked-starter-hooks-and-mob-grappling-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-rpg-progression",
-      "modId": "better_rpg_progression",
-      "artifact": "better-rpg-progression-1.0.1.jar",
+      "repository": "per-life-rpg-stats",
+      "modId": "per_life_rpg_stats",
+      "artifact": "per-life-rpg-stats-1.0.1.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-gameplay-notices"
+        "hud-notification-library"
       ]
     },
     {
-      "repository": "better-runtime-diagnostics",
-      "modId": "better_runtime_diagnostics",
-      "artifact": "better-runtime-diagnostics-0.1.0.jar",
+      "repository": "recipe-exports-and-server-tick-monitor",
+      "modId": "recipe_exports",
+      "artifact": "recipe-exports-and-server-tick-monitor-0.1.0.jar",
       "tasks": [
         "build",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-spicy-farmers",
-      "modId": "better_spicy_farmers",
-      "artifact": "better-spicy-farmers-0.1.0.jar",
+      "repository": "farmers-delight-and-dynamic-trees-spices-sauces-and-seasoning",
+      "modId": "spices_and_seasoning",
+      "artifact": "farmers-delight-and-dynamic-trees-spices-sauces-and-seasoning-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-survival-physiology",
-      "modId": "better_survival_physiology",
-      "artifact": "better-survival-physiology-0.1.1.jar",
-      "tasks": [
-        "verifyFull",
-        "stageRuntimeJar"
-      ],
-      "dependsOn": [
-        "better-drinking-water",
-        "better-spicy-farmers",
-        "better-compat-fixes",
-        "better-gameplay-notices"
-      ]
-    },
-    {
-      "repository": "better-tinkers-loot-affixes",
-      "modId": "better_tinkers_loot_affixes",
-      "artifact": "better-tinkers-loot-affixes-1.0.0.jar",
-      "tasks": [
-        "verifyFull",
-        "stageRuntimeJar"
-      ]
-    },
-    {
-      "repository": "better-village-fortifications",
-      "modId": "better_village_fortifications",
-      "artifact": "better-village-fortifications-1.0.0.jar",
-      "tasks": [
-        "verifyFull",
-        "stageRuntimeJar"
-      ]
-    },
-    {
-      "repository": "better-drinking-water",
-      "modId": "better_drinking_water",
-      "artifact": "better-drinking-water-1.1.0.jar",
+      "repository": "diet-nutrition-and-metabolism",
+      "modId": "nutrition_and_metabolism",
+      "artifact": "diet-nutrition-and-metabolism-0.1.1.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-gameplay-notices",
-        "better-spicy-farmers"
+        "thirst-was-taken-water-collection-and-purification",
+        "farmers-delight-and-dynamic-trees-spices-sauces-and-seasoning",
+        "cross-mod-fixes-and-tweaks",
+        "hud-notification-library"
       ]
     },
     {
-      "repository": "better-wild-fruit-trees",
-      "modId": "better_wild_fruit_trees",
-      "artifact": "better-wild-fruit-trees-0.1.1.jar",
+      "repository": "tinkers-construct-part-affixes-and-reforging",
+      "modId": "part_affixes",
+      "artifact": "tinkers-construct-part-affixes-and-reforging-1.0.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "scalable-tnt",
-      "modId": "scalable_tnt",
-      "artifact": "scalable-tnt-0.1.0.jar",
+      "repository": "village-walls-and-gates",
+      "modId": "village_walls",
+      "artifact": "village-walls-and-gates-1.0.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-abyssal-city",
-      "modId": "better_abyssal_city",
-      "artifact": "better-abyssal-city-0.1.0.jar",
+      "repository": "thirst-was-taken-water-collection-and-purification",
+      "modId": "water_collection",
+      "artifact": "thirst-was-taken-water-collection-and-purification-1.1.0.jar",
+      "tasks": [
+        "verifyFull",
+        "stageRuntimeJar"
+      ],
+      "dependsOn": [
+        "hud-notification-library",
+        "farmers-delight-and-dynamic-trees-spices-sauces-and-seasoning"
+      ]
+    },
+    {
+      "repository": "dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes",
+      "modId": "wild_fruit_trees",
+      "artifact": "dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes-0.1.1.jar",
+      "tasks": [
+        "verifyFull",
+        "stageRuntimeJar"
+      ]
+    },
+    {
+      "repository": "low-and-high-yield-tnt",
+      "modId": "yield_tnt",
+      "artifact": "low-and-high-yield-tnt-0.1.0.jar",
+      "tasks": [
+        "verifyFull",
+        "stageRuntimeJar"
+      ]
+    },
+    {
+      "repository": "underwater-city-dimension",
+      "modId": "underwater_city",
+      "artifact": "underwater-city-dimension-0.1.0.jar",
       "tasks": [
         "verifyGeneration"
       ]
     },
     {
-      "repository": "better-abyssal-horror",
-      "modId": "better_abyssal_horror",
-      "artifact": "better-abyssal-horror-0.1.0.jar",
+      "repository": "the-deep-void-the-sleeper",
+      "modId": "the_sleeper",
+      "artifact": "the-deep-void-the-sleeper-0.1.0.jar",
       "tasks": [
         "test",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-deaths-door",
-        "better-spawns"
+        "deaths-door-injuries-and-treatment",
+        "scout-your-spawn"
       ]
     },
     {
-      "repository": "better-world-management",
-      "modId": "better_world_management",
-      "artifact": "better-world-management-0.1.0.jar",
+      "repository": "lineage-world-succession-and-inheritance",
+      "modId": "lineage",
+      "artifact": "lineage-world-succession-and-inheritance-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ],
       "dependsOn": [
-        "better-dimension-fonts",
-        "better-ore-geology",
-        "better-bumblezone-crops",
-        "better-spirit-commerce"
+        "timed-dimensional-expeditions",
+        "ore-deposits-and-surface-samples",
+        "the-bumblezone-seed-nurseries",
+        "malum-spirit-shard-trading"
       ]
     },
     {
-      "repository": "better-midgard",
+      "repository": "midgard-fork-overworld-biomes",
       "modId": "midgard",
-      "artifact": "better-midgard-1.3.1.jar",
+      "artifact": "midgard-fork-overworld-biomes-1.3.1.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-seasonal-flora",
-      "modId": "better_seasonal_flora",
-      "artifact": "better-seasonal-flora-0.1.0.jar",
+      "repository": "serene-seasons-blooms-and-cut-flowers",
+      "modId": "seasonal_blooms",
+      "artifact": "serene-seasons-blooms-and-cut-flowers-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"
       ]
     },
     {
-      "repository": "better-seasonal-trees",
-      "modId": "better_seasonal_trees",
-      "artifact": "better-seasonal-trees-0.1.0.jar",
+      "repository": "dynamic-trees-and-serene-seasons-seasonal-foliage",
+      "modId": "seasonal_foliage",
+      "artifact": "dynamic-trees-and-serene-seasons-seasonal-foliage-0.1.0.jar",
       "tasks": [
         "verifyFull",
         "stageRuntimeJar"

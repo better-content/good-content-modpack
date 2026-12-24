@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           "ABC"
         ],
@@ -27,7 +27,7 @@
         "result": {
           "item": "powergrid:electric_fan"
         },
-        "function": "better_manufacturing:powergrid/motors",
+        "function": "machine_parts:powergrid/motors",
         "parts": [
           {
             "role": "rotor",
@@ -42,7 +42,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

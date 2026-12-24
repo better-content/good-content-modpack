@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           "HS ",
           "AGW",
@@ -41,7 +41,7 @@
           "item": "trackwork:small_simple_wheel",
           "count": 1
         },
-        "function": "better_manufacturing:trackwork/running_gear",
+        "function": "machine_parts:trackwork/running_gear",
         "parts": [
           {
             "role": "hub_suspension",
@@ -56,7 +56,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

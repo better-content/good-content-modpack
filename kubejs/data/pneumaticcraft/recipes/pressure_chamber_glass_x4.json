@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
         "pattern": [
           "WWW",
@@ -30,7 +30,7 @@
           "count": 4,
           "item": "pneumaticcraft:pressure_chamber_glass"
         },
-        "function": "better_manufacturing:pneupressure/pressure",
+        "function": "machine_parts:pneupressure/pressure",
         "parts": [
           {
             "role": "body",
@@ -45,7 +45,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

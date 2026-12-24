@@ -2,14 +2,14 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), vm = require('node:vm')
 const products = require('../kubejs/config/ore_products.json')
-const prefix = 'better_ore_geology:compat/createsifter/sifting/'
+const prefix = 'ore_deposits:compat/createsifter/sifting/'
 const stock = 'kubejs:metal_stock/'
 function load(nuclear) {
     const added = new Map(), tags = new Map(), removed = new Set()
     const put = data => ({id: key => added.set(key,data)})
     const context = vm.createContext({
-        Platform:{isLoaded: id => id === 'better_nuclear_engineering' ? nuclear : id === 'better_manufacturing'},
-        Item:{exists: id => nuclear || !id.startsWith('better_nuclear_engineering:')},
+        Platform:{isLoaded: id => id === 'fission_reactors' ? nuclear : id === 'machine_parts'},
+        Item:{exists: id => nuclear || !id.startsWith('fission_reactors:')},
         JsonIO:{readString: file => fs.readFileSync(__dirname+'/../'+file,'utf8'),read: file => require('../'+file)},
         Ingredient:{of:()=>({itemIds:['test:raw']})}, console,
         ServerEvents:{tags: (type, fn) => fn({add(id, val) {tags.set(id, (tags.get(id)||[]).concat(val))}}),
@@ -28,7 +28,7 @@ function load(nuclear) {
 const old = load(false), current = load(true)
 for(const [family,m] of [['ghostpitch','uranium'],['embercrown','thorium']]) {
     const fresh=products.nuclear_nuggets[m], legacy=products.nuggets[m]
-    assert.equal(fresh,'better_nuclear_engineering:'+m+'_nugget')
+    assert.equal(fresh,'fission_reactors:'+m+'_nugget')
     for(const mesh of ['string','andesite','zinc','brass']) for(const state of ['wet','dry']) {
         const id=prefix+family+'/'+mesh+'_'+state, baseline=old.get(id)
         assert.deepEqual(baseline.results[0],{item:legacy})
@@ -37,28 +37,28 @@ for(const [family,m] of [['ghostpitch','uranium'],['embercrown','thorium']]) {
     }
     assert.deepEqual(current.get('kubejs:sifting/raw_'+m+'_string_wet').results,[{item:fresh,count:4}])
     assert.equal(current.get('kubejs:geology/recover/'+m).output,'4x '+fresh)
-    assert.deepEqual(current.tags.get('better_ore_geology:radioactive_forms/'+m+'/final_forms'),[legacy,fresh])
+    assert.deepEqual(current.tags.get('ore_deposits:radioactive_forms/'+m+'/final_forms'),[legacy,fresh])
     assert(require('../config/almostunified/unify.json').ignoredItems.includes(fresh))
     const payment={item:fresh}
     assert.equal(old.get('kubejs:protection_pixel/heat_resistant_ceramic_sheet').ingredients.filter(i=>i.item===legacy).length,4)
-    assert.equal(current.get('kubejs:geology/melting/'+family+'_small_chunk').result.fluid,'better_nuclear_engineering:molten_'+m)
+    assert.equal(current.get('kubejs:geology/melting/'+family+'_small_chunk').result.fluid,'fission_reactors:molten_'+m)
     const sheet=current.get('kubejs:protection_pixel/heat_resistant_ceramic_sheet')
     assert.equal(sheet.ingredients.filter(i=>JSON.stringify(i)===JSON.stringify(payment)).length,4)
     if(m==='thorium') {
         assert.deepEqual(current.get('kubejs:create/mechanical_crafting/protection_pixel/tosaki_helmet_lava_diving').key.T,payment)
         assert.equal(old.get(stock+'melt/'+legacy.replace(':','/')).result.amount,10)
-        assert.deepEqual(current.get(stock+'melt/'+fresh.replace(':','/')).result,{fluid:'better_nuclear_engineering:molten_thorium',amount:10})
-        assert.equal(current.get(stock+'melt/better_nuclear_engineering/thorium_block').result.amount,810)
-        assert.equal(current.get(stock+'cast/better_nuclear_engineering/thorium_block').result,'better_nuclear_engineering:thorium_block')
+        assert.deepEqual(current.get(stock+'melt/'+fresh.replace(':','/')).result,{fluid:'fission_reactors:molten_thorium',amount:10})
+        assert.equal(current.get(stock+'melt/fission_reactors/thorium_block').result.amount,810)
+        assert.equal(current.get(stock+'cast/fission_reactors/thorium_block').result,'fission_reactors:thorium_block')
         for(const form of ['thorium_ingot','thorium_dust']) {
-            const id='better_nuclear_engineering:compacting/'+form
+            const id='fission_reactors:compacting/'+form
             assert(!old.removed.has(id) && current.removed.has(id))
-            assert.deepEqual(current.get(stock+'melt/better_nuclear_engineering/'+form).result,{fluid:'better_nuclear_engineering:molten_thorium',amount:90})
+            assert.deepEqual(current.get(stock+'melt/fission_reactors/'+form).result,{fluid:'fission_reactors:molten_thorium',amount:90})
         }
         for(const mode of ['multi_use','single_use']) {
             assert.equal(current.get(stock+'cast/'+fresh.replace(':','/')+'/'+mode).result,fresh)
-            const target=current.get(stock+'cast/better_nuclear_engineering/thorium_ingot/'+mode)
-            assert.deepEqual(target.fluid,{fluid:'better_nuclear_engineering:molten_thorium',amount:90})
+            const target=current.get(stock+'cast/fission_reactors/thorium_ingot/'+mode)
+            assert.deepEqual(target.fluid,{fluid:'fission_reactors:molten_thorium',amount:90})
             assert.equal(target.cast.tag,'tconstruct:casts/'+mode+'/ingot')
         }
     } else for(const cast of ['gold','sand']) {

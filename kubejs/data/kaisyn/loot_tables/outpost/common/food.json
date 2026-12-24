@@ -121,12 +121,12 @@
       ]
     },
     {
-      "name": "better_content:mess_0",
+      "name": "good_content:mess_0",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "better_industrial_heat:dried_porkchop",
+          "name": "heat_pipes:dried_porkchop",
           "weight": 2,
           "functions": [
             {

@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:mechanical_part_variant",
+        "type": "machine_parts:mechanical_part_variant",
         "pattern": [
           "APA",
           "PTP",
@@ -39,7 +39,7 @@
           "item": "trackwork:large_phys_track",
           "count": 1
         },
-        "function": "better_manufacturing:trackwork/running_gear",
+        "function": "machine_parts:trackwork/running_gear",
         "parts": [
           {
             "role": "hub_suspension",
@@ -54,7 +54,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

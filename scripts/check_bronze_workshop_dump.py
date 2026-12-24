@@ -22,7 +22,7 @@ def check(root):
         assert not [k for k in registries[key] if 'ironstone' in k], key
     recipes = {r['id']: r for r in load('recipes')['recipes']}
     assert not [k for k in recipes if 'ironstone' in k]
-    assert len([k for k in recipes if k.startswith('better_ore_geology:compat/createsifter/sifting/')]) == 64
+    assert len([k for k in recipes if k.startswith('ore_deposits:compat/createsifter/sifting/')]) == 64
 
     def ids(recipe, field='inputs'):
         return {x['id'] for x in recipes[recipe][field]}
@@ -30,8 +30,8 @@ def check(root):
     def fluid(recipe, name, volume, field='fluids_out'):
         assert [(x['id'], x['count']) for x in recipes[recipe][field]] == [('tconstruct:molten_' + name, volume)], recipe
 
-    sift = 'better_ore_geology:compat/createsifter/sifting/'
-    nuclear = 'better_nuclear_engineering:'
+    sift = 'ore_deposits:compat/createsifter/sifting/'
+    nuclear = 'fission_reactors:'
     for family, metal in [('ghostpitch', 'uranium'), ('embercrown', 'thorium')]:
         for mesh in ('string', 'andesite', 'zinc', 'brass'):
             for state in ('dry', 'wet'):
@@ -56,7 +56,7 @@ def check(root):
         assert 'creatingspace:nickel_nugget' in ids(sift + family + '/andesite_dry', 'outputs')
     for name in ('occultism:ritual/summon_foliot_crusher', 'goety:empty_focus_craft2',
                  'twilightforest:material/raw_ironwood'):
-        assert 'better_ore_geology:ore_chunk_tin_quartz' in ids(name), name
+        assert 'ore_deposits:ore_chunk_tin_quartz' in ids(name), name
     alloy = 'tconstruct:smeltery/alloys/molten_bronze'
     assert ids(alloy) == {'forge:molten_copper', 'forge:molten_tin'}
     fluid(alloy, 'bronze', 360)

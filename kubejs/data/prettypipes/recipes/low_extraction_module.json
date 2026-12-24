@@ -5,11 +5,11 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "pattern": [
           " P ",
           "RMR",
@@ -32,7 +32,7 @@
         "result": {
           "item": "prettypipes:low_extraction_module"
         },
-        "function": "better_manufacturing:prettypipes/extraction",
+        "function": "machine_parts:prettypipes/extraction",
         "parts": [
           {
             "role": "actuator",
@@ -47,7 +47,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

@@ -5,18 +5,18 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
-        "type": "better_manufacturing:part_variant",
+        "type": "machine_parts:part_variant",
         "category": "misc",
         "key": {
           "H": {
             "item": "minecraft:hopper"
           },
           "T": {
-            "type": "better_manufacturing:pneu_empty_tank",
+            "type": "machine_parts:pneu_empty_tank",
             "item": "pneumaticcraft:small_tank"
           },
           "F": {
@@ -31,7 +31,7 @@
           "item": "pneumaticcraft:liquid_hopper"
         },
         "show_notification": true,
-        "function": "better_manufacturing:pneumaticcraft/fluid_transfer",
+        "function": "machine_parts:pneumaticcraft/fluid_transfer",
         "parts": [
           {
             "role": "wetted_fitting",
@@ -46,7 +46,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

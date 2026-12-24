@@ -5,7 +5,7 @@
       "conditions": [
         {
           "type": "forge:mod_loaded",
-          "modid": "better_manufacturing"
+          "modid": "machine_parts"
         }
       ],
       "recipe": {
@@ -26,7 +26,7 @@
           "min_temp": 773
         },
         "item_input": {
-          "type": "better_manufacturing:pneu_prepared_drill_bit",
+          "type": "machine_parts:pneu_prepared_drill_bit",
           "output": "pneumaticcraft:drill_bit_diamond",
           "tag": "forge:storage_blocks/diamond"
         }
@@ -38,7 +38,7 @@
           "type": "forge:not",
           "value": {
             "type": "forge:mod_loaded",
-            "modid": "better_manufacturing"
+            "modid": "machine_parts"
           }
         }
       ],

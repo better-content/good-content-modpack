@@ -96,12 +96,12 @@
       }
     },
     {
-      "name": "better_content:trail_0",
+      "name": "good_content:trail_0",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "better_industrial_heat:dried_beef",
+          "name": "heat_pipes:dried_beef",
           "weight": 1,
           "functions": [
             {
@@ -116,7 +116,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "better_industrial_heat:dried_chicken",
+          "name": "heat_pipes:dried_chicken",
           "weight": 1,
           "functions": [
             {

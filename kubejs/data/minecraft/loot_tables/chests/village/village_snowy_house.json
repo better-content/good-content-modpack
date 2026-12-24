@@ -124,7 +124,7 @@
       }
     },
     {
-      "name": "better_content:winter_0",
+      "name": "good_content:winter_0",
       "rolls": 1,
       "entries": [
         {
@@ -139,7 +139,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "better_industrial_heat:dried_mutton",
+          "name": "heat_pipes:dried_mutton",
           "weight": 1,
           "functions": [
             {
@@ -170,12 +170,12 @@
       ]
     },
     {
-      "name": "better_content:wool_cap_1",
+      "name": "good_content:wool_cap_1",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "better_survival_physiology:wool_helmet",
+          "name": "nutrition_and_metabolism:wool_helmet",
           "weight": 1
         }
       ],
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "name": "better_content:snow_gear_2",
+      "name": "good_content:snow_gear_2",
       "rolls": 1,
       "entries": [
         {

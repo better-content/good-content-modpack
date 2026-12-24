@@ -34,7 +34,7 @@ def materialize(archive, destination):
     destination.mkdir(parents=True)
     with zipfile.ZipFile(archive) as bundle:
         manifest = json.loads(bundle.read("manifest.json"))
-        lock = json.loads(bundle.read("better-content-artifacts.json"))
+        lock = json.loads(bundle.read("good-content-artifacts.json"))
         if lock.get("schema") != "bc.client_artifacts.v1":
             raise ValueError("client artifact lock schema is unsupported")
         prefix = str(relative(manifest.get("overrides", "overrides"))) + "/"
@@ -76,7 +76,7 @@ def materialize(archive, destination):
                     os.close(descriptor)
                     temporary = Path(temporary)
                     try:
-                        request = urllib.request.Request(item["url"], headers={"User-Agent": "better-content-session/1.0"})
+                        request = urllib.request.Request(item["url"], headers={"User-Agent": "good-content-session/1.0"})
                         with urllib.request.urlopen(request, timeout=120) as response, temporary.open("wb") as output:
                             shutil.copyfileobj(response, output)
                         if digest(temporary, algorithm) != expected_hash:

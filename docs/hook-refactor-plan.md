@@ -112,12 +112,12 @@ Rules for all replacements:
 All source paths below are relative to `/home/dev/mod_source/<repository>/`.
 New class/test names are proposed, not claims that those files already exist.
 
-### R1. Typed optional tooltips — `better-compat-fixes`
+### R1. Typed optional tooltips — `cross-mod-fixes-and-tweaks`
 
 **Current boundary:**
-`src/main/java/com/bettercontent/bettercompatfixes/client/tooltip/ExternalToolTooltipSummary.java`.
+`src/main/java/com/goodcontent/crossmodfixes/client/tooltip/ExternalToolTooltipSummary.java`.
 Existing related test:
-`src/test/java/com/bettercontent/bettercompatfixes/ToolTooltipTest.java`.
+`src/test/java/com/goodcontent/crossmodfixes/ToolTooltipTest.java`.
 
 **Verified available surface:** pinned Blood Magic artifact `7956981` exposes
 `AnointmentRegistrar.ANOINTMENT_MAP` and the queried `Anointment` methods; pinned Ars Nouveau
@@ -166,12 +166,12 @@ check; pure text tests cannot certify layout or provider class-loading in a real
 **Rollback:** revert the batch/source change and restage the prior accepted artifact only
 through the authorized release process. No persistence migration should be necessary.
 
-### R2. Public pressure-chamber API — `better-runtime-diagnostics`
+### R2. Public pressure-chamber API — `recipe-exports-and-server-tick-monitor`
 
 **Current boundary:**
-`src/main/java/com/bettercontent/betterruntimediagnostics/ReflectivePneumaticRecipeAdapter.java`.
+`src/main/java/com/goodcontent/recipeexports/ReflectivePneumaticRecipeAdapter.java`.
 Existing related test:
-`src/test/java/com/bettercontent/betterruntimediagnostics/RecipeGraphExporterTest.java`.
+`src/test/java/com/goodcontent/recipeexports/RecipeGraphExporterTest.java`.
 
 **Verified available surface:** pinned PneumaticCraft artifact `7307654` exposes public
 `PressureChamberRecipe.getInputsForDisplay()`, `getResultsForDisplay()`, and
@@ -215,14 +215,14 @@ large generic recipe adapter, Fabric fallback, and EMI probe unchanged in this b
 **Rollback:** restore previous adapter and dependency declarations; existing diagnostic JSON
 consumers must not require a schema migration.
 
-### R3. Existing typed Scout bridge — `better-spawns` (Door only if necessary)
+### R3. Existing typed Scout bridge — `scout-your-spawn` (Door only if necessary)
 
 **Current source:**
 
-- `src/main/kotlin/com/bettercontent/betterspawns/integration/DoorBridgeAvailability.kt`
+- `src/main/kotlin/com/goodcontent/scoutyourspawn/integration/DoorBridgeAvailability.kt`
 - `.../ClassSelectorMod.kt`, `.../respawn/DeathScoutIntegration.kt`
 - `.../client/ClientEvents.kt`, `.../client/ScoutDeathClient.kt`
-- Provider: `better-deaths-door/src/main/java/com/bettercontent/betterdeathsdoor/api/ScoutBridgeContract.java`
+- Provider: `deaths-door-injuries-and-treatment/src/main/java/com/goodcontent/deathsdoor/api/ScoutBridgeContract.java`
   and existing `client/ScoutDeathAction` registration surface.
 
 **Important refinement from the audit:** Spawns already has a compile-only Door dependency,
@@ -264,13 +264,13 @@ registration. Verify the pinned Door input; do not silently rely on stale `build
 **Rollback:** revert the Spawns-only change. No saved death/scout state migration or Door API
 change is permitted in this batch.
 
-### R4. Explicit portable-handler owner — `better-manufacturing`
+### R4. Explicit portable-handler owner — `tinkers-construct-and-create-machine-parts-and-performance`
 
 **Current boundary:**
-`src/main/java/com/bettercontent/manufacturing/integration/createfluids/FluidNativeRates.java`;
+`src/main/java/com/goodcontent/machineparts/integration/createfluids/FluidNativeRates.java`;
 related hooks in `.../mixin/createfluids/FluidTransferMixins.java` and
 `FluidVariantBehaviour`. Existing unit tests include
-`src/test/java/com/bettercontent/manufacturing/nativeparts/fluidslogistics/NativeFluidsLogisticsRatesTest.java`;
+`src/test/java/com/goodcontent/machineparts/nativeparts/fluidslogistics/NativeFluidsLogisticsRatesTest.java`;
 existing native fluid fixtures live under `src/wave2FluidsHeatFixture/` and
 `src/wave2CreateFixture/`.
 
@@ -348,7 +348,7 @@ Do not delete these hooks or downgrade parity checks to force a Mixin-count redu
 
 This table preserves the audit's options in the repository so implementation does not depend
 on a scratch file or conversation history. `Partial` never means the listed API replaces every
-Mixin. Names omit `better-` except `scalable-tnt`. Counts from the earlier inventory are omitted
+Mixin. Names omit `better-` except `low-and-high-yield-tnt`. Counts from the earlier inventory are omitted
 because removal and source edits are concurrent.
 
 | Owner | Preferred option and retained boundary | Validation emphasis if later selected |
@@ -387,7 +387,7 @@ because removal and source edits are concurrent.
 | rail-beetle | Verified upstream config transaction lock preferred; retain current scoped race fix | Concurrent initial-load/watcher transactions, valid JSON, no stale overwrite |
 | regolith-farming | M4 plant-support API only if all foreign farmland/prechecks are covered | Placement/survival/automation and third-party tagged substrates |
 | spawns | R3 typed bridge; retain spectator-time hook | Optional bridge loading and actions; daylight behavior stays unchanged |
-| scalable-tnt | Retain radius argument modification; cancel/recreate explosion is not equivalent | Radius, damage/block effects, source attribution, no duplicate explosion events |
+| low-and-high-yield-tnt | Retain radius argument modification; cancel/recreate explosion is not equivalent | Radius, damage/block effects, source attribution, no duplicate explosion events |
 
 ### Other reflection and excluded sources
 

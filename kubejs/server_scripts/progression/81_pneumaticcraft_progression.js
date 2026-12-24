@@ -1,18 +1,18 @@
 // TECH-03: PneumaticCraft owns air, pressure, native PCB etching and its machine
 // upgrades. PowerGrid keeps stationary electrical generation.
 ServerEvents.recipes(function (event) {
-    var partVariants = Platform.isLoaded('better_manufacturing')
+    var partVariants = Platform.isLoaded('machine_parts')
     event.remove({ output: 'pneumaticcraft:air_compressor' })
     // Air Compressor guide: the assembled parts affect output through
-    // better-manufacturing's PneupressureSettings and PneupressureFuelCompressorMixin.
+    // tinkers-construct-and-create-machine-parts-and-performance's PneupressureSettings and PneupressureFuelCompressorMixin.
     // Basic air still starts at the pressure seal; two duplicate iron plates
     // become actual working parts only with Manufacturing present.
     if (partVariants) {
-        event.custom({ type: 'better_manufacturing:part_variant', pattern: ['BPH', 'CMC', 'IRI'],
+        event.custom({ type: 'machine_parts:part_variant', pattern: ['BPH', 'CMC', 'IRI'],
             key: { B: { item: 'tconstruct:large_plate' }, H: { item: 'tconstruct:tough_handle' },
                 P: { item: 'pneumaticcraft:pressure_tube' }, C: { item: 'pneumaticcraft:ingot_iron_compressed' },
                 M: { item: 'kubejs:pressure_seal' }, I: { tag: 'forge:plates/iron' }, R: { item: 'create:cogwheel' } },
-            result: { item: 'pneumaticcraft:air_compressor' }, function: 'better_manufacturing:pneupressure/compression',
+            result: { item: 'pneumaticcraft:air_compressor' }, function: 'machine_parts:pneupressure/compression',
             parts: [{ role: 'body', slot: 0 }, { role: 'handle', slot: 2 }]
         }).id('kubejs:tech/pneumatic/air_compressor_pressure_root')
     } else {

@@ -28,7 +28,7 @@
     }
     var PRODUCTS = JSON.parse(String(JsonIO.readString('kubejs/config/ore_products.json')))
     var NUGGETS = PRODUCTS.nuggets
-    if (Platform.isLoaded('better_nuclear_engineering')) Object.keys(PRODUCTS.nuclear_nuggets).forEach(function (m) {
+    if (Platform.isLoaded('fission_reactors')) Object.keys(PRODUCTS.nuclear_nuggets).forEach(function (m) {
         NUGGETS[m] = PRODUCTS.nuclear_nuggets[m]
     })
     var SHARED_METALS = ['iron', 'nickel', 'copper', 'gold', 'tin', 'zinc', 'lead',

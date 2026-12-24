@@ -1,0 +1,110 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "rail_beetle"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "pneumaticcraft"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "machine_parts"
+        }
+      ],
+      "recipe": {
+        "type": "machine_parts:part_variant",
+        "pattern": [
+          "HTP",
+          "GCG",
+          "NA "
+        ],
+        "key": {
+          "T": {
+            "item": "pneumaticcraft:pressure_tube"
+          },
+          "G": {
+            "item": "pneumaticcraft:compressed_iron_gear"
+          },
+          "C": {
+            "item": "rail_beetle:engine_cradle"
+          },
+          "A": {
+            "item": "kubejs:airtight_machine_block"
+          },
+          "N": {
+            "item": "pneumaticcraft:pneumatic_cylinder"
+          },
+          "H": {
+            "item": "tconstruct:tough_handle"
+          },
+          "P": {
+            "item": "tconstruct:large_plate"
+          }
+        },
+        "result": {
+          "item": "rail_beetle:pneumatic_expansion_motor"
+        },
+        "function": "machine_parts:rail_beetle/drives",
+        "parts": [
+          {
+            "role": "drive_shaft",
+            "slot": 0
+          },
+          {
+            "role": "working_surface",
+            "slot": 2
+          }
+        ]
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "rail_beetle"
+        },
+        {
+          "type": "forge:mod_loaded",
+          "modid": "pneumaticcraft"
+        },
+        {
+          "type": "forge:not",
+          "value": {
+            "type": "forge:mod_loaded",
+            "modid": "machine_parts"
+          }
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " T ",
+          "GCG",
+          " A "
+        ],
+        "key": {
+          "T": {
+            "item": "pneumaticcraft:pressure_tube"
+          },
+          "G": {
+            "item": "pneumaticcraft:compressed_iron_gear"
+          },
+          "C": {
+            "item": "rail_beetle:engine_cradle"
+          },
+          "A": {
+            "item": "kubejs:airtight_machine_block"
+          }
+        },
+        "result": {
+          "item": "rail_beetle:pneumatic_expansion_motor"
+        }
+      }
+    }
+  ]
+}

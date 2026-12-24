@@ -11,7 +11,7 @@ import unittest
 import zipfile
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[3] / 'better-world-management-initial-spawn.py'
+SCRIPT = Path(__file__).resolve().parents[3] / 'lineage-world-succession-and-inheritance-initial-spawn.py'
 spec = importlib.util.spec_from_file_location('initial_spawn_staging', SCRIPT)
 spawn = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(spawn)
@@ -52,8 +52,8 @@ class DedicatedSpawnStageTest(unittest.TestCase):
         (self.root / 'mods').mkdir()
         with self.assertRaisesRegex(RuntimeError, 'exactly one'):
             spawn.require_companion_admission_gate(self.root)
-        with zipfile.ZipFile(self.root / 'mods' / 'better-world-management-0.1.0.jar', 'w') as compiled:
-            compiled.writestr('com/bettercontent/betterworldmanagement/InitialSpawnCreation.class', b'')
+        with zipfile.ZipFile(self.root / 'mods' / 'lineage-world-succession-and-inheritance-0.1.0.jar', 'w') as compiled:
+            compiled.writestr('com/goodcontent/lineage/InitialSpawnCreation.class', b'')
         with self.assertRaisesRegex(RuntimeError, 'lacks the pre-entry admission gate'):
             spawn.require_companion_admission_gate(self.root)
 
@@ -87,7 +87,7 @@ class DedicatedSpawnStageTest(unittest.TestCase):
                 spawn.properties(ambiguous)
 
     def test_v3_receipt_matches_saved_state_without_a_biome_whitelist(self):
-        # No config/better_world_management-biomes.txt exists in this fixture.
+        # No config/lineage-biomes.txt exists in this fixture.
         self.assertEqual('resolved', spawn.receipt_info(
             self.root, 'run-1', 'lineage', 'random', 1))
         self.assertEqual('pending', (self.root / spawn.STATUS).read_text().strip())

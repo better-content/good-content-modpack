@@ -3,31 +3,31 @@ const assert = require('node:assert/strict')
 const policy = require('../kubejs/config/metal_stock.json')
 const deleted = new Set(), added = new Map(), original = new Map()
 for (const [id] of policy.heat) original.set(id, {type:'tconstruct:melting',ingredient:{item:'test:feed'},result:{fluid:'test:metal',amount:40},temperature:300,time:90})
-const pressure='better_ore_geology:compat/pneumaticcraft/separation/embercrown'
-const ghostpitchPressure='better_ore_geology:compat/pneumaticcraft/separation/ghostpitch'
-const pressureFeed = family => ({type:'pneumaticcraft:stacked_item',item:'better_ore_geology:rinsed_'+family,count:4})
+const pressure='ore_deposits:compat/pneumaticcraft/separation/embercrown'
+const ghostpitchPressure='ore_deposits:compat/pneumaticcraft/separation/ghostpitch'
+const pressureFeed = family => ({type:'pneumaticcraft:stacked_item',item:'ore_deposits:rinsed_'+family,count:4})
 original.set(pressure,{pressure:2,inputs:[pressureFeed('embercrown')],results:[
-    {item:'better_ore_geology:thorium_concentrate',count:4},
-    ...['lead','titanium','nickel','cobalt','iron','osmium'].map(m => ({item:'better_ore_geology:'+m+'_concentrate',count:1})),
+    {item:'ore_deposits:thorium_concentrate',count:4},
+    ...['lead','titanium','nickel','cobalt','iron','osmium'].map(m => ({item:'ore_deposits:'+m+'_concentrate',count:1})),
     {item:'bloodmagic:sulfur',count:2}
 ]})
 original.set(ghostpitchPressure,{pressure:2,inputs:[pressureFeed('ghostpitch')],results:[
-    {item:'better_ore_geology:uranium_concentrate',count:4}
+    {item:'ore_deposits:uranium_concentrate',count:4}
 ]})
-const nickelPressure='better_ore_geology:compat/pneumaticcraft/separation/ironstone'
-const nickelMelt='better_ore_geology:compat/tconstruct/melting/concentrate_nickel'
-const skarnPressure='better_ore_geology:compat/pneumaticcraft/separation/highland_skarn'
-const molybdenumMelt='better_ore_geology:compat/tconstruct/melting/concentrate_molybdenum'
+const nickelPressure='ore_deposits:compat/pneumaticcraft/separation/ironstone'
+const nickelMelt='ore_deposits:compat/tconstruct/melting/concentrate_nickel'
+const skarnPressure='ore_deposits:compat/pneumaticcraft/separation/highland_skarn'
+const molybdenumMelt='ore_deposits:compat/tconstruct/melting/concentrate_molybdenum'
 original.set(nickelPressure,{results:[
-    {item:'better_ore_geology:iron_concentrate',count:4},
-    {item:'better_ore_geology:nickel_concentrate',count:1}
+    {item:'ore_deposits:iron_concentrate',count:4},
+    {item:'ore_deposits:nickel_concentrate',count:1}
 ]})
-original.set(nickelMelt,{ingredient:{item:'better_ore_geology:nickel_concentrate'},result:{tag:'forge:molten_nickel',amount:40}})
+original.set(nickelMelt,{ingredient:{item:'ore_deposits:nickel_concentrate'},result:{tag:'forge:molten_nickel',amount:40}})
 original.set(skarnPressure,{results:[
-    {item:'better_ore_geology:tungsten_concentrate',count:4},
-    {item:'better_ore_geology:molybdenum_concentrate',count:1}
+    {item:'ore_deposits:tungsten_concentrate',count:4},
+    {item:'ore_deposits:molybdenum_concentrate',count:1}
 ]})
-original.set(molybdenumMelt,{ingredient:{item:'better_ore_geology:molybdenum_concentrate'},result:{fluid:'better_ore_geology:molten_molybdenum',amount:40}})
+original.set(molybdenumMelt,{ingredient:{item:'ore_deposits:molybdenum_concentrate'},result:{fluid:'ore_deposits:molten_molybdenum',amount:40}})
 const queued = { getId:()=> 'minecraft:iron_block' }
 const rawUranium = 'tconstruct:smeltery/melting/metal/uranium/raw'
 const queuedOre = {getId:()=>rawUranium}
@@ -37,14 +37,14 @@ global.Platform = {isLoaded: () => false}
 global.JsonIO = {read:()=> policy, readString:()=>JSON.stringify(products)}
 global.ServerEvents = {recipes(fn) { fn({addedRecipes:[queued,queuedOre,queuedAlloy], remove:({id})=>deleted.add(id), forEachRecipe({id},cb) {if(original.has(id)) cb({serialize(){},json:JSON.stringify(original.get(id))})}, custom(data) {return {id(id){assert(!added.has(id),id); added.set(id,data)}}}, replaceInput(){} }) }}
 require('../kubejs/server_scripts/processing/metal_stock.js')
-for (const id of ['minecraft:iron_block','minecraft:iron_ingot_from_iron_block','minecraft:gold_ingot_from_nuggets','fallout_wastelands_:tinnuggettoingot','alexscaves:uranium_from_shard','minecraft:copper_ingot_from_waxed_copper_block','better_ore_geology:thermal/furnace/ironstone_chunk']) assert(deleted.has(id),id)
+for (const id of ['minecraft:iron_block','minecraft:iron_ingot_from_iron_block','minecraft:gold_ingot_from_nuggets','fallout_wastelands_:tinnuggettoingot','alexscaves:uranium_from_shard','minecraft:copper_ingot_from_waxed_copper_block','ore_deposits:thermal/furnace/ironstone_chunk']) assert(deleted.has(id),id)
 assert.equal(queued.removed,true)
 assert(queuedOre.removed && deleted.has(rawUranium) && !added.has(rawUranium), 'cast uranium cannot regain an ore-rate melt')
 assert(queuedAlloy.removed && added.get(queuedAlloy.getId()).kept, 'rewrite the queued recipe, not its superseded native version')
 for (const m of ['electrum','bendalloy','duralumin','pewter']) for(const form of ['raw','raw_block']) assert.equal(added.get(`tconstruct:smeltery/melting/metal/${m}/${form}`).temperature,950)
 for (const id of ['minecraft:bucket','fallout_wastelands_:motherboardcraft','minecraft:coal_block','minecraft:raw_iron_block','kubejs:hand_workshop/grout/seared_brick']) assert(!deleted.has(id),id)
-assert.equal(added.get('better_ore_geology:compat/tconstruct/melting/ironstone_chunk').temperature,800)
-const geology='better_ore_geology:compat/tconstruct/melting/'
+assert.equal(added.get('ore_deposits:compat/tconstruct/melting/ironstone_chunk').temperature,800)
+const geology='ore_deposits:compat/tconstruct/melting/'
 for (const [id,t] of policy.heat) {const d=added.get(id); assert.equal(d.temperature,t);assert.equal(d.result.amount,id.startsWith(geology)?10:40);assert.equal(d.time,90)}
 for (const family of ['brassroot','copper_bloom','embercrown','ghostpitch','ironstone','tin_quartz']) {
     const melt = added.get(geology+family+'_chunk')
@@ -53,7 +53,7 @@ for (const family of ['brassroot','copper_bloom','embercrown','ghostpitch','iron
 }
 for (const m of ['titanium','thorium','molybdenum']) {
     const path='kubejs/'+m+'_nugget', melt=added.get('kubejs:metal_stock/melt/'+path)
-    assert.deepEqual(melt.result,{fluid:'better_ore_geology:molten_'+m,amount:10})
+    assert.deepEqual(melt.result,{fluid:'ore_deposits:molten_'+m,amount:10})
     for (const mode of ['single_use','multi_use']) {
         const cast=added.get('kubejs:metal_stock/cast/'+path+'/'+mode)
         assert.deepEqual(cast.fluid,melt.result);assert.equal(cast.result,products.nuggets[m])
@@ -61,13 +61,13 @@ for (const m of ['titanium','thorium','molybdenum']) {
 }
 assert(!added.has('kubejs:metal_stock/melt/kubejs/tungsten_nugget'), 'native tungsten nugget melt must not be duplicated')
 assert.deepEqual(added.get('kubejs:geology/melting/highland_skarn_chunk'), {
-    type:'tconstruct:melting', ingredient:{item:'better_ore_geology:ore_chunk_highland_skarn'},
+    type:'tconstruct:melting', ingredient:{item:'ore_deposits:ore_chunk_highland_skarn'},
     result:{tag:'forge:molten_tungsten',amount:10}, temperature:950, time:120
 })
 for(const [family,split] of Object.entries(products.families)) {
     const small=added.get('kubejs:geology/melting/'+family+'_small_chunk')
     if (!products.nuggets[split.primary]) {assert(!small);continue}
-    assert.equal(small.ingredient.item,'better_ore_geology:small_ore_chunk_'+family)
+    assert.equal(small.ingredient.item,'ore_deposits:small_ore_chunk_'+family)
     assert.equal(small.result.amount,1); assert(!small.byproducts)
 }
 for(const [i,m,amount] of [['tinnugget','tin',10],['tiningot','tin',90],['tin_block','tin',810],['lead_ingot','lead',90],['aluminiumnugget','aluminum',10]]) {
@@ -96,8 +96,8 @@ assert(!added.get('kubejs:metal_stock/melt/alexscaves/uranium').byproducts)
 // family_splits owns retirement. Late stock edits must not bring these back.
 for (const id of [pressure,ghostpitchPressure,nickelPressure,skarnPressure]) assert(!added.has(id),id)
 for (const type of ['furnace','blasting']) {
-    assert(deleted.has('better_ore_geology:thermal/'+type+'/ghostpitch_chunk'))
-    assert(deleted.has('better_ore_geology:thermal/'+type+'/concentrate_uranium'))
+    assert(deleted.has('ore_deposits:thermal/'+type+'/ghostpitch_chunk'))
+    assert(deleted.has('ore_deposits:thermal/'+type+'/concentrate_uranium'))
 }
 for (const m of Object.keys(products.nuggets)) {
     const id=geology+'concentrate_'+m
