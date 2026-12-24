@@ -16,7 +16,7 @@ runtime logic.
 | Blood Altar bootstrap and tier reference | Blood Magic | The altar uses a cauldron (seven brass if crafted). Still Beating Hearts bootstrap LP; ordinary self-sacrifice and mob sacrifice tools open at tiers III and IV respectively. Craft four final-death fragments around rotten flesh and insert the Still Beating Heart for 1 LP/t per fragment. Combine hearts or add fragments in a crafting grid. Remove the heart to use the altar for crafting. Blood Magic's in-game guide remains the authoritative Tier 1-5 multiblock reference. |
 | Occult physical components | Hexerei | The mixing cauldron uses six brass ingots and a vanilla cauldron (13 brass from scratch); impure chalk requires the three live Font trophies plus finite amethyst. Occultism retains rituals, spirit fire, bindings, servants, and the finite dimensional matrix |
 | Occult storage | None | Controllers, stabilizers, remotes, satchel, wormholes, mineshaft, and miners are closed; finite AE2 storage and meteor-certus-rooted logistics remain |
-| Vanilla boat durability, vessel-drop suppression, reinforced recipes | Cross-Mod Fixes & Tweaks owns recipes and damage policy; Machine Parts & Performance rates handles and transfers vessel settings | No boat mutation or hiding scripts |
+| Vanilla boat durability, vessel-drop suppression, reinforced recipes | Cross-Mod Fixes & Tweaks owns recipes and damage policy; Tinkers' Construct & Create: Machine Parts & Performance rates handles and transfers vessel settings | No boat mutation or hiding scripts |
 | Player-kill spirit release, spirit commerce, and wandering-trader lifecycle | Malum: Spirit Shard Trading | The mod owns credited-kill release through Malum's animated spirit entities, authored spirit-priced villager and wandering offers, and Local Market. Village jobs and workstations are vanilla; coins, emerald commerce, and eldritch/umbral trade are closed. Resident needs, gathering, settlements, resident barter and Player Stalls were extracted to a private source-only repository and are not active pack content. |
 | TCon alloy composition and casting | Tinkers' Construct | Removes bypasses and authors exact cross-mod alloy recipes |
 | Kinetic assembly | Create | Uses Machine Blocks only at listed direct roots |
@@ -457,7 +457,7 @@ The recipe is authored at `kubejs/data/kubejs/recipes/malum/soulwood_growth_from
 
 ## Systemic Salience
 
-Systemic Salience connects separate authorities: RPG Stats owns per-life development, Diet owns temporary nourishment, Nutrition & Metabolism owns nourishment-driven effects, Realistic Ores owns deposits, and Spirit Commerce owns its currencies/reagents. Matching identities do not share balances. TConstruct remains outside this matrix; its materials keep their native behavior.
+Systemic Salience connects separate authorities: RPG Stats owns per-life development, Diet owns temporary nourishment, Diet: Nutrition & Metabolism owns nourishment-driven effects, Realistic Ores owns deposits, and Spirit Commerce owns its currencies/reagents. Matching identities do not share balances. TConstruct remains outside this matrix; its materials keep their native behavior.
 
 ### Canonical identity matrix
 
@@ -714,9 +714,9 @@ state. Each name links to its owning source repository.
 | [Player Traces](https://github.com/good-content-modpack/player-footprints-and-death-echoes) | Records recent pose as a final-death echo and marks respawn in the world; ongoing Door play still generates traces |
 | [Learning Surfaces](https://github.com/good-content-modpack/threads-discovery-cards-and-lessons) | Injury discoveries and a lineage memory that survives ordinary death |
 | [Dynamic Survival HUD](https://github.com/good-content-modpack/auto-fading-survival-hud) | Shows semantic-zero danger and changed injury risk without owning the health or injury calculation |
-| [Systemic Salience](https://github.com/good-content-modpack/nutrition-and-metabolism) | Diet, temperature, thirst, and stamina interactions that change survival margins; resets its temporary metabolic state on death clone |
+| [Diet: Nutrition & Metabolism](https://github.com/good-content-modpack/diet-nutrition-and-metabolism) | Diet, temperature, thirst, and stamina interactions that change survival margins; resets its temporary metabolic state on death clone |
 | [Realistic Ores](https://github.com/good-content-modpack/ore-deposits-and-surface-samples) | Geographically distinct finite deposits, including deep Ghostpitch and shallow Embercrown; makes travel and return matter |
-| [Water Survival](https://github.com/good-content-modpack/water-collection-and-purification) | Water collection and portable drinking choices supporting survival away from base |
+| [Thirst Was Taken: Water Collection & Purification](https://github.com/good-content-modpack/thirst-was-taken-water-collection-and-purification) | Water collection and portable drinking choices supporting survival away from base |
 | [Cross-Mod Fixes & Tweaks](https://github.com/good-content-modpack/cross-mod-fixes-and-tweaks) | Survival and compatibility rules, including interrupting sleep when danger commits; it is not the owner of final death |
 | [World Lifecycle Manager](https://github.com/good-content-modpack/lineage-world-succession-and-inheritance) | Persists lineage across ordinary player lives; world succession is a distinct, larger lifecycle |
 

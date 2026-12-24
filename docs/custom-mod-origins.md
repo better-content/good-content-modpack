@@ -8,11 +8,15 @@ One row per repository in the [active source manifest](../gradle/active-custom-m
 
 Update this list alongside manifest additions, removals and replacements. Check the first implementation commit and notices, not just the repository name or remote. Third-party downloads stay in `mods/*.pw.toml` even if their publisher calls them forks.
 
+## Display names
+
+Use `Parent (fork): Subtitle` for forks and substantial source ports. Name all significant parent mods of an add-on, using recognizable abbreviations such as OC2R where helpful. Keep independent systems standalone: a library dependency, optional adapter or supported machine does not by itself make a mod a parent. Match GitHub names to the titles in [the repository map](good-content-repo-renames.csv); preserve local build paths, mod IDs and save identifiers.
+
 ## Forks
 
 | Repository | Upstream and base | License and local changes |
 |---|---|---|
-| dynamic-item-load-management | [frank89722/Staaaaaaaaaaaack](https://github.com/frank89722/Staaaaaaaaaaaack/tree/04bf4f52185012f5d87e2b21d52953de6074499c) at `04bf4f52185012f5d87e2b21d52953de6074499c` | MIT; preserve `LICENSE` in source and JAR. [Fork](https://github.com/good-content-modpack/dynamic-item-load-management) removes spawn merging and gates consolidation and expiry on measured item load. Replaces upstream under the same ID and overflow tag; never install both. |
+| dynamic-item-load-management | [frank89722/Staaaaaaaaaaaack](https://github.com/frank89722/Staaaaaaaaaaaack/tree/04bf4f52185012f5d87e2b21d52953de6074499c) at `04bf4f52185012f5d87e2b21d52953de6074499c` | MIT; preserve `LICENSE` in source and JAR. [Fork](https://github.com/good-content-modpack/staaaaaaaaaaaack-fork-dynamic-item-load-management) removes spawn merging and gates consolidation and expiry on measured item load. Replaces upstream under the same ID and overflow tag; never install both. |
 | better-midgard | [SbeevYT/Midgard-Forge-1.20.1](https://github.com/SbeevYT/Midgard-Forge-1.20.1/tree/c1971e6ebb3d8436d8e2b5195c96acf2744fd7e4) at `c1971e6ebb3d8436d8e2b5195c96acf2744fd7e4` | MIT; retain the fork's `LICENSE` and [pack notice](../datapacks/worldgen_compat_fixes/MIDGARD-LICENSE.txt). `0908011` integrates Dynamic Trees, native tree anatomy and climate placement. |
 | better-nuclear-engineering | [NuclearCraft Neohaul](https://github.com/nathanrreed/Nuclearcraft-Neohaul/tree/a2b4bb75bd1ce0d5c60ad5a92508bc0d1e758009) at `a2b4bb75bd1ce0d5c60ad5a92508bc0d1e758009`; [Overhauled reference](https://github.com/tomdodd4598/NuclearCraft/tree/ef28c65e7e47f21ec9b23793f2ded639a54828ab) | `947edaa` adapts reactor and fuel logic to Create processing, Industrial Heat and shaft output. Retain MIT and multiblock notices in `META-INF/licenses`; review the upstream metadata discrepancy before redistribution. |
 
@@ -26,6 +30,9 @@ Update this list alongside manifest additions, removals and replacements. Check 
 | first-person-particle-culling | Original client-side camera clearance and isolated Forge visual fixture |
 | better-block-placement-preview | `7b8bddc` split from Better Content Fixes |
 | better-bumblezone-crops | `b76fa27` cultivar origins |
+| dynamic-trees-for-goety | `6533a3f` implements Goety growth transitions and Dynamic Trees species in `com.goodcontent.dtgoety` with native fixtures. |
+| better-player-traces | Pack commit `96202f38` documents the split from bcfixes; pack `0ab20942` develops footprints and notes before the standalone source reconciliation (`ef04b93`, `6a86f40`). |
+| better-spicy-farmers | `e71205c:IMPLEMENTATION.md` records the original pack implementation contract and module ownership; `bba88bc` documents the private checkpoint. |
 | better-cave-encounters | `e516be2` underground encounter director |
 | better-compat-fixes | `56dc4bd`, `9b6cee6` pack integration; bundled MixinSquared is a dependency |
 | better-create-kinetic-loss | `4791fb7`, `4c9beba` test scaffolding and network bridge |
@@ -68,6 +75,4 @@ Update this list alongside manifest additions, removals and replacements. Check 
 
 | Repository | What to verify |
 |---|---|
-| better-craftable-bouquets | `7019d70` imports a release-ready project. Confirm the pre-import origin of Procedural Bouquets. |
-| better-player-traces | `ef04b93` pins Traces and `6a86f40` reconciles embedded sources. Identify the source of that pin. |
-| better-spicy-farmers | `e71205c` starts with pending changes. Locate the earlier project history or confirm original authorship. |
+| better-craftable-bouquets | `7019d70` credits Gerald but imports a complete project with an example issue URL. `967c0ff:README.md` calls Procedural Bouquets pack-owned. No external parent identified; pre-import authorship still needs confirmation. |

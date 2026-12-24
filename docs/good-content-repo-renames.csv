@@ -1,12 +1,12 @@
 Status,Original repository,Target repository,Current origin owner,Target display name,Mod IDs (unchanged),Notes
 Pack,better-content-modpack,good-content-modpack,good-content-modpack,Good Content,,Canonical repository: good-content-modpack/good-content-modpack. Preserve the existing better-content-modpack checkout path.
-Active,dynamic-item-load-management,dynamic-item-load-management,good-content-modpack,Dynamic Item Load Management,staaaaaaaaaaaack,Maintained fork; preserve its upstream mod ID.
+Active,dynamic-item-load-management,staaaaaaaaaaaack-fork-dynamic-item-load-management,good-content-modpack,Staaaaaaaaaaaack (fork): Dynamic Item Load Management,staaaaaaaaaaaack,Maintained fork; preserve its upstream mod ID.
 Active,first-person-particle-culling,first-person-particle-culling,good-content-modpack,First-Person Particle Culling,first_person_particle_culling,Client-only particle visibility.
-Active,better-abyssal-horror,the-sleeper,good-content-modpack,The Sleeper,better_abyssal_horror,A configurable Deep Void encounter.
+Active,better-abyssal-horror,the-deep-void-the-sleeper,good-content-modpack,The Deep Void: The Sleeper,better_abyssal_horror,A configurable Deep Void encounter.
 Active,better-abyssal-city,underwater-city-dimension,good-content-modpack,Underwater City Dimension (Prototype),better_abyssal_city,Keep prototype status out of the repository name.
 Active,better-bee-swarms,complicated-bees-visible-foraging,good-content-modpack,Complicated Bees: Visible Foraging,better_bee_swarms,
-Active,better-block-placement-preview,rotavision-block-support-preview,good-content-modpack,RotaVision: Block Support Preview,better_block_placement_preview,
-Active,better-bumblezone-crops,bumblezone-seed-nurseries,good-content-modpack,Bumblezone Seed Nurseries,better_bumblezone_crops,
+Active,better-block-placement-preview,rotavision-realistic-block-physics-and-realistic-physics-block-support-preview,good-content-modpack,"RotaVision, Realistic Block Physics & Realistic Physics: Block Support Preview",better_block_placement_preview,
+Active,better-bumblezone-crops,the-bumblezone-seed-nurseries,good-content-modpack,The Bumblezone: Seed Nurseries,better_bumblezone_crops,
 Active,better-cave-encounters,depth-scaled-cave-encounters,good-content-modpack,Depth-Scaled Cave Encounters,better_cave_encounters,
 Active,better-compat-fixes,cross-mod-fixes-and-tweaks,good-content-modpack,Cross-Mod Fixes & Tweaks,better_compat_fixes,
 Active,better-craftable-bouquets,bouquet-designer,good-content-modpack,Bouquet Designer,better_craftable_bouquets,
@@ -15,17 +15,18 @@ Active,better-create-train-fuel,create-speed-based-train-fuel-use,good-content-m
 Active,better-deaths-door,deaths-door-injuries-and-treatment,good-content-modpack,Death's Door: Injuries & Treatment,better_deaths_door,
 Active,better-dimension-fonts,timed-dimensional-expeditions,good-content-modpack,Timed Dimensional Expeditions,better_dimension_fonts,
 Active,better-discovery-guides,threads-discovery-cards-and-lessons,good-content-modpack,Threads: Discovery Cards & Lessons,better_discovery_guides,
-Active,better-drinking-water,water-collection-and-purification,good-content-modpack,Water Collection & Purification,better_drinking_water,
+Active,better-drinking-water,thirst-was-taken-water-collection-and-purification,good-content-modpack,Thirst Was Taken: Water Collection & Purification,better_drinking_water,
 Active,better-gameplay-notices,hud-notification-library,good-content-modpack,HUD Notification Library,better_gameplay_notices,
+Active,dynamic-trees-for-goety,dynamic-trees-for-goety,good-content-modpack,Dynamic Trees for Goety,dtgoety,
 Active,better-hexerei-dynamic-trees,dynamic-trees-for-hexerei,good-content-modpack,Dynamic Trees for Hexerei,better_hexerei_dynamic_trees,Existing display name retained.
-Active,better-industrial-heat,heat-pipes-and-coolant-loops,good-content-modpack,Heat Pipes & Coolant Loops,better_industrial_heat,
+Active,better-industrial-heat,create-heat-pipes-and-coolant-loops,good-content-modpack,Create: Heat Pipes & Coolant Loops,better_industrial_heat,
 Active,better-journal-inventory,inventory-and-status-journal,good-content-modpack,Inventory & Status Journal,better_journal_inventory,
 Active,better-magic-chunk-anchors,powered-chunk-loaders,good-content-modpack,Powered Chunk Loaders,better_magic_chunk_anchors,
 Active,better-malum-dynamic-trees,dynamic-trees-for-malum,good-content-modpack,Dynamic Trees for Malum,better_malum_dynamic_trees,Existing display name retained.
-Active,better-manufacturing,machine-parts-and-performance,good-content-modpack,Machine Parts & Performance,better_manufacturing,
-Active,midgard-dynamic-trees,midgard-overworld-biomes,good-content-modpack,Midgard: Overworld Biomes; Dynamic Trees for Midgard,midgard; dtmidgard,Local checkout and manifest use better-midgard for both entries. Do not rename the SbeevYT upstream.
+Active,better-manufacturing,tinkers-construct-and-create-machine-parts-and-performance,good-content-modpack,Tinkers' Construct & Create: Machine Parts & Performance,better_manufacturing,
+Active,midgard-dynamic-trees,midgard-fork-overworld-biomes,good-content-modpack,Midgard (fork): Overworld Biomes; Dynamic Trees for Midgard,midgard; dtmidgard,Local checkout and manifest use better-midgard for both entries. Do not rename the SbeevYT upstream.
 Retired,better-mining-lamp,copper-mining-headlamp,geraldsummers,Copper Mining Headlamp,better_mining_lamp,
-Active,better-nuclear-engineering,create-fission-reactors-and-turbines,good-content-modpack,Create: Fission Reactors & Turbines,better_nuclear_engineering,
+Active,better-nuclear-engineering,nuclearcraft-neohaul-fork-create-fission-reactors-and-turbines,good-content-modpack,NuclearCraft Neohaul (fork): Create Fission Reactors & Turbines,better_nuclear_engineering,
 Active,better-oc2r-create-controls,oc2r-create-machine-controls,good-content-modpack,OC2R: Create Machine Controls,better_oc2r_create_controls,
 Active,better-oc2r-wireless-messaging,oc2r-wireless-cards-and-relays,good-content-modpack,OC2R: Wireless Cards & Relays,better_oc2r_wireless_messaging,
 Active,better-ore-geology,ore-deposits-and-surface-samples,good-content-modpack,Ore Deposits & Surface Samples,better_ore_geology,
@@ -37,17 +38,17 @@ Active,better-rehooked-grappling,rehooked-starter-hooks-and-mob-grappling,good-c
 Active,better-rpg-progression,per-life-rpg-stats,good-content-modpack,Per-Life RPG Stats,better_rpg_progression,
 Active,better-runtime-diagnostics,recipe-exports-and-server-tick-monitor,good-content-modpack,Recipe Exports & Server Tick Monitor,better_runtime_diagnostics,
 Retired,better-seasonal-daylight,seasonal-sunrise-and-sunset,geraldsummers,Seasonal Sunrise & Sunset,better_seasonal_daylight,
-Active,better-seasonal-flora,seasonal-blooms-and-cut-flowers,good-content-modpack,Seasonal Blooms & Cut Flowers,better_seasonal_flora,
-Active,better-seasonal-trees,dynamic-trees-seasonal-foliage,good-content-modpack,Dynamic Trees: Seasonal Foliage,better_seasonal_trees,
+Active,better-seasonal-flora,serene-seasons-blooms-and-cut-flowers,good-content-modpack,Serene Seasons: Blooms & Cut Flowers,better_seasonal_flora,
+Active,better-seasonal-trees,dynamic-trees-and-serene-seasons-seasonal-foliage,good-content-modpack,Dynamic Trees & Serene Seasons: Seasonal Foliage,better_seasonal_trees,
 Active,better-spawns,scout-your-spawn,good-content-modpack,Scout Your Spawn,better_spawns,
-Active,better-spicy-farmers,spices-sauces-and-seasoning,good-content-modpack,"Spices, Sauces & Seasoning",better_spicy_farmers,
+Active,better-spicy-farmers,farmers-delight-and-dynamic-trees-spices-sauces-and-seasoning,good-content-modpack,"Farmer's Delight & Dynamic Trees: Spices, Sauces & Seasoning",better_spicy_farmers,
 Active,better-spirit-commerce,malum-spirit-shard-trading,good-content-modpack,Malum: Spirit Shard Trading,better_spirit_commerce,
 Active,better-survival-hud,auto-fading-survival-hud,good-content-modpack,Auto-Fading Survival HUD,better_survival_hud,
-Active,better-survival-physiology,nutrition-and-metabolism,good-content-modpack,Nutrition & Metabolism,better_survival_physiology,
-Active,better-tinkers-loot-affixes,tinkers-part-affixes-and-reforging,good-content-modpack,Tinkers' Part Affixes & Reforging,better_tinkers_loot_affixes,
+Active,better-survival-physiology,diet-nutrition-and-metabolism,good-content-modpack,Diet: Nutrition & Metabolism,better_survival_physiology,
+Active,better-tinkers-loot-affixes,tinkers-construct-part-affixes-and-reforging,good-content-modpack,Tinkers' Construct: Part Affixes & Reforging,better_tinkers_loot_affixes,
 Active,better-village-fortifications,village-walls-and-gates,good-content-modpack,Village Walls & Gates,better_village_fortifications,
 Active,better-weathering-offline-progress,immersive-weathering-chunk-catch-up,good-content-modpack,Immersive Weathering: Chunk Catch-Up,better_weathering_offline_progress,
-Active,better-wild-fruit-trees,wild-fruit-trees-and-berry-bushes,good-content-modpack,Wild Fruit Trees & Berry Bushes,better_wild_fruit_trees,
+Active,better-wild-fruit-trees,dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes,good-content-modpack,Dynamic Trees & Fruits Delight: Wild Fruit Trees & Berry Bushes,better_wild_fruit_trees,
 Active,better-wildfire,smoldering-and-charred-blocks,good-content-modpack,Smoldering & Charred Blocks,better_wildfire,
 Active,better-world-management,lineage-world-succession-and-inheritance,good-content-modpack,Lineage: World Succession & Inheritance,better_world_management,
 Active,scalable-tnt,low-and-high-yield-tnt,good-content-modpack,Low- and High-Yield TNT,scalable_tnt,

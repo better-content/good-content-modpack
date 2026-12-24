@@ -14,7 +14,7 @@ There are three interacting progression axes:
 - **Power infrastructure:** how energy is generated, buffered, distributed, and
   converted into rotation at the machine.
 - **Fitted components:** native Tinkers' Construct parts give selected machines
-  and conversion hardware their Machine Parts & Performance properties.
+  and conversion hardware their Tinkers' Construct & Create: Machine Parts & Performance properties.
 - **Capability access:** recipes and apparatus still determine which processes
   are available. A stronger power source or better material does not bypass them.
 
@@ -49,7 +49,7 @@ Heat Sync heat storage are not a tank of stored SU or a new steam-fluid network.
 
 ### Fitted parts: what the workshop is made from
 
-Machine Parts & Performance's candidate recipes consume native TCon parts and calculate
+Tinkers' Construct & Create: Machine Parts & Performance's candidate recipes consume native TCon parts and calculate
 machine-specific settings at crafting time. A configured Whisk carries its rating
 into a Mixer; a configured Propeller carries its rating into a Fan. The resulting
 settings persist with supported machines, independently of the chosen power source.
@@ -81,7 +81,7 @@ energy: compressor output pays matching kinetic stress, and the air engine retai
 its native RPM ceiling and running air accounting.
 
 These are source-authored candidate recipes/hooks, not a full-pack gameplay
-acceptance claim. Machine Parts & Performance remains in progress; see
+acceptance claim. Tinkers' Construct & Create: Machine Parts & Performance remains in progress; see
 [implementation status and source references](implementation.md#manufacturing-ownership-and-implementation-status).
 
 ### Delivering power costs capacity
@@ -128,7 +128,7 @@ sources; `unverified` means its effective current-pack route or runtime behavior
 has not been established by candidate-matched loaded evidence. No family here is
 claimed `loaded-verified`. Earlier isolated Create/Sifter checks in
 [implementation status](implementation.md#manufacturing-ownership-and-implementation-status)
-do not establish the whole current roster. Both conditional Machine Parts & Performance
+do not establish the whole current roster. Both conditional Tinkers' Construct & Create: Machine Parts & Performance
 and no-Manufacturing recipe branches, native alternatives and later KubeJS removal
 passes must be checked before a release claim.
 
@@ -598,7 +598,7 @@ visual acceptance require separately authorized, candidate-matched evidence.
 | Technology eras | Parallel roots | Hand Workshop → Powered Workshop → Steam Power → Compressed-Air Power → Electrical Power; cumulative supply options for enduring machinery, with fitted parts and distinct capability gates; Electrical-era aerospace | pack progression | Explain power infrastructure without implying replacement machines or changed acquisition | recipes, guides | recipe/config source inspection; Manufacturing acceptance remains separate |
 | Primitive workshop | Generic rustic utilities inherit crop and machine-mod defaults | Straw, rope, canvas, fired goods, and simple metal fittings supply pre-Font local handling, homesteading, clothing, lighting, construction, and transport; plates, redstone, alloys, casings, and scalable automation remain later | pack progression | Useful handmade play before dimensional industry | recipes, guides | recipe source inspection |
 | Ore separation | Create Bulk Washing and source-specific output ladders | Mill or crush a chunk, then sift by hand or machine. Mesh and water select the secondary product. Spouting is not an ore-assay step. | Realistic Ores / Create Sifting | One resource economy with early access and meaningful recovery depth | recipes, items, guides | generated processing-contract tests and recipe inspection |
-| Create steam | Native low-cost engine | Precision Mechanism root; Manufacturing recipe consumes a Tough Handle piston rod, not a Brass Machine Block | Create / Machine Parts & Performance | Precision access and fitted conversion hardware | recipe, native capacity hook | `30_precision_factory.js`; Manufacturing source inspection, not full-pack acceptance |
+| Create steam | Native low-cost engine | Precision Mechanism root; Manufacturing recipe consumes a Tough Handle piston rod, not a Brass Machine Block | Create / Tinkers' Construct & Create: Machine Parts & Performance | Precision access and fitted conversion hardware | recipe, native capacity hook | `30_precision_factory.js`; Manufacturing source inspection, not full-pack acceptance |
 | Electrical generation | Dynamo, bee, weather, AE2, and Ars conversion peers | PowerGrid alone owns stationary electrical generation; OC2R remains a consumer/peer and Clockwork's steam generator is gas-network machinery | PowerGrid | One electrical authority | recipes, loot, guides | recipe/config source inspection |
 | Conventional tools | Many fixed tools | Ordinary fixed tools close; unique weapons and gear remain | Tinkers' Construct | Material-system coherence | recipes, loot, trades | crafting-policy selectors and source inspection |
 | Mahogany | Hexerei plus Dynamic Trees | Hexerei owns the mahogany wood set and progression; Dynamic Trees Hexerei supplies dynamic Hexerei tree structures | Hexerei | One material authority | recipes, worldgen, loot | crafting-policy selectors and source inspection |
@@ -643,7 +643,7 @@ snapshots are not evidence of exact current counts.
 
 ## Food progression
 
-The Journal shows Diet's five groups. Nutrition & Metabolism applies their effects. Prepared food credits the groups supplied by its ingredients; the finished dish's tag does not award extra credit. Alcohol is optional. See [nutrition and survival](world-and-player.md) for the full rules.
+The Journal shows Diet's five groups. Diet: Nutrition & Metabolism applies their effects. Prepared food credits the groups supplied by its ingredients; the finished dish's tag does not award extra credit. Alcohol is optional. See [nutrition and survival](world-and-player.md) for the full rules.
 
 | Group | First dependable source | Later food and role |
 | --- | --- | --- |
