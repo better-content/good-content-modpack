@@ -262,7 +262,7 @@ Break loose rocks for pebbles and twigs for sticks. The eight [break-only decora
 | Twigs | Sticks | Tree bark |
 | Bones / charred bones / muddy bones | Bones | Bone meal / charcoal / mud |
 
-Gather two sticks and a SubWild pebble, vanilla bone or flint. Three gravel also craft into two flint. Right-click natural or placed stone with the raw material. Each strike has a 50% chance to split one piece into **two matching shards**; misses cost nothing. The [pack surface list](../kubejs/data/better_compat_fixes/tags/blocks/knapping_surfaces.json) extends ordinary stone and cobblestone with solid geological linings, not terracotta, molten rock or magma. All three pebble types give stone shards. PVJ decorations themselves cannot be knapped.
+For a knife and hand axe, gather two sticks and two pieces of raw material (SubWild pebbles, vanilla bones or flint, in any combination). Three gravel also craft into two flint. Right-click natural or placed stone with the raw material. Each valid strike turns one piece into **one matching shard**. The [pack surface list](../kubejs/data/better_compat_fixes/tags/blocks/knapping_surfaces.json) extends ordinary stone and cobblestone with solid geological linings, not terracotta, molten rock or magma. All three pebble types give stone shards. PVJ decorations themselves cannot be knapped.
 
 Craft one shard with a handle for a TCon butcher knife. Cut grass and craft four straw into canvas. Combine canvas, a handle and a shard for a TCon hand axe. Each tool takes its material from its own shard. Shards have no other recipes. This is a scoped port of [No Tree Punching](https://github.com/alcatrazEscapee/no-tree-punching/tree/05c46ca24a69302f0b1fe86b48a54e5704cf4928), not its global harvesting changes or a second set of tools.
 
@@ -822,7 +822,9 @@ The reference is the former same-material TCon Sword baseline. Native attack spe
 
 #### Epic Fight form map
 
-The pack replaces Better Combat with Epic Fight. Every chassis in the 45-entry balance catalogue has an explicit item capability that selects an existing Epic Fight form; the pack does not author bespoke movesets for each TCon item. Longbow, Crossbow, and Swasher retain the integration's dedicated ranged capabilities. Tools are mining-preferred and weapons combat-preferred. The Butcher Knife follows normal tool rules. `#kubejs:butcher_knife_cuts` selects vegetation cuts that cost three base durability, not the blocks the knife is allowed to break.
+The pack uses Epic Fight 20.15.5. Every chassis in the 44-entry balance catalogue has an explicit capability selecting an existing Epic Fight form. Longbow, Crossbow, and Swasher retain the integration's dedicated ranged capabilities.
+
+`kubejs/config/tcon_edps_catalogue.json` drives hover guidance and two synced item tags. The 18 `better_compat_fixes:adaptive_tools` retain contextual mining and combat. The 26 `better_compat_fixes:combat_first` weapons, including Cleaver, cannot mine even if their tool definitions include harvesting hooks. The form alone does not decide this: Battle Spade uses Sword attacks but remains a tool. The Butcher Knife follows normal tool rules. `#kubejs:butcher_knife_cuts` selects vegetation cuts that cost three base durability, not the blocks the knife is allowed to break.
 
 | Tool form | Tools |
 |---|---|
@@ -849,6 +851,14 @@ The pack replaces Better Combat with Epic Fight. Every chassis in the 45-entry b
 | Trident | Javelin |
 | Integration ranged | Longbow, Crossbow, Swasher |
 
+For adaptive tools, first-person idle and movement use Epic Fight's own hold and walk clips, including transitions between those motions. This changes only the rendered tool joint, not gameplay reach, third-person poses, attacks, item use or dedicated POV animations.
+
+**Learn the combo once, then choose it on your character.** With no alternate style selected, land each distinct native basic attack (including dash and aerial attacks) on enemies. Progress accumulates across fights. Choose the learned combo in Fighting Styles to use it on other supported melee weapons. Return to the weapon's own style to learn another. The held weapon keeps its stats, innate skill and equipment rules.
+
+`datapacks/fighting_styles` filters the eight base and nine Weapons of Miracles moveset application recipes in Tinkers Integration 20.2.10. `datapacks/tinker_missing_addons` filters the other 19 for absent EFN and CD Moveset. Both ingredient and crystal application use the same recipes. Keep the modifier definitions, existing tool profiles, extraction recipes, internal stat calculation and ranged upgrades. Do not remove an existing modifier expecting to reapply it later.
+
+Use original weapons as teachers, not modifier crystals. For example, Estoc carries Longsword and the Tinkers Katana carries Tachi; Epic Fight's own Uchigatana is a different form. Check native combo reachability and survival acquisition when changing weapon assignments or addon pins. A capability assignment alone is not proof of either.
+
 The machine-readable mappings live under each item's
 `kubejs/data/<namespace>/capabilities/weapons/` resource path, where they override the
 maintained `epic_tinkers_construct_v9` datapack for the catalogue roster. Existing v9
@@ -864,7 +874,7 @@ Shovel and Battle Spade remain separate: the Shovel is a conventional work tool 
 
 #### Dodge, camera, and alternate modes
 
-Combat Roll and Cross-Mod Fixes & Tweaks' directional double-tap integration are removed. Epic Fight's native Roll and Step progression is the only dodge system and uses Epic Fight's dedicated input. The Epic Fight combat camera is active in third-person only; it never changes perspective automatically.
+Combat Roll and Cross-Mod Fixes & Tweaks' directional double-tap integration are removed. ParCool's Vault and Dodge are available from the start: the [server defaults](../defaultconfigs/parcool-server.toml) disable its skill tree. The [pack bindings](../options.txt) assign ParCool Dodge to Mouse 4 and leave Epic Fight's separate dodge input unbound. The Epic Fight combat camera is active in third-person only; it never changes perspective automatically.
 
 Returning Blockram, Buckler, and Fuma Shuriken throws use the separate 100-tier throw target. Javelin throws stay at 105 per hit. Battlesign's charged Bonk and War Pick's charge projectile target 100. The Minotaur Axe sprint charge remains the one explicit signature exception.
 

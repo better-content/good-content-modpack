@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "description": "Omit only Tinkers Integration recipes requiring absent Nightfall or CD Moveset items."
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "^epicfighttinkercompat$",
+        "path": "^recipes/tools/modifiers/slotless/(enhanced_(shortsword|greatsword|longsword|spear|tachi)|crimson_fang|bloodlust|broadblade|crescentmoon|hf_blade|kusabimaru|meenlance|hf_murasama|night_fall_scythe|pioneer|ruinsgreatsword|runic_shortsword|thornwheel|yamato)\\.json$"
+      }
+    ]
+  }
+}

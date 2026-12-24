@@ -1,6 +1,6 @@
 {
   "source": {
-    "mod_pins": "ee481ede25d4b3632eb77e88666b090c9d18f2508935bd3e6016e502506c50b4",
+    "mod_pins": "b4e7a0918d9fb48323c8da5705c7711b838265b2f986626adc2de2a561c5eb9d",
     "other_loot_scripts": {
       "kubejs/server_scripts/compat/retained/check__10_overworld_block_drops.js": "34ea47bd461f5f5239187f4a4ac23694245130979738ac1dd49db6209ac7398a",
       "kubejs/server_scripts/compat/retained/check__12_unearthed_regolith_identity.js": "7b6f993ab92b919019dcd09b191add597ba5290f21155325e84673e48027eb6f",
@@ -146,7 +146,7 @@
       "dynamic-trees-the-twilight-forest.pw.toml": "9333da51cef42ad166086c057b717b5adfc565ff35163b8286786c68bc108b17",
       "dynamictrees.pw.toml": "d79490e4b0219ede5d35119a6a646161b58ff4dbb55e47ed158b1843a26d51e1",
       "emi-loot.pw.toml": "025ea23428b319e4130bc7ce98bc95a8a9632246573d3c1fa4bf81e906554854",
-      "epic-fight-mod.pw.toml": "cf3a80686e7134fffba1454f6464f625f066fa6da11ee5bc70e34f57b1d65d9c",
+      "epic-fight-mod.pw.toml": "1ba21be26b1f164dbdfc6570a3c4ab905859f0f9e39d842a16b77eaa8d58846f",
       "etst-lib.pw.toml": "ad667139254b24f85b0d2a836b1284eb32969f53ac698dfebbd5f4345d5be666",
       "everythingcopper.pw.toml": "0aab84350e35c6179e14c75b93109440f41bfee633ec677723c3d030b2e2bf79",
       "exposure.pw.toml": "205ad3060760dc03f4ae7e48c3e5bc184d1c0471e9dd6a4e2171cfc2c069f065",

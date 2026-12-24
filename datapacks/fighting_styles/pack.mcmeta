@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "description": "Learn combos through Fighting Styles, not Tinkers weapon or crystal recipes. Keep existing modifiers and extraction."
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "^epicfighttinkercompat$",
+        "path": "^recipes/tools/modifiers/slotless/(axe|dagger|greatsword|longsword|shortsword|speary|tachi|uchigatana|agony_spear|ruine_blade|torment_blade|moonless|solar|orbit|herrscher|antitheus|napoleon)\\.json$"
+      }
+    ]
+  }
+}

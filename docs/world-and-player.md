@@ -75,7 +75,7 @@ or another useful role beyond correcting an outright misconception. It still doe
 not repeat ingredients, layouts, attributes, or ordinary uses that EMI and native
 tooltips already communicate. Dynamic stack state remains owned by the source mod.
 World events, controls, onboarding, scouting, and other guidance without a natural
-item anchor remain on their event, HUD, loading-lesson, Thread, or world surfaces.
+item anchor remain on their event, HUD, Lessons, Thread, or world surfaces.
 
 ### Learning surface hierarchy
 
@@ -84,14 +84,14 @@ progression guide:
 
 | Surface | Authority |
 | --- | --- |
-| Loading lessons and the Threads Lessons reference | Spoiler-free fundamentals and changed mental models that should be available before the relevant event occurs |
+| The Threads Lessons reference | Spoiler-free fundamentals and changed mental models that should be available before the relevant event occurs |
 | Contextual Thread cards | Discovering a broader rule through authoritative play evidence, preserving it across the lineage, and handing off to a precise deeper surface |
 | Item-hover annotations | One- or two-line corrections tied naturally to a specific stack, identical in inventory and EMI hover |
 | EMI, Ponder, and native GuideME/Patchouli or system screens | Recipes, apparatus, multiblocks, exact operating instructions, and dynamic state owned by the implementing mod |
 | HUD, event, and world feedback | Immediate controls, warnings, scouting, rescue, and other guidance whose meaning depends on the live situation |
 
 Shared concepts align equivalent explanations, but each surface keeps its own
-depth. A loading lesson may lead to a known Thread and its native doorway; it
+depth. A lesson may lead to a known Thread and its native doorway; it
 does not reveal an unknown card. Hover annotations stay concise and never grow
 into lesson prose merely to reproduce another surface.
 
@@ -809,7 +809,7 @@ The canonical definitions, trigger routes, and art scene specifications live in
 The active roster is Return Point, A Sharp Edge, First Hand Axe, Tinkers Tools, Backpack, Cultivars Abroad,
 Tinkers Tool Maintenance, and Dimensional Font. The packaged catalogue contains only these
 eight cards. A Sharp Edge teaches knapping after 30 active seconds; acquiring a typed shard teaches the knife and axe recipes. Retired entries are dropped when discovery history loads, and retired card
-copies no longer have unique artwork. Cards, lessons, and tips are fixed for each release.
+copies no longer have unique artwork. Cards and lessons are fixed for each release.
 
 ### Evidence and attribution
 
@@ -846,16 +846,15 @@ Re-encountering a known card may remind the player once in a successor without t
 old artwork unread again. The fallback server SavedData supports offline credit without
 relying on death-cloned player NBT.
 
-Native doorways appear only for installed working targets. Body's six-region overview and
-contextual tips explain injury details. Card copies remain cosmetic and grant no discovery
+Native doorways appear only for installed working targets. Body's six-region overview explains injury details. Card copies remain cosmetic and grant no discovery
 to their recipients.
 
 ### Death's Door and other teaching
 
-Native Body and contextual tips cover Death's Door, persistent injuries, trauma, and treatment. Injury region determines impairment. The inventory’s Mend action treats injuries in sequence without consuming medicine. HP healing, trauma expiry, and injury treatment
+The Body screen covers Death's Door, persistent injuries, trauma, and treatment. Injury region determines impairment. The inventory’s Mend action treats injuries in sequence without consuming medicine. HP healing, trauma expiry, and injury treatment
 remain different systems.
 
-Main-menu tips are stable per application launch. Esc-menu and death tips are disabled.
+The main menu shows a sketch without advice. Pause and death screens show no tips.
 The native injury/treatment recap remains on the death screen. See the [learning-surfaces contract](#learning-surfaces) for the teaching definitions.
 
 ### Review
@@ -870,15 +869,13 @@ verify their own outcomes. These checks do not imply pack deployment or full-pac
 
 Good Content teaches through the systems the player encounters, not an achievement
 ledger or objective graph. FTB Quests and its custom integration are not active pack
-content. Their tasks and rewards are not transferred into Learning Surfaces or another system. The `better_discovery_guides` mod owns cards, lessons, and contextual tips; Threads remains the card reader and card vocabulary.
+content. Their tasks and rewards are not transferred into Learning Surfaces or another system. The `better_discovery_guides` mod owns cards and on-demand lessons; Threads remains the card reader and card vocabulary.
 
 ### Information ownership
 
 | Surface | Responsibility |
 | --- | --- |
-| Loading lessons and Threads Lessons | Spoiler-free fundamentals and changed mental models, available before the relevant event |
-| Main-menu tips | One stable preparation or possibility tip per application launch |
-| Esc-menu tips | Disabled; the pause menu remains free of tip overlays |
+| Threads Lessons | Spoiler-free fundamentals available on demand before the relevant event |
 | Native death recap | The current life’s injury and treatment history |
 | Contextual Thread cards | A broader rule discovered through actual play evidence and remembered across the lineage |
 | Item-hover annotations | Concise item-local facts, identical in inventory and EMI hover |
@@ -905,8 +902,7 @@ behavior must not be presented as implemented.
 
 Preserve stable concept, Thread, and lesson identities when their meaning is unchanged.
 Learning Surfaces has eight active cards across World, Materials, and Travel. The Lessons
-reference and loading rotation share 18 lessons. The main-menu and death contexts draw from the packaged advice
-catalogue (Esc tips are disabled). Follow [Threads](world-and-player.md#threads)
+reference contains 18 lessons. Follow [Threads](world-and-player.md#threads)
 for the single-explanation schema, personal trigger evidence, native doorways,
 and lineage persistence. Domain mods
 own their gameplay events; Learning Surfaces adapters translate those events into card signals.
@@ -914,7 +910,7 @@ own their gameplay events; Learning Surfaces adapters translate those events int
 Annotate pack transition families and curriculum-important systems with a natural
 item anchor unless native hover already teaches the relevant model. Leave ingredients,
 layouts, and ordinary uses to EMI; leave dynamic stack state to the owning mod. Keep
-non-item guidance on its event, HUD, loading, Thread, or world surface.
+non-item guidance on its event, HUD, Lessons, Thread, or world surface.
 
 Teaching does not mint commerce spirits or restore retired rewards. Thread facsimiles
 remain cosmetic; lessons and the reader are not progression gates. Commerce spirits
@@ -948,11 +944,8 @@ documents.
 - Use readable neutral text on a dark backing. Aspect pigments belong in badges and
   accents; dark pigments must not become the only way to read a label. Ordinary pack
   hover text uses light gray, with explicit wording for warnings.
-- Loading copy fits its actual wrapped height and never delays world generation.
-  Initial joins carry the current lesson into a paused World Ready screen until
-  the player selects Begin or uses Enter, Space, or Escape.
-  A lesson needs eight seconds of rendered exposure to advance loading history; quick
-  joins and loading stalls do not count as reading. All lessons remain directly available.
+- Loading screens retain illustrations, progress, status and controls without lesson text.
+  Viewing or cycling artwork does not count as reading a lesson.
 - Threads, movement and display lessons show the current bindings. Menus must not consume the
   lifetime of a meal recap, and larger recaps need more reading time than a single line.
 - Show a native doorway only when its installed target can be opened. Do not substitute
@@ -995,17 +988,9 @@ dark pine. Cosmetic item art has separate masters.
 Do not recreate a quest compiler, layout harness, atlas exporter, or parallel validation
 framework. Durable guidance belongs here; raw evidence belongs outside living docs.
 
-### Main-menu and death tips
+### Main-menu artwork
 
-The fixed advice catalogue declares each tip's eligible surface, requirements, relevant
-mods, concept, and mechanical source. The main menu chooses one stable preparation or
-possibility tip per application launch. Pause and death entries remain in the catalogue
-but are not shown. The death screen reserves no recap space for tips.
-
-Each active surface keeps its own client-local exposure history. A tip counts as seen only
-when its copy is actually rendered. Hidden or clipped advice does not consume history.
-The packaged catalogue is fixed for a
-release; invalid packaged data fails validation rather than silently swapping copy.
+The main menu selects one sketch per launch independently of the retired advice catalogue.
 
 ## Thread art direction
 

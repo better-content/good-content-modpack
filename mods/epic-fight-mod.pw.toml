@@ -1,13 +1,13 @@
 name = "Epic Fight"
-filename = "epic-fight-20.14.17-mc1.20.1-forge.jar"
+filename = "epic-fight-20.15.5-mc1.20.1-forge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "faa8eddad9d80adb9c4ba81fd0a8a21c81989d3d"
+hash = "01d4f40239c14e2ca612991fa6d65ae6fe02d4c5"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8049910
+file-id = 10509594
 project-id = 405076

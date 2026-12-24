@@ -1,21 +1,47 @@
-// Exercise both shipping Forge callbacks against the real weapon catalogue.
+// Exercise the synced tags, the single-owner handoff, and both fallback Forge callbacks.
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
 const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8')
-const handlers = new Map()
-vm.runInNewContext(read('kubejs/startup_scripts/policy/tcon_weapon_mining.js'), {
+function register(compat) {
+    const handlers = new Map()
+    vm.runInNewContext(read('kubejs/startup_scripts/policy/tcon_weapon_mining.js'), {
+        Platform: { isLoaded: id => compat && id === 'better_compat_fixes' },
+        JsonIO: { readString: read },
+        ForgeEvents: { onEvent: (type, callback) => handlers.set(type, callback) }
+    })
+    return handlers
+}
+assert.equal(register(true).size, 0, 'Java owns block events in the pack')
+const handlers = register(false)
+assert.equal(handlers.size, 2)
+const tags = new Map()
+vm.runInNewContext(read('kubejs/server_scripts/policy/combat_first.js'), {
     JsonIO: { readString: read },
-    ForgeEvents: { onEvent: (type, callback) => handlers.set(type, callback) }
+    ServerEvents: { tags: (kind, callback) => {
+        assert.equal(kind, 'item')
+        callback({ add(tag, item) {
+            assert.ok(!tags.has(item), `duplicate classification: ${item}`)
+            tags.set(item, tag)
+        } })
+    } }
 })
 
 const knife = 'additionalweaponry:butcher_knife'
 const catalogue = JSON.parse(read('kubejs/config/tcon_edps_catalogue.json'))
+assert.equal(tags.size, catalogue.tools.length + catalogue.weapons.length)
+for (const row of catalogue.tools) assert.equal(tags.get(row.item), 'better_compat_fixes:adaptive_tools')
+for (const row of catalogue.weapons) assert.equal(tags.get(row.item), 'better_compat_fixes:combat_first')
+for (const weapon of ['tconstruct:cleaver', 'additionalweaponry:cutlass', 'construct_arsenal:helix_blade',
+    'additionalweaponry:pitchfork', 'tconstruct:swasher', 'tinker_rapier:estoc_tic', 'tinker_rapier:rapier_tic']) {
+    assert.equal(tags.get(weapon), 'better_compat_fixes:combat_first')
+}
+assert.equal(tags.get('tinkers_battle_spades:battle_spade'), 'better_compat_fixes:adaptive_tools')
 assert.equal(catalogue.tools.filter(row => row.item === knife).length, 1)
 assert.ok(!catalogue.weapons.some(row => row.item === knife))
 const data = p => JSON.parse(read(`kubejs/data/${p}.json`))
-// Compat Fixes uses this hook to distinguish normal tools from combat-only items.
+// The knife still has its native harvesting hook as well as adaptive input.
 assert.ok(data('additionalweaponry/tinkering/tool_definitions/butcher_knife').modules
     .some(module => module.type === 'tconstruct:is_effective'))
 assert.ok(data('farmersdelight/tags/items/straw_harvesters').values.includes(knife))
@@ -48,7 +74,7 @@ for (const [type, stackAccess] of [
         const pos = {}
         let canceled = false
         handlers.get(type)({
-            ...stackAccess(item), getPos: () => pos,
+            ...stackAccess(item), getAction: () => 'START', getPos: () => pos,
             getLevel: () => ({ getBlock: p => { assert.equal(p, pos); return {
                 id: block, hasTag: tag => tag === 'kubejs:butcher_knife_cuts' && cuts.has(block)
             } } }),
@@ -70,4 +96,7 @@ for (const [type, stackAccess] of [
     for (const row of catalogue.weapons) check(row.item, 'minecraft:dirt', true)
     check('minecraft:iron_pickaxe', 'minecraft:stone', false)
 }
-console.log('Butcher Knife tool classification, vegetation wear targets and weapon restrictions passed for both Forge handlers')
+handlers.get('net.minecraftforge.event.entity.player.PlayerInteractEvent$LeftClickBlock')({
+    getAction: () => 'ABORT', getItemStack: () => ({ id: 'tconstruct:cleaver' }), setCanceled: () => assert.fail('abort suppressed')
+})
+console.log(`Verified ${tags.size} combat classifications, single-owner routing, fallback handlers and vegetation targets`)
