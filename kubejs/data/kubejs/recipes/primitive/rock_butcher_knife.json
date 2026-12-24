@@ -3,13 +3,7 @@
   "category": "equipment",
   "ingredients": [
     {
-      "tag": "kubejs:primitive_tcon_rocks"
-    },
-    {
-      "tag": "kubejs:primitive_tcon_rocks"
-    },
-    {
-      "tag": "kubejs:primitive_tcon_rocks"
+      "item": "better_compat_fixes:stone_shard"
     },
     {
       "tag": "kubejs:primitive_tool_handles"

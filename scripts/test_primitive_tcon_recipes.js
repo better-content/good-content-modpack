@@ -31,6 +31,12 @@ for (const [material, part] of Object.entries(expected)) {
         const bytes = fs.readFileSync(path.join(directory, name))
         const recipe = JSON.parse(bytes)
         assert.equal(recipe.type, 'minecraft:crafting_shapeless')
+        const shard = material === 'rock' ? 'stone' : material
+        assert.deepEqual(recipe.ingredients, [
+            {item: `better_compat_fixes:${shard}_shard`},
+            ...(binding ? [{item: 'farmersdelight:canvas'}] : []),
+            {tag: 'kubejs:primitive_tool_handles'}
+        ], `${name} requires one typed shard, a handle and only the axe binding`)
         assert.equal(recipe.result.item, item)
         assert.equal(recipe.result.count, 1)
         const materials = [part, 'tconstruct:wood', binding ?? part]
@@ -42,4 +48,11 @@ for (const [material, part] of Object.entries(expected)) {
             `${name} must be packaged with its current hash`)
     }
 }
-console.log('PASS primitive TCon: six material-only recipes and Packwiz hashes')
+const tag = file => JSON.parse(fs.readFileSync(path.join(root, 'kubejs/data', file), 'utf8')).values
+const palette = tag('kubejs/tags/items/grout_linings.json')
+const surfaces = new Set(tag('better_compat_fixes/tags/blocks/knapping_surfaces.json'))
+for (const block of palette) {
+    const excluded = block.endsWith('terracotta') || block === 'minecraft:magma_block' || block.startsWith('subwild:molten_')
+    assert.equal(surfaces.has(block), !excluded, `review knapping coverage: ${block}`)
+}
+console.log(`PASS primitive TCon: six typed recipes, ${palette.length} lining decisions and Packwiz hashes`)

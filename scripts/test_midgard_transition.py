@@ -56,6 +56,7 @@ class MidgardTransition(unittest.TestCase):
         self.assertEqual(preset, json.loads(jar.read(world+'world_preset/midgard.json')))
         generator = preset['dimensions']['minecraft:overworld']['generator']
         self.assertEqual(generator['settings'], 'midgard:midgard_noise_settings')
+        self.assertNotIn('minecraft:mushroom_fields', {row['biome'] for row in generator['biome_source']['biomes']})
         baseline = read(PACK_DATA/'noise_settings/overworld.json')
         runtime = json.loads(jar.read(world+'noise_settings/midgard_noise_settings.json'))
         self.assertNotEqual(runtime.pop('surface_rule'), baseline.pop('surface_rule'))

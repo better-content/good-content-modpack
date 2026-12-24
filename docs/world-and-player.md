@@ -799,16 +799,16 @@ For the endgame aspiration, see [Optional late-game threats](design.md#optional-
 
 ## Threads
 
-Threads answers “what just happened to me?” through seven active discoveries. Each card gives the
+Threads answers “what just happened to me?” through eight active discoveries. Each card gives the
 experienced event, its cause, and a useful next step. Gameplay does not have separate
 reveal and completion stages. Exact recipes and apparatus remain in EMI, Ponder, and
 native guides; survival fundamentals remain in the 18 loading/Lessons entries.
 
 The canonical definitions, trigger routes, and art scene specifications live in
 [`Learning Surfaces authoring roster`](../../mod_source/better-discovery-guides/authoring/discoveries.json).
-The active roster is Return Point, First Hand Axe, Tinkers Tools, Backpack, Cultivars Abroad,
+The active roster is Return Point, A Sharp Edge, First Hand Axe, Tinkers Tools, Backpack, Cultivars Abroad,
 Tinkers Tool Maintenance, and Dimensional Font. The packaged catalogue contains only these
-seven cards. Retired entries are dropped when discovery history loads, and retired card
+eight cards. A Sharp Edge teaches knapping after 30 active seconds; acquiring a typed shard teaches the knife and axe recipes. Retired entries are dropped when discovery history loads, and retired card
 copies no longer have unique artwork. Cards, lessons, and tips are fixed for each release.
 
 ### Evidence and attribution
@@ -904,7 +904,7 @@ copy. Possession must not be described as operating a machine, and intended futu
 behavior must not be presented as implemented.
 
 Preserve stable concept, Thread, and lesson identities when their meaning is unchanged.
-Learning Surfaces has seven active cards across World, Materials, and Travel. The Lessons
+Learning Surfaces has eight active cards across World, Materials, and Travel. The Lessons
 reference and loading rotation share 18 lessons. The main-menu and death contexts draw from the packaged advice
 catalogue (Esc tips are disabled). Follow [Threads](world-and-player.md#threads)
 for the single-explanation schema, personal trigger evidence, native doorways,

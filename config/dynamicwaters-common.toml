@@ -5,6 +5,8 @@ waterfallCurrents = true
 
 [Generation]
 normalRiverMode = "DYNAMIC"
+lowlandRiverLength = "LONG"
+mountainRiversInland = "FEWER"
 enableWatersheds = true
 enableMountainLakes = true
 mountainRiverWaterfalls = "NORMAL"
@@ -16,6 +18,7 @@ riverFords = true
 
 [General]
 showWelcomeMessage = false
+presetQuestion = false
 disableTectonicUndergroundRivers = false
 distantHorizonsRivers = true
 

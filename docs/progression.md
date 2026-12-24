@@ -253,6 +253,19 @@ for sacks, awnings, doormats, feeding troughs, thatch, and wattle-and-daub, whil
 coal provides the ordinary fire-pit route. Explicitly bamboo-, flax-, food-, or
 magic-themed content remains tied to its own material.
 
+Break loose rocks for pebbles and twigs for sticks. The eight [break-only decorations](../kubejs/data/better_compat_fixes/tags/blocks/break_only_groundcover.json) drop 1–2 resources and have a 50% chance of one extra item. Empty-hand right-click no longer collects them. Silk Touch returns only the decoration.
+
+| Ground cover | Primary | Possible extra |
+|---|---|---|
+| Rocks / mossy rocks | SubWild pebbles | Flint / moss block |
+| Sandstone / red sandstone rocks | Matching sandstone pebbles | Matching sand pile |
+| Twigs | Sticks | Tree bark |
+| Bones / charred bones / muddy bones | Bones | Bone meal / charcoal / mud |
+
+Gather two sticks and a SubWild pebble, vanilla bone or flint. Three gravel also craft into two flint. Right-click natural or placed stone with the raw material. Each strike has a 50% chance to split one piece into **two matching shards**; misses cost nothing. The [pack surface list](../kubejs/data/better_compat_fixes/tags/blocks/knapping_surfaces.json) extends ordinary stone and cobblestone with solid geological linings, not terracotta, molten rock or magma. All three pebble types give stone shards. PVJ decorations themselves cannot be knapped.
+
+Craft one shard with a handle for a TCon butcher knife. Cut grass and craft four straw into canvas. Combine canvas, a handle and a shard for a TCon hand axe. Each tool takes its material from its own shard. Shards have no other recipes. This is a scoped port of [No Tree Punching](https://github.com/alcatrazEscapee/no-tree-punching/tree/05c46ca24a69302f0b1fe86b48a54e5704cf4928), not its global harvesting changes or a second set of tools.
+
 An Overworld cave start can gather loose rock or flint, twigs, and hanging roots
 without an onboarding kit. Four hanging roots make one canvas, which binds a
 primitive hand axe. Cave floors also hold occasional fallen oak wood and rare

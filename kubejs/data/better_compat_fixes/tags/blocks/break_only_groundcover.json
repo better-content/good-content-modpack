@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "projectvibrantjourneys:rocks",
+    "projectvibrantjourneys:mossy_rocks",
+    "projectvibrantjourneys:sandstone_rocks",
+    "projectvibrantjourneys:red_sandstone_rocks",
+    "projectvibrantjourneys:twigs",
+    "projectvibrantjourneys:bones",
+    "projectvibrantjourneys:charred_bones",
+    "projectvibrantjourneys:muddy_bones"
+  ]
+}

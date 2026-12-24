@@ -3,10 +3,7 @@
   "category": "equipment",
   "ingredients": [
     {
-      "item": "minecraft:flint"
-    },
-    {
-      "item": "minecraft:flint"
+      "item": "better_compat_fixes:flint_shard"
     },
     {
       "item": "farmersdelight:canvas"
