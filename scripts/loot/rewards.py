@@ -172,6 +172,16 @@ def projections(source, owners, design):
         for group in modifier_groups(keys):
             lines.append(group)
             lines += [f"        .removeLoot('{item}')" for item in items]
+    field = design['field_equipment']
+    groups = field['tools']
+    for name, tools in groups.items():
+        require(tools and len(set(tools)) == len(tools), f'invalid field tool group: {name}')
+        for tool in tools:
+            resource(tool)
+    for key, (group, *rates) in field['sites'].items():
+        require(key in design['locations'] and group in groups and len(rates) == 3 and
+                all(0 <= p <= 1 for p in rates), f'invalid field equipment: {key}')
+        additions.append(f"    fieldSite('{key}', {json.dumps(groups[group])}, {', '.join(map(str, rates))})")
     general = design['general']
     keys = sorted(k for k, row in owners.items() if 'general' in row)
     drinks = ',\n'.join(f"        'water_collection:{name}'" for name in general['drinks'])

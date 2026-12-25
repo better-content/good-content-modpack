@@ -52,9 +52,17 @@ class PackSpaceCompositionTest {
             "better-mining-lamp" to "better_mining_lamp"
         )
         val shared = mods.filterNot { it.path("repository").asText() == "first-person-particle-culling" }
-        assertEquals(49, shared.size)
-        assertEquals(48, shared.count { it.path("repository").asText() != "the-deep-void-the-sleeper" })
-        assertEquals(50, mods.size())
+        assertEquals(50, shared.size)
+        assertEquals(49, shared.count { it.path("repository").asText() != "the-deep-void-the-sleeper" })
+        assertEquals(51, mods.size())
+        assertTrue(shared.any { it.path("modId").asText() == "unsolicited_advice" })
+        val classifications = jacksonObjectMapper().readTree(root.resolve("kubejs/config/crafting_policy.json").toFile()).path("namespaces")
+        for (mod in mods) {
+            val id = mod.path("modId").asText()
+            for (field in listOf("primary_role", "support_state")) {
+                assertTrue(classifications.path(id).path(field).asText().isNotBlank(), "$id missing crafting policy $field")
+            }
+        }
         val goety = shared.single { it.path("repository").asText() == "dynamic-trees-for-goety" }
         assertEquals("dtgoety", goety.path("modId").asText())
         val nuclear = shared.single { it.path("repository").asText() == "nuclearcraft-neohaul-fork-create-fission-reactors-and-turbines" }
@@ -128,7 +136,13 @@ class PackSpaceCompositionTest {
         }
         assertFalse(rows.containsKey("dynamic-trees-dimension-compat"))
         assertFalse(Files.exists(root.resolve("mods/dynamic-trees-dimension-compat-0.1.1.jar")))
-        assertFalse(Files.exists(root.resolve("mods/simpledaylengthextender.pw.toml")))
+        val daylight = "mods/simpledaylengthextender.pw.toml"
+        val extender = Files.readString(root.resolve(daylight))
+        assertTrue(extender.contains("file-id = 6524048"))
+        assertTrue(extender.contains("57c847bf42cebf2324b20d22da076f224406840a"))
+        assertTrue(extender.contains("side = \"both\""))
+        assertTrue(indexed.contains("file = \"$daylight\""))
+        assertTrue(indexed.contains("file = \"config/simpledaylengthextender-common.toml\""))
         val dependency = "mods/create-creating-space.pw.toml"
         val pin = Files.readString(root.resolve(dependency))
         assertTrue(pin.contains("13b2545ab6bda86d0851a4f8c127966dc1a3befb"))

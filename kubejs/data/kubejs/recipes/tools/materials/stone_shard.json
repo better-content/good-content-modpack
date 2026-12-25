@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {"item": "cross_mod_fixes:stone_shard"},
+  "material": "tconstruct:rock#stone",
+  "needed": 2,
+  "value": 1
+}

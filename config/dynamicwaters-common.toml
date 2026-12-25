@@ -2,17 +2,35 @@
 vanillaRiverFlow = true
 livingCurrent = true
 waterfallCurrents = true
+playerSpeed = 0.4
+animalSpeed = 0.2
+waterMobSpeed = 0.0
+itemSpeed = 0.4
+defaultSpeed = 0.2
+sableShipSpeed = 4.0
+rainCurrentBoost = 0.5
+stormCurrentBoost = 1.0
+customEntitySpeeds = ["minecraft:warden=2.0"]
 
 [Generation]
 normalRiverMode = "DYNAMIC"
-lowlandRiverLength = "LONG"
+lowlandRiverLength = "HUGE"
+lowlandRiverWidth = 2.0
+lowlandRiverDepth = 2.0
+deltaInlandReach = 512
+riverSplits = "OFTEN"
+riverFallenLogs = "OFTEN"
+raggedShores = "OFTEN"
 mountainRiversInland = "FEWER"
 enableWatersheds = true
 enableMountainLakes = true
 mountainRiverWaterfalls = "NORMAL"
 normalRiverTunnels = true
 mountainRiverTunnels = true
-mountainRiverReach = "ONE_TILE"
+mountainRiverReach = "THREE_TILES"
+mountainRiverWidth = 2.0
+mountainRiverDepth = 2.0
+mountainRiverIslands = "OFTEN"
 riverArches = true
 riverFords = true
 
@@ -23,7 +41,8 @@ disableTectonicUndergroundRivers = false
 distantHorizonsRivers = true
 
 [Visuals]
-enableRiverFoam = false
-enableRiverMist = false
-riverBankSpray = false
+enableRiverFoam = true
+enableRiverMist = true
+riverBankSpray = true
+riverIceFloes = "OFTEN"
 oldRiverParticles = false

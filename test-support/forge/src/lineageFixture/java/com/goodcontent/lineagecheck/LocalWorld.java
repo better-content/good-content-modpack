@@ -34,6 +34,7 @@ public final class LocalWorld {
         Probe.poll(args -> switch(args[1]) {
             case "season" -> Probe.season(level);
             case "water" -> WaterChecks.check(level, args);
+            case "advice" -> AdviceChecks.check(level,args);
             case "watch" -> {
                 var pos=Probe.pos(args);
                 if (!level.hasChunkAt(pos)) throw new IllegalStateException("not loaded");

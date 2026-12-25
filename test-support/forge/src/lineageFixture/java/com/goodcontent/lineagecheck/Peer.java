@@ -32,6 +32,17 @@ public final class Peer {
         }
         if (player == null || mc.level == null || mc.gameMode == null) return;
         Probe.poll(args -> switch (args[1]) {
+            case "read-leaflet" -> {
+                if (!"unsolicited_advice:circular".equals(String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(player.getMainHandItem().getItem())))) yield "waiting";
+                mc.gameMode.useItem(player, InteractionHand.MAIN_HAND);
+                yield "used";
+            }
+            case "leaflet-open" -> Boolean.toString(mc.screen != null && mc.screen.getClass().getName().equals("com.goodcontent.advice.Reader") && !mc.screen.isPauseScreen());
+            case "close-leaflet" -> {
+                if (mc.screen == null || !mc.screen.getClass().getName().equals("com.goodcontent.advice.Reader")) yield "absent";
+                mc.setScreen(null);
+                yield "closed";
+            }
             case "watch-disconnect" -> {
                 watchedConnection = player.connection.getConnection();
                 if (!watchedConnection.isConnected()) throw new IllegalStateException("peer not connected");

@@ -264,7 +264,9 @@ Break loose rocks for pebbles and twigs for sticks. The eight [break-only decora
 
 For a knife and hand axe, gather two sticks and two pieces of raw material (SubWild pebbles, vanilla bones or flint, in any combination). Three gravel also craft into two flint. Right-click natural or placed stone with the raw material. Each valid strike turns one piece into **one matching shard**. The [pack surface list](../kubejs/data/cross_mod_fixes/tags/blocks/knapping_surfaces.json) extends ordinary stone and cobblestone with solid geological linings, not terracotta, molten rock or magma. All three pebble types give stone shards. PVJ decorations themselves cannot be knapped.
 
-Craft one shard with a handle for a TCon butcher knife. Cut grass and craft four straw into canvas. Combine canvas, a handle and a shard for a TCon hand axe. Each tool takes its material from its own shard. Shards have no other recipes. This is a scoped port of [No Tree Punching](https://github.com/alcatrazEscapee/no-tree-punching/tree/05c46ca24a69302f0b1fe86b48a54e5704cf4928), not its global harvesting changes or a second set of tools.
+Craft one shard with a handle for a TCon butcher knife. Cut grass and craft four straw into canvas. Combine canvas, a handle and a shard for a TCon hand axe. Each tool takes its material from its own shard. This is a scoped port of [No Tree Punching](https://github.com/alcatrazEscapee/no-tree-punching/tree/05c46ca24a69302f0b1fe86b48a54e5704cf4928), not its global harvesting changes or a second set of tools.
+
+For individual parts in the Part Builder, each SubWild pebble (including both sandstone varieties) or PVJ rock decoration supplies one stone unit. A bone, PVJ bone decoration (including muddy or charred), or PVJ seashell supplies one bone unit. Flint supplies one flint unit. **Two matching knapped shards** supply one unit of stone, bone or flint. Two sticks or two PVJ twigs supply one wood unit. One canvas, four straw or four hanging roots supply one string unit; a PVJ pink vine supplies one vine unit. Choose a part supported by that material.
 
 An Overworld cave start can gather loose rock or flint, twigs, and hanging roots
 without an onboarding kit. Four hanging roots make one canvas, which binds a
@@ -856,6 +858,8 @@ For adaptive tools, first-person idle and movement use Epic Fight's own hold and
 **Learn the combo once, then choose it on your character.** With no alternate style selected, land each distinct native basic attack (including dash and aerial attacks) on enemies. Progress accumulates across fights. Choose the learned combo in Fighting Styles to use it on other supported melee weapons. Return to the weapon's own style to learn another. The held weapon keeps its stats, innate skill and equipment rules.
 
 `datapacks/fighting_styles` filters the eight base and nine Weapons of Miracles moveset application recipes in Tinkers Integration 20.2.10. `datapacks/tinker_missing_addons` filters the other 19 for absent EFN and CD Moveset. Both ingredient and crystal application use the same recipes. Keep the modifier definitions, existing tool profiles, extraction recipes, internal stat calculation and ranged upgrades. Do not remove an existing modifier expecting to reapply it later.
+
+Keep a tracked file under `data/` in each filter pack. Global Packs skips folders containing only `pack.mcmeta`, even though a vanilla world datapack fixture can load them. On the packaged server, check that all 36 moveset IDs are absent from Tinkers' application lookup and that `wom_extractions` and Arrow Tempest remain.
 
 Use original weapons as teachers, not modifier crystals. For example, Estoc carries Longsword and the Tinkers Katana carries Tachi; Epic Fight's own Uchigatana is a different form. Check native combo reachability and survival acquisition when changing weapon assignments or addon pins. A capability assignment alone is not proof of either.
 

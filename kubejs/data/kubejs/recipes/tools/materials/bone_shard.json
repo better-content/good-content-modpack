@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {"item": "cross_mod_fixes:bone_shard"},
+  "material": "tconstruct:bone",
+  "needed": 2,
+  "value": 1
+}

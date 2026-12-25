@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": [
+    {"item": "farmersdelight:straw"},
+    {"item": "minecraft:hanging_roots"}
+  ],
+  "material": "tconstruct:string",
+  "needed": 4,
+  "value": 1
+}

@@ -1,15 +1,15 @@
 #Chance for a player-killed hostile mob to drop an affixed Tinkers part outside Font dimensions.
 #Range: 0.0 ~ 1.0
-hostileDropChance = 0.015
+hostileDropChance = 0.05
 #Chance for an eligible kill in the Nether, Aether, or Bumblezone to drop an affixed part. Bumblezone uses the shared pool.
 #Range: 0.0 ~ 1.0
-fontDropChance = 0.04
+fontDropChance = 0.08
 #Chance for a player-killed hostile mob to drop one reforging currency outside Font dimensions.
 #Range: 0.0 ~ 1.0
-hostileCurrencyChance = 0.10
+hostileCurrencyChance = 0.05
 #Chance for an eligible kill in the Nether, Aether, or Bumblezone to drop one reforging currency.
 #Range: 0.0 ~ 1.0
-fontCurrencyChance = 0.16
+fontCurrencyChance = 0.08
 #Chance for a chests/* loot table to contain an Affixed Part Cache.
 #Range: 0.0 ~ 1.0
 chestCacheChance = 0.06

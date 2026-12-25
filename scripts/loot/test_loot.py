@@ -222,6 +222,30 @@ class Rewards(unittest.TestCase):
         cls.owners, files, excluded = load_owners(source)
         rewards.expand_variants(cls.design, cls.owners, files, excluded)
 
+    def test_field_tools_are_single_assembled_finds_at_land_sites(self):
+        axe, pick, knife = 'tconstruct:hand_axe', 'tconstruct:pickaxe', 'additionalweaponry:butcher_knife'
+        field = self.design['field_equipment']
+        self.assertCountEqual(field['tools']['camp'], [axe, pick, knife])
+        self.assertEqual(22, len(field['sites']))
+        for site, chance, tool in [('artifacts:chests/campsite_chest', .30, axe),
+                                  ('forgottenruins:chest/exterior', .35, axe),
+                                  ('minecraft:chests/village/village_taiga_house', .25, axe),
+                                  ('minecraft:chests/village/village_mason', .50, pick),
+                                  ('minecraft:chests/village/village_butcher', .50, knife)]:
+            group, rate, _, _ = field['sites'][site]
+            self.assertEqual(rate, chance)
+            self.assertIn(tool, field['tools'][group])
+        self.assertFalse(any(pool.get('name') == 'good_content:field_tool' for owner in self.owners.values()
+                             for pool in owner.get('table', {}).get('pools', [])), 'duplicate raw field roll')
+        for group in field['tools'].values():
+            for tool in group:
+                namespace, name = tool.split(':')
+                definition = read(ROOT / f'kubejs/data/{namespace}/tinkering/tool_definitions/{name}.json')
+                parts = next(m['parts'] for m in definition['modules'] if m['type'] == 'tconstruct:part_stats')
+                self.assertIn(len(parts), (2, 3))
+                ids = [p if isinstance(p, str) else p['item'] for p in parts]
+                self.assertTrue(any(p.endswith('_handle') for p in ids), tool)
+
     def test_site_roles_power_gates_and_native_exclusions(self):
         self.assertFalse(any(k.startswith('natures_spirit:') for k in self.design['locations']))
         self.assertEqual('unresolved', self.owners['creatingspace:chests/ground_mars_outpost']['kind'])
@@ -289,11 +313,17 @@ const event = { addLootTableModifier(...ids) {
 } }
 vm.runInNewContext(fs.readFileSync(0, 'utf8'), {
   LootJS: {modifiers: fn => fn(event)},
+  Java: {loadClass: name => {
+    if (name !== 'com.goodcontent.partaffixes.FieldLoot') throw Error(name)
+    const stack = id => Object.assign([id,1], {isEmpty: () => false})
+    return {prepare: level => level === 'overworld', tool: (_,id) => stack(id),
+      part: (_,targets) => stack('affixed:' + targets), reagent: () => stack('reagent')}
+  }},
   Item: {of: (id,n) => [id,n], exists: id => id !== 'water_collection:apple_juice'}
 })
 function run(groups, high) {
   const added = [], removed = []
-  const ctx = {getRandom: () => ({nextFloat: () => high ? .999999 : 0, nextInt: n => high ? n-1 : 0}),
+  const ctx = {getLevel: () => 'overworld', getRandom: () => ({nextFloat: () => high ? .999999 : 0, nextInt: n => high ? n-1 : 0}),
     getLoot: () => ({add: stack => added.push(stack)})}
   for (const action of groups.flat()) typeof action === 'string' ? removed.push(action) : action(ctx)
   return {added, removed}
@@ -315,6 +345,17 @@ console.log(JSON.stringify(Object.fromEntries(Object.entries(rules).map(([id,g])
                         continue
                     item, bounds = list(self.design['themes'][name].items())[-high]
                     expected.append([item, bounds[high]])
+                field = self.design['field_equipment']
+                if key in field['sites']:
+                    group, _, part, reagent = field['sites'][key]
+                    tools = field['tools'][group]
+                    if not high:
+                        expected.append([tools[0], 1])
+                    if part == 1 or (part and not high):
+                        target = ','.join(tools) if high else tools[0]
+                        expected.extend([['affixed:' + target, 1]] * (2 if part == 1 and not high else 1))
+                    if reagent and not high:
+                        expected.append(['reagent', 1])
                 if general and not high:
                     expected.append(['water_collection:bayberry_juice', 1])
                 self.assertEqual(expected, actual['added'], key)

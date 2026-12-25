@@ -122,11 +122,18 @@ vanilla villagers with missing, explicitly empty or emerald-only stock generate
 spirit stock for unlocked levels. Valid saved offers keep their remaining uses. A save
 that uses the removed custom stations or professions has no migration path.
 
-The foundation mechanically projects the existing eight authored stock templates
-into five markets without redesigning their goods or prices. Merged markets keep
-both source lists and one matching campfire; the 288 authored wandering rows
-therefore supply 285 projected rows, **not 285 offers per visit**. Visits select
-12 goods plus the matching fire, with native egg/Font offers handled separately.
+The five markets retain the original eight stock templates and add five finite
+utilities per market. With duplicate fires collapsed, 313 authored wandering rows
+supply 310 distinct rows. Visits still select **12 goods plus the matching fire**;
+native egg/Font offers remain separate. Some selections bring companion offers
+(e.g. camera and film, Millstone with small Cogwheels and Hand Crank). Each is
+priced and depleted separately. Ledger v4 adds only the new utility balances to
+v3 saves, never refilling depleted goods. Back up before upgrading: older builds
+cannot read a v4 ledger. Existing traders may reselect when their catalogue changes.
+
+Unsolicited Advice has 100 personal cases including 60 utility referrals. A leaflet
+names a possible stockist, never reserves goods or steers the next visit. Only
+Spiritmongers trade; the runners have no shop. No Soliciting affects runners only.
 The [five-market catalogue research](spirit-commerce-five-market-catalogue.md)
 has not been adopted as runtime data. Final catalogue selection/pricing remains
 separate work; existing Font destination relationships are unioned under the
@@ -180,7 +187,11 @@ Electrochemistry and Arena Trials are excluded from the active pack as of 2026-1
 Existing saves containing their fluids/items, arena sites or pending machine/match
 state require a separate recovery review; no migration or world reset is supplied.
 Seasonal Trees remains in the candidate for fresh worlds. Seasonal Daylight
-and its extended sky clock are no longer included. Mining Lamp remains removed.
+and Mining Lamp remain removed. [Simple Day Length Extender](../mods/simpledaylengthextender.pw.toml)
+uses a [fixed split](../config/simpledaylengthextender-common.toml): sky ticks 0–11,999
+run at one-third speed, then 12,000–23,999 at normal speed. At 20 TPS without
+sleep or pauses, that is 30 minutes of day and 10 of night including twilight.
+The Serene Seasons calendar still counts 24,000 simulation ticks per calendar day.
 Nuclear Engineering is restored with its original registry IDs. The separate
 Ironstone retirement still makes this a new-world candidate, not a save migration.
 Seasonal Trees' new-world spring initialization does not reset old
@@ -376,7 +387,7 @@ The pack pins the published Forge 1.20.1 `untamedwilds-4.0.4-b004.jar` (CurseFor
 
 Untamed Wilds' six ungated fauna worldgen modifiers are replaced by copies whose `configOption` points to `mobcontrol.masterspawner`. The common config keeps that switch false. The native underground fauna modifier already uses the switch. Flora modifiers remain active. In Control then replenishes 33 entries from the published JAR's critter, herbivore, predator, underground, ocean, and river tables, using a chance of `weight / 2000` per second, 20 placement attempts, bounded groups, and per-type caps. Land rules require sturdy ground, water rules require water, and cave rules stay below Y=48. Each In Control rule uses an `and.biometags` filter matching the species habitats in the published JAR. The filters avoid the upstream bear crash when its natural-spawn finalizer finds no valid species. Obsolete biome IDs in that JAR are omitted. Its feeder-only butterfly and benthos giant clam have no replenishment rule.
 
-Thalassophobia takes priority over Untamed Wilds for overlapping aquatic fauna. Genetic Animals' farm animals retain their existing spawn policy. Untamed's softshell turtle, tortoise, and newt are distinct from Genetic Animals' enhanced turtle and axolotl. Vanilla camel, panda, and polar bear are denied for natural spawns only. Untamed's sunfish, catfish, shark, whale shark, and baleen whale have no replenishment rules and are denied natural spawns. Thalassophobia's sunfish, catfish, big catfish, generic shark, bull shark, goblin shark, hammerhead shark, whale shark, and whale use their native spawn rules. Thalassophobia leech spawns remain disabled.
+Thalassophobia takes priority over Untamed Wilds for overlapping aquatic fauna. Genetic Animals' farm animals retain their existing spawn policy. Untamed's softshell turtle, tortoise, and newt are distinct from Genetic Animals' enhanced turtle and axolotl. Vanilla camel, panda, and polar bear are denied for natural spawns only. Untamed's sunfish, catfish, shark, whale shark, and baleen whale have no replenishment rules and are denied natural spawns. Thalassophobia leech spawns remain disabled. [In Control](../config/incontrol/spawn.json) denies new natural spawns of listed threats, including megapiranhas, big catfish, bull sharks and goblin sharks, at block light 1 or higher in all waters. Ordinary catfish and alligator gar are not on the list. Daylight and held lights do not secure a crossing, and existing predators can swim into it.
 
 Thalassophobia's naturally spawning giant clam remains because its live pearl harvest is repeatable. Untamed's giant clam is still available through non-natural means. One-way recipes convert Thalassophobia pearl to Untamed pearl and black pearl to Untamed giant pearl, preserving Untamed's pearl consumers.
 
@@ -814,7 +825,11 @@ copies no longer have unique artwork. Cards and lessons are fixed for each relea
 ### Evidence and attribution
 
 Outcome cards follow committed native events. First-use cards use personal points of need,
-such as acquiring a Tinkers pickaxe or noticing a worn Tinkers tool. Accepted movement triggers
+including a crafted, found or gifted Tinkers hand axe or pickaxe for the construction card.
+A loose tool part or a tool at 20% durability or less teaches inventory repair and warns that
+swapping destroys the old part and its affixes. This includes multipart add-on tools.
+The Font tip waits for mining a pickaxe-mineable block with a Tinkers pickaxe, not just owning one.
+Accepted movement triggers
 bounded approach checks; inventory changes trigger bounded item checks. Providers
 publish domain events; Learning Surfaces translates them. Outcome adapters remain pinned to
 actual output, movement, or work boundaries. Another player's activity cannot stand

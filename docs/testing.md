@@ -132,6 +132,7 @@ phase=persistence
 
 - `persistence`: plant markers, check five supervised reopens, restore a real
   manual FTB ZIP with separately preserved lifecycle state, recheck markers.
+- `advice`: two real clients and a reconnect. Check all wandering good stack limits, sample native trader offers for all 60 utility referrals and 25 new goods, and check spent uses on reopening. Exercise overlapping signs, real pickups, approach, leaflet collection, reader and fuel, then three credited kills and personal suspension. The test advances the customer's eligibility clock, supplies a flat platform and controlled drops, and attributes lethal damage to the test player. It does not measure natural visit cadence, perform paid purchases, visually review the page or qualify a Lineage generation change. Use a Smoke-passed build with the expanded catalogue.
 - `peers`: two real Forge players, shared barrel transfer, shaft and block
   changes, tree felling, respawn, dimensions, reconnect and restored player.
 - `succession`: three operator commits, cancellation, both players online at

@@ -1,6 +1,6 @@
 {
   "source": {
-    "mod_pins": "b4e7a0918d9fb48323c8da5705c7711b838265b2f986626adc2de2a561c5eb9d",
+    "mod_pins": "e1db89dac1f7d6e25553f19f23abb0cd654fb689ad95943e3fc789462cca7022",
     "other_loot_scripts": {
       "kubejs/server_scripts/compat/retained/check__10_overworld_block_drops.js": "34ea47bd461f5f5239187f4a4ac23694245130979738ac1dd49db6209ac7398a",
       "kubejs/server_scripts/compat/retained/check__12_unearthed_regolith_identity.js": "7b6f993ab92b919019dcd09b191add597ba5290f21155325e84673e48027eb6f",
@@ -138,7 +138,7 @@
       "create-diesel-generators.pw.toml": "09fe2fa870f458fbada18e925f63cdb99c1b50e2a91bce04e304119abaefb0df",
       "create-heat-pipes-and-coolant-loops-0.1.0.jar": "f5430e5a81ad8b7b0da41f6a43970a05a9ffacf046b9b955e5c8f9740165fdc1",
       "create.pw.toml": "46b4eec08a28a613593e47323a6a6c2af83f1f5dbdb17631972157ffc6cb9940",
-      "cross-mod-fixes-and-tweaks-0.1.9.jar": "97f464709f9aefac6c598055c04b1f016325dc0b3b2883c47040e715ae373876",
+      "cross-mod-fixes-and-tweaks-0.1.9.jar": "8ab163fc44eec061b53dc7c6ac3acd91e799f5ff95083984f9129fc6beec2d0f",
       "dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes-0.1.1.jar": "3f7b50bfdf9c7d85596bd93a5458ac0c6d6dbe34f522b3095c5cc5c8ce44f3d4",
       "dynamic-trees-quark.pw.toml": "f76f533946d5ec9800b33be3dd476ab4c64bd3d676ed98848565656185eae1ed",
       "dynamic-trees-the-twilight-forest.pw.toml": "9333da51cef42ad166086c057b717b5adfc565ff35163b8286786c68bc108b17",
@@ -186,7 +186,7 @@
       "the-twilight-forest.pw.toml": "9e4f99b179a42a63786e76a259e1b541bfbe668fe69219d7cbbc9f8e9fa304c3",
       "thirst-was-taken.pw.toml": "b70f3a5c23270e249bd28cdbff4cfafac543d42896e39bcba084b8b3a7be12e4",
       "timeless-and-classics-zero.pw.toml": "00dba7dbdbb1644dc29bade389bb8945c9b63d2316e93e59803bf75660b4c246",
-      "tinkers-construct-part-affixes-and-reforging-1.0.0.jar": "9c8f74df89eb7b546ed4b577bbd0cee0ac51ba874d2dce27e8d491b14f53b4f5",
+      "tinkers-construct-part-affixes-and-reforging-1.0.0.jar": "80924d2690d1a1b19f613fc30c93d2c5efd09ec168ba2952fe338809e166da89",
       "tinkers-construct.pw.toml": "c4baa5684954c4507173294a1bc9044b3910a4f70375ec250f3e3822be900918",
       "towns-and-towers.pw.toml": "4d7475807875d9346cf827f24ebcec70d1c3765989a9a412549d391900160cd0",
       "ubes-delight.pw.toml": "60b0dba5311740c683f970ac5db6c905b9ecd08f1a3cff9b7ed5c85342a8de06",

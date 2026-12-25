@@ -16,6 +16,31 @@ LootJS.modifiers(event => {
             }
         }
     }
+    const field = Java.loadClass('com.goodcontent.partaffixes.FieldLoot')
+    function fieldSite(id, tools, toolRate, partRate, reagentRate) {
+        event.addLootTableModifier(id).apply(ctx => {
+            const loot = ctx.getLoot()
+            if (!field.prepare(ctx.getLevel(), loot)) return
+            const random = ctx.getRandom()
+            let targets = tools.join(',')
+            if (random.nextFloat() < toolRate) {
+                const id = tools[random.nextInt(tools.length)]
+                const tool = field.tool(random, id)
+                if (!tool.isEmpty()) {
+                    loot.add(tool)
+                    targets = id
+                }
+            }
+            if (random.nextFloat() < partRate) {
+                const count = partRate === 1 && random.nextFloat() < 0.25 ? 2 : 1
+                for (let i = 0; i < count; ++i) {
+                    const part = field.part(random, targets)
+                    if (!part.isEmpty()) loot.add(part)
+                }
+            }
+            if (random.nextFloat() < reagentRate) loot.add(field.reagent(random))
+        })
+    }
     event.addLootTableModifier(
         "aether:chests/dungeon/bronze/bronze_dungeon",
         "aether:chests/dungeon/bronze/bronze_dungeon_reward",
@@ -384,6 +409,28 @@ LootJS.modifiers(event => {
         roll(ctx, 1, 7, [["twilightforest:maze_wafer", 2, 4, 2], ["twilightforest:red_thread", 4, 7, 3], ["minecraft:paper", 5, 8, 2]])
         roll(ctx, 0.08, 1, [["twilightforest:maze_map_focus", 1, 1, 1]])
     })
+    fieldSite('artifacts:chests/campsite_chest', ["tconstruct:hand_axe", "tconstruct:pickaxe", "additionalweaponry:butcher_knife"], 0.3, 0, 0)
+    fieldSite('forgottenruins:chest/exterior', ["tconstruct:hand_axe", "tconstruct:mattock", "tconstruct:kama", "tinkers_things:shovel", "additionalweaponry:butcher_knife"], 0.35, 0.6, 0.45)
+    fieldSite('minecraft:chests/abandoned_mineshaft', ["tconstruct:pickaxe", "tconstruct:pickadze", "tinkers_things:shovel"], 0.3, 0.5, 0.35)
+    fieldSite('minecraft:chests/pillager_outpost', ["tconstruct:sword", "tconstruct:dagger", "additionalweaponry:cutlass", "tinker_rapier:estoc_tic", "tinkers_battle_spades:battle_spade", "tinkersweaponry:lance", "tinkersweaponry:pike", "tinkersweaponry:greatsword"], 0.5, 0.8, 0.6)
+    fieldSite('minecraft:chests/simple_dungeon', ["tconstruct:sword", "tconstruct:dagger", "additionalweaponry:cutlass", "tinker_rapier:estoc_tic", "tinkers_battle_spades:battle_spade", "tinkersweaponry:lance", "tinkersweaponry:pike", "tinkersweaponry:greatsword"], 0.5, 1, 0.75)
+    fieldSite('minecraft:chests/village/village_desert_house', ["tconstruct:hand_axe", "tconstruct:mattock", "tconstruct:kama", "tinkers_things:shovel", "additionalweaponry:butcher_knife"], 0.25, 0.35, 0.25)
+    fieldSite('minecraft:chests/village/village_plains_house', ["tconstruct:hand_axe", "tconstruct:mattock", "tconstruct:kama", "tinkers_things:shovel", "additionalweaponry:butcher_knife"], 0.25, 0.35, 0.25)
+    fieldSite('minecraft:chests/village/village_savanna_house', ["tconstruct:hand_axe", "tconstruct:mattock", "tconstruct:kama", "tinkers_things:shovel", "additionalweaponry:butcher_knife"], 0.25, 0.35, 0.25)
+    fieldSite('minecraft:chests/village/village_snowy_house', ["tconstruct:hand_axe", "tconstruct:mattock", "tconstruct:kama", "tinkers_things:shovel", "additionalweaponry:butcher_knife"], 0.25, 0.35, 0.25)
+    fieldSite('minecraft:chests/village/village_taiga_house', ["tconstruct:hand_axe", "tconstruct:mattock", "tconstruct:kama", "tinkers_things:shovel", "additionalweaponry:butcher_knife"], 0.25, 0.35, 0.25)
+    fieldSite('minecraft:chests/village/village_armorer', ["tconstruct:pickaxe", "tconstruct:hand_axe", "tconstruct:pickadze", "tconstruct:mattock", "additionalweaponry:wrench", "tconstruct:sword"], 0.5, 0.6, 0.4)
+    fieldSite('minecraft:chests/village/village_butcher', ["additionalweaponry:butcher_knife", "tconstruct:dagger"], 0.5, 0.6, 0.4)
+    fieldSite('minecraft:chests/village/village_mason', ["tconstruct:pickaxe", "tconstruct:pickadze", "tinkers_things:shovel"], 0.5, 0.6, 0.4)
+    fieldSite('minecraft:chests/village/village_fisher', ["tconstruct:hand_axe", "tconstruct:pickaxe", "additionalweaponry:butcher_knife"], 0.5, 0.6, 0.4)
+    fieldSite('minecraft:chests/village/village_fletcher', ["tconstruct:hand_axe", "tconstruct:mattock", "tconstruct:kama", "tinkers_things:shovel", "additionalweaponry:butcher_knife"], 0.5, 0.6, 0.4)
+    fieldSite('minecraft:chests/village/village_shepherd', ["tconstruct:hand_axe", "tconstruct:mattock", "tconstruct:kama", "tinkers_things:shovel", "additionalweaponry:butcher_knife"], 0.5, 0.6, 0.4)
+    fieldSite('minecraft:chests/village/village_tannery', ["additionalweaponry:butcher_knife", "tconstruct:dagger"], 0.5, 0.6, 0.4)
+    fieldSite('minecraft:chests/village/village_toolsmith', ["tconstruct:pickaxe", "tconstruct:hand_axe", "tconstruct:pickadze", "tconstruct:mattock", "additionalweaponry:wrench", "tconstruct:sword"], 0.75, 1, 0.75)
+    fieldSite('minecraft:chests/village/village_weaponsmith', ["tconstruct:sword", "tconstruct:dagger", "additionalweaponry:cutlass", "tinker_rapier:estoc_tic", "tinkers_battle_spades:battle_spade", "tinkersweaponry:lance", "tinkersweaponry:pike", "tinkersweaponry:greatsword"], 0.75, 1, 0.75)
+    fieldSite('kaisyn:village/exclusives/village_classic_blacksmith', ["tconstruct:pickaxe", "tconstruct:hand_axe", "tconstruct:pickadze", "tconstruct:mattock", "additionalweaponry:wrench", "tconstruct:sword"], 0.75, 1, 0.75)
+    fieldSite('takesapillage:chests/villager_campsite/tent', ["tconstruct:hand_axe", "tconstruct:pickaxe", "additionalweaponry:butcher_knife"], 0.4, 0.5, 0.35)
+    fieldSite('takesapillage:chests/villager_campsite/storage', ["tconstruct:hand_axe", "tconstruct:pickaxe", "additionalweaponry:butcher_knife"], 0.4, 0.5, 0.35)
     // Optional plant integrations register only with their ingredient mods present.
     const drinks = [
         'water_collection:apple_juice',

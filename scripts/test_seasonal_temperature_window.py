@@ -53,6 +53,12 @@ class SeasonalWindowTest(unittest.TestCase):
         lower = limits['Minimum Habitable Temperature']
         upper = limits['Maximum Habitable Temperature']
         calendar = config('sereneseasons/seasons.toml')['time_settings']
+        clock = config('simpledaylengthextender-common.toml')['general']
+        self.assertFalse(clock['autoCalendarAdjustments'])
+        self.assertEqual(clock['dayStartInTicks'], 0)
+        day_ticks = clock['nightStartInTicks'] * clock['dayLengthMultiplier']
+        night_ticks = (24_000 - clock['nightStartInTicks']) * clock['nightLengthMultiplier']
+        self.assertEqual((day_ticks, night_ticks), (30 * 60 * 20, 10 * 60 * 20))
         days = calendar['sub_season_duration']
         anchors = []
         for season in ('Spring', 'Summer', 'Autumn', 'Winter'):
@@ -72,8 +78,8 @@ class SeasonalWindowTest(unittest.TestCase):
             self.assertTrue(all(hi + offset > lower and lo + offset < upper for offset in offsets))
             self.assertIn(peak * days, extreme)
             self.assertEqual(extreme, list(range(min(extreme), max(extreme) + 1)))
-            # Seasonal Daylight defaults to 50,000 ticks per sunrise-to-sunrise cycle.
-            cycles = len(extreme) * calendar['day_duration'] / 50_000
+            # Serene Seasons counts simulation ticks, not extended sky cycles.
+            cycles = len(extreme) * calendar['day_duration'] / (day_ticks + night_ticks)
             self.assertLessEqual(3, cycles)
             self.assertLessEqual(cycles, 5)
         lo, hi = bands['minecraft:plains']

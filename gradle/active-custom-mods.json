@@ -83,6 +83,24 @@
       ]
     },
     {
+      "repository": "unsolicited-advice",
+      "modId": "unsolicited_advice",
+      "artifact": "unsolicited-advice-0.1.0.jar",
+      "tasks": ["verifyFast", "stageRuntimeJar"],
+      "dependsOn": [
+        "create-heat-pipes-and-coolant-loops",
+        "lineage-world-succession-and-inheritance",
+        "pillager-scouts-and-hunting-parties",
+        "deaths-door-injuries-and-treatment",
+        "diet-nutrition-and-metabolism",
+        "tinkers-construct-part-affixes-and-reforging",
+        "depth-scaled-cave-encounters",
+        "timed-dimensional-expeditions",
+        "ore-deposits-and-surface-samples",
+        "cross-mod-fixes-and-tweaks"
+      ]
+    },
+    {
       "repository": "threads-discovery-cards-and-lessons",
       "modId": "threads",
       "artifact": "threads-discovery-cards-and-lessons-1.0.0.jar",

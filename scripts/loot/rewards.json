@@ -32,6 +32,40 @@
       "white_apple_juice", "whiteclove_tonic", "widows_whisper"
     ]
   },
+  "field_equipment": {
+    "tools": {
+      "camp": ["tconstruct:hand_axe", "tconstruct:pickaxe", "additionalweaponry:butcher_knife"],
+      "home": ["tconstruct:hand_axe", "tconstruct:mattock", "tconstruct:kama", "tinkers_things:shovel", "additionalweaponry:butcher_knife"],
+      "mine": ["tconstruct:pickaxe", "tconstruct:pickadze", "tinkers_things:shovel"],
+      "butcher": ["additionalweaponry:butcher_knife", "tconstruct:dagger"],
+      "smith": ["tconstruct:pickaxe", "tconstruct:hand_axe", "tconstruct:pickadze", "tconstruct:mattock", "additionalweaponry:wrench", "tconstruct:sword"],
+      "arms": ["tconstruct:sword", "tconstruct:dagger", "additionalweaponry:cutlass", "tinker_rapier:estoc_tic", "tinkers_battle_spades:battle_spade", "tinkersweaponry:lance", "tinkersweaponry:pike", "tinkersweaponry:greatsword"]
+    },
+    "sites": {
+      "artifacts:chests/campsite_chest": ["camp", 0.30, 0, 0],
+      "forgottenruins:chest/exterior": ["home", 0.35, 0.60, 0.45],
+      "minecraft:chests/abandoned_mineshaft": ["mine", 0.30, 0.50, 0.35],
+      "minecraft:chests/pillager_outpost": ["arms", 0.50, 0.80, 0.60],
+      "minecraft:chests/simple_dungeon": ["arms", 0.50, 1, 0.75],
+      "minecraft:chests/village/village_desert_house": ["home", 0.25, 0.35, 0.25],
+      "minecraft:chests/village/village_plains_house": ["home", 0.25, 0.35, 0.25],
+      "minecraft:chests/village/village_savanna_house": ["home", 0.25, 0.35, 0.25],
+      "minecraft:chests/village/village_snowy_house": ["home", 0.25, 0.35, 0.25],
+      "minecraft:chests/village/village_taiga_house": ["home", 0.25, 0.35, 0.25],
+      "minecraft:chests/village/village_armorer": ["smith", 0.50, 0.60, 0.40],
+      "minecraft:chests/village/village_butcher": ["butcher", 0.50, 0.60, 0.40],
+      "minecraft:chests/village/village_mason": ["mine", 0.50, 0.60, 0.40],
+      "minecraft:chests/village/village_fisher": ["camp", 0.50, 0.60, 0.40],
+      "minecraft:chests/village/village_fletcher": ["home", 0.50, 0.60, 0.40],
+      "minecraft:chests/village/village_shepherd": ["home", 0.50, 0.60, 0.40],
+      "minecraft:chests/village/village_tannery": ["butcher", 0.50, 0.60, 0.40],
+      "minecraft:chests/village/village_toolsmith": ["smith", 0.75, 1, 0.75],
+      "minecraft:chests/village/village_weaponsmith": ["arms", 0.75, 1, 0.75],
+      "kaisyn:village/exclusives/village_classic_blacksmith": ["smith", 0.75, 1, 0.75],
+      "takesapillage:chests/villager_campsite/tent": ["camp", 0.40, 0.50, 0.35],
+      "takesapillage:chests/villager_campsite/storage": ["camp", 0.40, 0.50, 0.35]
+    }
+  },
   "themes": {
     "trail": {"heat_pipes:dried_beef": [2, 4, 1], "heat_pipes:dried_chicken": [2, 4, 1], "farmersdelight:egg_sandwich": [1, 1, 1], "minecraft:bread": [2, 4, 1]},
     "coast": {"heat_pipes:dried_cod": [3, 5, 3], "heat_pipes:dried_salmon": [2, 4, 2], "minecraft:dried_kelp": [5, 9, 1]},

@@ -55,6 +55,25 @@ class OreGlowDisabledTests(unittest.TestCase):
             self.assertIn('terrainDepth < 1.0 && screen_view(vec3(ScreenPos.xy, terrainDepth), true).z > ViewPos.z', main)
             self.assertIn('Color.a < alphaTestRef', main)
 
+    def test_held_lighting_uses_emission_in_either_hand_without_a_palette_entry(self):
+        with ZipFile(ROOT / SHADER) as archive:
+            palette = archive.read('shaders/item.properties').decode()
+            orange = next(row.split('=', 1)[1].split() for row in palette.splitlines() if row.startswith('item.10022='))
+            self.assertIn('aether:ambrosium_torch', orange)
+            self.assertIn('minecraft:torch', orange)
+            for name in archive.namelist():
+                if not name.endswith(('.fsh', '.vsh', '.glsl')):
+                    continue
+                source = archive.read(name).decode()
+                if 'uniform int heldBlockLightValue;' in source:
+                    self.assertEqual(1, source.count('uniform int heldBlockLightValue2;'), name)
+                if 'float HandheldLight =' in source:
+                    self.assertIn('max(heldBlockLightValue, heldBlockLightValue2) - Dist', source, name)
+                if 'vec3 ItemColor = hardcoded_light_colors' in source:
+                    self.assertIn('if(max(heldBlockLightValue, heldBlockLightValue2) > 0)', source, name)
+                    self.assertIn('lightId == -1 ? 10022 : lightId', source, name)
+                    self.assertNotIn('heldItemId != -1 || heldItemId2 != -1', source, name)
+
     def test_mellow_is_only_shader_and_enabled(self):
         self.assertEqual({path.name for path in (ROOT / 'shaderpacks').iterdir()},
                          {Path(SHADER).name, Path(SETTINGS).name})

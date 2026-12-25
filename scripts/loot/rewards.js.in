@@ -16,6 +16,31 @@ LootJS.modifiers(event => {
             }
         }
     }
+    const field = Java.loadClass('com.goodcontent.partaffixes.FieldLoot')
+    function fieldSite(id, tools, toolRate, partRate, reagentRate) {
+        event.addLootTableModifier(id).apply(ctx => {
+            const loot = ctx.getLoot()
+            if (!field.prepare(ctx.getLevel(), loot)) return
+            const random = ctx.getRandom()
+            let targets = tools.join(',')
+            if (random.nextFloat() < toolRate) {
+                const id = tools[random.nextInt(tools.length)]
+                const tool = field.tool(random, id)
+                if (!tool.isEmpty()) {
+                    loot.add(tool)
+                    targets = id
+                }
+            }
+            if (random.nextFloat() < partRate) {
+                const count = partRate === 1 && random.nextFloat() < 0.25 ? 2 : 1
+                for (let i = 0; i < count; ++i) {
+                    const part = field.part(random, targets)
+                    if (!part.isEmpty()) loot.add(part)
+                }
+            }
+            if (random.nextFloat() < reagentRate) loot.add(field.reagent(random))
+        })
+    }
 @assignments@
     // Optional plant integrations register only with their ingredient mods present.
     const drinks = [
