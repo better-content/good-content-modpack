@@ -334,7 +334,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "kubejs:bronze_nugget",
           "weight": 2,
           "functions": [
             {

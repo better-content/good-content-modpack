@@ -162,7 +162,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "kubejs:bronze_nugget",
           "weight": 3,
           "functions": [
             {
@@ -222,7 +222,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "kubejs:bronze_ingot",
           "weight": 1,
           "functions": [
             {

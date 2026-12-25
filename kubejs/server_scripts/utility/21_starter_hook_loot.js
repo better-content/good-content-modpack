@@ -56,11 +56,6 @@ LootJS.modifiers(event => {
             "alexscaves:chests/toxic_ruins",
             "alexscaves:chests/witch_hut",
             "artifacts:chests/campsite_barrel",
-            "good_content:expeditions/coven_post",
-            "good_content:expeditions/ocean_mothership",
-            "good_content:expeditions/village_trade",
-            "good_content:expeditions/void_workshop",
-            "good_content:expeditions/watch_library",
             "bloodmagic:chests/mines/decent_loot",
             "bloodmagic:chests/mines/food_loot",
             "bloodmagic:chests/mines/ore_loot",
@@ -75,14 +70,14 @@ LootJS.modifiers(event => {
             "bloodmagic:chests/simple_dungeon/potion_ingredients",
             "bloodmagic:chests/simple_dungeon/simple_armoury",
             "bloodmagic:chests/simple_dungeon/simple_blacksmith",
-            "bloodmagic:chests/standard_dungeon/decent_alchemy"
-        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
-        event.addLootTableModifier(
+            "bloodmagic:chests/standard_dungeon/decent_alchemy",
             "bloodmagic:chests/standard_dungeon/decent_loot",
             "bloodmagic:chests/standard_dungeon/decent_smithy",
             "bloodmagic:chests/standard_dungeon/enchanting_loot",
             "bloodmagic:chests/standard_dungeon/poor_loot",
-            "bloodmagic:chests/standard_dungeon/strong_alchemy",
+            "bloodmagic:chests/standard_dungeon/strong_alchemy"
+        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
+        event.addLootTableModifier(
             "fallout_wastelands_:chests/ammotier_1",
             "fallout_wastelands_:chests/bo_stier_1",
             "fallout_wastelands_:chests/cannibaltier_1",
@@ -109,14 +104,14 @@ LootJS.modifiers(event => {
             "goety:chests/dark_manor_apothecary",
             "goety:chests/dark_manor_attic",
             "goety:chests/dark_manor_clutter",
-            "goety:chests/dark_manor_loom"
-        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
-        event.addLootTableModifier(
+            "goety:chests/dark_manor_loom",
             "goety:chests/graveyard_loot",
             "goety:chests/ruined_monastery_alchemy",
             "goety:chests/ruined_monastery_clutter",
             "goety:chests/ruined_monastery_crypt",
-            "goety:chests/ruined_monastery_loot",
+            "goety:chests/ruined_monastery_loot"
+        ).randomChance(0.03).addLoot(Item.of(item).withCount(1))
+        event.addLootTableModifier(
             "goety:chests/shack_attic",
             "goety:chests/shack_basement",
             "goety:chests/shack_book",
@@ -127,6 +122,11 @@ LootJS.modifiers(event => {
             "goety:chests/sorcerous_keep_loom",
             "goety:chests/sorcerous_keep_loot",
             "goety:chests/spider_den_loot",
+            "good_content:expeditions/coven_post",
+            "good_content:expeditions/ocean_mothership",
+            "good_content:expeditions/village_trade",
+            "good_content:expeditions/void_workshop",
+            "good_content:expeditions/watch_library",
             "hexerei:chests/dark_coven_basic",
             "hexerei:chests/nature_coven_crow",
             "hexerei:chests/nature_coven_herbs",

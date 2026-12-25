@@ -278,13 +278,13 @@ LootJS.modifiers(event => {
         .removeLoot('part_affixes:grafting_flux')
         .removeLoot('part_affixes:ruinous_flux')
     event.addLootTableModifier('bloodmagic:chests/mines/smithy_loot').apply(ctx => {
-        roll(ctx, 1, 10, [["minecraft:iron_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["minecraft:iron_ingot", 1, 2, 1]])
+        roll(ctx, 1, 10, [["kubejs:bronze_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["kubejs:bronze_ingot", 1, 2, 1]])
     })
     event.addLootTableModifier('bloodmagic:chests/standard_dungeon/decent_smithy').apply(ctx => {
-        roll(ctx, 1, 10, [["minecraft:iron_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["minecraft:iron_ingot", 1, 2, 1]])
+        roll(ctx, 1, 10, [["kubejs:bronze_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["kubejs:bronze_ingot", 1, 2, 1]])
     })
     event.addLootTableModifier('goety:chests/blacksmith_loot').apply(ctx => {
-        roll(ctx, 1, 10, [["minecraft:iron_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["minecraft:iron_ingot", 1, 2, 1]])
+        roll(ctx, 1, 10, [["kubejs:bronze_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["kubejs:bronze_ingot", 1, 2, 1]])
     })
     event.addLootTableModifier('goety:chests/blacksmith_treasure').apply(ctx => {
         roll(ctx, 1, 7, [["goety:jade", 1, 2, 2], ["minecraft:copper_ingot", 2, 4, 3], ["minecraft:emerald", 1, 2, 2]])
@@ -332,7 +332,7 @@ LootJS.modifiers(event => {
         roll(ctx, 0.35, 5, [["heat_pipes:dried_porkchop", 2, 4, 2], ["minecraft:baked_potato", 3, 6, 2], ["farmersdelight:bacon_sandwich", 1, 1, 1]])
     })
     event.addLootTableModifier('minecraft:chests/ruined_portal').apply(ctx => {
-        roll(ctx, 0.6, 7, [["minecraft:flint", 3, 6, 2], ["minecraft:iron_nugget", 6, 12, 2], ["minecraft:obsidian", 1, 1, 2], ["minecraft:fire_charge", 1, 3, 1]])
+        roll(ctx, 0.6, 7, [["minecraft:flint", 3, 6, 2], ["kubejs:bronze_nugget", 6, 12, 2], ["minecraft:obsidian", 1, 1, 2], ["minecraft:fire_charge", 1, 3, 1]])
     })
     event.addLootTableModifier('minecraft:chests/shipwreck_supply').apply(ctx => {
         roll(ctx, 1, 6, [["heat_pipes:dried_cod", 3, 5, 3], ["heat_pipes:dried_salmon", 2, 4, 2], ["minecraft:dried_kelp", 5, 9, 1]])
@@ -368,13 +368,13 @@ LootJS.modifiers(event => {
         roll(ctx, 0.038, 5, [["artifacts:snorkel", 1, 1, 2], ["artifacts:charm_of_sinking", 1, 1, 2], ["relics:aqua_walker", 1, 1, 1]])
     })
     event.addLootTableModifier('minecraft:chests/village/village_armorer').apply(ctx => {
-        roll(ctx, 1, 10, [["minecraft:iron_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["minecraft:iron_ingot", 1, 2, 1]])
+        roll(ctx, 1, 10, [["kubejs:bronze_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["kubejs:bronze_ingot", 1, 2, 1]])
     })
     event.addLootTableModifier('minecraft:chests/village/village_toolsmith').apply(ctx => {
-        roll(ctx, 1, 10, [["minecraft:iron_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["minecraft:iron_ingot", 1, 2, 1]])
+        roll(ctx, 1, 10, [["kubejs:bronze_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["kubejs:bronze_ingot", 1, 2, 1]])
     })
     event.addLootTableModifier('minecraft:chests/village/village_weaponsmith').apply(ctx => {
-        roll(ctx, 1, 10, [["minecraft:iron_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["minecraft:iron_ingot", 1, 2, 1]])
+        roll(ctx, 1, 10, [["kubejs:bronze_nugget", 8, 15, 3], ["minecraft:coal", 3, 6, 2], ["minecraft:leather", 2, 3, 2], ["minecraft:copper_ingot", 1, 3, 2], ["kubejs:bronze_ingot", 1, 2, 1]])
     })
     event.addLootTableModifier('minecraft:chests/woodland_mansion').apply(ctx => {
         roll(ctx, 1, 3, [["minecraft:book", 2, 4, 1], ["minecraft:lapis_lazuli", 3, 6, 1], ["minecraft:experience_bottle", 1, 2, 1]])
@@ -526,11 +526,6 @@ LootJS.modifiers(event => {
         "alexscaves:chests/toxic_ruins",
         "alexscaves:chests/witch_hut",
         "artifacts:chests/campsite_barrel",
-        "good_content:expeditions/coven_post",
-        "good_content:expeditions/ocean_mothership",
-        "good_content:expeditions/village_trade",
-        "good_content:expeditions/void_workshop",
-        "good_content:expeditions/watch_library",
         "bloodmagic:chests/mines/decent_loot",
         "bloodmagic:chests/mines/food_loot",
         "bloodmagic:chests/mines/ore_loot",
@@ -545,14 +540,14 @@ LootJS.modifiers(event => {
         "bloodmagic:chests/simple_dungeon/potion_ingredients",
         "bloodmagic:chests/simple_dungeon/simple_armoury",
         "bloodmagic:chests/simple_dungeon/simple_blacksmith",
-        "bloodmagic:chests/standard_dungeon/decent_alchemy"
-    ).apply(addDrink)
-    event.addLootTableModifier(
+        "bloodmagic:chests/standard_dungeon/decent_alchemy",
         "bloodmagic:chests/standard_dungeon/decent_loot",
         "bloodmagic:chests/standard_dungeon/decent_smithy",
         "bloodmagic:chests/standard_dungeon/enchanting_loot",
         "bloodmagic:chests/standard_dungeon/poor_loot",
-        "bloodmagic:chests/standard_dungeon/strong_alchemy",
+        "bloodmagic:chests/standard_dungeon/strong_alchemy"
+    ).apply(addDrink)
+    event.addLootTableModifier(
         "fallout_wastelands_:chests/ammotier_1",
         "fallout_wastelands_:chests/bo_stier_1",
         "fallout_wastelands_:chests/cannibaltier_1",
@@ -579,14 +574,14 @@ LootJS.modifiers(event => {
         "goety:chests/dark_manor_apothecary",
         "goety:chests/dark_manor_attic",
         "goety:chests/dark_manor_clutter",
-        "goety:chests/dark_manor_loom"
-    ).apply(addDrink)
-    event.addLootTableModifier(
+        "goety:chests/dark_manor_loom",
         "goety:chests/graveyard_loot",
         "goety:chests/ruined_monastery_alchemy",
         "goety:chests/ruined_monastery_clutter",
         "goety:chests/ruined_monastery_crypt",
-        "goety:chests/ruined_monastery_loot",
+        "goety:chests/ruined_monastery_loot"
+    ).apply(addDrink)
+    event.addLootTableModifier(
         "goety:chests/shack_attic",
         "goety:chests/shack_basement",
         "goety:chests/shack_book",
@@ -597,6 +592,11 @@ LootJS.modifiers(event => {
         "goety:chests/sorcerous_keep_loom",
         "goety:chests/sorcerous_keep_loot",
         "goety:chests/spider_den_loot",
+        "good_content:expeditions/coven_post",
+        "good_content:expeditions/ocean_mothership",
+        "good_content:expeditions/village_trade",
+        "good_content:expeditions/void_workshop",
+        "good_content:expeditions/watch_library",
         "hexerei:chests/dark_coven_basic",
         "hexerei:chests/nature_coven_crow",
         "hexerei:chests/nature_coven_herbs",

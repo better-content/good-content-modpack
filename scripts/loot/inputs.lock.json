@@ -5,7 +5,7 @@
       "kubejs/server_scripts/compat/retained/check__10_overworld_block_drops.js": "34ea47bd461f5f5239187f4a4ac23694245130979738ac1dd49db6209ac7398a",
       "kubejs/server_scripts/compat/retained/check__12_unearthed_regolith_identity.js": "7b6f993ab92b919019dcd09b191add597ba5290f21155325e84673e48027eb6f",
       "kubejs/server_scripts/policy/global_loot_progression.js": "38f66c8e3f763d0d9e666303ce9991e2899636e9da5dc6f26ad69be358f8ef66",
-      "kubejs/server_scripts/policy/ore_raw_material_loot.js": "a3cf6975ba591aad1c67235aee9c3e28ad85607e1e24c976f2e3047ed5168a8c"
+      "kubejs/server_scripts/policy/ore_raw_material_loot.js": "55201463d214109e85a2ff6cf76525f90bdb4ae377dc35b0631d72c3442600ff"
     },
     "other_pack_data": {
       "kubejs/data/artifacts/loot_tables/inject/archaeology/desert_pyramid.json": "434e51c42e172dd3af88288574aad4d6bb0a13eb734dee735da526a43bb6708f",
@@ -67,8 +67,8 @@
       "kubejs/config/quarantined_items.json": "606d300aa31cd86877200573ac5df6ffd1f673bdc21d2a44cc28b30bd18dff51",
       "kubejs/config/crafting_policy.json#families": "3dd2cde6068822d3ae3799e745b0a1ac2cf238cd596f135d8975101742830111"
     },
-    "placement_rules": "836f5620c0b1dfbec64c79e2b921565263b904d747d20ba41ce038d0a7f2f080",
-    "bindings": "2b486772536d7e41e567836216a4f91ed192cf8615c57b779685cf5513838dea",
+    "placement_rules": "6cbd0a17f5fe6a226347f5c6196a898faafd9ffa95842ff738779460e2242f84",
+    "bindings": "2795d007179e89ea170a09af66c00349ed57a1bb1f3ff19f9b315a2fd435eb77",
     "matched": {
       "locations/aether/bronze.json": "c2e6b31a446283f6da0994ed819e0eb46eb91ad103d12d48ec62f229817fab6a",
       "locations/aether/gold.json": "b761863888500991341b805285866ec13b950fb10024ed5837a43ddfe33e77e4",
@@ -114,7 +114,7 @@
     "providers": "c68d692dbde1c091c42621cd5b99d20b3fd3aac28b4d6b7b0283b826afa71f23",
     "hooks": "ac02abe0b51d29d8e3cb587267bcce3a16c5835146d95a50537956451df8cdd9",
     "marker_rules": "fe0c58970c59480486f01437a7b79b1345348fdae9eb11b63f6a167499f4b643",
-    "forge_order": "80328512e07196d958826670be90c0fcd3a85c7fef6e5a636d7897ad6f02ff19"
+    "forge_order": "11f03cf278b810c2ae771fc9d8fd3a3fb7dca9bc45347d59618e0a23f851a303"
   },
   "archives": {
     "providers": {
@@ -127,11 +127,6 @@
       "ars-nouveau.pw.toml": "3365983b1da4d1fb208fe3e7b53a66d9c9a413a426559926dd172a1364c27c90",
       "artifacts.pw.toml": "55360d67a058f37fc67f906c70d9328eecb620b0a455b40ae30cf3abfaa91a8c",
       "balm.pw.toml": "b5982147b029fecc1f481d912cdc1e8a2f7fc95dff22d34bc5a59bfb72743b3a",
-      "the-bumblezone-seed-nurseries-0.1.0.jar": "f2d0b3c0551bf679bf1dbbc90bc344c07e17a465f2515747c70dd0568ca78e02",
-      "cross-mod-fixes-and-tweaks-0.1.9.jar": "bda82a4fe8e40090650c48f0b58dae1d41dc8a750d971c639603e684711a7af7",
-      "create-heat-pipes-and-coolant-loops-0.1.0.jar": "2a8419d7ec2538c534f607ef9520f0480ef98a6fbdc430a6a2ef3f9c025e4c5a",
-      "tinkers-construct-part-affixes-and-reforging-1.0.0.jar": "19a8800d437b8d773558575ba23c3e8760f61925e73cc13799bebf17b4d02e85",
-      "dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes-0.1.1.jar": "c62dab4778a56e2da3fb9c7cadd129c57349e2dd2262c6a6a02c3a98ae2a9967",
       "blood-magic.pw.toml": "13726f0df318041af0a6928a2dd12f8dea7acd0afdf719b1cb66d8e342a8d1ec",
       "blueprint.pw.toml": "76e35e281a2e20ab7b2103f0d44275bc5c1b761bd684920087ce20cfe9e81a26",
       "born-in-chaos.pw.toml": "5088049e57c9e88acb0792e30c3def40a5a2a76132fa1f93091c173bc6279d57",
@@ -141,7 +136,10 @@
       "create-aquatic-ambitions.pw.toml": "40526cf7d7ecff0ec8c54ef60e9dff96197982d3984fb28f8179fad366427cb1",
       "create-creating-space.pw.toml": "5d2635e60252795d3d64487286e4ba7c8250333c2b39e57550a8bb3f6320b948",
       "create-diesel-generators.pw.toml": "09fe2fa870f458fbada18e925f63cdb99c1b50e2a91bce04e304119abaefb0df",
+      "create-heat-pipes-and-coolant-loops-0.1.0.jar": "f5430e5a81ad8b7b0da41f6a43970a05a9ffacf046b9b955e5c8f9740165fdc1",
       "create.pw.toml": "46b4eec08a28a613593e47323a6a6c2af83f1f5dbdb17631972157ffc6cb9940",
+      "cross-mod-fixes-and-tweaks-0.1.9.jar": "97f464709f9aefac6c598055c04b1f016325dc0b3b2883c47040e715ae373876",
+      "dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes-0.1.1.jar": "3f7b50bfdf9c7d85596bd93a5458ac0c6d6dbe34f522b3095c5cc5c8ce44f3d4",
       "dynamic-trees-quark.pw.toml": "f76f533946d5ec9800b33be3dd476ab4c64bd3d676ed98848565656185eae1ed",
       "dynamic-trees-the-twilight-forest.pw.toml": "9333da51cef42ad166086c057b717b5adfc565ff35163b8286786c68bc108b17",
       "dynamictrees.pw.toml": "d79490e4b0219ede5d35119a6a646161b58ff4dbb55e47ed158b1843a26d51e1",
@@ -182,11 +180,13 @@
       "starcatcher.pw.toml": "061d89ec90f3399f1973e74ee686ee695e110317b05ff46ca07090989ca0be35",
       "supplementaries.pw.toml": "795e26deacd15990739890d7f2e78f1691e90e6eba2b2df2097c996b453797cd",
       "tacz-turrets.pw.toml": "2b187f5781094d177334ce94c03e4579f3a1ba8f314184466fa63731a9fe7c79",
+      "the-bumblezone-seed-nurseries-0.1.0.jar": "4397683e83f26ae79a7dbb867f2cd793bedd4b8c3a35c2bf3a42fa9428c72348",
       "the-bumblezone.pw.toml": "9447d74c9a67a7988f50b77e38d9a3a4a2fd1f44cfedefa6d581d849b6476f9d",
       "the-deep-void.pw.toml": "a33f5c4f915f3ea5d3059a3930c1ef031abebf3092ac0603690c682ea7342cce",
       "the-twilight-forest.pw.toml": "9e4f99b179a42a63786e76a259e1b541bfbe668fe69219d7cbbc9f8e9fa304c3",
       "thirst-was-taken.pw.toml": "b70f3a5c23270e249bd28cdbff4cfafac543d42896e39bcba084b8b3a7be12e4",
       "timeless-and-classics-zero.pw.toml": "00dba7dbdbb1644dc29bade389bb8945c9b63d2316e93e59803bf75660b4c246",
+      "tinkers-construct-part-affixes-and-reforging-1.0.0.jar": "9c8f74df89eb7b546ed4b577bbd0cee0ac51ba874d2dce27e8d491b14f53b4f5",
       "tinkers-construct.pw.toml": "c4baa5684954c4507173294a1bc9044b3910a4f70375ec250f3e3822be900918",
       "towns-and-towers.pw.toml": "4d7475807875d9346cf827f24ebcec70d1c3765989a9a412549d391900160cd0",
       "ubes-delight.pw.toml": "60b0dba5311740c683f970ac5db6c905b9ecd08f1a3cff9b7ed5c85342a8de06",
@@ -199,7 +199,7 @@
       "zeta.pw.toml": "1e0db5ccd57185b16be927e5897ef36510c362753e0a5a6bf042a868c3f7d512"
     },
     "layers": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-    "modifiers": "0c7d63aeae58922d773d01d147f5b65a3cd792395f2596dfb14543f26d448967",
+    "modifiers": "7fc03acc5ed2171bf6c0bf640e4ae0ebf309d4667ab39160ee49c063220c4245",
     "selectors": "731704f2a18b08fd1abf3255388d3dbbe70e2a439459db141f30e4a7105031b7",
     "worldgen": "6207fb1438de64d8224259279e177cbb85576edc283551a5f806d7d672077df3",
     "placements": "c7edcc061232db96cf5307ff6b035ba23a850847fd984a5a848b86e1aa9aa5cd",
