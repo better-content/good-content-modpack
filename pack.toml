@@ -1,11 +1,11 @@
 name = "Good Content"
-version = "Build 177"
+version = "Build 179"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "38a415dcfae262b5a117b4dd473e3694c6a6e7431038d3ded7cd3d5f815878ff"
+hash = "f015c4fdb5f20599901abaf9ed5ca9461b6816d85e851ef0b2ccd5262c917e4d"
 
 [versions]
 forge = "47.4.29"
