@@ -19,21 +19,23 @@ item_ids:
 
 # Processors
 
-Print silicon in the <ItemLink id="inscriber" /> with a <ItemLink id="silicon_press" />. The final machine depends on the processor.
+Mill Certus and smelt the dust for silicon. Put the <ItemLink id="silicon_press" /> in a Create Deployer and feed it silicon on a belt or depot. The press stays in the Deployer. The other presses work the same way on Certus, gold and diamonds. Feed a bronze block instead to copy a press.
 
 ## Calculation
 
 <RecipeFor id="printed_calculation_processor" />
 
-Combine the printed Calculation Circuit, redstone and printed silicon in the Inscriber.
+Combine the printed Calculation Circuit, redstone and printed silicon in a vertical line of Mechanical Crafters, in that order from the top.
 
 <RecipeFor id="calculation_processor" />
 
 ## Logic and Engineering
 
-Use a PneumaticCraft Pressure Chamber. For each processor, load one printed silicon, one redstone dust, one Create Electron Tube and one PowerGrid Integrated Circuit.
+Use Mechanical Crafters with a printed Logic Circuit (gold) or Engineering Circuit (diamond), printed silicon, redstone dust, a Create Electron Tube and a PowerGrid Integrated Circuit. Check EMI for the placement.
+
+Alternatively, a PneumaticCraft Pressure Chamber uses the same four supporting parts but skips printing the gold or diamond:
 
 * Logic: add one gold ingot and reach 3 bar.
 * Engineering: add one diamond and reach 4 bar.
 
-Do not print the gold or diamond first. See [Processor Automation](../example-setups/processor-automation.md) for the processing patterns.
+See [Processor Automation](../example-setups/processor-automation.md) for the processing patterns.

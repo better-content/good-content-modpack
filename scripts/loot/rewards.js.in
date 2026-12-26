@@ -41,6 +41,30 @@ LootJS.modifiers(event => {
             if (random.nextFloat() < reagentRate) loot.add(field.reagent(random))
         })
     }
+    function generalEquipment(rate, surfaceOnly) {
+        return function addFieldEquipment(ctx) {
+            if (surfaceOnly && !field.isOverworld(ctx.getLevel())) return
+            const random = ctx.getRandom()
+            const loot = ctx.getLoot()
+            for (const id of fieldTools) {
+                // Don't crowd an existing prize out of a full single chest or barrel.
+                if (surfaceOnly && loot.size() >= 27) return
+                if (random.nextFloat() >= rate) continue
+                const tool = field.tool(random, id)
+                if (!tool.isEmpty()) loot.add(tool)
+            }
+            // Starcatcher 5.0 supplies the basic hook and bobber. Wear 13–25 of 128 uses.
+            if ((!surfaceOnly || loot.size() < 27) && random.nextFloat() < rate) {
+                const rod = Item.of('starcatcher:starcatcher_rod', 1, '{Damage:' + (13 + random.nextInt(13)) + '}')
+                if (!rod.isEmpty()) loot.add(rod)
+            }
+            // Fired bowls, already filled to the same purity as the campfire recipe.
+            if ((!surfaceOnly || loot.size() < 27) && random.nextFloat() < rate) {
+                loot.add(Item.of('thirst:terracotta_water_bowl', 1 + random.nextInt(4), '{Purity:3}'))
+            }
+            if (!surfaceOnly) field.addGeneralParts(random, rate, loot)
+        }
+    }
 @assignments@
     // Optional plant integrations register only with their ingredient mods present.
     const drinks = [

@@ -2,16 +2,16 @@
 navigation:
   parent: example-setups/example-setups-index.md
   title: Processor Automation
-  icon: inscriber
+  icon: logic_processor
 ---
 
 # Processor Automation
 
 Create separate processing patterns for printed silicon, Calculation, Logic and Engineering. Use a Pattern Provider for each machine route. Return each finished product to the network before requesting the next batch.
 
-## Inscriber
+## Mechanical production
 
-Keep a Silicon Press installed to print silicon. Use a Calculation Press for printed Calculation Circuits. Combine a printed Calculation Circuit, redstone and printed silicon in an Inscriber without a press for the finished Calculation Processor.
+Keep each press in a Deployer. Encode only the material as the input and the print as the output. Route those prints into Mechanical Crafters with the other parts shown in EMI. Use processing patterns for these machines, not crafting patterns for a Molecular Assembler.
 
 ## Pressure Chamber
 

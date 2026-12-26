@@ -152,18 +152,18 @@ console.log(JSON.stringify([run(true), run(false), run(true, 'starter_hooks:grap
         self.assertEqual([[MINE, 'rail_beetle:rail_beetle', .08, '{RailBeetleStarterPackage:1b}', None],
                           ['minecraft:chests/village/village_toolsmith', 'rail_beetle:rail_beetle', .04,
                            '{RailBeetleStarterPackage:1b}', None]], active[:2])
-        self.assertEqual([[MINE, 'starter_hooks:' + key, .035, None, 1]
+        self.assertEqual([[MINE, 'starter_hooks:' + key, .0175, None, 1]
                           for key in ['soap_on_a_rope', 'block_and_tackle', 'grapnel_bundle']],
                          [a for a in active[2:] if a[0] == MINE])
-        rates = {MINE: .035, SHIP: .03, 'minecraft:chests/simple_dungeon': .03,
-                 'minecraft:chests/ruined_portal': .025, 'minecraft:chests/village/village_toolsmith': .03,
-                 'minecraft:chests/village/village_taiga_house': .025}
+        rates = {MINE: .0175, SHIP: .015, 'minecraft:chests/simple_dungeon': .015,
+                 'minecraft:chests/ruined_portal': .0125, 'minecraft:chests/village/village_toolsmith': .015,
+                 'minecraft:chests/village/village_taiga_house': .0125}
         self.assertEqual(21, sum(a[0] in rates for a in active[2:-2]))
         for key, row in self.projected.items():
             plan = row.get('reward', {})
             eligible = plan.get('role') == 'normal' and 'preserve' not in plan
             names = row['hooks']['items'] if key in rates else self.actions['hook_order']
-            self.assertCountEqual([[key, 'starter_hooks:' + name, rates.get(key, .03), None, 1]
+            self.assertCountEqual([[key, 'starter_hooks:' + name, rates.get(key, .015), None, 1]
                                    for name in names] if eligible else [],
                                   [a for a in active[2:-2] if a[0] == key], key)
         self.assertEqual([a for a in active if not a[1].endswith(':grapnel_bundle')], missing)
@@ -302,6 +302,98 @@ class Rewards(unittest.TestCase):
             if row.get('supplement'):
                 self.assertEqual(self.base[key]['table'], row['table'], key)
 
+    def test_independent_field_types_match_pre_cut_hook_rates_and_coverage(self):
+        js = r'''
+const vm = require('node:vm'), fs = require('node:fs')
+const {script, cases, tools, surface} = JSON.parse(fs.readFileSync(0, 'utf8'))
+const rules = {}
+const event = {addLootTableModifier(...ids) {
+  return {removeLoot() {return this}, apply(fn) {
+    if (fn.name === 'addFieldEquipment') for (const id of ids) {
+      if (rules[id]) throw Error('duplicate field roll: ' + id)
+      rules[id] = fn
+    }
+  }}
+}}
+const field = {
+  isOverworld: level => level === 'overworld',
+  tool: (_,id) => ({kind: id, isEmpty: () => false}),
+  addGeneralParts(random,rate,loot) {
+    for (let i=0; i<24; i++) if (random.nextFloat() < rate) loot.add({kind: 'part' + i})
+  }
+}
+const rod = 'starcatcher:starcatcher_rod'
+const bowl = 'thirst:terracotta_water_bowl'
+let wear, quantity
+const Item = {exists: () => false, of(id, count, tag) {
+  if (id === bowl) {
+    if (count !== quantity || tag !== '{Purity:3}') throw Error([id,count,tag])
+    return {kind: id}
+  }
+  if (id !== rod || count !== 1 || tag !== '{Damage:' + wear + '}') throw Error([id,count,tag])
+  return {kind: id, isEmpty: () => false}
+}}
+vm.runInNewContext(script, {LootJS: {modifiers: fn => fn(event)}, Java: {loadClass: () => field}, Item})
+tools.push(rod, bowl)
+if (Object.keys(rules).length !== 178 + surface.length) throw Error('field coverage')
+for (const id of surface) {
+  for (const [level, filled, roll, count] of [['overworld',0,.029,18], ['overworld',0,.031,0], ['overworld',11,0,16], ['overworld',10,0,17],
+      ['overworld',26,0,1], ['overworld',27,0,0], ['nether',0,0,0]]) {
+    const got = []
+    wear = 25
+    quantity = 4
+    rules[id]({getLevel: () => level, getRandom: () => ({nextFloat: () => roll, nextInt: n => n-1}),
+      getLoot: () => ({size: () => filled + got.length, add: s => got.push(s.kind)})})
+    if (String(got) !== String(tools.slice(0,count))) throw Error([id,level,filled,got])
+  }
+}
+const types = tools.concat(Array.from({length:24}, (_,i) => 'part' + i))
+for (const [id, rate] of cases) {
+  for (const pass of [() => false, () => true, i => i%2 === 0, i => i < 17, i => i >= 18, i => i === 16, i => i === 17]) {
+    let draws = 0
+    wear = 13
+    quantity = 1
+    const random = {nextFloat: () => rate + (pass(draws++) ? -1 : 1) * 1e-7, nextInt: () => 0}
+    const got = []
+    rules[id]({getRandom: () => random, getLoot: () => ({add: s => got.push(s.kind)})})
+    const want = types.filter((_,i) => pass(i))
+    if (draws !== 42 || String(got) !== String(want)) throw Error([id,got,want])
+  }
+  for (quantity = 1; quantity <= 4; quantity++) {
+    let i = 0
+    const random = {nextFloat: () => i++ === 17 ? 0 : .99, nextInt(n) {
+      if (n !== 4) throw Error('expected four equally likely stack sizes')
+      return quantity - 1
+    }}
+    const got = []
+    rules[id]({getRandom: () => random, getLoot: () => ({add: s => got.push(s.kind)})})
+    if (String(got) !== bowl) throw Error([id,got])
+  }
+}
+'''
+        field = self.design['field_equipment']
+        cases = []
+        for key, row in self.owners.items():
+            if 'general' not in row:
+                continue
+            hooks = row.get('hooks')
+            rate = hooks['chance'] if hooks else self.design['general']['hook_chance']
+            cases.append([key, 2 * rate])
+        self.assertEqual(178, len(cases))
+        surface = field['surface_tool_roots']
+        self.assertEqual(64, len(set(surface)))
+        covered = set(surface) | {key for key, _ in cases}
+        for key, row in self.owners.items():
+            if row['kind'] == 'container' and key.startswith(('wares:', 'takesapillage:', 'forgottenruins:',
+                    'minecraft:chests/shipwreck_', 'minecraft:chests/village/', 'kaisyn:', 'artifacts:')):
+                self.assertIn(key, covered)
+        self.assertTrue({'minecraft:chests/desert_pyramid', 'minecraft:chests/jungle_temple',
+                         'minecraft:chests/woodland_mansion', 'good_content:expeditions/watchtower'} <= covered)
+        tools = sorted(set().union(*field['tools'].values()))
+        self.assertEqual(16, len(tools))
+        subprocess.run(['node', '-e', js], check=True, text=True, input=json.dumps({
+            'script': (ROOT / rewards.SUPPLEMENTS).read_text(), 'cases': cases, 'tools': tools, 'surface': surface}))
+
     def test_generated_post_roll_uses_exact_roots_and_separate_draws(self):
         js = r'''
 const vm = require('node:vm'), fs = require('node:fs')
@@ -316,15 +408,18 @@ vm.runInNewContext(fs.readFileSync(0, 'utf8'), {
   Java: {loadClass: name => {
     if (name !== 'com.goodcontent.partaffixes.FieldLoot') throw Error(name)
     const stack = id => Object.assign([id,1], {isEmpty: () => false})
-    return {prepare: level => level === 'overworld', tool: (_,id) => stack(id),
-      part: (_,targets) => stack('affixed:' + targets), reagent: () => stack('reagent')}
+    return {prepare: level => level === 'overworld', isOverworld: level => level === 'overworld', tool: (_,id) => stack(id),
+      part: (_,targets) => stack('affixed:' + targets), reagent: () => stack('reagent'),
+      addGeneralParts(random,rate,loot) {
+        for (let i=0; i<24; i++) if (random.nextFloat() < rate) loot.add(stack('global:' + i))
+      }}
   }},
-  Item: {of: (id,n) => [id,n], exists: id => id !== 'water_collection:apple_juice'}
+  Item: {of: (id,n) => Object.assign([id,n], {isEmpty: () => false}), exists: id => id !== 'water_collection:apple_juice'}
 })
 function run(groups, high) {
   const added = [], removed = []
   const ctx = {getLevel: () => 'overworld', getRandom: () => ({nextFloat: () => high ? .999999 : 0, nextInt: n => high ? n-1 : 0}),
-    getLoot: () => ({add: stack => added.push(stack)})}
+    getLoot: () => ({size: () => added.length, add: stack => added.push(stack)})}
   for (const action of groups.flat()) typeof action === 'string' ? removed.push(action) : action(ctx)
   return {added, removed}
 }
@@ -356,7 +451,12 @@ console.log(JSON.stringify(Object.fromEntries(Object.entries(rules).map(([id,g])
                         expected.extend([['affixed:' + target, 1]] * (2 if part == 1 and not high else 1))
                     if reagent and not high:
                         expected.append(['reagent', 1])
+                if (general or key in field['surface_tool_roots']) and not high:
+                    expected.extend([t, 1] for t in sorted(set().union(*field['tools'].values())))
+                    expected.append(['starcatcher:starcatcher_rod', 1])
+                    expected.append(['thirst:terracotta_water_bowl', 1])
                 if general and not high:
+                    expected.extend([f'global:{i}', 1] for i in range(24))
                     expected.append(['water_collection:bayberry_juice', 1])
                 self.assertEqual(expected, actual['added'], key)
         for root in ('simple_dungeon', 'bastion_other', 'bastion_treasure'):

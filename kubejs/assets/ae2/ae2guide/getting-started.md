@@ -62,7 +62,7 @@ accelerates this process when placed adjacent to the budding block. You should b
 </GameScene>
 
 Attach a <ItemLink id="crank" /> to the accelerator for manual power. This turns one device, not an ME network.
-For a powered network, check the <ItemLink id="energy_acceptor" /> recipe in EMI. Bring a PowerGrid Generator Housing, Certus, Sky Stone, Enchanted Gravitite, an OC2R Computer, an Impossible Support Matrix and a Tinkers’ Large Plate. Harvest mature clusters for more Certus; Sky Stone is finite.
+For a powered network, check the <ItemLink id="energy_acceptor" /> recipe in EMI. Bring a PowerGrid Generator Housing, Certus, Sky Stone, Enchanted Gravitite, a factory-fresh OC2R Computer, an Impossible Support Matrix and a Tinkers’ Large Plate. Harvest mature clusters for more Certus; Sky Stone is finite.
 
 Harvesting the certus automatically is [described here](example-setups/simple-certus-farm.md).
 
@@ -70,11 +70,11 @@ Harvesting the certus automatically is [described here](example-setups/simple-ce
 
 Another material you will need is Fluix, which you have already encountered in making growth accelerators. It is made by throwing charged certus, redstone, and nether quartz in water. Doing this automatically is "left as an exercise for the reader."
 
-The <ItemLink id="charger" /> is required to produce <ItemLink id="charged_certus_quartz_crystal" />., if you haven't made one already.
+Pass an ordinary Certus crystal under a powered PowerGrid Electromagnet to make <ItemLink id="charged_certus_quartz_crystal" />. For a Meteorite Compass, compact a compass with redstone in a Create Basin. You can do that before finding a meteor.
 
 ## Making Processors
 
-In your looting of a meteorite, you will have found four "presses" from breaking the Mysterious Cube. Use the Silicon Press in the <ItemLink id="inscriber" /> to print silicon. Calculation uses the Inscriber for final assembly. Logic and Engineering instead need a PneumaticCraft Pressure Chamber at 3 and 4 bar respectively. See [Processors](items-blocks-machines/processors.md).
+In your looting of a meteorite, you will have found four "presses" from breaking the Mysterious Cube. Put the presses in Create Deployers to print silicon and circuits. Assemble them in Mechanical Crafters. A Pressure Chamber offers a shortcut for Logic and Engineering. See [Processors](items-blocks-machines/processors.md).
 
 <ItemGrid>
   <ItemIcon id="silicon_press" />
@@ -86,9 +86,7 @@ In your looting of a meteorite, you will have found four "presses" from breaking
   <ItemIcon id="engineering_processor_press" />
 </ItemGrid>
 
-The inscriber is a sided machine, much like the vanilla furnace. Inserting from the top or bottom places items in the top or bottom slots, and inserting from the side or back inserts into the center slot. Results can be pulled from the side or back.
-
-To facilitate automation with hoppers (and possibly reduce pipe spaghetti), inscribers can be rotated with a <ItemLink id="certus_quartz_wrench" />.
+The press stays in the Deployer. For a second production line, feed a bronze block under the installed press to copy it. To make a Calculation Processor, stack three Mechanical Crafters vertically. Feed the printed Calculation Circuit at the top, redstone in the middle and printed silicon at the bottom.
 
 Produce a few of each type of processor in preparation for the next step, making a very basic ME system. See [Processor Automation](example-setups/processor-automation.md) for the separate processing patterns.
 
@@ -134,8 +132,8 @@ Now that you have all of the basic materials and machines for Applied Energistic
     capacity and types (it would be more efficient to [partition](items-blocks-machines/cell_workbench.md) a mix of 4k and 1k but that's a complexity we won't go into now)
 ---
 1.  Place the drive down.
-2.  The energy acceptor (and several other AE2 [devices](ae2-mechanics/devices.md)) comes in 2 modes, cube and flat. They can be switched between in a crafting grid. If your energy acceptor is a cube, place it down next to the drive. If it's a flat square, place a cable on the drive and place the acceptor on that.
-3.  Connect a PowerGrid Device Connector to the Energy Acceptor and supply it with electricity. A small network can run without a Controller. Each Controller block and each ordinary Energy Cell consumes an Energy Acceptor when crafted.
+2.  Place the Energy Acceptor block next to the drive. Alternatively, craft the block into a flat cable part, place a cable on the drive and fit the part onto the cable. Keep the block form if you need it for a later recipe.
+3.  Connect a PowerGrid Device Connector to the Energy Acceptor and supply it with electricity. Place a filled Ars Nouveau Source Jar against another face of the Acceptor or its cable host. The network [uses both supplies](ae2-mechanics/energy.md), even when idle. A small network can run without a Controller. Each Controller block and each ordinary Energy Cell consumes an Energy Acceptor when crafted.
 4.  Place a cable on top of the drive (or otherwise at eye level) and place your terminal or crafting terminal on it.
 5.  Put your storage cells into the drive
 6.  Profit

@@ -1,0 +1,29 @@
+Blocks = [
+  "the_bumblezone:honey_crystal",
+  "the_bumblezone:glistering_honey_crystal"
+]
+
+[Physics]
+SupportStrength = 24450
+BeamStrength = 0.86
+Mass = 590.0
+CanHang = true
+CanAttach = true
+CanAttachDiagonally = true
+SlideChance = 0.0
+PlacementSlideModifier = 0.0
+EntityDamageScale = 1.0
+BreaksOnFalling = true
+Strength = 195600
+FloatsOnLiquid = false
+
+[Physics.ExtendedCollisionBounds]
+Up = false
+Down = false
+North = false
+East = false
+South = false
+West = false
+
+[ChunkAnalysis]
+Enabled = true

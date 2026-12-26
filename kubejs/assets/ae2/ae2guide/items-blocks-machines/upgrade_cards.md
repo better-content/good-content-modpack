@@ -128,8 +128,7 @@ bus config, top is the compared item.
 
 <ItemImage id="speed_card" scale="2" />
 
-Acceleration cards make stuff go faster, making import and export busses move more items per operation, and making inscribers
-and assemblers work faster.
+Acceleration cards make import and export buses move more items per operation and speed up Molecular Assemblers. They do not speed up external production lines.
 
 <RecipeFor id="speed_card" />
 

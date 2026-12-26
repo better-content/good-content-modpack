@@ -191,6 +191,10 @@
       "primary_role": "presentation",
       "support_state": "not_applicable"
     },
+    "automated_excavation_fuel": {
+      "primary_role": "content",
+      "support_state": "full"
+    },
     "powered_chunk_loaders": {
       "primary_role": "content",
       "support_state": "full"
@@ -2263,9 +2267,10 @@
     {
       "capability": "powergrid.generation",
       "required_proofs": [
-        "powergrid:conductive_casing",
-        "morered:red_alloy_wire",
-        "powergrid:generator_housing"
+        "powergrid:generator_clutch",
+        "powergrid:generator_induction_rotor",
+        "powergrid:generator_commutator",
+        "powergrid:copper_coil"
       ]
     },
     {

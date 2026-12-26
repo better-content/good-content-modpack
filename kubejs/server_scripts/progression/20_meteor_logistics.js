@@ -112,15 +112,14 @@ ServerEvents.recipes(function (event) {
         }).id('littlelogistics:rapid_hopper')
     }
 
-    // Durable network devices each consume one finite Sky Stone block. The
-    // item terminal retains its plate and other named components.
+    // The low retrieval module already pays for a pearl. No precision modules or
+    // additional gemstone toll for the first request from physical storage.
     event.remove({ id: 'prettypipes:item_terminal' })
-    event.shaped('prettypipes:item_terminal', ['HPS', 'RCE', 'IPD'], {
-        H: 'tconstruct:large_plate', P: 'minecraft:ender_pearl', S: 'ae2:sky_stone_block',
-        R: 'prettypipes:high_retrieval_module', C: '#forge:chests',
-        E: 'prettypipes:high_extraction_module', I: 'minecraft:iron_block',
-        D: 'minecraft:diamond'
-    }).id('prettypipes:item_terminal')
+    var terminal = { S: 'ae2:sky_stone_block', R: 'prettypipes:low_retrieval_module',
+        C: '#forge:chests', E: 'prettypipes:low_extraction_module', B: '#forge:plates/copper' }
+    if (partConstruction) terminal.H = 'tconstruct:large_plate'
+    event.shaped('prettypipes:item_terminal', partConstruction ? ['HS ', 'RCE', 'B B'] : [' S ', 'RCE', 'B B'], terminal)
+        .id('prettypipes:item_terminal')
     event.remove({ id: 'prettypipes:pressurizer' })
     if (partConstruction) {
         event.custom({ type: 'machine_parts:prettypipes_mechanical',

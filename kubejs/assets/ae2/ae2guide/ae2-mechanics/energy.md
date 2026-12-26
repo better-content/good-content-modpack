@@ -30,9 +30,13 @@ energy acceptors can intake at functionally unlimited speed, only limited by you
 AE2 does not use Forge Energy (on Forge) or TechReborn Energy (on Fabric) internally. Instead it converts them to
 its own unit, AE. This conversion is one-way. Energy can be converted by <ItemLink id="energy_acceptor" />s and
 <ItemLink id="controller" />s, though controller faces are better used for more [channels](../ae2-mechanics/channels.md).
-The Vibration Chamber is disabled. Supply external power to the network; a hand crank only runs a compatible device.
+Supply **both FE and Ars Nouveau Source**. Place an ordinary Source Jar against a face of an Energy Acceptor, the cable block hosting an Acceptor, or a Controller. No Controller is needed for a small network. The jar supplies the grid automatically; keep both blocks loaded. A jar next to a plain cable won't work.
 
-Each Controller block consumes an Energy Acceptor in a 4-bar Pressure Chamber. Each ordinary Energy Cell also consumes an Energy Acceptor in Mechanical Crafters. Budget eight ordinary cells for a Dense Energy Cell. You don't need any of these to crank a Charger or Inscriber.
+The grid uses **one Source per 32 FE spent**. An idle network drawing 8 AE/t spends 16 FE/t and uses one Source every two ticks. Filling an Energy Cell does not count as work. If the network goes dark, check the jars as well as the FE buffer. Restore both supplies and give the network a few seconds to restart.
+
+The Vibration Chamber is disabled. A hand crank only runs a compatible device.
+
+Each Controller block consumes an Energy Acceptor in Mechanical Crafters or a 4-bar Pressure Chamber. Feed the grid with a PowerGrid Device Connector, not an FE Inverter. Each ordinary Energy Cell also consumes an Energy Acceptor in Mechanical Crafters. Budget eight ordinary cells for a Dense Energy Cell. You can crank a Growth Accelerator without powering a network.
 
 All this means that it's best to consider an AE2 network as a single large multiblock machine when laying out your base's
 energy distribution infrastructure.

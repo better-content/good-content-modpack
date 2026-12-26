@@ -108,7 +108,8 @@ for (const [family, material] of Object.entries(primary)) {
         assert.equal(matching.length,1); assert(matching[0].ignore_crushing_multiplier)
         assert.deepEqual(matching[0].result,{item:feed,count:tier===1?2:4}); assert.equal(matching[0].crushing_time,200)
     }
-    for (const [machine,key] of [['inscriber','result'],['mortar','output']]) assert.deepEqual(recipes.get('kubejs:geology/'+machine+'/'+family)[key],{item:feed,count:2})
+    assert.equal(recipes.has('kubejs:geology/inscriber/'+family),false, family+' must not require the retired Inscriber')
+    assert.deepEqual(recipes.get('kubejs:geology/mortar/'+family).output,{item:feed,count:2})
     for (const host of ['stone','deepslate']) {
         const ore = (host==='stone'?'':'deepslate_') + family
         const join = shipped[geo+'crafting/ore_reassembly/'+ore]

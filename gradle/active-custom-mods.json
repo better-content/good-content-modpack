@@ -24,6 +24,12 @@
       ]
     },
     {
+      "repository": "automated-excavation-fuel",
+      "modId": "automated_excavation_fuel",
+      "artifact": "automated-excavation-fuel-0.1.0.jar",
+      "tasks": ["verifyFull", "stageRuntimeJar"]
+    },
+    {
       "repository": "powered-chunk-loaders",
       "modId": "powered_chunk_loaders",
       "artifact": "powered-chunk-loaders-0.1.0.jar",
@@ -97,6 +103,7 @@
         "depth-scaled-cave-encounters",
         "timed-dimensional-expeditions",
         "ore-deposits-and-surface-samples",
+        "scout-your-spawn",
         "cross-mod-fixes-and-tweaks"
       ]
     },

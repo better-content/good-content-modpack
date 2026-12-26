@@ -1,4 +1,16 @@
 
+[loading]
+	atmosphere = "aether:the_aether"
+	aethereum_anchor = true
+	source_per_chunk_second = 2
+	flux_chunk_anchor = false
+	kinetic_chunk_anchor = false
+	source_chunk_anchor = false
+	lifeforce_chunk_anchor = false
+	pressure_chunk_anchor = false
+	soul_chunk_anchor = false
+	spirit_chunk_anchor = false
+
 #All defaults provide two hours of unattended 3x3 chunk loading at 20 TPS.
 [buffers]
 	#Range: > 256

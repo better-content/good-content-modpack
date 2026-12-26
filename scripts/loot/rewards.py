@@ -178,12 +178,29 @@ def projections(source, owners, design):
         require(tools and len(set(tools)) == len(tools), f'invalid field tool group: {name}')
         for tool in tools:
             resource(tool)
+    general = design['general']
+    keys = sorted(k for k, row in owners.items() if 'general' in row)
     for key, (group, *rates) in field['sites'].items():
         require(key in design['locations'] and group in groups and len(rates) == 3 and
                 all(0 <= p <= 1 for p in rates), f'invalid field equipment: {key}')
         additions.append(f"    fieldSite('{key}', {json.dumps(groups[group])}, {', '.join(map(str, rates))})")
-    general = design['general']
-    keys = sorted(k for k, row in owners.items() if 'general' in row)
+    # Deduplicate across professions: one general roll per tool ID, not one per appearance.
+    tools = sorted({tool for group in groups.values() for tool in group})
+    additions.append(f'    const fieldTools = {json.dumps(tools)}')
+    rates = field['per_type_chance']
+    require(set(rates) - {'default'} <= set(keys), 'unknown field rate override')
+    registrations = defaultdict(list)
+    for key in keys:
+        registrations[chance(rates.get(key, rates['default']))].append(key)
+    for rate, tables in registrations.items():
+        additions.extend(block + f'.apply(generalEquipment({rate}))' for block in modifier_groups(tables))
+    # Surface boxes outside the general stock policy get tools only, not hooks or drinks.
+    surface = field['surface_tool_roots']
+    require(len(set(surface)) == len(surface) and all(
+        owners.get(k, {}).get('kind') == 'container' and k not in keys for k in surface),
+        'invalid or duplicate surface tool root')
+    additions.extend(block + f".apply(generalEquipment({chance(rates['default'])}, true))"
+                     for block in modifier_groups(surface))
     drinks = ',\n'.join(f"        'water_collection:{name}'" for name in general['drinks'])
     js = (source / 'rewards.js.in').read_text().replace('@assignments@', '\n'.join(lines + additions))
     js = js.replace('@drinks@', drinks).replace('@drink_chance@', chance(general['drink_chance']))

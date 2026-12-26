@@ -1,0 +1,36 @@
+Blocks = [
+  "the_bumblezone:ancient_wax_bricks",
+  "the_bumblezone:ancient_wax_bricks_slab",
+  "the_bumblezone:ancient_wax_bricks_stairs",
+  "the_bumblezone:ancient_wax_compound_eyes",
+  "the_bumblezone:ancient_wax_compound_eyes_slab",
+  "the_bumblezone:ancient_wax_compound_eyes_stairs",
+  "the_bumblezone:ancient_wax_diamond",
+  "the_bumblezone:ancient_wax_diamond_slab",
+  "the_bumblezone:ancient_wax_diamond_stairs"
+]
+
+[Physics]
+SupportStrength = 88020
+BeamStrength = 0.92
+Mass = 900.0
+CanHang = true
+CanAttach = true
+CanAttachDiagonally = true
+SlideChance = 0.0
+PlacementSlideModifier = 0.0
+EntityDamageScale = 1.0
+BreaksOnFalling = false
+Strength = 704160
+FloatsOnLiquid = false
+
+[Physics.ExtendedCollisionBounds]
+Up = false
+Down = false
+North = false
+East = false
+South = false
+West = false
+
+[ChunkAnalysis]
+Enabled = true

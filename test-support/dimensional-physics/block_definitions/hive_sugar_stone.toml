@@ -1,0 +1,29 @@
+Blocks = [
+  "the_bumblezone:sugar_infused_stone",
+  "the_bumblezone:sugar_infused_cobblestone"
+]
+
+[Physics]
+SupportStrength = 136920
+BeamStrength = 0.9
+Mass = 1450.0
+CanHang = true
+CanAttach = true
+CanAttachDiagonally = true
+SlideChance = 0.0
+PlacementSlideModifier = 0.0
+EntityDamageScale = 1.0
+BreaksOnFalling = false
+Strength = 1095360
+FloatsOnLiquid = false
+
+[Physics.ExtendedCollisionBounds]
+Up = false
+Down = false
+North = false
+East = false
+South = false
+West = false
+
+[ChunkAnalysis]
+Enabled = true

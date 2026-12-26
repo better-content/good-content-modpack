@@ -108,7 +108,7 @@ parts and processing recipes still govern useful work.
 | Milling, Sifting and Crushing Wheels | Either Millstone and hand sifting are early; the powered Sifter and Crushing Wheels require Nether brick. |
 | Precision automation and steam | Brass composition through TCon; Brass Casing for Deployer/Crafter, Precision Mechanism for Steam Engine. |
 | Pressure processes | Compressed bronze, seals and pressure apparatus; recipe-specific pressure and other inputs still apply. |
-| Electrical generation/control | Conductive casing, pressure-made generator fittings and the authored electrical roots; PCB starts the circuit-design station. |
+| Electrical generation/control | Mechanical rotor and commutator, field windings and a clutch. Mechanical or pressure assembly makes optional housings. The Soldering Table takes a PCB or a conventionally mounted IC. |
 
 The detailed sections below retain acquisition and processing facts. Older script
 and recipe labels map to these headings: `powered_works` = Powered Workshop,
@@ -164,7 +164,7 @@ recipe produces the same output in the loaded pack.
 | Early versus enhanced ore work | Either Millstone gives two feeds per full chunk; Wheels give four. Hand and mechanical sifting share [all 64 choices](ore-sifting.md). `20_powered_works.js` requires Nether brick for the powered Sifter and mechanical-crafted Wheels. | Both mills are wood-and-stone tier. The Create route needs no animal. | source-authored; survival unverified |
 | First continuous SU and animal work | `20_powered_works.js` removes native wheel/windmill outputs and rebuilds all three with Skyroot logs, including conditional Manufacturing costs. The Horse Crank now pays a shaft directly alongside the native oak fence, cogwheel and stone. | **Deferred proposal only:** local obtainable wood for the basic/large water wheels and windmill, preserving existing material/part bills and optional Skyroot compatibility. Horse Crank is an unverified possible earlier sustained-power alternative; audit output/upkeep rather than call it a bypass. | wheel/wind source-authored; horse behavior unverified |
 | Steam, diesel and process heat | [`30_precision_factory.js`](../kubejs/server_scripts/progression/30_precision_factory.js) roots the Steam Engine in a Precision Mechanism and optional TCon piston rod. The native Blaze Burner still needs its distinct Blaze fuel/heat route; native Diesel bulk fermentation and brass/fuel engines are separate. [`crafting_policy.json`](../kubejs/config/crafting_policy.json) and [`removed_items.js`](../kubejs/server_scripts/policy/removed_items.js) close Diesel crude extraction/distillation and inputless lava fermentation. Heat Sync heats Create boilers. | Keep later fuel/boiler management and retained finite-fuel engines distinct; inspect actual alternative fuels before treating Diesel as a steam or pressure shortcut. Neither heat nor fuel is stored SU. | source-authored; full-pack unverified |
-| Pressure and electrical conversion | [`40_thermal_pressure.js`](../kubejs/server_scripts/progression/40_thermal_pressure.js) roots the Rotational Compressor in pressure parts; Compressed Creativity's configured Air Engine converts pressure back to SU. [`50_electrical_control.js`](../kubejs/server_scripts/progression/50_electrical_control.js) roots PowerGrid generation in pressure-made wiring/casings; its motor converts circuit power to SU. | Keep air/electrical buffering and specialist chemistry/electronics later; local drives still pay kinetic transmission stress. Compressed Creativity's Heater remains unresolved for survival acquisition, not a proven new power tier. | source-authored; full-pack and Heater acquisition unverified |
+| Pressure and electrical conversion | [`40_thermal_pressure.js`](../kubejs/server_scripts/progression/40_thermal_pressure.js) roots the Rotational Compressor in pressure parts; Compressed Creativity's configured Air Engine converts pressure back to SU. [`50_electrical_control.js`](../kubejs/server_scripts/progression/50_electrical_control.js) requires pressure for the optional PowerGrid housing, not for the rotor or commutator; its motor converts circuit power to SU. | Keep air/electrical buffering and specialist chemistry/electronics later; local drives still pay kinetic transmission stress. Compressed Creativity's Heater remains unresolved for survival acquisition, not a proven new power tier. | source-authored; full-pack and Heater acquisition unverified |
 | Precision crafting and moving-item automation | `30_precision_factory.js` replaces Deployer and Mechanical Crafter recipes with Brass Casing/electron-tube roots; conditional [Mechanical Arm](../kubejs/data/create/recipes/crafting/kinetics/mechanical_arm.json) and speed-control recipes use Brass/Precision Mechanism. | Retain later autonomous action, assembly and precision control despite their use in crafting. Early hand Press/Mixer must not imply an early Deployer/Crafter. | source-authored; full-pack unverified |
 | Instruments, redstone and displays | Native Create Speedometer/Stressometer, Redstone Link, threshold switches and display parts use their own material recipes; some smart controls also consume Brass Casing or Precision Mechanism. No single Manufacturing selection covers all these controls. | Keep measurement and local logic distinct from autonomous routing, precision crafting and stored power; check control recipes and alternate signals before treating the whole family as a later machine gate. | source-authored; full-pack unverified |
 | Local versus intelligent logistics | Primitive chute, early funnels/tunnels, belts and vaults are local transfer. [Stock Link](../kubejs/data/create/recipes/crafting/logistics/stock_link.json) uses vault plus native copper/redstone Transmitter; packaging and stock displays have separate ordinary recipes. [`20_meteor_logistics.js`](../kubejs/server_scripts/progression/20_meteor_logistics.js) gives the Redstone Requester meteor-derived Certus rather than requiring an ME network. | Keep basic transport distinct from requests/routing. Audit early Stock Link/packaging behavior and alternative requester outputs; do not equate a cheap observation link with unrestricted inventory networking. | source-authored; full-pack unverified |
@@ -343,7 +343,7 @@ Hopper consume Certus. Harvest mature clusters without Silk Touch and preserve
 flawless budding blocks for renewable crystals. Sky Stone remains finite. Basic rat
 work and ordinary Little Logistics watercraft retain native recipes. AE2's Energy
 Acceptor consumes a PowerGrid Generator Housing, Certus, Enchanted Gravitite,
-an OC2R Computer, Sky Stone, an Impossible Support Matrix and a Large Plate.
+a factory-fresh OC2R Computer, Sky Stone, an Impossible Support Matrix and a Large Plate.
 Every Controller block and ordinary Energy Cell consumes its own Acceptor.
 These are crafting costs, not a per-player unlock or a check for running computers. Ratlantis remains inaccessible and does not gate
 electronics; ordinary Rats retain obtainable local materials.
@@ -410,15 +410,29 @@ Heat Sync stores and moves process heat; its Boiler Heater consumes exactly
 ### Era 5 — Electrical Power
 
 Mechanically apply insulation/red-alloy wiring to Copper Casing for the first
-PowerGrid conductive casing. Pressure-craft `kubejs:electrical_machine_block`
-from Airtight proof, that casing, four copper plates, two primitive MoreRed
-wires, and an electron tube. Pressure-made wiring and fittings root PowerGrid's first stationary generator
-housing. A printed PCB starts the circuit-design station, which also consumes
-configured native parts when Manufacturing is present. PowerGrid is the sole
+PowerGrid conductive casing. Assemble two `kubejs:electrical_machine_block` in Mechanical Crafters from two conductive
+casings, four copper plates, two More Red wires and an electron tube. At 2 bar,
+substitute an Airtight Machine Block for one casing. The Generator Housing can also
+be built mechanically or at 2 bar; it connects windings around corners.
+PowerGrid 0.6.2 describes windings on shafts without housings. The clutch,
+rotor and commutator are the relevant generator parts; a housing-free start
+under load remains unverified. For More Red's Soldering Table, either supply a printed PCB or mount a PowerGrid
+Integrated Circuit on fired clay in Mechanical Crafters. PowerGrid's Circuit Design Table is separate. Use a Device Connector to supply FE from
+PowerGrid wiring; the FE Inverter converts in the opposite direction. See the
+[industrial manufacturing audit](audits/industrial-manufacturing.md). PowerGrid is the sole
 stationary electrical-generation authority; PneumaticCraft remains the pressure
-and petroleum authority. Combine 270 mB molten copper and 90 mB molten tin at 700 °C for
-360 mB bronze. Cast four ingots for machinery and later transition parts. PowerGrid parts, sensors, motors,
-and circuits carry later recipes.
+and petroleum authority.
+
+The [pack heat pass](../kubejs/server_scripts/processing/nether_heat.js) sets the
+Tinkers' bronze and brass alloy recipes to 950 °C. For four bronze ingots combine
+270 mB molten copper and 90 mB molten tin; for two brass ingots combine 90 mB
+molten copper and 90 mB molten zinc. These are workshop materials, not electrical unlocks.
+
+### Industrial manufacturing (source candidate, not runtime-qualified)
+
+[Mechanical fabrication](../kubejs/server_scripts/progression/industrial_fabrication.js) covers generator parts, OC2R electronics, ME equipment, advanced engines, train controls and reactor/spacecraft hardware. Fit reactor ports with a Deployer or 2-bar chamber. Preserve the existing reactor controllers, fuel lines, shaft output and native flight designs. No particular generator is required for Mechanical Crafters.
+
+[External preparation](../kubejs/server_scripts/progression/external_processing.js) uses a PowerGrid Electromagnet for charged Certus and reusable meteor presses in Deployers. Mechanically assemble printed circuits with printed silicon and redstone; Logic and Engineering also require a PowerGrid IC and Electron Tube. Their pressure alternatives take unprinted gold or diamond. Cast one Matter Ball with a reusable 1k component and 32 buckets of water; compact eight balls and one **consumed** loose 64k component for a Singularity. New Charger, Inscriber and Matter Condenser acquisition is closed. Existing blocks and drops remain. Use a container above a powered OC2R Charger for tools, portable cells and wireless terminals. Name items at an anvil. The accompanying Cross Mod Fixes candidate meters network idle and work at **1 Source per 32 FE spent**, not per FE received. Put an ordinary Source Jar face-adjacent to an Acceptor (including a cable host) or Controller. Keep both loaded. Check both supplies during outages. A script-only update does not enable metering.
 
 ### Magical manufacturing and late convergence (source candidate)
 
@@ -440,7 +454,7 @@ Netherite Upgrade Templates are intended to come from Bastions or possessed hogl
 
 Cast reinforced copper, Monel, Inconel and Hastelloy ingots, then press each ingot into one sheet with Create. Sheets remelt for 90 mB; they are not cast directly. Reinforced copper nuggets feed the rib and blisk.
 
-First flight uses the native 1.7.21 engineer table, personalized engine designs, controls and propellant. Make the controls at 4.5 bar from electrical control and instrumentation modules, a precision mechanism, link, Create controls and an aerospace casing. Mechanically craft the casing from aluminum sheet, cobalt and Inconel; both propellant plants use it as well. Pressure-fit each cryogenic tank from a Create tank, insulation, nickel jacket, seal and reinforced copper sheet. No space machine block or fixed total ship bill. Retain lunar crashed-rocket blueprints, native material-level assembly and engine NBT.
+First flight uses the native 1.7.21 engineer table, personalized engine designs, controls and propellant. Make the controls mechanically or at 4.5 bar from electrical control and instrumentation modules, a precision mechanism, link, Create controls and an aerospace casing. Mechanically craft the casing from aluminum sheet, cobalt and Inconel; both propellant plants use it as well. Mechanically assemble or pressure-fit each cryogenic tank from a Create tank, insulation, nickel jacket, seal and reinforced copper sheet. No space machine block or fixed total ship bill. Retain lunar crashed-rocket blueprints, native material-level assembly and engine NBT.
 
 Preflight feedstock: Copper Bloom → dry Zinc Mesh → Fallout aluminum; Nether Font → native TCon cobalt veins or Ichor Geodes; Brassroot or Highland Skarn → dry Andesite Mesh or Embercrown → dry Brass Mesh for nickel nuggets. Melt the nuggets for molten nickel. TCon casts stock at 90 mB/ingot or 10 mB/nugget. Alloy in the smeltery: copper + bronze → reinforced copper; copper + nickel → native constantan (cast as copronickel); constantan + nickel → Monel; nickel + reinforced copper → Inconel; Inconel + cobalt + molybdenum → Hastelloy. One 1,000 °C batch takes 180 mB Inconel, 90 mB cobalt and 40 mB molybdenum (four nuggets from wet Andesite Skarn) for 310 mB of alloy; neither casing nor controls takes Hastelloy. Create forms flight hardware; its five stock aerospace mixer recipes are retired. The intended starter route uses terrestrial inputs; a complete survival build still needs verification.
 
@@ -537,8 +551,8 @@ drinkable potions and every splash, lingering, and tipped-arrow variant. Plain
 water bottles, including Thirst purity metadata, remain supported. Food effects,
 status effects, and mod-owned flask systems are outside this cut.
 
-Pretty Pipes uses a visible meteor Certus ladder. One crystal produces eight basic pipes
-without a working ME network. A blank module consumes five certus crystals in total,
+Pretty Pipes uses a Press and Basin for pipes and blank modules. One crystal produces eight basic pipes
+without a working ME network. The first Item Terminal needs low extraction and retrieval modules, a chest, copper sheets, Sky Stone and a fitted plate with Manufacturing. A blank module consumes five certus crystals in total,
 including its original four; the seven high crafting, extraction, filter, high-priority,
 low-priority, retrieval and speed modules each add one certus crystal to their native
 medium-tier prerequisites. Ordinary rat work and watercraft keep their native recipes.
@@ -738,7 +752,7 @@ Four full Embercrown chunks make a magma block. For soul sand, take sand piles f
 
 | Crushing | Machine | Crushed feed per full chunk |
 |---|---|---|
-| I | Kaleidoscope Millstone, Create Millstone, Foliot, Hexerei Pestle and Mortar, AE2 Inscriber | 2 |
+| I | Kaleidoscope Millstone, Create Millstone, Foliot, Hexerei Pestle and Mortar | 2 |
 | I | Goety Pulverize on a placed native stone or deepslate margin | 2, leaving the host |
 | II | Create Crushing Wheels, Ars Crush, higher-tier Occultism crushers | 4 |
 
@@ -893,14 +907,14 @@ This source map records the authored and pinned routes used by the early technol
 | Component | Authored/native route | Progression role |
 | --- | --- | --- |
 | AE2 Sky Stone | AE2 meteorites provide the authored meteor material. Sky Stone is pickaxe mineable at stone tier and retains AE2's native block drops. The pack removes the Occultism miner recipe type because the pinned miner recipe directly outputs `ae2:sky_stone_block`. Blood Magic's `bloodmagic:meteor/ae2` invocation (500,000 LP syphon) is removed by exact recipe ID because it creates repeatable Sky Stone meteor material. Certus Quartz still has to come from finding an AE2 meteor. Other Blood Magic meteor recipes remain available. | Sky Stone comes from AE2 meteor world generation; Certus remains meteor-dependent. Spirit Commerce must reject both materials on NPC offers, including saved offers. |
-| `ae2:certus_quartz_crystal` / `ae2:charged_certus_quartz_crystal` | AE2's natural Certus deposit and charging apparatus. The authored controller recipe consumes one `ae2:charged_certus_quartz_crystal`. | Early material from AE2's world resources, not an operating ME network. |
+| `ae2:certus_quartz_crystal` / `ae2:charged_certus_quartz_crystal` | AE2's natural Certus deposit and a powered PowerGrid Electromagnet. The authored controller recipe consumes one `ae2:charged_certus_quartz_crystal`. | Early material from AE2's world resources, not an operating ME network. |
 | Create Rose Quartz | Pinned Create 6.0.8 `data/create/recipes/crafting/materials/rose_quartz.json` supplies one `forge:gems/quartz` plus eight redstone dust; the pack changes its quartz slot to `ae2:certus_quartz_crystal`. | The crafted Rose Quartz route requires meteor Certus. |
 | Polished Rose Quartz | Pinned Create 6.0.8 `data/create/recipes/sandpaper_polishing/rose_quartz.json`: sandpaper polish one Rose Quartz. | Intermediate for the Electron Tube. |
 | Electron Tube | Pinned Create 6.0.8 `data/create/recipes/crafting/materials/electron_tube.json`: one Polished Rose Quartz and one `forge:plates/iron`. | Used by the Brass Machine Block, Deployer, Mechanical Crafter, and the authored AE2 controller recipe. Its native recipe remains; the crafted Rose Quartz prerequisite now requires Certus. |
 | Power Grid Integrated Circuit | Start with a Large Plate blank and deploy lapis, redstone, Rose Quartz and gold nuggets in the order shown in EMI. | Requires Certus indirectly through Rose Quartz; does not consume Sky Stone. |
-| Electrical Machine Block / Generator Housing | Pack source builds Conductive Casing from Create Copper Casing plus More Red Alloy Wire; the Electrical Machine Block then requires the Airtight Machine Block, casing, copper plates, wire, and one Electron Tube. The separate 2-bar Generator Housing recipe takes four bronze plates, two copper plates, two Conductive Casings, two Red Alloy Wires, one Electron Tube and, with Manufacturing, a Tinkers Large Plate. The printed PCB opens the Soldering Table. | Power Grid's stationary electrical root is available through the authored electrical machine chain, without an AE2 Energy Acceptor. |
-| AE2 Controller | `80_tech_palette.js` replaces the output recipe with a PneumaticCraft Pressure Chamber recipe at 4 bar using one Energy Acceptor, Sky Stone, charged Certus, Engineering Processor, Integrated Circuit, two Electron Tubes and a Large Plate. | Each Controller can accept FE directly and pays the full cost, including multiblock expansion. |
-| AE2 Energy Cell | [Mechanical crafting](../kubejs/data/ae2/recipes/network/blocks/energy_energy_cell.json) consumes an Energy Acceptor in addition to the cell materials. A dense cell takes eight ordinary cells. | A charged cell can power a controllerless network; a standalone Charger or Inscriber needs no Acceptor. |
+| Electrical Machine Block / Generator Housing | Pack source builds Conductive Casing from Create Copper Casing plus More Red Alloy Wire; the Electrical Machine Block then uses two casings or one casing and an Airtight Machine Block, copper plates, wire, and one Electron Tube. The mechanical or 2-bar Generator Housing recipe takes four bronze plates, two copper plates, two Conductive Casings, two Red Alloy Wires, one Electron Tube and, with Manufacturing, a Tinkers Large Plate. A printed PCB or mechanically mounted IC opens the Soldering Table. | Power Grid's stationary electrical root is available through the authored electrical machine chain, without an AE2 Energy Acceptor. |
+| AE2 Controller | Mechanical Crafters or a 4-bar Pressure Chamber assemble the Controller using one Energy Acceptor, Sky Stone, charged Certus, Engineering Processor, Integrated Circuit, two Electron Tubes and a Large Plate. | Each Controller can accept FE directly and pays the full cost, including multiblock expansion. |
+| AE2 Energy Cell | [Mechanical crafting](../kubejs/data/ae2/recipes/network/blocks/energy_energy_cell.json) consumes an Energy Acceptor in addition to the cell materials. A dense cell takes eight ordinary cells. | Stored energy covers electrical demand but not Source. A controllerless network still needs a jar beside an Acceptor. |
 | AE2 Energy Acceptor | `20_meteor_logistics.js` requires a PowerGrid Generator Housing, Certus Quartz Crystal, Enchanted Gravitite, OC2R Computer, Sky Stone Block, Impossible Support Matrix and, with Manufacturing, a Tinkers Large Plate. | Later conjunctive gate without an inaccessible Ratlantis component or operating ME-network prerequisite. |
 
 ### Source evidence and limits

@@ -41,6 +41,30 @@ LootJS.modifiers(event => {
             if (random.nextFloat() < reagentRate) loot.add(field.reagent(random))
         })
     }
+    function generalEquipment(rate, surfaceOnly) {
+        return function addFieldEquipment(ctx) {
+            if (surfaceOnly && !field.isOverworld(ctx.getLevel())) return
+            const random = ctx.getRandom()
+            const loot = ctx.getLoot()
+            for (const id of fieldTools) {
+                // Don't crowd an existing prize out of a full single chest or barrel.
+                if (surfaceOnly && loot.size() >= 27) return
+                if (random.nextFloat() >= rate) continue
+                const tool = field.tool(random, id)
+                if (!tool.isEmpty()) loot.add(tool)
+            }
+            // Starcatcher 5.0 supplies the basic hook and bobber. Wear 13–25 of 128 uses.
+            if ((!surfaceOnly || loot.size() < 27) && random.nextFloat() < rate) {
+                const rod = Item.of('starcatcher:starcatcher_rod', 1, '{Damage:' + (13 + random.nextInt(13)) + '}')
+                if (!rod.isEmpty()) loot.add(rod)
+            }
+            // Fired bowls, already filled to the same purity as the campfire recipe.
+            if ((!surfaceOnly || loot.size() < 27) && random.nextFloat() < rate) {
+                loot.add(Item.of('thirst:terracotta_water_bowl', 1 + random.nextInt(4), '{Purity:3}'))
+            }
+            if (!surfaceOnly) field.addGeneralParts(random, rate, loot)
+        }
+    }
     event.addLootTableModifier(
         "aether:chests/dungeon/bronze/bronze_dungeon",
         "aether:chests/dungeon/bronze/bronze_dungeon_reward",
@@ -431,6 +455,269 @@ LootJS.modifiers(event => {
     fieldSite('kaisyn:village/exclusives/village_classic_blacksmith', ["tconstruct:pickaxe", "tconstruct:hand_axe", "tconstruct:pickadze", "tconstruct:mattock", "additionalweaponry:wrench", "tconstruct:sword"], 0.75, 1, 0.75)
     fieldSite('takesapillage:chests/villager_campsite/tent', ["tconstruct:hand_axe", "tconstruct:pickaxe", "additionalweaponry:butcher_knife"], 0.4, 0.5, 0.35)
     fieldSite('takesapillage:chests/villager_campsite/storage', ["tconstruct:hand_axe", "tconstruct:pickaxe", "additionalweaponry:butcher_knife"], 0.4, 0.5, 0.35)
+    const fieldTools = ["additionalweaponry:butcher_knife", "additionalweaponry:cutlass", "additionalweaponry:wrench", "tconstruct:dagger", "tconstruct:hand_axe", "tconstruct:kama", "tconstruct:mattock", "tconstruct:pickadze", "tconstruct:pickaxe", "tconstruct:sword", "tinker_rapier:estoc_tic", "tinkers_battle_spades:battle_spade", "tinkers_things:shovel", "tinkersweaponry:greatsword", "tinkersweaponry:lance", "tinkersweaponry:pike"]
+    event.addLootTableModifier(
+        "aether:chests/dungeon/bronze/bronze_dungeon",
+        "aether:chests/dungeon/silver/silver_dungeon",
+        "aether:chests/ruined_portal",
+        "alexscaves:chests/abyssal_ruins",
+        "alexscaves:chests/caveman_house",
+        "alexscaves:chests/forlorn_ruins",
+        "alexscaves:chests/gingerbread_town",
+        "alexscaves:chests/licowitch_tower",
+        "alexscaves:chests/magnetic_ruins",
+        "alexscaves:chests/toxic_ruins",
+        "alexscaves:chests/witch_hut",
+        "artifacts:chests/campsite_barrel",
+        "bloodmagic:chests/mines/decent_loot",
+        "bloodmagic:chests/mines/food_loot",
+        "bloodmagic:chests/mines/ore_loot",
+        "bloodmagic:chests/mines/smithy_loot",
+        "bloodmagic:chests/simple_dungeon/bastion",
+        "bloodmagic:chests/simple_dungeon/crypt",
+        "bloodmagic:chests/simple_dungeon/farm_parts",
+        "bloodmagic:chests/simple_dungeon/farm_tools",
+        "bloodmagic:chests/simple_dungeon/food",
+        "bloodmagic:chests/simple_dungeon/library",
+        "bloodmagic:chests/simple_dungeon/nether",
+        "bloodmagic:chests/simple_dungeon/potion_ingredients",
+        "bloodmagic:chests/simple_dungeon/simple_armoury",
+        "bloodmagic:chests/simple_dungeon/simple_blacksmith",
+        "bloodmagic:chests/standard_dungeon/decent_alchemy",
+        "bloodmagic:chests/standard_dungeon/decent_loot",
+        "bloodmagic:chests/standard_dungeon/decent_smithy",
+        "bloodmagic:chests/standard_dungeon/enchanting_loot",
+        "bloodmagic:chests/standard_dungeon/poor_loot",
+        "bloodmagic:chests/standard_dungeon/strong_alchemy"
+    ).apply(generalEquipment(0.03))
+    event.addLootTableModifier(
+        "fallout_wastelands_:chests/ammotier_1",
+        "fallout_wastelands_:chests/bo_stier_1",
+        "fallout_wastelands_:chests/cannibaltier_1",
+        "fallout_wastelands_:chests/civiliantier_1",
+        "fallout_wastelands_:chests/factorytier_1",
+        "fallout_wastelands_:chests/foodtier_1",
+        "fallout_wastelands_:chests/hospitaltier_1",
+        "fallout_wastelands_:chests/industrialtier_1",
+        "fallout_wastelands_:chests/lobocheststier_1",
+        "fallout_wastelands_:chests/militarytier_1",
+        "fallout_wastelands_:chests/militarytier_2",
+        "fallout_wastelands_:chests/raider",
+        "fallout_wastelands_:chests/raiderchest",
+        "fallout_wastelands_:chests/raidertier_1",
+        "fallout_wastelands_:chests/scavangertier_1",
+        "fallout_wastelands_:chests/sciencetier_1",
+        "fallout_wastelands_:chests/scraptier_1",
+        "fallout_wastelands_:chests/trashtier_1",
+        "forgottenruins:chest/exterior",
+        "forgottenruins:chest/farming",
+        "forgottenruins:chest/interior",
+        "goety:chests/blacksmith_loot",
+        "goety:chests/crypt_loot",
+        "goety:chests/dark_manor_apothecary",
+        "goety:chests/dark_manor_attic",
+        "goety:chests/dark_manor_clutter",
+        "goety:chests/dark_manor_loom",
+        "goety:chests/graveyard_loot",
+        "goety:chests/ruined_monastery_alchemy",
+        "goety:chests/ruined_monastery_clutter",
+        "goety:chests/ruined_monastery_crypt",
+        "goety:chests/ruined_monastery_loot"
+    ).apply(generalEquipment(0.03))
+    event.addLootTableModifier(
+        "goety:chests/shack_attic",
+        "goety:chests/shack_basement",
+        "goety:chests/shack_book",
+        "goety:chests/shack_loot",
+        "goety:chests/shack_potion",
+        "goety:chests/shrine_loot",
+        "goety:chests/sorcerous_keep_barrel",
+        "goety:chests/sorcerous_keep_loom",
+        "goety:chests/sorcerous_keep_loot",
+        "goety:chests/spider_den_loot",
+        "good_content:expeditions/coven_post",
+        "good_content:expeditions/ocean_mothership",
+        "good_content:expeditions/village_trade",
+        "good_content:expeditions/void_workshop",
+        "good_content:expeditions/watch_library",
+        "hexerei:chests/dark_coven_basic",
+        "hexerei:chests/nature_coven_crow",
+        "hexerei:chests/nature_coven_herbs",
+        "iceandfire:chest/myrmex_desert_food_chest",
+        "iceandfire:chest/myrmex_jungle_food_chest",
+        "iceandfire:chest/village_scribe",
+        "kaisyn:outpost/common/armory",
+        "kaisyn:outpost/common/food",
+        "kaisyn:outpost/exclusives/outpost_beach_barrel",
+        "kaisyn:outpost/exclusives/outpost_mediterranean_barrel",
+        "kaisyn:outpost/exclusives/outpost_rustic_barrel",
+        "kaisyn:village/exclusives/village_classic_blacksmith",
+        "kaisyn:village/exclusives/village_mediterranean_house",
+        "kaisyn:village/exclusives/village_piglin_barrel",
+        "kaisyn:village/exclusives/village_piglin_house",
+        "kaisyn:village/exclusives/village_wandering_trader_hut",
+        "kaisyn:village/village_badlands_house"
+    ).apply(generalEquipment(0.03))
+    event.addLootTableModifier(
+        "kaisyn:village/village_birch_forest_house",
+        "kaisyn:village/village_forest_ruins/forest_ruins_butcher",
+        "kaisyn:village/village_forest_ruins/forest_ruins_library",
+        "kaisyn:village/village_forest_ruins/forest_ruins_temple",
+        "kaisyn:village/village_jungle_house",
+        "kaisyn:village/village_mushroom_house",
+        "kaisyn:village/village_swamp_house",
+        "kaleidoscope_cookery:chest/village_chest",
+        "minecraft:chests/ancient_city_ice_box",
+        "minecraft:chests/basic_chest",
+        "minecraft:chests/bastion_hoglin_stable",
+        "minecraft:chests/bastion_other",
+        "minecraft:chests/chest_level_1",
+        "minecraft:chests/chest_level_2",
+        "minecraft:chests/farm_drop",
+        "minecraft:chests/nether_bridge",
+        "minecraft:chests/pillager_outpost",
+        "minecraft:chests/shater",
+        "minecraft:chests/shipwreck_supply",
+        "minecraft:chests/simple_dungeon",
+        "minecraft:chests/stronghold_corridor",
+        "minecraft:chests/stronghold_crossing",
+        "minecraft:chests/underwater_ruin_big",
+        "minecraft:chests/underwater_ruin_small",
+        "minecraft:chests/village/village_armorer",
+        "minecraft:chests/village/village_butcher",
+        "minecraft:chests/village/village_cartographer",
+        "minecraft:chests/village/village_desert_house",
+        "minecraft:chests/village/village_fisher",
+        "minecraft:chests/village/village_fletcher",
+        "minecraft:chests/village/village_mason",
+        "minecraft:chests/village/village_plains_house"
+    ).apply(generalEquipment(0.03))
+    event.addLootTableModifier(
+        "minecraft:chests/village/village_savanna_house",
+        "minecraft:chests/village/village_shepherd",
+        "minecraft:chests/village/village_snowy_house",
+        "minecraft:chests/village/village_tannery",
+        "minecraft:chests/village/village_temple",
+        "minecraft:chests/village/village_toolsmith",
+        "minecraft:chests/village/village_weaponsmith",
+        "pneumaticcraft:chests/mechanic_house",
+        "rats:chest/pet_shop",
+        "rats:chest/pet_shop_upstairs",
+        "takesapillage:chests/bastille/farm",
+        "takesapillage:chests/bastille/gallows",
+        "takesapillage:chests/bastille/graveyard",
+        "the_bumblezone:structures/battle_cubes",
+        "the_bumblezone:structures/bee_dungeon",
+        "the_bumblezone:structures/bee_house",
+        "the_bumblezone:structures/bumbling_beepartments/housing",
+        "the_bumblezone:structures/bumbling_beepartments/shop_cash_drawer",
+        "the_bumblezone:structures/candle_parkour",
+        "the_bumblezone:structures/cannon_range",
+        "the_bumblezone:structures/floaters",
+        "the_bumblezone:structures/honey_cave_room",
+        "the_bumblezone:structures/honitel",
+        "the_bumblezone:structures/mite_fortress_barrel",
+        "the_bumblezone:structures/pirate_ship/storage",
+        "the_bumblezone:structures/sempiternal_sanctum/blue_generic",
+        "the_bumblezone:structures/sempiternal_sanctum/green_generic",
+        "the_bumblezone:structures/sempiternal_sanctum/purple_generic",
+        "the_bumblezone:structures/sempiternal_sanctum/red_generic",
+        "the_bumblezone:structures/sempiternal_sanctum/white_generic",
+        "the_bumblezone:structures/sempiternal_sanctum/yellow_generic",
+        "the_bumblezone:structures/spider_infested_bee_dungeon"
+    ).apply(generalEquipment(0.03))
+    event.addLootTableModifier(
+        "the_bumblezone:structures/subway_tunnel",
+        "the_bumblezone:structures/tree_dungeon",
+        "the_deep_void:chests/hunter_cabin",
+        "the_deep_void:chests/void_chest_common",
+        "the_deep_void:chests/void_chest_treasure",
+        "twilightforest:chests/aurora_cache",
+        "twilightforest:chests/basement",
+        "twilightforest:chests/darktower_cache",
+        "twilightforest:chests/foundation_basement",
+        "twilightforest:chests/labyrinth_dead_end",
+        "twilightforest:chests/stronghold_cache",
+        "twilightforest:chests/tower_library",
+        "twilightforest:chests/tower_room",
+        "twilightforest:chests/tree_cache",
+        "wythers:chests/village/forest_ruins_big_house"
+    ).apply(generalEquipment(0.03))
+    event.addLootTableModifier(
+        "minecraft:chests/abandoned_mineshaft"
+    ).apply(generalEquipment(0.035))
+    event.addLootTableModifier(
+        "minecraft:chests/ruined_portal",
+        "minecraft:chests/village/village_taiga_house"
+    ).apply(generalEquipment(0.025))
+    event.addLootTableModifier(
+        "artifacts:chests/campsite_chest",
+        "forgottenruins:chest/burial_chamber",
+        "forgottenruins:chest/corrupted_garden",
+        "forgottenruins:chest/sacred_ruin",
+        "forgottenruins:chest/sanctuary_golem",
+        "goety:chests/assembly_treasure",
+        "goety:chests/blacksmith_treasure",
+        "goety:chests/crypt_book",
+        "goety:chests/dark_manor_treasure",
+        "goety:chests/graveyard_treasure",
+        "goety:chests/ruined_monastery_barrel",
+        "goety:chests/shack_treasure",
+        "goety:chests/shrine_treasure",
+        "goety:chests/sorcerous_keep_treasure",
+        "goety:chests/spider_den_treasure",
+        "good_content:expeditions/beach_command",
+        "good_content:expeditions/lookout",
+        "good_content:expeditions/monastery_reliquary",
+        "good_content:expeditions/osprey",
+        "good_content:expeditions/watchtower",
+        "good_content:expeditions/wilden_den",
+        "hexerei:chests/dark_coven_coffer",
+        "hexerei:chests/nature_coven_coffer",
+        "iceandfire:chest/cyclops_cave",
+        "iceandfire:chest/fire_dragon_roost",
+        "iceandfire:chest/graveyard",
+        "iceandfire:chest/hydra_cave",
+        "iceandfire:chest/ice_dragon_roost",
+        "iceandfire:chest/lightning_dragon_roost",
+        "iceandfire:chest/mausoleum_chest",
+        "kaleidoscope_cookery:chest/village_hide_chest",
+        "minecraft:chests/buried_treasure"
+    ).apply(generalEquipment(0.03, true))
+    event.addLootTableModifier(
+        "minecraft:chests/chest_level_3",
+        "minecraft:chests/desert_pyramid",
+        "minecraft:chests/firewell_d",
+        "minecraft:chests/igloo_chest",
+        "minecraft:chests/jungle_temple",
+        "minecraft:chests/shipwreck_map",
+        "minecraft:chests/shipwreck_treasure",
+        "minecraft:chests/spawn_bonus_chest",
+        "minecraft:chests/stronghold_library",
+        "minecraft:chests/woodland_mansion",
+        "savage_and_ravage:chests/enclosure",
+        "takesapillage:chests/bastille/center",
+        "takesapillage:chests/bastille/church",
+        "takesapillage:chests/pillager_campsite/abandoned",
+        "takesapillage:chests/pillager_campsite/supply",
+        "takesapillage:chests/pillager_campsite/tent",
+        "takesapillage:chests/pillager_temple/ritual_brewing",
+        "takesapillage:chests/pillager_temple/ritual_conversion",
+        "takesapillage:chests/pillager_temple/ritual_enchant",
+        "takesapillage:chests/pillager_temple/ritual_nether",
+        "takesapillage:chests/pillager_temple/ritual_undying",
+        "takesapillage:chests/pillager_temple/shrine",
+        "takesapillage:chests/villager_campsite/abandoned",
+        "takesapillage:chests/villager_campsite/market",
+        "takesapillage:chests/villager_campsite/storage",
+        "takesapillage:chests/villager_campsite/tent",
+        "takesapillage:chests/villager_campsite/tradepost",
+        "wares:chests/village/desert_warehouse",
+        "wares:chests/village/plains_warehouse",
+        "wares:chests/village/savanna_warehouse",
+        "wares:chests/village/snowy_warehouse",
+        "wares:chests/village/taiga_warehouse"
+    ).apply(generalEquipment(0.03, true))
     // Optional plant integrations register only with their ingredient mods present.
     const drinks = [
         'water_collection:apple_juice',

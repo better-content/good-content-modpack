@@ -1,0 +1,9 @@
+{
+  "values": [
+    "tconstruct:budding_ichor_slime_crystal",
+    "powered_chunk_loaders:aethereum_anchor",
+    "powered_chunk_loaders:aethereum_supplier",
+    "powered_chunk_loaders:aetheric_diffuser",
+    "automated_excavation_fuel:excavation_feed"
+  ]
+}

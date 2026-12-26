@@ -139,8 +139,14 @@ test('conductive casing keeps the copper/red-wire gate and a no-Manufacturing di
     }
     const block = get(all, 'kubejs:electrical_control/electrical_machine_block')
     assert.ok(block.inputs.some(input => input.item === 'powergrid:conductive_casing'))
-    assert.ok(ingredients(get(all, 'kubejs:electrical_control/direct_root/first_stationary_generator'))
-      .includes('kubejs:electrical_machine_block'))
+    const housing = get(all, 'kubejs:electrical_control/direct_root/first_stationary_generator')
+    assert.equal(housing.type, 'pneumaticcraft:pressure_chamber')
+    assert.equal(housing.pressure, 2)
+    assert.deepEqual(Object.fromEntries(housing.inputs.map(i => [i.item || '#' + i.tag, i.count])), {
+      '#forge:plates/iron': 4, '#forge:plates/copper': 2, 'powergrid:conductive_casing': 2,
+      'morered:red_alloy_wire': 2, 'create:electron_tube': 1, ...(loaded ? {'tconstruct:large_plate': 1} : {})
+    })
+    assert.equal(housing.results[0].item, 'powergrid:generator_housing')
   }
 })
 

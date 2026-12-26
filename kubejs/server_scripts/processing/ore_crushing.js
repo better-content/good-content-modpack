@@ -32,8 +32,6 @@ ServerEvents.recipes(event => {
                 min_tier: tier, max_tier: tier === 1 ? 1 : 4, ignore_crushing_multiplier: true,
                 result: {item: feed, count: tier === 1 ? basic : advanced}}).id('kubejs:geology/spirit_' + tier + '/' + family)
         })
-        event.custom({type: 'ae2:inscriber', ingredients: {middle: chunk}, mode: 'inscribe',
-            result: {item: feed, count: basic}}).id('kubejs:geology/inscriber/' + family)
         event.custom({type: 'hexerei:pestle_and_mortar', ingredients: [chunk], grindingTime: 300,
             output: {item: feed, count: basic}}).id('kubejs:geology/mortar/' + family)
 

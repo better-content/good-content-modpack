@@ -11,7 +11,7 @@
     {
       "type": "spotlight",
       "item": "powergrid:generator_housing",
-      "text": "Make the Generator Housing in a 2-bar Pressure Chamber. Check EMI for the parts. The housing holds the rotor and windings; it does not generate electricity on its own."
+      "text": "Use Mechanical Crafters or a 2-bar Pressure Chamber to make a Generator Housing. It connects windings around corners. Straight windings can go on shafts without it. Use a Device Connector to supply FE."
     }
   ]
 }

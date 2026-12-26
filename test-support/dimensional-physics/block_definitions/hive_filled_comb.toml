@@ -1,0 +1,28 @@
+Blocks = [
+  "the_bumblezone:filled_porous_honeycomb_block"
+]
+
+[Physics]
+SupportStrength = 53790
+BeamStrength = 0.94
+Mass = 550.0
+CanHang = true
+CanAttach = true
+CanAttachDiagonally = true
+SlideChance = 0.0
+PlacementSlideModifier = 0.0
+EntityDamageScale = 1.0
+BreaksOnFalling = false
+Strength = 430320
+FloatsOnLiquid = false
+
+[Physics.ExtendedCollisionBounds]
+Up = false
+Down = false
+North = false
+East = false
+South = false
+West = false
+
+[ChunkAnalysis]
+Enabled = true

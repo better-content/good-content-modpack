@@ -33,7 +33,7 @@
 	unearthedRegolithSoils = true
 	#Multiplies player-triggered Dynamic Trees felling durability charges before native mitigation.
 	#Range: 1 ~ 100
-	fellingDurabilityMultiplier = 2
+	fellingDurabilityMultiplier = 1
 
 [hyle]
 	#Guards Hyle tertiary stone selection against invalid indices.

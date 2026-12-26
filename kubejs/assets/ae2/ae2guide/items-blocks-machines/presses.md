@@ -14,47 +14,19 @@ item_ids:
 - ae2:name_press
 ---
 
-# Presses
+# Processor Presses
 
-There are 5 different presses used in the <ItemLink id="inscriber" />.
+Break the <ItemLink id="mysterious_cube" /> in a [meteorite](../ae2-mechanics/meteorites.md) without Silk Touch. Keep the four presses. Each goes in a Create Deployer above a depot or belt.
 
-<Row>
-  <ItemImage id="silicon_press" scale="4" />
+* <ItemLink id="silicon_press" /> prints silicon.
+* <ItemLink id="calculation_processor_press" /> prints ordinary Certus Quartz.
+* <ItemLink id="logic_processor_press" /> prints a gold ingot.
+* <ItemLink id="engineering_processor_press" /> prints a diamond.
 
-  <ItemImage id="logic_processor_press" scale="4" />
+Feed a bronze block instead to copy the installed press for another production line or player. The original stays in the Deployer.
 
-  <ItemImage id="calculation_processor_press" scale="4" />
-
-  <ItemImage id="engineering_processor_press" scale="4" />
-</Row>
-
-<ItemImage id="name_press" scale="4" />
-
-## Processor Presses
-
-Use the Silicon Press for printed silicon and the Calculation Press for the printed Calculation Circuit. The Logic and Engineering [processors](processors.md) use raw gold ingots and diamonds in the Pressure Chamber instead of printed Logic and Engineering Circuits.
-These 4 presses are obtained by breaking a <ItemLink id="mysterious_cube" /> in a [meteorite](../ae2-mechanics/meteorites.md).
-They can also be duplicated in an <ItemLink id="inscriber" />.
-
-<Column>
-  <Row>
-    <RecipeFor id="silicon_press" />
-
-    <RecipeFor id="logic_processor_press" />
-  </Row>
-
-  <Row>
-    <RecipeFor id="calculation_processor_press" />
-
-    <RecipeFor id="engineering_processor_press" />
-  </Row>
-</Column>
+Use the prints for [processor assembly](processors.md). Only the pressure route takes unprinted gold or diamonds.
 
 ## Name Press
 
-The Name Press can be used in an inscriber to name items, similar to an anvil.
-
-To craft, right click the <ItemLink id="certus_quartz_cutting_knife" /> or <ItemLink id="nether_quartz_cutting_knife" />
-and insert an ingot of metal, you will then have to type the name you
-wish to write onto the plate then simply extract the finished plate. You can use one or two plates at a time in the inscriber,
-if you use two plates, it will print the name using the combination of both names, top slot, then bottom slot.
+This is a legacy Inscriber tool, not a meteor press. Use an anvil to rename items.

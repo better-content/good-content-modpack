@@ -1,0 +1,28 @@
+Blocks = [
+  "the_bumblezone:empty_honeycomb_brood_block"
+]
+
+[Physics]
+SupportStrength = 44010
+BeamStrength = 0.94
+Mass = 270.0
+CanHang = true
+CanAttach = true
+CanAttachDiagonally = true
+SlideChance = 0.0
+PlacementSlideModifier = 0.0
+EntityDamageScale = 1.0
+BreaksOnFalling = false
+Strength = 352080
+FloatsOnLiquid = false
+
+[Physics.ExtendedCollisionBounds]
+Up = false
+Down = false
+North = false
+East = false
+South = false
+West = false
+
+[ChunkAnalysis]
+Enabled = true

@@ -3,6 +3,12 @@
   "completion_requires_full_roster": true,
   "selection_findings": [
     {
+      "kind": "retired_survival_acquisition",
+      "ids": ["ae2:charger", "ae2:inscriber", "ae2:condenser"],
+      "status": "resolved",
+      "note": "Industrial fabrication replaces new production with external processes. Retain the frozen native IDs and Inscriber adapter for block recovery, not as active survival recipes. This grants no implementation or acceptance credit. See kubejs/server_scripts/progression/external_processing.js."
+    },
+    {
       "kind": "missing_asset_evidence",
       "ids": [
         "sophisticatedbackpacks:advanced_hopper_upgrade",

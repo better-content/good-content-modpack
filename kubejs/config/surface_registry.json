@@ -3,10 +3,8 @@
   "description": "Authoritative registry of sanctioned crafting and acquisition surfaces.",
   "recipe_surface_types": [
     "adpother:filter_change",
-    "ae2:charger",
     "ae2:entropy",
     "ae2:facade",
-    "ae2:inscriber",
     "ae2:matter_cannon",
     "ae2:transform",
     "aether:accessory_freezable",

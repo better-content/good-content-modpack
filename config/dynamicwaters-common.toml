@@ -10,7 +10,7 @@ defaultSpeed = 0.2
 sableShipSpeed = 4.0
 rainCurrentBoost = 0.5
 stormCurrentBoost = 1.0
-customEntitySpeeds = ["minecraft:warden=2.0"]
+customEntitySpeeds = ["minecraft:warden=2.0", "thalassophobia:catfish=0.0", "thalassophobia:megapiranha=0.0", "thalassophobia:alligator_gar=0.0"]
 
 [Generation]
 normalRiverMode = "DYNAMIC"
@@ -41,8 +41,8 @@ disableTectonicUndergroundRivers = false
 distantHorizonsRivers = true
 
 [Visuals]
-enableRiverFoam = true
-enableRiverMist = true
-riverBankSpray = true
+enableRiverFoam = false
+enableRiverMist = false
+riverBankSpray = false
 riverIceFloes = "OFTEN"
 oldRiverParticles = false
